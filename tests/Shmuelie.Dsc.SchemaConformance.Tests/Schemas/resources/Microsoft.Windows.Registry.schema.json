@@ -1,0 +1,169 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Registry",
+  "type": "object",
+  "properties": {
+    "keyPath": {
+      "description": "The path to the registry key.",
+      "type": "string"
+    },
+    "_metadata": {
+      "description": "The information from a config set --what-if operation.",
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Metadata"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "valueName": {
+      "description": "The name of the registry value.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "valueData": {
+      "description": "The data of the registry value.",
+      "anyOf": [
+        {
+          "$ref": "#/$defs/RegistryValueData"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "_exist": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "registryFilePath": {
+      "description": "Optional path to an offline registry hive file. When specified, operations\nare performed against the offline hive instead of the live system registry.",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "keyPath"
+  ],
+  "$defs": {
+    "Metadata": {
+      "type": "object",
+      "properties": {
+        "whatIf": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "RegistryValueData": {
+      "oneOf": [
+        {
+          "type": "string",
+          "enum": [
+            "None"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "String": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "String"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "ExpandString": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "ExpandString"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "Binary": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "format": "uint8",
+                "minimum": 0,
+                "maximum": 255
+              }
+            }
+          },
+          "required": [
+            "Binary"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "DWord": {
+              "type": "integer",
+              "format": "uint32",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "DWord"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "MultiString": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "MultiString"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "QWord": {
+              "type": "integer",
+              "format": "uint64",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "QWord"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  }
+}

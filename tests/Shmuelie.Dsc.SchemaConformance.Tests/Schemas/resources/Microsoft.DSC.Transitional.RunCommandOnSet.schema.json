@@ -1,0 +1,23 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "RunCommandOnSet",
+  "type": "object",
+  "required": [
+    "executable"
+  ],
+  "properties": {
+    "arguments": {
+      "title": "The argument(s), if any, to pass to the executable that runs on set",
+      "type": "array"
+    },
+    "executable": {
+      "title": "The executable to run on set",
+      "type": "string"
+    },
+    "exitCode": {
+      "title": "The expected exit code to indicate success, if non-zero. Default is zero for success.",
+      "type": "integer"
+    }
+  },
+  "additionalProperties": false
+}

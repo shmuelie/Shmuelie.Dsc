@@ -1,0 +1,34 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://raw.githubusercontent.com/PowerShell/DSC/main/schemas/resources/DSC/PackageManagement/apt/v0.1.0/schema.json",
+  "title": "Apt",
+  "description": "Managed packages using apt",
+  "type": "object",
+  "required": [
+    "packageName"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "packageName": {
+      "type": "string",
+      "title": "Package Name",
+      "description": "Defines the name of the package to query or install"
+    },
+    "version": {
+      "type": "string",
+      "title": "Version",
+      "description": "Defines the version of the package to install"
+    },
+    "source": {
+      "type": "string",
+      "title": "Source",
+      "description": "Indicates the source of the package",
+      "readOnly": true
+    },
+    "_exist": {
+      "type": "boolean",
+      "title": "Exist",
+      "description": "Defines if the package should exist or not"
+    }
+  }
+}
