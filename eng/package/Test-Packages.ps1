@@ -11,13 +11,13 @@ param(
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
-$root = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))
+$root = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..' '..'))
 $runId = [guid]::NewGuid().ToString('N')
-$cache = Join-Path $root "artifacts\consumer-cache\$runId"
+$cache = Join-Path $root 'artifacts' 'consumer-cache' $runId
 $ownsAotCache = [string]::IsNullOrWhiteSpace($AotPackageCache)
-$aotCache = if ($ownsAotCache) { Join-Path $root "artifacts\aot-cache\$runId" } else { [IO.Path]::GetFullPath($AotPackageCache) }
-$aotOut = Join-Path $root "artifacts\aot-smoke\$runId"
-$toolDir = Join-Path $root "artifacts\tool-smoke\$runId"
+$aotCache = if ($ownsAotCache) { Join-Path $root 'artifacts' 'aot-cache' $runId } else { [IO.Path]::GetFullPath($AotPackageCache) }
+$aotOut = Join-Path $root 'artifacts' 'aot-smoke' $runId
+$toolDir = Join-Path $root 'artifacts' 'tool-smoke' $runId
 
 Push-Location $root
 try {
@@ -27,7 +27,8 @@ try {
     }
 
     if ([string]::IsNullOrEmpty($Version)) {
-        $Version = (& dotnet msbuild .\src\Shmuelie.Dsc.Json\Shmuelie.Dsc.Json.csproj `
+        $jsonProj = Join-Path $root 'src' 'Shmuelie.Dsc.Json' 'Shmuelie.Dsc.Json.csproj'
+        $Version = (& dotnet msbuild $jsonProj `
             -nologo "-p:Configuration=$Configuration" -getProperty:PackageVersion).Trim()
         if ($LASTEXITCODE -ne 0 -or [string]::IsNullOrWhiteSpace($Version)) {
             throw 'Cannot determine the project-owned package version.'
@@ -36,7 +37,7 @@ try {
 
     $policyPath = Join-Path $root 'package-policy.json'
     $policies = @(Get-Content -LiteralPath $policyPath -Raw | ConvertFrom-Json)
-    $artifacts = Join-Path $root 'artifacts\packages'
+    $artifacts = Join-Path $root 'artifacts' 'packages'
 
     $expectedFiles = @(
         foreach ($policy in $policies) {
@@ -65,11 +66,16 @@ try {
     }
 
     # Isolated library consumer smoke test (local feed only)
-    $consumer = '.\eng\consumer\Shmuelie.Dsc.PackageSmoke.csproj'
-    & dotnet restore $consumer --configfile .\eng\consumer\NuGet.Config --packages $cache "-p:DscPackageVersion=$Version"
+    $consumerDir = Join-Path $root 'eng' 'consumer'
+    $consumer = Join-Path $consumerDir 'Shmuelie.Dsc.PackageSmoke.csproj'
+    $consumerNuGetConfig = Join-Path $consumerDir 'NuGet.Config'
+    $aotNuGetConfig = Join-Path $consumerDir 'NuGet.Aot.Config'
+    $consumerAssetsPath = Join-Path $consumerDir 'obj' 'project.assets.json'
+
+    & dotnet restore $consumer --configfile $consumerNuGetConfig --packages $cache "-p:DscPackageVersion=$Version"
     if ($LASTEXITCODE -ne 0) { throw 'Local-package consumer restore failed.' }
 
-    $assets = Get-Content -LiteralPath .\eng\consumer\obj\project.assets.json -Raw | ConvertFrom-Json
+    $assets = Get-Content -LiteralPath $consumerAssetsPath -Raw | ConvertFrom-Json
     $expectedLibraries = @($policies | Where-Object kind -CEQ 'library' | ForEach-Object { "$($_.packageId)/$Version" })
     $actualLibraries = @($assets.libraries.PSObject.Properties.Name)
     if ((($actualLibraries | Sort-Object -CaseSensitive) -join "`n") -cne
@@ -90,7 +96,7 @@ try {
         $rid = [System.Runtime.InteropServices.RuntimeInformation]::RuntimeIdentifier
         $aotRestoreArgs = @(
             'restore', $consumer,
-            '--configfile', '.\eng\consumer\NuGet.Aot.Config',
+            '--configfile', $aotNuGetConfig,
             '--packages', $aotCache,
             '--runtime', $rid,
             '-p:PublishAot=true',
@@ -102,7 +108,7 @@ try {
         & dotnet @aotRestoreArgs
         if ($LASTEXITCODE -ne 0) { throw "NativeAOT consumer restore failed for RID '$rid'." }
 
-        $aotAssets = Get-Content -LiteralPath .\eng\consumer\obj\project.assets.json -Raw | ConvertFrom-Json
+        $aotAssets = Get-Content -LiteralPath $consumerAssetsPath -Raw | ConvertFrom-Json
         foreach ($policy in ($policies | Where-Object kind -CEQ 'library')) {
             $libKey = "$($policy.packageId)/$Version"
             $libProp = $aotAssets.libraries.PSObject.Properties[$libKey]
@@ -150,7 +156,7 @@ try {
     & dotnet tool install Shmuelie.Dsc.ResourceGen `
         --version $Version `
         --tool-path $toolDir `
-        --configfile .\eng\consumer\NuGet.Config
+        --configfile $consumerNuGetConfig
     if ($LASTEXITCODE -ne 0) { throw 'Local-package dotnet tool install failed.' }
 
     $toolExe = if ($IsWindows) { Join-Path $toolDir 'dsc-resourcegen.exe' } else { Join-Path $toolDir 'dsc-resourcegen' }
