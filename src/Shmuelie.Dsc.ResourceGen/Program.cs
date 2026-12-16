@@ -37,6 +37,10 @@ internal static partial class Program
         {
             Description = "Path to a batch generation manifest JSON file."
         };
+        Option<string?> resourceManifestOption = new("--resource-manifest")
+        {
+            Description = "Path to a DSC v3 resource manifest (*.dsc.resource.json or *.dsc.manifests.json) file."
+        };
         Option<bool> fromDscOption = new("--from-dsc")
         {
             Description = "Discover resources and schemas using the local `dsc` CLI."
@@ -100,6 +104,7 @@ internal static partial class Program
                 resourceTypeOption,
                 schemaOption,
                 manifestOption,
+                resourceManifestOption,
                 fromDscOption,
                 resourceFilterOption,
                 outputOption,
@@ -123,6 +128,7 @@ internal static partial class Program
                 string? resourceType = parseResult.GetValue(resourceTypeOption);
                 string? schemaPath = parseResult.GetValue(schemaOption);
                 string? manifestPath = parseResult.GetValue(manifestOption);
+                string? resourceManifestPath = parseResult.GetValue(resourceManifestOption);
                 bool fromDsc = parseResult.GetValue(fromDscOption);
                 string? resourceFilter = parseResult.GetValue(resourceFilterOption);
                 string? output = parseResult.GetValue(outputOption);
@@ -142,16 +148,30 @@ internal static partial class Program
                 IReadOnlyList<ResourceSchemaInput> inputs;
 
                 int modeCount = (manifestPath is not null ? 1 : 0)
+                    + (resourceManifestPath is not null ? 1 : 0)
                     + (fromDsc ? 1 : 0)
                     + (resourceType is not null || schemaPath is not null ? 1 : 0);
 
                 if (modeCount != 1)
                 {
-                    stderr.WriteLine("Specify exactly one input source: (--resource-type and --schema), --manifest, or --from-dsc.");
+                    stderr.WriteLine("Specify exactly one input source: (--resource-type and --schema), --manifest, --resource-manifest, or --from-dsc.");
                     return 2;
                 }
 
-                if (manifestPath is not null)
+                if (resourceManifestPath is not null)
+                {
+                    DscCliRunner? dscRunner = null;
+                    inputs = ResourceGenerator.LoadDscResourceManifest(
+                        resourceManifestPath,
+                        type =>
+                        {
+                            dscRunner ??= new DscCliRunner();
+                            return dscRunner.TryFetchSchema(type, out string? fetched, out string? err)
+                                ? (true, fetched, null)
+                                : (false, null, err);
+                        });
+                }
+                else if (manifestPath is not null)
                 {
                     DscCliRunner? dscRunner = null;
                     (manifest, inputs) = ResourceGenerator.LoadManifest(
@@ -188,6 +208,7 @@ internal static partial class Program
                     }
 
                     string schemaJson;
+                    string? schemaBaseDir = null;
                     if (string.Equals(schemaPath, "-", StringComparison.Ordinal) || schemaPath is null)
                     {
                         if (schemaPath is null && !Console.IsInputRedirected && ReferenceEquals(stdin, Console.In))
@@ -200,7 +221,9 @@ internal static partial class Program
                     }
                     else
                     {
-                        schemaJson = File.ReadAllText(schemaPath);
+                        string fullSchemaPath = Path.GetFullPath(schemaPath);
+                        schemaJson = File.ReadAllText(fullSchemaPath);
+                        schemaBaseDir = Path.GetDirectoryName(fullSchemaPath);
                     }
 
                     inputs =
@@ -208,7 +231,8 @@ internal static partial class Program
                         new ResourceSchemaInput
                         {
                             ResourceType = resourceType,
-                            SchemaJson = schemaJson
+                            SchemaJson = schemaJson,
+                            BaseDirectory = schemaBaseDir
                         }
                     ];
                 }

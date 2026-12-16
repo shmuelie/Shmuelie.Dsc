@@ -28,6 +28,7 @@ internal sealed class SchemaMapper
         ArgumentNullException.ThrowIfNull(input);
 
         using JsonDocument doc = JsonDocument.Parse(input.SchemaJson);
+        using ExternalSchemaStore externalSchemas = new();
         JsonElement root = doc.RootElement;
 
         (string defaultArea, string defaultBaseName) = NamingHelper.ParseResourceType(input.ResourceType);
@@ -55,6 +56,8 @@ internal sealed class SchemaMapper
 
         MappingContext context = new(
             root,
+            input.BaseDirectory,
+            externalSchemas,
             targetNamespace,
             records,
             enums,
@@ -63,16 +66,29 @@ internal sealed class SchemaMapper
             serializableTypes,
             serializableSet,
             defCache,
-            _globalUsedTypeNames);
+            _globalUsedTypeNames,
+            new HashSet<string>(StringComparer.Ordinal));
 
-        JsonElement resolvedRoot = JsonPointerResolver.Resolve(root, root, out _, out IReadOnlyList<string> rootRefs, warnings);
+        JsonElement resolvedRoot = JsonPointerResolver.ResolveWithContext(
+            root,
+            root,
+            input.BaseDirectory,
+            externalSchemas,
+            out _,
+            out IReadOnlyList<string> rootRefs,
+            out JsonElement effectiveRoot,
+            out string? effectiveBaseDir,
+            warnings);
         if (resolvedRoot.ValueKind == JsonValueKind.Undefined)
         {
             resolvedRoot = root;
+            effectiveRoot = root;
+            effectiveBaseDir = input.BaseDirectory;
         }
 
-        MergedObjectSchema mergedRoot = MergeObjectSchema(root, resolvedRoot, warnings);
-        string? rootSummary = BuildSummary(resolvedRoot);
+        context = context.WithDocument(effectiveRoot, effectiveBaseDir);
+        MergedObjectSchema mergedRoot = MergeObjectSchema(context, resolvedRoot, warnings);
+        string? rootSummary = BuildSummary(resolvedRoot) ?? FormatSummaryText(input.DescriptionOverride);
 
         bool isNestedConfigDocument = mergedRoot.Properties.ContainsKey("$schema")
             && mergedRoot.Properties.ContainsKey("resources");
@@ -237,6 +253,25 @@ internal sealed class SchemaMapper
 
             bool isNullable = !isRequired || schemaAllowsNull;
             string? propSummary = BuildSummary(propSchema, out bool isReadOnly, out bool isWriteOnly);
+            if (propSummary is null)
+            {
+                JsonElement resolvedProp = JsonPointerResolver.ResolveWithContext(
+                    context.Root,
+                    propSchema,
+                    context.BaseDirectory,
+                    context.ExternalSchemas,
+                    out _,
+                    out _,
+                    out _,
+                    out _,
+                    warnings: null);
+                if (resolvedProp.ValueKind == JsonValueKind.Object)
+                {
+                    propSummary = BuildSummary(resolvedProp, out bool targetReadOnly, out bool targetWriteOnly);
+                    isReadOnly |= targetReadOnly;
+                    isWriteOnly |= targetWriteOnly;
+                }
+            }
 
             properties.Add(new PropertyModel(
                 jsonName,
@@ -298,16 +333,23 @@ internal sealed class SchemaMapper
             }
         }
 
-        JsonElement resolved = JsonPointerResolver.Resolve(
+        JsonElement resolved = JsonPointerResolver.ResolveWithContext(
             context.Root,
             schema,
+            context.BaseDirectory,
+            context.ExternalSchemas,
             out string? defLeafName,
             out IReadOnlyList<string> traversedRefs,
+            out JsonElement targetRoot,
+            out string? targetBaseDir,
             context.Warnings);
         if (resolved.ValueKind == JsonValueKind.Undefined)
         {
             return (JsonElementType(), false);
         }
+
+        MappingContext targetContext = context.WithDocument(targetRoot, targetBaseDir);
+        string? canonicalDirectRef = traversedRefs.Count > 0 ? traversedRefs[0] : directRef;
 
         foreach (string traversedRef in traversedRefs)
         {
@@ -348,10 +390,10 @@ internal sealed class SchemaMapper
         try
         {
             (TypeRef Type, bool AllowsNull) mapped = MapResolvedObjectSchema(
-                context,
+                targetContext,
                 resolved,
                 effectiveHint,
-                directRef,
+                canonicalDirectRef,
                 pointerKey,
                 inheritedAllowsNull);
 
@@ -385,19 +427,19 @@ internal sealed class SchemaMapper
         string? pointerKey,
         bool inheritedAllowsNull)
     {
-        // Check nullable anyOf / oneOf wrappers: [nonNull, { type: "null" }]
-        if (TryUnwrapNullableCombinator(context.Root, resolved, out JsonElement nonNullBranch))
+        // Check nullable or single-branch anyOf / oneOf wrappers: [nonNull, { type: "null" }] or [single]
+        if (TryUnwrapSingleNonNullCombinator(context, resolved, out JsonElement nonNullBranch, out bool combinatorAllowsNull))
         {
-            (TypeRef innerType, _) = MapSchemaToType(
+            (TypeRef innerType, bool innerAllowsNull) = MapSchemaToType(
                 context,
                 nonNullBranch,
                 effectiveHint,
                 directRef ?? pointerKey,
-                inheritedAllowsNull: true);
-            return (innerType, true);
+                inheritedAllowsNull: inheritedAllowsNull || combinatorAllowsNull);
+            return (innerType, innerAllowsNull || combinatorAllowsNull);
         }
 
-        // Check oneOf / anyOf discriminated unions or string-literal enums
+        // Check oneOf / anyOf discriminated unions, string-literal enums, or homogeneous primitive branches
         if (TryGetCombinatorArray(resolved, "oneOf", out JsonElement unionBranches)
             || TryGetCombinatorArray(resolved, "anyOf", out unionBranches))
         {
@@ -418,10 +460,10 @@ internal sealed class SchemaMapper
             return (JsonElementType(), unionAllowsNull);
         }
 
-        // Check allOf merging
+        // Check allOf merging (including single-branch or non-object allOf wrappers)
         if (resolved.TryGetProperty("allOf", out JsonElement allOfEl) && allOfEl.ValueKind == JsonValueKind.Array)
         {
-            MergedObjectSchema merged = MergeObjectSchema(context.Root, resolved, context.Warnings);
+            MergedObjectSchema merged = MergeObjectSchema(context, resolved, context.Warnings);
             if (merged.Properties.Count > 0)
             {
                 return CreateObjectRecordType(
@@ -431,6 +473,11 @@ internal sealed class SchemaMapper
                     effectiveHint,
                     directRef ?? pointerKey,
                     cacheAllowsNull: directRef is null && inheritedAllowsNull);
+            }
+
+            if (TryMapNonObjectAllOf(context, allOfEl, effectiveHint, directRef ?? pointerKey, inheritedAllowsNull, out (TypeRef Type, bool AllowsNull) allOfMapped))
+            {
+                return allOfMapped;
             }
         }
 
@@ -524,7 +571,7 @@ internal sealed class SchemaMapper
         string? cacheKey,
         bool cacheAllowsNull)
     {
-        MergedObjectSchema merged = MergeObjectSchema(context.Root, schema, context.Warnings);
+        MergedObjectSchema merged = MergeObjectSchema(context, schema, context.Warnings);
         if (merged.Properties.Count > 0)
         {
             return CreateObjectRecordType(context, schema, merged, effectiveHint, cacheKey, cacheAllowsNull).Type;
@@ -622,6 +669,17 @@ internal sealed class SchemaMapper
         List<EnumMemberModel> members = [];
         HashSet<string> usedMemberNames = new(StringComparer.Ordinal);
 
+        List<string?>? enumDescriptions = null;
+        if (schema.TryGetProperty("enumDescriptions", out JsonElement descArray) && descArray.ValueKind == JsonValueKind.Array)
+        {
+            enumDescriptions = [];
+            foreach (JsonElement descItem in descArray.EnumerateArray())
+            {
+                enumDescriptions.Add(descItem.ValueKind == JsonValueKind.String ? FormatSummaryText(descItem.GetString()) : null);
+            }
+        }
+
+        int idx = 0;
         foreach (JsonElement item in enumArray.EnumerateArray())
         {
             string rawValue = item.GetString() ?? string.Empty;
@@ -629,10 +687,14 @@ internal sealed class SchemaMapper
                 NamingHelper.ToPascalCase(rawValue, fallback: "Empty"),
                 usedMemberNames);
 
+            string? memberSummary = enumDescriptions is not null && idx < enumDescriptions.Count
+                ? enumDescriptions[idx]
+                : null;
             members.Add(new EnumMemberModel(
                 rawValue,
                 memberName,
-                $"Represents the <c>{NamingHelper.EscapeXmlText(rawValue)}</c> value."));
+                memberSummary ?? $"Represents the <c>{NamingHelper.EscapeXmlText(rawValue)}</c> value."));
+            idx++;
         }
 
         EnumModel model = new(
@@ -654,6 +716,58 @@ internal sealed class SchemaMapper
         return typeRef;
     }
 
+    private bool TryMapNonObjectAllOf(
+        MappingContext context,
+        JsonElement allOfEl,
+        string effectiveHint,
+        string? cacheKey,
+        bool inheritedAllowsNull,
+        out (TypeRef Type, bool AllowsNull) mapped)
+    {
+        mapped = default;
+        List<JsonElement> meaningfulBranches = [];
+        foreach (JsonElement sub in allOfEl.EnumerateArray())
+        {
+            if (sub.ValueKind == JsonValueKind.Object)
+            {
+                meaningfulBranches.Add(sub);
+            }
+        }
+
+        if (meaningfulBranches.Count == 1)
+        {
+            mapped = MapSchemaToType(context, meaningfulBranches[0], effectiveHint, cacheKey, inheritedAllowsNull);
+            return mapped.Type.Kind != TypeKind.JsonElement;
+        }
+
+        // If one branch carries $ref / type / enum / oneOf / anyOf and others only refine constraints (e.g. description/minLength)
+        JsonElement? typedBranch = null;
+        foreach (JsonElement branch in meaningfulBranches)
+        {
+            if (branch.TryGetProperty("$ref", out _)
+                || branch.TryGetProperty("type", out _)
+                || branch.TryGetProperty("enum", out _)
+                || branch.TryGetProperty("oneOf", out _)
+                || branch.TryGetProperty("anyOf", out _))
+            {
+                if (typedBranch is not null)
+                {
+                    return false;
+                }
+
+                typedBranch = branch;
+            }
+        }
+
+        if (typedBranch is { } selected)
+        {
+            mapped = MapSchemaToType(context, selected, effectiveHint, cacheKey, inheritedAllowsNull);
+            return mapped.Type.Kind != TypeKind.JsonElement;
+        }
+
+        return false;
+    }
+
     private bool TryMapUnion(
         MappingContext context,
         JsonElement parentSchema,
@@ -666,11 +780,20 @@ internal sealed class SchemaMapper
     {
         unionType = null;
         allowsNull = false;
-        List<JsonElement> branches = [];
+        List<(JsonElement Branch, MappingContext BranchContext)> branches = [];
         bool hasNonObjectBranch = false;
         foreach (JsonElement branch in branchesArray.EnumerateArray())
         {
-            JsonElement resolvedBranch = JsonPointerResolver.Resolve(context.Root, branch, out _, context.Warnings);
+            JsonElement resolvedBranch = JsonPointerResolver.ResolveWithContext(
+                context.Root,
+                branch,
+                context.BaseDirectory,
+                context.ExternalSchemas,
+                out _,
+                out _,
+                out JsonElement branchRoot,
+                out string? branchBaseDir,
+                context.Warnings);
             if (resolvedBranch.ValueKind != JsonValueKind.Object)
             {
                 hasNonObjectBranch = true;
@@ -683,7 +806,7 @@ internal sealed class SchemaMapper
                 continue;
             }
 
-            branches.Add(resolvedBranch);
+            branches.Add((resolvedBranch, context.WithDocument(branchRoot, branchBaseDir)));
         }
 
         if (hasNonObjectBranch || branches.Count < 2)
@@ -691,14 +814,21 @@ internal sealed class SchemaMapper
             return false;
         }
 
-        // Check if every branch is a single string literal (const or single-item enum)
-        List<string> literalValues = [];
+        // Check if every branch contributes string literals (const or string enum)
+        List<(string Literal, string? Summary)> literalEntries = [];
+        HashSet<string> seenLiterals = new(StringComparer.Ordinal);
         bool allStringLiterals = true;
-        foreach (JsonElement branch in branches)
+        foreach ((JsonElement branch, _) in branches)
         {
-            if (TryGetSingleStringLiteral(branch, out string? literal))
+            if (TryExtractStringLiterals(branch, out IReadOnlyList<(string Literal, string? Summary)> extracted))
             {
-                literalValues.Add(literal!);
+                foreach ((string literal, string? summary) in extracted)
+                {
+                    if (seenLiterals.Add(literal))
+                    {
+                        literalEntries.Add((literal, summary));
+                    }
+                }
             }
             else
             {
@@ -707,12 +837,12 @@ internal sealed class SchemaMapper
             }
         }
 
-        if (allStringLiterals)
+        if (allStringLiterals && literalEntries.Count > 0)
         {
             string enumName = NamingHelper.AllocateUniqueName(effectiveHint, context.GlobalUsedTypeNames);
             HashSet<string> usedMemberNames = new(StringComparer.Ordinal);
             List<EnumMemberModel> members = [];
-            foreach (string literal in literalValues)
+            foreach ((string literal, string? summary) in literalEntries)
             {
                 string memberName = NamingHelper.AllocateUniqueName(
                     NamingHelper.ToPascalCase(literal, "Empty"),
@@ -720,7 +850,7 @@ internal sealed class SchemaMapper
                 members.Add(new EnumMemberModel(
                     literal,
                     memberName,
-                    $"Represents the <c>{NamingHelper.EscapeXmlText(literal)}</c> value."));
+                    summary ?? $"Represents the <c>{NamingHelper.EscapeXmlText(literal)}</c> value."));
             }
 
             context.Enums.Add(new EnumModel(
@@ -739,6 +869,18 @@ internal sealed class SchemaMapper
             return true;
         }
 
+        // Check if all branches map to the same scalar primitive (e.g. extensible string enum: oneOf [enum, {type: string}])
+        if (TryMapHomogeneousScalarUnion(branches, out TypeRef? scalarType))
+        {
+            unionType = scalarType;
+            if (cacheKey is not null)
+            {
+                context.DefCache[cacheKey] = (unionType!, allowsNull || inheritedAllowsNull);
+            }
+
+            return true;
+        }
+
         // Check if every branch is either a string literal OR a single-property tagged object
         string baseUnionName = NamingHelper.AllocateUniqueName(effectiveHint, context.GlobalUsedTypeNames);
         string converterName = NamingHelper.AllocateUniqueName($"{baseUnionName}JsonConverter", context.GlobalUsedTypeNames);
@@ -746,7 +888,7 @@ internal sealed class SchemaMapper
         List<UnionVariantModel> variants = [];
         HashSet<string> usedJsonKeys = new(StringComparer.Ordinal);
 
-        foreach (JsonElement branch in branches)
+        foreach ((JsonElement branch, MappingContext branchContext) in branches)
         {
             if (TryGetSingleStringLiteral(branch, out string? literal))
             {
@@ -768,7 +910,7 @@ internal sealed class SchemaMapper
                 continue;
             }
 
-            if (TryGetSinglePropertyObject(context.Root, branch, out string? tagKey, out JsonElement payloadSchema))
+            if (TryGetSinglePropertyObject(branchContext, branch, out string? tagKey, out JsonElement payloadSchema))
             {
                 if (!usedJsonKeys.Add($"obj:{tagKey}"))
                 {
@@ -778,7 +920,7 @@ internal sealed class SchemaMapper
                 string tagPascal = NamingHelper.ToPascalCase(tagKey!, "Variant");
                 string variantName = NamingHelper.AllocateUniqueName($"{baseUnionName}{tagPascal}", context.GlobalUsedTypeNames);
                 (TypeRef payloadType, bool payloadNullable) = MapSchemaToType(
-                    context,
+                    branchContext,
                     payloadSchema,
                     $"{baseUnionName}{tagPascal}Value",
                     pointerKey: null);
@@ -862,8 +1004,127 @@ internal sealed class SchemaMapper
         return false;
     }
 
+    private static bool TryExtractStringLiterals(JsonElement schema, out IReadOnlyList<(string Literal, string? Summary)> literals)
+    {
+        if (TryGetSingleStringLiteral(schema, out string? single))
+        {
+            literals = [(single!, BuildSummary(schema))];
+            return true;
+        }
+
+        if (schema.TryGetProperty("enum", out JsonElement enumEl)
+            && enumEl.ValueKind == JsonValueKind.Array
+            && enumEl.GetArrayLength() > 0
+            && enumEl.EnumerateArray().All(static item => item.ValueKind == JsonValueKind.String))
+        {
+            List<string?>? descriptions = null;
+            if (schema.TryGetProperty("enumDescriptions", out JsonElement descArray) && descArray.ValueKind == JsonValueKind.Array)
+            {
+                descriptions = [];
+                foreach (JsonElement descItem in descArray.EnumerateArray())
+                {
+                    descriptions.Add(descItem.ValueKind == JsonValueKind.String ? FormatSummaryText(descItem.GetString()) : null);
+                }
+            }
+
+            List<(string, string?)> list = [];
+            int idx = 0;
+            foreach (JsonElement item in enumEl.EnumerateArray())
+            {
+                string? desc = descriptions is not null && idx < descriptions.Count ? descriptions[idx] : null;
+                list.Add((item.GetString()!, desc));
+                idx++;
+            }
+
+            literals = list;
+            return true;
+        }
+
+        literals = [];
+        return false;
+    }
+
+    private static bool TryMapHomogeneousScalarUnion(
+        IReadOnlyList<(JsonElement Branch, MappingContext BranchContext)> branches,
+        out TypeRef? scalarType)
+    {
+        scalarType = null;
+        string? commonPrimitive = null;
+        foreach ((JsonElement branch, _) in branches)
+        {
+            string? branchKind = GetScalarBranchKind(branch);
+            if (branchKind is null)
+            {
+                return false;
+            }
+
+            if (commonPrimitive is null)
+            {
+                commonPrimitive = branchKind;
+            }
+            else if (!string.Equals(commonPrimitive, branchKind, StringComparison.Ordinal))
+            {
+                if ((commonPrimitive == "integer" && branchKind == "number")
+                    || (commonPrimitive == "number" && branchKind == "integer"))
+                {
+                    commonPrimitive = "number";
+                }
+                else
+                {
+                    return false;
+                }
+            }
+        }
+
+        scalarType = commonPrimitive switch
+        {
+            "string" => new TypeRef("string", TypeKind.Primitive, IsValueType: false),
+            "boolean" => new TypeRef("bool", TypeKind.ValueType, IsValueType: true),
+            "integer" => new TypeRef("long", TypeKind.ValueType, IsValueType: true),
+            "number" => new TypeRef("double", TypeKind.ValueType, IsValueType: true),
+            _ => null
+        };
+        return scalarType is not null;
+    }
+
+    private static string? GetScalarBranchKind(JsonElement branch)
+    {
+        if (TryGetSingleStringLiteral(branch, out _))
+        {
+            return "string";
+        }
+
+        if (branch.TryGetProperty("enum", out JsonElement enumEl) && enumEl.ValueKind == JsonValueKind.Array && enumEl.GetArrayLength() > 0)
+        {
+            if (enumEl.EnumerateArray().All(static item => item.ValueKind == JsonValueKind.String))
+            {
+                return "string";
+            }
+
+            if (enumEl.EnumerateArray().All(static item => item.ValueKind == JsonValueKind.Number))
+            {
+                return "number";
+            }
+        }
+
+        if (branch.TryGetProperty("const", out JsonElement constEl))
+        {
+            return constEl.ValueKind switch
+            {
+                JsonValueKind.String => "string",
+                JsonValueKind.True or JsonValueKind.False => "boolean",
+                JsonValueKind.Number => "integer",
+                _ => null
+            };
+        }
+
+        bool dummyNull = false;
+        string? primary = ExtractPrimaryType(branch, ref dummyNull);
+        return primary is "string" or "boolean" or "integer" or "number" ? primary : null;
+    }
+
     private static bool TryGetSinglePropertyObject(
-        JsonElement root,
+        MappingContext context,
         JsonElement branch,
         out string? propertyKey,
         out JsonElement payloadSchema)
@@ -871,7 +1132,7 @@ internal sealed class SchemaMapper
         propertyKey = null;
         payloadSchema = default;
 
-        MergedObjectSchema merged = MergeObjectSchema(root, branch, warnings: null);
+        MergedObjectSchema merged = MergeObjectSchema(context, branch, warnings: null);
         if (merged.Properties.Count != 1)
         {
             return false;
@@ -949,7 +1210,7 @@ internal sealed class SchemaMapper
     }
 
     private static MergedObjectSchema MergeObjectSchema(
-        JsonElement root,
+        MappingContext context,
         JsonElement schema,
         IList<string>? warnings)
     {
@@ -958,12 +1219,12 @@ internal sealed class SchemaMapper
         bool isObjectSchema = false;
         bool hasOpenAdditionalProperties = false;
 
-        MergeInto(root, schema, properties, required, ref isObjectSchema, ref hasOpenAdditionalProperties, new HashSet<string>(StringComparer.Ordinal), warnings);
+        MergeInto(context, schema, properties, required, ref isObjectSchema, ref hasOpenAdditionalProperties, new HashSet<string>(StringComparer.Ordinal), warnings);
         return new MergedObjectSchema(properties, required, isObjectSchema, hasOpenAdditionalProperties);
     }
 
     private static void MergeInto(
-        JsonElement root,
+        MappingContext context,
         JsonElement schema,
         Dictionary<string, JsonElement> properties,
         HashSet<string> required,
@@ -980,14 +1241,31 @@ internal sealed class SchemaMapper
         if (schema.TryGetProperty("$ref", out JsonElement refEl) && refEl.ValueKind == JsonValueKind.String)
         {
             string pointer = refEl.GetString()!;
-            if (!visitedPointers.Add(pointer))
+            string visitKey = $"{context.BaseDirectory ?? string.Empty}|{pointer}";
+            if (!visitedPointers.Add(visitKey))
             {
                 return;
             }
 
-            if (JsonPointerResolver.TryResolvePointer(root, pointer, out JsonElement target, out _))
+            if (JsonPointerResolver.TryResolveReference(
+                context.Root,
+                context.BaseDirectory,
+                context.ExternalSchemas,
+                pointer,
+                out JsonElement target,
+                out JsonElement targetRoot,
+                out string? targetBaseDir,
+                out _))
             {
-                MergeInto(root, target, properties, required, ref isObjectSchema, ref hasOpenAdditionalProperties, visitedPointers, warnings);
+                MergeInto(
+                    context.WithDocument(targetRoot, targetBaseDir),
+                    target,
+                    properties,
+                    required,
+                    ref isObjectSchema,
+                    ref hasOpenAdditionalProperties,
+                    visitedPointers,
+                    warnings);
             }
             else
             {
@@ -1041,44 +1319,56 @@ internal sealed class SchemaMapper
         {
             foreach (JsonElement sub in allOfEl.EnumerateArray())
             {
-                MergeInto(root, sub, properties, required, ref isObjectSchema, ref hasOpenAdditionalProperties, visitedPointers, warnings);
+                MergeInto(context, sub, properties, required, ref isObjectSchema, ref hasOpenAdditionalProperties, visitedPointers, warnings);
             }
         }
     }
 
-    private static bool TryUnwrapNullableCombinator(
-        JsonElement root,
+    private static bool TryUnwrapSingleNonNullCombinator(
+        MappingContext context,
         JsonElement schema,
-        out JsonElement nonNullBranch)
+        out JsonElement nonNullBranch,
+        out bool allowsNull)
     {
         nonNullBranch = default;
+        allowsNull = false;
         if (!TryGetCombinatorArray(schema, "anyOf", out JsonElement array)
             && !TryGetCombinatorArray(schema, "oneOf", out array))
         {
             return false;
         }
 
-        if (array.GetArrayLength() != 2)
+        List<JsonElement> nonNullBranches = [];
+        foreach (JsonElement item in array.EnumerateArray())
         {
-            return false;
+            JsonElement resolved = JsonPointerResolver.ResolveWithContext(
+                context.Root,
+                item,
+                context.BaseDirectory,
+                context.ExternalSchemas,
+                out _,
+                out _,
+                out _,
+                out _,
+                warnings: null);
+            if (resolved.ValueKind != JsonValueKind.Object)
+            {
+                return false;
+            }
+
+            if (IsNullSchema(resolved))
+            {
+                allowsNull = true;
+            }
+            else
+            {
+                nonNullBranches.Add(item);
+            }
         }
 
-        JsonElement first = JsonPointerResolver.Resolve(root, array[0], out _);
-        JsonElement second = JsonPointerResolver.Resolve(root, array[1], out _);
-        if (first.ValueKind != JsonValueKind.Object || second.ValueKind != JsonValueKind.Object)
+        if (nonNullBranches.Count == 1)
         {
-            return false;
-        }
-
-        if (IsNullSchema(first) && !IsNullSchema(second))
-        {
-            nonNullBranch = array[1];
-            return true;
-        }
-
-        if (IsNullSchema(second) && !IsNullSchema(first))
-        {
-            nonNullBranch = array[0];
+            nonNullBranch = nonNullBranches[0];
             return true;
         }
 
@@ -1213,6 +1503,17 @@ internal sealed class SchemaMapper
         return escaped;
     }
 
+    private static string? FormatSummaryText(string? rawText)
+    {
+        if (string.IsNullOrWhiteSpace(rawText))
+        {
+            return null;
+        }
+
+        string normalized = string.Join(" ", rawText.Split(['\r', '\n'], StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries));
+        return NamingHelper.EscapeXmlText(normalized);
+    }
+
     private static string SingularizeHint(string hint)
     {
         if (hint.EndsWith("ies", StringComparison.Ordinal) && hint.Length > 4)
@@ -1254,6 +1555,8 @@ internal sealed class SchemaMapper
 
     private sealed record MappingContext(
         JsonElement Root,
+        string? BaseDirectory,
+        ExternalSchemaStore ExternalSchemas,
         string Namespace,
         List<RecordModel> Records,
         List<EnumModel> Enums,
@@ -1262,8 +1565,12 @@ internal sealed class SchemaMapper
         List<string> SerializableTypes,
         HashSet<string> SerializableSet,
         Dictionary<string, (TypeRef Type, bool AllowsNull)> DefCache,
-        HashSet<string> GlobalUsedTypeNames)
+        HashSet<string> GlobalUsedTypeNames,
+        HashSet<string> ActiveRefs)
     {
-        internal HashSet<string> ActiveRefs { get; } = new(StringComparer.Ordinal);
+        internal MappingContext WithDocument(JsonElement root, string? baseDirectory)
+        {
+            return this with { Root = root, BaseDirectory = baseDirectory };
+        }
     }
 }

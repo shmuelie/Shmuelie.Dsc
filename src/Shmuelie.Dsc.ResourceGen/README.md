@@ -41,6 +41,11 @@ dsc-resourcegen generate `
   --stdout `
   --output-format json
 
+# Generate directly from a DSC v3 resource manifest (*.dsc.resource.json)
+dsc-resourcegen generate `
+  --resource-manifest osinfo.dsc.resource.json `
+  --namespace Contoso.Dsc
+
 # Discover schemas directly from locally installed `dsc` resources
 dsc-resourcegen generate `
   --from-dsc `
@@ -58,6 +63,7 @@ dsc-resourcegen snapshot `
 - `-r, --resource-type <type>`: Canonical DSC resource type (e.g. `Microsoft.Windows/Registry`).
 - `-s, --schema <path|->`: Schema JSON file path, or `-` for standard input.
 - `-m, --manifest <path>`: Batch manifest JSON (`{ rootNamespace, contextName, metadataType, layout, friendAssembly, resources: [...] }`).
+- `--resource-manifest <path>`: DSC v3 resource manifest (`*.dsc.resource.json` or `*.dsc.manifests.json`); auto-extracts `type`, `description`, and embedded/referenced JSON Schema.
 - `--from-dsc`: Query local `dsc resource list` and `dsc resource schema`.
 - `--resource <filter>`: Filter passed to `dsc resource list` with `--from-dsc`.
 - `-o, --output <dir|->`: Output directory, or `-` / omitted to write to stdout.
