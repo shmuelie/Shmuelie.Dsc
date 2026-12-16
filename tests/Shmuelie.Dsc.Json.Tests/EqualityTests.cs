@@ -216,10 +216,10 @@ public sealed partial class EqualityTests
     [Fact]
     public void CustomMetadataSubclassesTypedResourcesAndGenericResponsesRespectEqualityContractAndValues()
     {
-        EqDocumentMetadata docMetaA = new() { Owner = "senglard" };
+        EqDocumentMetadata docMetaA = new() { Owner = "contoso" };
         docMetaA.SetProperty("flag", true, EqualityTestJsonContext.Default.Boolean);
 
-        EqDocumentMetadata docMetaB = new() { Owner = "senglard" };
+        EqDocumentMetadata docMetaB = new() { Owner = "contoso" };
         docMetaB.SetProperty("flag", true, EqualityTestJsonContext.Default.Boolean);
 
         EqDocumentMetadata docMetaDiff = new() { Owner = "other" };

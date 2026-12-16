@@ -39,8 +39,8 @@ public sealed partial class CustomMetadataTests
                   "version": "3.2.3"
                 },
                 "vmCreation": {
-                  "osBranch": "main",
-                  "configType": "testbox"
+                  "channel": "main",
+                  "configType": "baseline"
                 },
                 "extraField": "retained"
               },
@@ -63,8 +63,8 @@ public sealed partial class CustomMetadataTests
         Assert.NotNull(document.Metadata);
         Assert.Equal("3.2.3", document.Metadata.MicrosoftDsc!.Version);
         Assert.Equal(DscOperation.Export, document.Metadata.MicrosoftDsc.Operation);
-        Assert.Equal("main", document.Metadata.VmCreation!.OsBranch);
-        Assert.Equal("testbox", document.Metadata.VmCreation.ConfigType);
+        Assert.Equal("main", document.Metadata.VmCreation!.Channel);
+        Assert.Equal("baseline", document.Metadata.VmCreation.ConfigType);
         Assert.Equal("retained", document.Metadata.ExtensionData!["extraField"].GetString());
 
         DscConfigurationResource resource = Assert.Single(document.Resources);
@@ -78,7 +78,7 @@ public sealed partial class CustomMetadataTests
             CombinedOptions);
 
         Assert.NotNull(reparsed);
-        Assert.Equal("testbox", reparsed.Metadata!.VmCreation!.ConfigType);
+        Assert.Equal("baseline", reparsed.Metadata!.VmCreation!.ConfigType);
         Assert.Equal("retained", reparsed.Metadata.ExtensionData!["extraField"].GetString());
     }
 
@@ -89,7 +89,7 @@ public sealed partial class CustomMetadataTests
             {
               "$schema": "https://aka.ms/dsc/schemas/v3/bundled/config/document.json",
               "metadata": {
-                "vmCreation": { "osBranch": "ge_release", "configType": "devbox" }
+                "vmCreation": { "channel": "release", "configType": "workstation" }
               },
               "resources": [
                 {
@@ -113,7 +113,7 @@ public sealed partial class CustomMetadataTests
             CustomMetadataJsonContext.Default.DscConfigurationDocumentTestDocumentMetadataTestResourceMetadata);
 
         Assert.NotNull(document);
-        Assert.Equal("ge_release", document.Metadata!.VmCreation!.OsBranch);
+        Assert.Equal("release", document.Metadata!.VmCreation!.Channel);
 
         DscConfigurationResource<TestResourceMetadata> outer = Assert.Single(document.Resources);
         Assert.Equal("Outer container", outer.Metadata!.Description);
@@ -141,7 +141,7 @@ public sealed partial class CustomMetadataTests
             {
               "metadata": {
                 "Microsoft.DSC": { "operation": "get", "version": "3.2.3" },
-                "vmCreation": { "osBranch": "main", "configType": "get-check" }
+                "vmCreation": { "channel": "main", "configType": "get-check" }
               },
               "results": [
                 {
@@ -174,7 +174,7 @@ public sealed partial class CustomMetadataTests
 
         string testJson = """
             {
-              "metadata": { "vmCreation": { "osBranch": "main", "configType": "test-check" } },
+              "metadata": { "vmCreation": { "channel": "main", "configType": "test-check" } },
               "results": [],
               "messages": [],
               "hadErrors": false
@@ -186,7 +186,7 @@ public sealed partial class CustomMetadataTests
 
         string setJson = """
             {
-              "metadata": { "vmCreation": { "osBranch": "main", "configType": "set-check" } },
+              "metadata": { "vmCreation": { "channel": "main", "configType": "set-check" } },
               "results": [],
               "messages": [],
               "hadErrors": false
@@ -204,7 +204,7 @@ public sealed partial class CustomMetadataTests
             {
               "metadata": {
                 "Microsoft.DSC": { "operation": "get", "version": "3.2.3" },
-                "vmCreation": { "osBranch": "main", "configType": "full-typed" }
+                "vmCreation": { "channel": "main", "configType": "full-typed" }
               },
               "results": [
                 {
@@ -255,7 +255,7 @@ public sealed partial class CustomMetadataTests
 
         string testJson = """
             {
-              "metadata": { "vmCreation": { "osBranch": "main", "configType": "test-res" } },
+              "metadata": { "vmCreation": { "channel": "main", "configType": "test-res" } },
               "results": [
                 {
                   "name": "tool",
@@ -281,7 +281,7 @@ public sealed partial class CustomMetadataTests
 
         string setJson = """
             {
-              "metadata": { "vmCreation": { "osBranch": "main", "configType": "set-res" } },
+              "metadata": { "vmCreation": { "channel": "main", "configType": "set-res" } },
               "results": [
                 {
                   "name": "tool",
@@ -357,7 +357,7 @@ public sealed partial class CustomMetadataTests
 
         metadata.SetProperty(
             "vmCreation",
-            new VmCreationMetadata { OsBranch = "main", ConfigType = "updated" },
+            new VmCreationMetadata { Channel = "main", ConfigType = "updated" },
             CustomMetadataJsonContext.Default.VmCreationMetadata);
         Assert.True(metadata.TryGetProperty("vmCreation", CustomMetadataJsonContext.Default.VmCreationMetadata, out VmCreationMetadata? updated));
         Assert.Equal("updated", updated!.ConfigType);
@@ -368,7 +368,7 @@ public sealed partial class CustomMetadataTests
         TestDocumentMetadata constructed = new()
         {
             MicrosoftDsc = new DscExecutionInformation { Version = "3.2.3" },
-            VmCreation = new VmCreationMetadata { OsBranch = "main", ConfigType = "authored" }
+            VmCreation = new VmCreationMetadata { Channel = "main", ConfigType = "authored" }
         };
         DscMetadata baseMetadata = DscMetadata.FromMetadata(constructed, CustomMetadataJsonContext.Default.TestDocumentMetadata);
         Assert.Equal("3.2.3", baseMetadata.MicrosoftDsc!.Version);
@@ -379,9 +379,9 @@ public sealed partial class CustomMetadataTests
 
     public sealed record VmCreationMetadata
     {
-        [JsonPropertyName("osBranch")]
+        [JsonPropertyName("channel")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-        public string? OsBranch { get; init; }
+        public string? Channel { get; init; }
 
         [JsonPropertyName("configType")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]

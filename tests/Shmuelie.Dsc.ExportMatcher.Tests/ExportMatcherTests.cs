@@ -174,7 +174,7 @@ public sealed partial class ExportMatcherTests
         DscConfigurationDocument resolve = ParseConfig("""
             {
               "$schema": "https://aka.ms/dsc/schemas/v3/bundled/config/document.json",
-              "metadata": { "vmCreation": { "osBranch": "main", "configType": "testbox" } },
+              "metadata": { "profile": { "channel": "main", "configType": "baseline" } },
               "resources": [
                 { "type": "Example/Pkg", "name": "pkg", "properties": { "id": "tool" } }
               ]
@@ -184,7 +184,7 @@ public sealed partial class ExportMatcherTests
         DscConfigurationDocument presentWrongMetadata = ParseConfig("""
             {
               "$schema": "https://aka.ms/dsc/schemas/v3/bundled/config/document.json",
-              "metadata": { "vmCreation": { "osBranch": "other", "configType": "devbox" } },
+              "metadata": { "profile": { "channel": "other", "configType": "workstation" } },
               "resources": [
                 { "type": "Example/Pkg", "name": "pkg", "properties": { "id": "tool", "_exist": true } }
               ]
@@ -194,7 +194,7 @@ public sealed partial class ExportMatcherTests
         DscConfigurationDocument absentRightMetadata = ParseConfig("""
             {
               "$schema": "https://aka.ms/dsc/schemas/v3/bundled/config/document.json",
-              "metadata": { "vmCreation": { "osBranch": "main", "configType": "testbox" } },
+              "metadata": { "profile": { "channel": "main", "configType": "baseline" } },
               "resources": [
                 { "type": "Example/Pkg", "name": "pkg", "properties": { "id": "tool", "_exist": false } }
               ]

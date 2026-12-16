@@ -1,0 +1,141 @@
+[
+  {
+    "packageId": "Shmuelie.Dsc.Json",
+    "kind": "library",
+    "repository": "shmuelie/Shmuelie.Dsc",
+    "authors": "Shmueli Englard",
+    "license": { "type": "expression", "value": "MIT" },
+    "requirePublicApi": true,
+    "frameworks": [
+      { "tfm": "net10.0", "assemblies": ["Shmuelie.Dsc.Json"], "dependencies": [] }
+    ]
+  },
+  {
+    "packageId": "Shmuelie.Dsc.ExportMatcher",
+    "kind": "library",
+    "repository": "shmuelie/Shmuelie.Dsc",
+    "authors": "Shmueli Englard",
+    "license": { "type": "expression", "value": "MIT" },
+    "requirePublicApi": true,
+    "frameworks": [
+      {
+        "tfm": "net10.0",
+        "assemblies": ["Shmuelie.Dsc.ExportMatcher"],
+        "dependencies": [
+          { "id": "Shmuelie.Dsc.Json", "version": "{{version}}", "include": "", "exclude": "Build,Analyzers" }
+        ]
+      }
+    ]
+  },
+  {
+    "packageId": "Shmuelie.Dsc.Resources",
+    "kind": "library",
+    "repository": "shmuelie/Shmuelie.Dsc",
+    "authors": "Shmueli Englard",
+    "license": { "type": "expression", "value": "MIT" },
+    "requirePublicApi": true,
+    "frameworks": [
+      {
+        "tfm": "net10.0",
+        "assemblies": ["Shmuelie.Dsc.Resources"],
+        "dependencies": [
+          { "id": "Shmuelie.Dsc.Json", "version": "{{version}}", "include": "", "exclude": "Build,Analyzers" }
+        ]
+      }
+    ]
+  },
+  {
+    "packageId": "Shmuelie.Dsc.Resources.WinGet",
+    "kind": "library",
+    "repository": "shmuelie/Shmuelie.Dsc",
+    "authors": "Shmueli Englard",
+    "license": { "type": "expression", "value": "MIT" },
+    "requirePublicApi": true,
+    "frameworks": [
+      {
+        "tfm": "net10.0",
+        "assemblies": ["Shmuelie.Dsc.Resources.WinGet"],
+        "dependencies": [
+          { "id": "Shmuelie.Dsc.Json", "version": "{{version}}", "include": "", "exclude": "Build,Analyzers" }
+        ]
+      }
+    ]
+  },
+  {
+    "packageId": "Shmuelie.Dsc.Resources.PSResourceGet",
+    "kind": "library",
+    "repository": "shmuelie/Shmuelie.Dsc",
+    "authors": "Shmueli Englard",
+    "license": { "type": "expression", "value": "MIT" },
+    "requirePublicApi": true,
+    "frameworks": [
+      {
+        "tfm": "net10.0",
+        "assemblies": ["Shmuelie.Dsc.Resources.PSResourceGet"],
+        "dependencies": [
+          { "id": "Shmuelie.Dsc.Json", "version": "{{version}}", "include": "", "exclude": "Build,Analyzers" }
+        ]
+      }
+    ]
+  },
+  {
+    "packageId": "Shmuelie.Dsc.Resources.VisualStudio",
+    "kind": "library",
+    "repository": "shmuelie/Shmuelie.Dsc",
+    "authors": "Shmueli Englard",
+    "license": { "type": "expression", "value": "MIT" },
+    "requirePublicApi": true,
+    "frameworks": [
+      {
+        "tfm": "net10.0",
+        "assemblies": ["Shmuelie.Dsc.Resources.VisualStudio"],
+        "dependencies": [
+          { "id": "Shmuelie.Dsc.Json", "version": "{{version}}", "include": "", "exclude": "Build,Analyzers" }
+        ]
+      }
+    ]
+  },
+  {
+    "packageId": "Shmuelie.Dsc.Resources.Appx",
+    "kind": "library",
+    "repository": "shmuelie/Shmuelie.Dsc",
+    "authors": "Shmueli Englard",
+    "license": { "type": "expression", "value": "MIT" },
+    "requirePublicApi": true,
+    "frameworks": [
+      {
+        "tfm": "net10.0",
+        "assemblies": ["Shmuelie.Dsc.Resources.Appx"],
+        "dependencies": [
+          { "id": "Shmuelie.Dsc.Json", "version": "{{version}}", "include": "", "exclude": "Build,Analyzers" }
+        ]
+      }
+    ]
+  },
+  {
+    "packageId": "Shmuelie.Dsc.Resources.Git",
+    "kind": "library",
+    "repository": "shmuelie/Shmuelie.Dsc",
+    "authors": "Shmueli Englard",
+    "license": { "type": "expression", "value": "MIT" },
+    "requirePublicApi": true,
+    "frameworks": [
+      {
+        "tfm": "net10.0",
+        "assemblies": ["Shmuelie.Dsc.Resources.Git"],
+        "dependencies": [
+          { "id": "Shmuelie.Dsc.Json", "version": "{{version}}", "include": "", "exclude": "Build,Analyzers" }
+        ]
+      }
+    ]
+  },
+  {
+    "packageId": "Shmuelie.Dsc.ResourceGen",
+    "kind": "dotnetTool",
+    "repository": "shmuelie/Shmuelie.Dsc",
+    "authors": "Shmueli Englard",
+    "license": { "type": "expression", "value": "MIT" },
+    "toolCommandName": "dsc-resourcegen",
+    "tfm": "net10.0"
+  }
+]

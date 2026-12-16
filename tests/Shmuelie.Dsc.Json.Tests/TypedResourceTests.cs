@@ -118,7 +118,7 @@ public sealed partial class TypedResourceTests
         string customSubclassJson = """
             {
               "$schema": "https://aka.ms/dsc/schemas/v3/bundled/config/document.json",
-              "metadata": { "owner": "senglard" },
+              "metadata": { "owner": "contoso" },
               "resources": [
                 {
                   "type": "Example/Tool",
@@ -136,7 +136,7 @@ public sealed partial class TypedResourceTests
                 CombinedOptions);
 
         Assert.NotNull(doc);
-        Assert.Equal("senglard", doc.Metadata!.Owner);
+        Assert.Equal("contoso", doc.Metadata!.Owner);
         ToolResource tool = Assert.Single(doc.Resources);
         Assert.Equal("Example/Tool", tool.Type);
         Assert.Equal("Custom resource entry", tool.Metadata!.Description);

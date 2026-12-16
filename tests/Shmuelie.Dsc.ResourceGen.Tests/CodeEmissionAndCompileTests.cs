@@ -1,9 +1,9 @@
 using System.Reflection;
 using System.Text.Json;
-using Shmuelie.Dsc.Json;
-using Shmuelie.Dsc.ResourceGen.Models;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
+using Shmuelie.Dsc.Json;
+using Shmuelie.Dsc.ResourceGen.Models;
 
 namespace Shmuelie.Dsc.ResourceGen.Tests;
 

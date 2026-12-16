@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <JsonSerializerIsReflectionEnabledByDefault>false</JsonSerializerIsReflectionEnabledByDefault>
+    <DscPackageVersion Condition="'$(DscPackageVersion)' == ''">0.1.0-alpha.1</DscPackageVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Shmuelie.Dsc.Json" Version="$(DscPackageVersion)" />
+    <PackageReference Include="Shmuelie.Dsc.ExportMatcher" Version="$(DscPackageVersion)" />
+    <PackageReference Include="Shmuelie.Dsc.Resources" Version="$(DscPackageVersion)" />
+    <PackageReference Include="Shmuelie.Dsc.Resources.WinGet" Version="$(DscPackageVersion)" />
+    <PackageReference Include="Shmuelie.Dsc.Resources.PSResourceGet" Version="$(DscPackageVersion)" />
+    <PackageReference Include="Shmuelie.Dsc.Resources.VisualStudio" Version="$(DscPackageVersion)" />
+    <PackageReference Include="Shmuelie.Dsc.Resources.Appx" Version="$(DscPackageVersion)" />
+    <PackageReference Include="Shmuelie.Dsc.Resources.Git" Version="$(DscPackageVersion)" />
+  </ItemGroup>
+
+</Project>

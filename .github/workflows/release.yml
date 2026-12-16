@@ -1,0 +1,113 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'SemVer package version to pack (e.g. 0.1.0-alpha.1). Defaults to the repository Version property.'
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  pack:
+    runs-on: windows-latest
+    outputs:
+      version: ${{ steps.version.outputs.value }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
+        with:
+          global-json-file: global.json
+
+      - name: Resolve package version
+        id: version
+        shell: pwsh
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
+          REF_NAME: ${{ github.ref_name }}
+          REF_TYPE: ${{ github.ref_type }}
+        run: |
+          Set-StrictMode -Version Latest
+          $ErrorActionPreference = 'Stop'
+          if (-not [string]::IsNullOrWhiteSpace($env:INPUT_VERSION)) {
+              $ver = $env:INPUT_VERSION.Trim()
+          } elseif ($env:REF_TYPE -ceq 'tag' -and $env:REF_NAME.StartsWith('v', [StringComparison]::Ordinal)) {
+              $ver = $env:REF_NAME.Substring(1)
+          } else {
+              $ver = (& dotnet msbuild ./src/Shmuelie.Dsc.Json/Shmuelie.Dsc.Json.csproj -nologo -p:Configuration=Release -getProperty:Version).Trim()
+              if ($LASTEXITCODE -ne 0) { throw 'Failed to read default Version property.' }
+          }
+          if ($ver -cnotmatch '^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?(\+[0-9A-Za-z.-]+)?$') {
+              throw "Resolved version '$ver' is not valid SemVer 2.0."
+          }
+          "value=$ver" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+
+      - name: Restore
+        run: dotnet restore Shmuelie.Dsc.slnx
+
+      - name: Build
+        run: dotnet build Shmuelie.Dsc.slnx --configuration Release --no-restore -p:Version=${{ steps.version.outputs.value }}
+
+      - name: Test
+        run: dotnet test Shmuelie.Dsc.slnx --configuration Release --no-build
+
+      - name: Pack
+        run: dotnet pack Shmuelie.Dsc.slnx --configuration Release --no-build -p:Version=${{ steps.version.outputs.value }}
+
+      - name: Inspect packages and run smoke tests
+        shell: pwsh
+        run: ./eng/package/Test-Packages.ps1 -Commit $env:GITHUB_SHA -Version ${{ steps.version.outputs.value }}
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: release-packages-${{ steps.version.outputs.value }}
+          path: artifacts/packages/*
+          if-no-files-found: error
+
+  # Publishing to NuGet.org is disabled by default.
+  # To enable:
+  #   1. Configure a Trusted Publishing policy on nuget.org for shmuelie/Shmuelie.Dsc (workflow: release.yml, environment: nuget).
+  #   2. Set repository variables NUGET_USER (<nuget.org username>) and ENABLE_NUGET_PUBLISH=true.
+  publish-nuget:
+    needs: [pack]
+    if: vars.ENABLE_NUGET_PUBLISH == 'true'
+    runs-on: ubuntu-latest
+    environment: nuget
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: release-packages-${{ needs.pack.outputs.version }}
+          path: artifacts/packages
+
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: NuGet Trusted Publishing login (OIDC)
+        id: login
+        uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841 # v1
+        with:
+          user: ${{ vars.NUGET_USER }}
+
+      - name: Push packages to NuGet.org
+        run: |
+          dotnet nuget push "artifacts/packages/*.nupkg" \
+            --source https://api.nuget.org/v3/index.json \
+            --api-key "${{ steps.login.outputs.NUGET_API_KEY }}" \
+            --skip-duplicate

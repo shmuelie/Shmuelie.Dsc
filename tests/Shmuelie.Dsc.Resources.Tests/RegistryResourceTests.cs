@@ -46,7 +46,7 @@ public sealed class RegistryResourceTests
                 Name = $"reg{i}",
                 Properties = new RegistryProperties
                 {
-                    KeyPath = @"HKCU\Software\HyperloopTest",
+                    KeyPath = @"HKCU\Software\DscTest",
                     ValueName = $"Val{i}",
                     ValueData = variants[i],
                     RegistryFilePath = i == 0 ? @"C:\temp\user.dat" : null,
