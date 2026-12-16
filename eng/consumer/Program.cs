@@ -1,5 +1,4 @@
 using System.Text.Json;
-using System.Text.Json.Serialization.Metadata;
 using Shmuelie.Dsc.ExportMatcher;
 using Shmuelie.Dsc.Json;
 using Shmuelie.Dsc.Resources;
@@ -9,18 +8,6 @@ using Shmuelie.Dsc.Resources.PSResourceGet;
 using Shmuelie.Dsc.Resources.VisualStudio;
 using Shmuelie.Dsc.Resources.Windows;
 using Shmuelie.Dsc.Resources.WinGet;
-
-JsonSerializerOptions options = new()
-{
-    TypeInfoResolver = JsonTypeInfoResolver.Combine(
-        WinGetResourcesJsonSerializerContext.Default,
-        PSResourceGetResourcesJsonSerializerContext.Default,
-        VisualStudioResourcesJsonSerializerContext.Default,
-        AppxResourcesJsonSerializerContext.Default,
-        GitResourcesJsonSerializerContext.Default,
-        DscBuiltinResourcesJsonSerializerContext.Default,
-        DscJsonSerializerContext.Default)
-};
 
 const string schema = "https://aka.ms/dsc/schemas/v3/bundled/config/document.json";
 
@@ -83,7 +70,7 @@ DscConfigurationDocument doc = new()
     ]
 };
 
-string json = JsonSerializer.Serialize(doc, options);
+string json = JsonSerializer.Serialize(doc, DscJsonSerializerContext.Default.DscConfigurationDocument);
 DscConfigurationDocument reparsed = JsonSerializer.Deserialize(json, DscJsonSerializerContext.Default.DscConfigurationDocument)!;
 
 DscExportSelectionResult match = DscExportMatcher.SelectBestMatch(
