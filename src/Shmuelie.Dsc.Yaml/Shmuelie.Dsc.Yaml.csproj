@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <Description>Portable, trim-safe, NativeAOT-compatible YAML 1.2 serialization library for .dsc.yaml configuration documents and DSC v3 models using System.Text.Json source generation.</Description>
+    <PackageTags>DSC;DSC-v3;YAML;DesiredStateConfiguration;dotnet;aot</PackageTags>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Shmuelie.Dsc.Json\Shmuelie.Dsc.Json.csproj" />
+  </ItemGroup>
+
+</Project>

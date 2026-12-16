@@ -9,6 +9,7 @@ using Shmuelie.Dsc.Resources.PSResourceGet;
 using Shmuelie.Dsc.Resources.VisualStudio;
 using Shmuelie.Dsc.Resources.Windows;
 using Shmuelie.Dsc.Resources.WinGet;
+using Shmuelie.Dsc.Yaml;
 
 const string schema = "https://aka.ms/dsc/schemas/v3/bundled/config/document.json";
 
@@ -92,6 +93,13 @@ DscCliResult<IReadOnlyList<DscResourceListEntry>> listed = await cli.ResourceLis
 if (listed.Value.Count != 1 || listed.Value[0].Type != "Microsoft.DSC.Debug/Echo")
 {
     throw new InvalidOperationException("Shmuelie.Dsc.Cli smoke check failed.");
+}
+
+string yaml = DscYamlSerializer.SerializeDocument(doc);
+DscConfigurationDocument? fromYaml = DscYamlSerializer.DeserializeDocument(yaml);
+if (!doc.Equals(fromYaml))
+{
+    throw new InvalidOperationException("Shmuelie.Dsc.Yaml round-trip smoke check failed.");
 }
 
 sealed class StubProcessRunner(string stdout) : IDscProcessRunner
