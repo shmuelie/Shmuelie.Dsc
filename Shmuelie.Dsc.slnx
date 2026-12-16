@@ -3,6 +3,8 @@
     <Project Path="src/Shmuelie.Dsc.Json/Shmuelie.Dsc.Json.csproj" />
     <Project Path="src/Shmuelie.Dsc.Cli/Shmuelie.Dsc.Cli.csproj" />
     <Project Path="src/Shmuelie.Dsc.Yaml/Shmuelie.Dsc.Yaml.csproj" />
+    <Project Path="src/Shmuelie.Dsc.JsonRpc.Server/Shmuelie.Dsc.JsonRpc.Server.csproj" />
+    <Project Path="src/Shmuelie.Dsc.JsonRpc.Client/Shmuelie.Dsc.JsonRpc.Client.csproj" />
     <Project Path="src/Shmuelie.Dsc.ExportMatcher/Shmuelie.Dsc.ExportMatcher.csproj" />
     <Project Path="src/Shmuelie.Dsc.Resources/Shmuelie.Dsc.Resources.csproj" />
     <Project Path="src/Shmuelie.Dsc.Resources.WinGet/Shmuelie.Dsc.Resources.WinGet.csproj" />
@@ -16,6 +18,7 @@
     <Project Path="tests/Shmuelie.Dsc.Json.Tests/Shmuelie.Dsc.Json.Tests.csproj" />
     <Project Path="tests/Shmuelie.Dsc.Cli.Tests/Shmuelie.Dsc.Cli.Tests.csproj" />
     <Project Path="tests/Shmuelie.Dsc.Yaml.Tests/Shmuelie.Dsc.Yaml.Tests.csproj" />
+    <Project Path="tests/Shmuelie.Dsc.JsonRpc.Tests/Shmuelie.Dsc.JsonRpc.Tests.csproj" />
     <Project Path="tests/Shmuelie.Dsc.ExportMatcher.Tests/Shmuelie.Dsc.ExportMatcher.Tests.csproj" />
     <Project Path="tests/Shmuelie.Dsc.Resources.Tests/Shmuelie.Dsc.Resources.Tests.csproj" />
     <Project Path="tests/Shmuelie.Dsc.Resources.WinGet.Tests/Shmuelie.Dsc.Resources.WinGet.Tests.csproj" />
