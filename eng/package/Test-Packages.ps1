@@ -3,16 +3,21 @@
 param(
     [ValidateSet('Debug', 'Release')][string]$Configuration = 'Release',
     [string]$Commit,
-    [string]$Version
+    [string]$Version,
+    [switch]$SkipAot,
+    [string]$AotPackageCache
 )
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
-$root = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))
+$root = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..' '..'))
 $runId = [guid]::NewGuid().ToString('N')
-$cache = Join-Path $root "artifacts\consumer-cache\$runId"
-$toolDir = Join-Path $root "artifacts\tool-smoke\$runId"
+$cache = Join-Path $root 'artifacts' 'consumer-cache' $runId
+$ownsAotCache = [string]::IsNullOrWhiteSpace($AotPackageCache)
+$aotCache = if ($ownsAotCache) { Join-Path $root 'artifacts' 'aot-cache' $runId } else { [IO.Path]::GetFullPath($AotPackageCache) }
+$aotOut = Join-Path $root 'artifacts' 'aot-smoke' $runId
+$toolDir = Join-Path $root 'artifacts' 'tool-smoke' $runId
 
 Push-Location $root
 try {
@@ -22,7 +27,8 @@ try {
     }
 
     if ([string]::IsNullOrEmpty($Version)) {
-        $Version = (& dotnet msbuild .\src\Shmuelie.Dsc.Json\Shmuelie.Dsc.Json.csproj `
+        $jsonProj = Join-Path $root 'src' 'Shmuelie.Dsc.Json' 'Shmuelie.Dsc.Json.csproj'
+        $Version = (& dotnet msbuild $jsonProj `
             -nologo "-p:Configuration=$Configuration" -getProperty:PackageVersion).Trim()
         if ($LASTEXITCODE -ne 0 -or [string]::IsNullOrWhiteSpace($Version)) {
             throw 'Cannot determine the project-owned package version.'
@@ -31,7 +37,7 @@ try {
 
     $policyPath = Join-Path $root 'package-policy.json'
     $policies = @(Get-Content -LiteralPath $policyPath -Raw | ConvertFrom-Json)
-    $artifacts = Join-Path $root 'artifacts\packages'
+    $artifacts = Join-Path $root 'artifacts' 'packages'
 
     $expectedFiles = @(
         foreach ($policy in $policies) {
@@ -60,11 +66,16 @@ try {
     }
 
     # Isolated library consumer smoke test (local feed only)
-    $consumer = '.\eng\consumer\Shmuelie.Dsc.PackageSmoke.csproj'
-    & dotnet restore $consumer --configfile .\eng\consumer\NuGet.Config --packages $cache "-p:DscPackageVersion=$Version"
+    $consumerDir = Join-Path $root 'eng' 'consumer'
+    $consumer = Join-Path $consumerDir 'Shmuelie.Dsc.PackageSmoke.csproj'
+    $consumerNuGetConfig = Join-Path $consumerDir 'NuGet.Config'
+    $aotNuGetConfig = Join-Path $consumerDir 'NuGet.Aot.Config'
+    $consumerAssetsPath = Join-Path $consumerDir 'obj' 'project.assets.json'
+
+    & dotnet restore $consumer --configfile $consumerNuGetConfig --packages $cache "-p:DscPackageVersion=$Version"
     if ($LASTEXITCODE -ne 0) { throw 'Local-package consumer restore failed.' }
 
-    $assets = Get-Content -LiteralPath .\eng\consumer\obj\project.assets.json -Raw | ConvertFrom-Json
+    $assets = Get-Content -LiteralPath $consumerAssetsPath -Raw | ConvertFrom-Json
     $expectedLibraries = @($policies | Where-Object kind -CEQ 'library' | ForEach-Object { "$($_.packageId)/$Version" })
     $actualLibraries = @($assets.libraries.PSObject.Properties.Name)
     if ((($actualLibraries | Sort-Object -CaseSensitive) -join "`n") -cne
@@ -80,12 +91,72 @@ try {
     & dotnet run --project $consumer --configuration $Configuration --no-restore "-p:DscPackageVersion=$Version"
     if ($LASTEXITCODE -ne 0) { throw 'Local-package consumer execution failed.' }
 
+    if (-not $SkipAot) {
+        # Real NativeAOT publish & native binary execution smoke test
+        $rid = [System.Runtime.InteropServices.RuntimeInformation]::RuntimeIdentifier
+        $aotRestoreArgs = @(
+            'restore', $consumer,
+            '--configfile', $aotNuGetConfig,
+            '--packages', $aotCache,
+            '--runtime', $rid,
+            '-p:PublishAot=true',
+            "-p:DscPackageVersion=$Version"
+        )
+        if (-not $ownsAotCache) {
+            $aotRestoreArgs += '-p:NuGetAudit=false'
+        }
+        & dotnet @aotRestoreArgs
+        if ($LASTEXITCODE -ne 0) { throw "NativeAOT consumer restore failed for RID '$rid'." }
+
+        $aotAssets = Get-Content -LiteralPath $consumerAssetsPath -Raw | ConvertFrom-Json
+        foreach ($policy in ($policies | Where-Object kind -CEQ 'library')) {
+            $libKey = "$($policy.packageId)/$Version"
+            $libProp = $aotAssets.libraries.PSObject.Properties[$libKey]
+            if ($null -eq $libProp -or $libProp.Value.type -cne 'package') {
+                throw "NativeAOT consumer did not resolve local library package '$libKey'."
+            }
+
+            $nupkgPath = Join-Path $artifacts "$($policy.packageId).$Version.nupkg"
+            $expectedHash = [Convert]::ToBase64String([Security.Cryptography.SHA512]::HashData([IO.File]::ReadAllBytes($nupkgPath)))
+            if ($libProp.Value.sha512 -cne $expectedHash) {
+                throw "NativeAOT consumer resolved '$libKey' with mismatched SHA-512 hash (stale cache entry)."
+            }
+        }
+
+        & dotnet publish $consumer `
+            --configuration $Configuration `
+            --runtime $rid `
+            --no-restore `
+            '-p:PublishAot=true' `
+            '-p:TreatWarningsAsErrors=true' `
+            '-p:TrimmerSingleWarn=false' `
+            "-p:DscPackageVersion=$Version" `
+            --output $aotOut
+        if ($LASTEXITCODE -ne 0) { throw "NativeAOT publish failed for RID '$rid'." }
+
+        $aotExe = if ($IsWindows) {
+            Join-Path $aotOut 'Shmuelie.Dsc.PackageSmoke.exe'
+        } else {
+            Join-Path $aotOut 'Shmuelie.Dsc.PackageSmoke'
+        }
+        if (-not (Test-Path -LiteralPath $aotExe)) {
+            throw "Expected NativeAOT executable at '$aotExe'."
+        }
+        $managedDll = Join-Path $aotOut 'Shmuelie.Dsc.PackageSmoke.dll'
+        if (Test-Path -LiteralPath $managedDll) {
+            throw "Unexpected managed assembly '$managedDll' in NativeAOT publish output."
+        }
+
+        & $aotExe
+        if ($LASTEXITCODE -ne 0) { throw "NativeAOT smoke executable failed with exit code $LASTEXITCODE." }
+    }
+
     # Isolated .NET tool install & execution smoke test
     New-Item -ItemType Directory -Force -Path $toolDir | Out-Null
     & dotnet tool install Shmuelie.Dsc.ResourceGen `
         --version $Version `
         --tool-path $toolDir `
-        --configfile .\eng\consumer\NuGet.Config
+        --configfile $consumerNuGetConfig
     if ($LASTEXITCODE -ne 0) { throw 'Local-package dotnet tool install failed.' }
 
     $toolExe = if ($IsWindows) { Join-Path $toolDir 'dsc-resourcegen.exe' } else { Join-Path $toolDir 'dsc-resourcegen' }
@@ -101,11 +172,18 @@ try {
         throw 'dsc-resourcegen did not emit expected C# resource output.'
     }
 
-    Write-Host "All $($policies.Count) package archives, isolated consumer, and dsc-resourcegen tool smoke tests passed."
+    $aotNote = if ($SkipAot) { ' (NativeAOT skipped)' } else { ', NativeAOT native binary' }
+    Write-Host "All $($policies.Count) package archives, isolated consumer$aotNote, and dsc-resourcegen tool smoke tests passed."
 } finally {
     Pop-Location
     if (Test-Path -LiteralPath $cache) {
         Remove-Item -LiteralPath $cache -Recurse -Force
+    }
+    if ($ownsAotCache -and (Test-Path -LiteralPath $aotCache)) {
+        Remove-Item -LiteralPath $aotCache -Recurse -Force
+    }
+    if (Test-Path -LiteralPath $aotOut) {
+        Remove-Item -LiteralPath $aotOut -Recurse -Force
     }
     if (Test-Path -LiteralPath $toolDir) {
         Remove-Item -LiteralPath $toolDir -Recurse -Force
