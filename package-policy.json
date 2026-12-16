@@ -30,6 +30,24 @@
     ]
   },
   {
+    "packageId": "Shmuelie.Dsc.Yaml",
+    "kind": "library",
+    "repository": "shmuelie/Shmuelie.Dsc",
+    "authors": "Shmueli Englard",
+    "license": { "type": "expression", "value": "MIT" },
+    "icon": "icon.png",
+    "requirePublicApi": true,
+    "frameworks": [
+      {
+        "tfm": "net10.0",
+        "assemblies": ["Shmuelie.Dsc.Yaml"],
+        "dependencies": [
+          { "id": "Shmuelie.Dsc.Json", "version": "{{version}}", "include": "", "exclude": "Build,Analyzers" }
+        ]
+      }
+    ]
+  },
+  {
     "packageId": "Shmuelie.Dsc.ExportMatcher",
     "kind": "library",
     "repository": "shmuelie/Shmuelie.Dsc",

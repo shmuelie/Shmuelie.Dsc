@@ -22,6 +22,7 @@ All icons in `Shmuelie.Dsc` use **SVG as the master source format** and follow a
 | --- | --- | --- | --- |
 | `Shmuelie.Dsc.Json` | Core | Cyan (`#0891B2`) | Curly braces (`{ }`) |
 | `Shmuelie.Dsc.Cli` | Core | Emerald (`#059669`) | Execute chevron (`▶`) |
+| `Shmuelie.Dsc.Yaml` | Core | Magenta (`#A21CAF`) | Indented YAML hierarchy |
 | `Shmuelie.Dsc.ExportMatcher` | Core | Teal (`#0D9488`) | Overlapping comparison rings |
 | `Shmuelie.Dsc.Resources` | Core | Indigo (`#4F46E5`) | 2×2 resource blocks |
 | `Shmuelie.Dsc.ResourceGen` | CLI Tool | Orange (`#EA580C`) | Code-generation bolt |

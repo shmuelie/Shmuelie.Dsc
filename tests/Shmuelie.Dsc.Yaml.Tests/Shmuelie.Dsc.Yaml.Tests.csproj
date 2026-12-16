@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>Shmuelie.Dsc.Yaml.Tests</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Shmuelie.Dsc.Yaml\Shmuelie.Dsc.Yaml.csproj" />
+    <ProjectReference Include="..\..\src\Shmuelie.Dsc.Resources\Shmuelie.Dsc.Resources.csproj" />
+  </ItemGroup>
+
+</Project>
