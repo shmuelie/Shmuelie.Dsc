@@ -1,4 +1,5 @@
 using System.Text.Json;
+using Shmuelie.Dsc.Cli;
 using Shmuelie.Dsc.ExportMatcher;
 using Shmuelie.Dsc.Json;
 using Shmuelie.Dsc.Resources;
@@ -83,3 +84,18 @@ if (match.BestMatch.Score < 0.999 || match.BestMatch.MatchedResourceCount != 6)
 }
 
 Console.WriteLine($"Package smoke passed: {match.BestMatch.MatchedResourceCount}/6 resources matched (score {match.BestMatch.Score:F4}).");
+
+DscCliClient cli = new(
+    new DscCliOptions { ExecutablePath = "dsc", TraceLevel = DscTraceLevel.Warn },
+    new StubProcessRunner("""{"type":"Microsoft.DSC.Debug/Echo","kind":"resource","version":"1.0.0"}"""));
+DscCliResult<IReadOnlyList<DscResourceListEntry>> listed = await cli.ResourceListAsync();
+if (listed.Value.Count != 1 || listed.Value[0].Type != "Microsoft.DSC.Debug/Echo")
+{
+    throw new InvalidOperationException("Shmuelie.Dsc.Cli smoke check failed.");
+}
+
+sealed class StubProcessRunner(string stdout) : IDscProcessRunner
+{
+    public Task<DscProcessResult> RunAsync(DscProcessRequest request, CancellationToken cancellationToken = default) =>
+        Task.FromResult(new DscProcessResult(0, stdout, string.Empty));
+}

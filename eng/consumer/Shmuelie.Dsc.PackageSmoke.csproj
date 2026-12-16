@@ -13,6 +13,7 @@
 
   <ItemGroup>
     <PackageReference Include="Shmuelie.Dsc.Json" Version="$(DscPackageVersion)" />
+    <PackageReference Include="Shmuelie.Dsc.Cli" Version="$(DscPackageVersion)" />
     <PackageReference Include="Shmuelie.Dsc.ExportMatcher" Version="$(DscPackageVersion)" />
     <PackageReference Include="Shmuelie.Dsc.Resources" Version="$(DscPackageVersion)" />
     <PackageReference Include="Shmuelie.Dsc.Resources.WinGet" Version="$(DscPackageVersion)" />

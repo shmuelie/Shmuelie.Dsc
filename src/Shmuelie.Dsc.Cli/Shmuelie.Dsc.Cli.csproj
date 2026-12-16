@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <Description>Portable, trim-safe, NativeAOT-compatible .NET 10 client wrapper for invoking the DSC v3 CLI with strongly-typed Shmuelie.Dsc.Json models.</Description>
+    <PackageTags>DSC;DSC-v3;CLI;DesiredStateConfiguration;dotnet;aot</PackageTags>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Shmuelie.Dsc.Json\Shmuelie.Dsc.Json.csproj" />
+  </ItemGroup>
+
+</Project>

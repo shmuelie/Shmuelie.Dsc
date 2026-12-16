@@ -9,6 +9,7 @@ Portable, trim-safe, NativeAOT-compatible .NET 10 libraries and tooling for Micr
 | Package | Description |
 | --- | --- |
 | [`Shmuelie.Dsc.Json`](src/Shmuelie.Dsc.Json/README.md) | Strongly-typed C# models and source-generated `System.Text.Json` serializer context (`DscJsonSerializerContext`) mirroring the DSC v3 configuration document and operation-result schemas, plus extensible `DscMetadata` and `DscConfigurationResourceBase` types. |
+| [`Shmuelie.Dsc.Cli`](src/Shmuelie.Dsc.Cli/README.md) | Strongly-typed, NativeAOT-compatible async wrapper for invoking the `dsc` v3 CLI (`config` and `resource` commands) with injectable process execution, stdin piping, and trace capture. |
 | [`Shmuelie.Dsc.ExportMatcher`](src/Shmuelie.Dsc.ExportMatcher/README.md) | In-memory matcher (`DscExportMatcher.SelectBestMatch`) that ranks candidate exported DSC configurations against a target resolved configuration using resource alignment and property similarity. |
 | [`Shmuelie.Dsc.Resources`](src/Shmuelie.Dsc.Resources/README.md) | Strongly-typed models and `DscBuiltinResourcesJsonSerializerContext` for the 14 concrete-schema DSC 3.0 built-in resources. |
 | [`Shmuelie.Dsc.ResourceGen`](src/Shmuelie.Dsc.ResourceGen/README.md) | Schema-to-C# generator CLI and `.NET` tool (`dsc-resourcegen`) emitting NativeAOT-compatible resource models and optional `JsonSerializerContext` classes from DSC v3 JSON Schemas or local `dsc` discovery. |

@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>Shmuelie.Dsc.Cli.Tests</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Shmuelie.Dsc.Cli\Shmuelie.Dsc.Cli.csproj" />
+    <ProjectReference Include="..\..\src\Shmuelie.Dsc.Resources\Shmuelie.Dsc.Resources.csproj" />
+  </ItemGroup>
+
+</Project>
