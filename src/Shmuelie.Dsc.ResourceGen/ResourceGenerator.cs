@@ -71,12 +71,14 @@ internal static class ResourceGenerator
         foreach (ManifestResourceEntry entry in manifest.Resources)
         {
             string schemaJson;
+            string? schemaBaseDir = manifestDirectory;
             if (!string.IsNullOrWhiteSpace(entry.SchemaPath))
             {
                 string resolvedSchemaPath = Path.IsPathRooted(entry.SchemaPath)
                     ? entry.SchemaPath
                     : Path.GetFullPath(Path.Combine(manifestDirectory, entry.SchemaPath));
                 schemaJson = File.ReadAllText(resolvedSchemaPath);
+                schemaBaseDir = Path.GetDirectoryName(resolvedSchemaPath);
             }
             else if (fallbackSchemaFetcher is not null)
             {
@@ -100,11 +102,139 @@ internal static class ResourceGenerator
                 SchemaJson = schemaJson,
                 NamespaceOverride = entry.Namespace,
                 ClassNameOverride = entry.ClassName,
-                MetadataTypeOverride = entry.MetadataType
+                MetadataTypeOverride = entry.MetadataType,
+                BaseDirectory = schemaBaseDir
             });
         }
 
         return (manifest, inputs);
+    }
+
+    /// <summary>
+    /// Loads a DSC v3 resource manifest (<c>*.dsc.resource.json</c>) or multi-resource manifest list
+    /// (<c>*.dsc.manifests.json</c>), extracting resource types, descriptions, and embedded/referenced JSON Schemas.
+    /// </summary>
+    internal static IReadOnlyList<ResourceSchemaInput> LoadDscResourceManifest(
+        string manifestPath,
+        Func<string, (bool Success, string? SchemaJson, string? Error)>? fallbackSchemaFetcher = null)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(manifestPath);
+
+        string fullPath = Path.GetFullPath(manifestPath);
+        string manifestDirectory = Path.GetDirectoryName(fullPath)!;
+        string json = File.ReadAllText(fullPath);
+
+        using JsonDocument doc = JsonDocument.Parse(json);
+        JsonElement root = doc.RootElement;
+        if (root.ValueKind != JsonValueKind.Object)
+        {
+            throw new InvalidDataException($"DSC resource manifest '{fullPath}' must be a JSON object.");
+        }
+
+        List<ResourceSchemaInput> inputs = [];
+
+        if (root.TryGetProperty("resources", out JsonElement resourcesArray) && resourcesArray.ValueKind == JsonValueKind.Array)
+        {
+            foreach (JsonElement resourceEntry in resourcesArray.EnumerateArray())
+            {
+                if (TryExtractResourceManifestInput(resourceEntry, manifestDirectory, fullPath, fallbackSchemaFetcher, out ResourceSchemaInput? entryInput))
+                {
+                    inputs.Add(entryInput!);
+                }
+            }
+        }
+        else if (TryExtractResourceManifestInput(root, manifestDirectory, fullPath, fallbackSchemaFetcher, out ResourceSchemaInput? singleInput))
+        {
+            inputs.Add(singleInput!);
+        }
+
+        if (inputs.Count == 0)
+        {
+            throw new InvalidDataException($"DSC resource manifest '{fullPath}' did not contain any resource with a resolvable JSON Schema.");
+        }
+
+        return inputs;
+    }
+
+    private static bool TryExtractResourceManifestInput(
+        JsonElement manifestElement,
+        string manifestDirectory,
+        string sourcePath,
+        Func<string, (bool Success, string? SchemaJson, string? Error)>? fallbackSchemaFetcher,
+        out ResourceSchemaInput? input)
+    {
+        input = null;
+        if (manifestElement.ValueKind != JsonValueKind.Object)
+        {
+            return false;
+        }
+
+        if (!manifestElement.TryGetProperty("type", out JsonElement typeEl)
+            || typeEl.ValueKind != JsonValueKind.String
+            || string.IsNullOrWhiteSpace(typeEl.GetString()))
+        {
+            throw new InvalidDataException($"DSC resource manifest '{sourcePath}' is missing required string property 'type'.");
+        }
+
+        string resourceType = typeEl.GetString()!;
+        string? description = manifestElement.TryGetProperty("description", out JsonElement descEl) && descEl.ValueKind == JsonValueKind.String
+            ? descEl.GetString()
+            : null;
+
+        string? schemaJson = null;
+        string? baseDirectory = manifestDirectory;
+
+        if (manifestElement.TryGetProperty("schema", out JsonElement schemaEl) && schemaEl.ValueKind == JsonValueKind.Object)
+        {
+            if (schemaEl.TryGetProperty("embedded", out JsonElement embeddedEl) && embeddedEl.ValueKind == JsonValueKind.Object)
+            {
+                schemaJson = embeddedEl.GetRawText();
+            }
+            else if (schemaEl.TryGetProperty("path", out JsonElement pathEl)
+                && pathEl.ValueKind == JsonValueKind.String
+                && !string.IsNullOrWhiteSpace(pathEl.GetString()))
+            {
+                string rawPath = pathEl.GetString()!;
+                string resolvedPath = Path.IsPathRooted(rawPath)
+                    ? rawPath
+                    : Path.GetFullPath(Path.Combine(manifestDirectory, rawPath.Replace('/', Path.DirectorySeparatorChar)));
+                schemaJson = File.ReadAllText(resolvedPath);
+                baseDirectory = Path.GetDirectoryName(resolvedPath);
+            }
+            else if (schemaEl.TryGetProperty("command", out _) && fallbackSchemaFetcher is not null)
+            {
+                (bool success, string? fetched, string? error) = fallbackSchemaFetcher(resourceType);
+                if (!success || string.IsNullOrWhiteSpace(fetched))
+                {
+                    throw new InvalidOperationException(
+                        $"Resource manifest '{resourceType}' uses schema.command and dsc lookup failed: {error}");
+                }
+
+                schemaJson = fetched;
+            }
+        }
+        else if (fallbackSchemaFetcher is not null)
+        {
+            (bool success, string? fetched, _) = fallbackSchemaFetcher(resourceType);
+            if (success && !string.IsNullOrWhiteSpace(fetched))
+            {
+                schemaJson = fetched;
+            }
+        }
+
+        if (string.IsNullOrWhiteSpace(schemaJson))
+        {
+            return false;
+        }
+
+        input = new ResourceSchemaInput
+        {
+            ResourceType = resourceType,
+            SchemaJson = schemaJson,
+            BaseDirectory = baseDirectory,
+            DescriptionOverride = description
+        };
+        return true;
     }
 
     /// <summary>

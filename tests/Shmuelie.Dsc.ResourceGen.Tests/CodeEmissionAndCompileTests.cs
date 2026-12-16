@@ -836,7 +836,7 @@ public sealed class CodeEmissionAndCompileTests
         Assert.Equal(nonNullPayload, JsonSerializer.Serialize(parsedNonNull, propsType, options));
     }
 
-    private static byte[] AssertCompilesWithZeroDiagnostics(IReadOnlyList<string> sources, string assemblyName)
+    internal static byte[] AssertCompilesWithZeroDiagnostics(IReadOnlyList<string> sources, string assemblyName)
     {
         CSharpParseOptions parseOptions = new(LanguageVersion.Preview);
         SyntaxTree[] trees = sources

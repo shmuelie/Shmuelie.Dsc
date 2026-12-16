@@ -29,4 +29,14 @@ public sealed record ResourceSchemaInput
     /// Gets the optional explicit metadata type override.
     /// </summary>
     public string? MetadataTypeOverride { get; init; }
+
+    /// <summary>
+    /// Gets the optional base directory used to resolve relative external <c>$ref</c> file references.
+    /// </summary>
+    public string? BaseDirectory { get; init; }
+
+    /// <summary>
+    /// Gets an optional resource-level description (for example extracted from a <c>*.dsc.resource.json</c> manifest).
+    /// </summary>
+    public string? DescriptionOverride { get; init; }
 }
