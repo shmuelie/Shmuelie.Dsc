@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>Shmuelie.Dsc.JsonRpc.Tests</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Shmuelie.Dsc.JsonRpc.Server\Shmuelie.Dsc.JsonRpc.Server.csproj" />
+    <ProjectReference Include="..\..\src\Shmuelie.Dsc.JsonRpc.Client\Shmuelie.Dsc.JsonRpc.Client.csproj" />
+  </ItemGroup>
+
+</Project>

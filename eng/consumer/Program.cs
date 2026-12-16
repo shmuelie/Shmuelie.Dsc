@@ -1,7 +1,10 @@
+using System.IO.Pipes;
 using System.Text.Json;
 using Shmuelie.Dsc.Cli;
 using Shmuelie.Dsc.ExportMatcher;
 using Shmuelie.Dsc.Json;
+using Shmuelie.Dsc.JsonRpc.Client;
+using Shmuelie.Dsc.JsonRpc.Server;
 using Shmuelie.Dsc.Resources;
 using Shmuelie.Dsc.Resources.Appx;
 using Shmuelie.Dsc.Resources.Git;
@@ -100,6 +103,35 @@ DscConfigurationDocument? fromYaml = DscYamlSerializer.DeserializeDocument(yaml)
 if (!doc.Equals(fromYaml))
 {
     throw new InvalidOperationException("Shmuelie.Dsc.Yaml round-trip smoke check failed.");
+}
+
+using AnonymousPipeServerStream clientToServerOut = new(PipeDirection.Out);
+using AnonymousPipeClientStream clientToServerIn = new(PipeDirection.In, clientToServerOut.ClientSafePipeHandle);
+using AnonymousPipeServerStream serverToClientOut = new(PipeDirection.Out);
+using AnonymousPipeClientStream serverToClientIn = new(PipeDirection.In, serverToClientOut.ClientSafePipeHandle);
+
+DscJsonRpcServer rpcServer = new([new SmokeRpcHandler()]);
+Task serverTask = rpcServer.ServeAsync(clientToServerIn, serverToClientOut);
+await using (DscJsonRpcClient rpcClient = new(serverToClientIn, clientToServerOut))
+{
+    DscClientInitializeResult init = await rpcClient.InitializeAsync();
+    DscGetResponse rpcGet = await rpcClient.ResourceGetAsync("Contoso/Smoke");
+    if (init.ProtocolVersion != 1 || rpcGet.ActualState.GetProperty("ok").GetBoolean() is not true)
+    {
+        throw new InvalidOperationException("Shmuelie.Dsc.JsonRpc smoke check failed.");
+    }
+
+    await rpcClient.ShutdownAsync();
+    await rpcClient.ExitAsync();
+}
+await serverTask;
+
+sealed class SmokeRpcHandler : IDscResourceRpcHandler
+{
+    public string ResourceType => "Contoso/Smoke";
+
+    public Task<DscGetResponse> GetAsync(JsonElement? properties, DscResourceRpcContext context, CancellationToken cancellationToken = default) =>
+        Task.FromResult(new DscGetResponse { ActualState = JsonDocument.Parse("""{"ok":true}""").RootElement.Clone() });
 }
 
 sealed class StubProcessRunner(string stdout) : IDscProcessRunner

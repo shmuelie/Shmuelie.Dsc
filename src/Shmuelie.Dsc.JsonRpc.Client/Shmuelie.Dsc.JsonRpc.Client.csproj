@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <Description>Portable, trim-safe, NativeAOT-compatible DSC v3 JSON-RPC 2.0 client library for communicating with DSC resource hosts and tools over stdio or streams.</Description>
+    <PackageTags>DSC;DSC-v3;JSON-RPC;Client;DesiredStateConfiguration;dotnet;aot</PackageTags>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Shmuelie.Dsc.Json\Shmuelie.Dsc.Json.csproj" />
+  </ItemGroup>
+
+</Project>
