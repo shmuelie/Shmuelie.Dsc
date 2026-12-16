@@ -3,7 +3,9 @@
 param(
     [ValidateSet('Debug', 'Release')][string]$Configuration = 'Release',
     [string]$Commit,
-    [string]$Version
+    [string]$Version,
+    [switch]$SkipAot,
+    [string]$AotPackageCache
 )
 
 Set-StrictMode -Version Latest
@@ -12,6 +14,9 @@ $ErrorActionPreference = 'Stop'
 $root = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))
 $runId = [guid]::NewGuid().ToString('N')
 $cache = Join-Path $root "artifacts\consumer-cache\$runId"
+$ownsAotCache = [string]::IsNullOrWhiteSpace($AotPackageCache)
+$aotCache = if ($ownsAotCache) { Join-Path $root "artifacts\aot-cache\$runId" } else { [IO.Path]::GetFullPath($AotPackageCache) }
+$aotOut = Join-Path $root "artifacts\aot-smoke\$runId"
 $toolDir = Join-Path $root "artifacts\tool-smoke\$runId"
 
 Push-Location $root
@@ -80,6 +85,66 @@ try {
     & dotnet run --project $consumer --configuration $Configuration --no-restore "-p:DscPackageVersion=$Version"
     if ($LASTEXITCODE -ne 0) { throw 'Local-package consumer execution failed.' }
 
+    if (-not $SkipAot) {
+        # Real NativeAOT publish & native binary execution smoke test
+        $rid = [System.Runtime.InteropServices.RuntimeInformation]::RuntimeIdentifier
+        $aotRestoreArgs = @(
+            'restore', $consumer,
+            '--configfile', '.\eng\consumer\NuGet.Aot.Config',
+            '--packages', $aotCache,
+            '--runtime', $rid,
+            '-p:PublishAot=true',
+            "-p:DscPackageVersion=$Version"
+        )
+        if (-not $ownsAotCache) {
+            $aotRestoreArgs += '-p:NuGetAudit=false'
+        }
+        & dotnet @aotRestoreArgs
+        if ($LASTEXITCODE -ne 0) { throw "NativeAOT consumer restore failed for RID '$rid'." }
+
+        $aotAssets = Get-Content -LiteralPath .\eng\consumer\obj\project.assets.json -Raw | ConvertFrom-Json
+        foreach ($policy in ($policies | Where-Object kind -CEQ 'library')) {
+            $libKey = "$($policy.packageId)/$Version"
+            $libProp = $aotAssets.libraries.PSObject.Properties[$libKey]
+            if ($null -eq $libProp -or $libProp.Value.type -cne 'package') {
+                throw "NativeAOT consumer did not resolve local library package '$libKey'."
+            }
+
+            $nupkgPath = Join-Path $artifacts "$($policy.packageId).$Version.nupkg"
+            $expectedHash = [Convert]::ToBase64String([Security.Cryptography.SHA512]::HashData([IO.File]::ReadAllBytes($nupkgPath)))
+            if ($libProp.Value.sha512 -cne $expectedHash) {
+                throw "NativeAOT consumer resolved '$libKey' with mismatched SHA-512 hash (stale cache entry)."
+            }
+        }
+
+        & dotnet publish $consumer `
+            --configuration $Configuration `
+            --runtime $rid `
+            --no-restore `
+            '-p:PublishAot=true' `
+            '-p:TreatWarningsAsErrors=true' `
+            '-p:TrimmerSingleWarn=false' `
+            "-p:DscPackageVersion=$Version" `
+            --output $aotOut
+        if ($LASTEXITCODE -ne 0) { throw "NativeAOT publish failed for RID '$rid'." }
+
+        $aotExe = if ($IsWindows) {
+            Join-Path $aotOut 'Shmuelie.Dsc.PackageSmoke.exe'
+        } else {
+            Join-Path $aotOut 'Shmuelie.Dsc.PackageSmoke'
+        }
+        if (-not (Test-Path -LiteralPath $aotExe)) {
+            throw "Expected NativeAOT executable at '$aotExe'."
+        }
+        $managedDll = Join-Path $aotOut 'Shmuelie.Dsc.PackageSmoke.dll'
+        if (Test-Path -LiteralPath $managedDll) {
+            throw "Unexpected managed assembly '$managedDll' in NativeAOT publish output."
+        }
+
+        & $aotExe
+        if ($LASTEXITCODE -ne 0) { throw "NativeAOT smoke executable failed with exit code $LASTEXITCODE." }
+    }
+
     # Isolated .NET tool install & execution smoke test
     New-Item -ItemType Directory -Force -Path $toolDir | Out-Null
     & dotnet tool install Shmuelie.Dsc.ResourceGen `
@@ -101,11 +166,18 @@ try {
         throw 'dsc-resourcegen did not emit expected C# resource output.'
     }
 
-    Write-Host "All $($policies.Count) package archives, isolated consumer, and dsc-resourcegen tool smoke tests passed."
+    $aotNote = if ($SkipAot) { ' (NativeAOT skipped)' } else { ', NativeAOT native binary' }
+    Write-Host "All $($policies.Count) package archives, isolated consumer$aotNote, and dsc-resourcegen tool smoke tests passed."
 } finally {
     Pop-Location
     if (Test-Path -LiteralPath $cache) {
         Remove-Item -LiteralPath $cache -Recurse -Force
+    }
+    if ($ownsAotCache -and (Test-Path -LiteralPath $aotCache)) {
+        Remove-Item -LiteralPath $aotCache -Recurse -Force
+    }
+    if (Test-Path -LiteralPath $aotOut) {
+        Remove-Item -LiteralPath $aotOut -Recurse -Force
     }
     if (Test-Path -LiteralPath $toolDir) {
         Remove-Item -LiteralPath $toolDir -Recurse -Force
