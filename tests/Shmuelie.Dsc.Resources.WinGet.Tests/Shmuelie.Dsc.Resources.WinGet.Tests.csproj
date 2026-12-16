@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>Shmuelie.Dsc.Resources.WinGet.Tests</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Shmuelie.Dsc.ExportMatcher\Shmuelie.Dsc.ExportMatcher.csproj" />
+    <ProjectReference Include="..\..\src\Shmuelie.Dsc.Json\Shmuelie.Dsc.Json.csproj" />
+    <ProjectReference Include="..\..\src\Shmuelie.Dsc.Resources.WinGet\Shmuelie.Dsc.Resources.WinGet.csproj" />
+  </ItemGroup>
+
+</Project>

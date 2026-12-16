@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>Shmuelie.Dsc.Resources.VisualStudio.Tests</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Shmuelie.Dsc.ExportMatcher\Shmuelie.Dsc.ExportMatcher.csproj" />
+    <ProjectReference Include="..\..\src\Shmuelie.Dsc.Json\Shmuelie.Dsc.Json.csproj" />
+    <ProjectReference Include="..\..\src\Shmuelie.Dsc.Resources.VisualStudio\Shmuelie.Dsc.Resources.VisualStudio.csproj" />
+  </ItemGroup>
+
+</Project>
