@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>Shmuelie.Dsc.ResourceGen.Tests</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Shmuelie.Dsc.Json\Shmuelie.Dsc.Json.csproj" />
+    <ProjectReference Include="..\..\src\Shmuelie.Dsc.ResourceGen\Shmuelie.Dsc.ResourceGen.csproj" />
+  </ItemGroup>
+
+</Project>

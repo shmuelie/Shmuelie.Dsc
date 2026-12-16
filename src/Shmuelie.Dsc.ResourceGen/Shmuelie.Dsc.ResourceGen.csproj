@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>Shmuelie.Dsc.ResourceGen</RootNamespace>
+    <AssemblyName>Shmuelie.Dsc.ResourceGen</AssemblyName>
+    <PackAsTool>true</PackAsTool>
+    <ToolCommandName>dsc-resourcegen</ToolCommandName>
+    <IncludeSymbols>false</IncludeSymbols>
+    <Description>Generates NativeAOT-compatible, strongly-typed C# DSC v3 resource models and optional System.Text.Json serializer contexts from JSON Schemas or local dsc discovery.</Description>
+    <PackageTags>$(PackageTags);dotnet-tool;codegen;json-schema</PackageTags>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Shmuelie.Dsc.ResourceGen.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="System.CommandLine" />
+  </ItemGroup>
+
+</Project>
