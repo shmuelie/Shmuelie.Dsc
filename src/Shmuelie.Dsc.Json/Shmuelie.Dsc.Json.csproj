@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>Shmuelie.Dsc.Json</RootNamespace>
+    <Description>Strongly-typed, NativeAOT-compatible .NET 10 models and System.Text.Json source-generated serializer context for Microsoft DSC v3 configuration documents and operation results.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Shmuelie.Dsc.ExportMatcher" />
+  </ItemGroup>
+
+</Project>

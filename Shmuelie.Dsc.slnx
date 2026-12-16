@@ -1,0 +1,24 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Shmuelie.Dsc.Json/Shmuelie.Dsc.Json.csproj" />
+    <Project Path="src/Shmuelie.Dsc.ExportMatcher/Shmuelie.Dsc.ExportMatcher.csproj" />
+    <Project Path="src/Shmuelie.Dsc.Resources/Shmuelie.Dsc.Resources.csproj" />
+    <Project Path="src/Shmuelie.Dsc.Resources.WinGet/Shmuelie.Dsc.Resources.WinGet.csproj" />
+    <Project Path="src/Shmuelie.Dsc.Resources.PSResourceGet/Shmuelie.Dsc.Resources.PSResourceGet.csproj" />
+    <Project Path="src/Shmuelie.Dsc.Resources.VisualStudio/Shmuelie.Dsc.Resources.VisualStudio.csproj" />
+    <Project Path="src/Shmuelie.Dsc.Resources.Appx/Shmuelie.Dsc.Resources.Appx.csproj" />
+    <Project Path="src/Shmuelie.Dsc.Resources.Git/Shmuelie.Dsc.Resources.Git.csproj" />
+    <Project Path="src/Shmuelie.Dsc.ResourceGen/Shmuelie.Dsc.ResourceGen.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Shmuelie.Dsc.Json.Tests/Shmuelie.Dsc.Json.Tests.csproj" />
+    <Project Path="tests/Shmuelie.Dsc.ExportMatcher.Tests/Shmuelie.Dsc.ExportMatcher.Tests.csproj" />
+    <Project Path="tests/Shmuelie.Dsc.Resources.Tests/Shmuelie.Dsc.Resources.Tests.csproj" />
+    <Project Path="tests/Shmuelie.Dsc.Resources.WinGet.Tests/Shmuelie.Dsc.Resources.WinGet.Tests.csproj" />
+    <Project Path="tests/Shmuelie.Dsc.Resources.PSResourceGet.Tests/Shmuelie.Dsc.Resources.PSResourceGet.Tests.csproj" />
+    <Project Path="tests/Shmuelie.Dsc.Resources.VisualStudio.Tests/Shmuelie.Dsc.Resources.VisualStudio.Tests.csproj" />
+    <Project Path="tests/Shmuelie.Dsc.Resources.Appx.Tests/Shmuelie.Dsc.Resources.Appx.Tests.csproj" />
+    <Project Path="tests/Shmuelie.Dsc.Resources.Git.Tests/Shmuelie.Dsc.Resources.Git.Tests.csproj" />
+    <Project Path="tests/Shmuelie.Dsc.ResourceGen.Tests/Shmuelie.Dsc.ResourceGen.Tests.csproj" />
+  </Folder>
+</Solution>

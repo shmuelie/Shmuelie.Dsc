@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>Shmuelie.Dsc.Resources</RootNamespace>
+    <Description>Strongly-typed, NativeAOT-compatible .NET 10 resource models and System.Text.Json serializer context for the 14 concrete-schema DSC 3.0 built-in resources.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Shmuelie.Dsc.Json\Shmuelie.Dsc.Json.csproj" />
+  </ItemGroup>
+
+</Project>

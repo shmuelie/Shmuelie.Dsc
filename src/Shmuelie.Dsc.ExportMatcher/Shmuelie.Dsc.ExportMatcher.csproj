@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>Shmuelie.Dsc.ExportMatcher</RootNamespace>
+    <Description>Portable, NativeAOT-compatible in-memory matcher that ranks candidate DSC v3 exported configurations against a resolved configuration using resource alignment and property similarity.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Shmuelie.Dsc.Json\Shmuelie.Dsc.Json.csproj" />
+  </ItemGroup>
+
+</Project>

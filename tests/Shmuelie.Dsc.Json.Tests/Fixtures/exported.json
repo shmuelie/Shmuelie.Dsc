@@ -1,0 +1,68 @@
+{
+  "$schema": "https://aka.ms/dsc/schemas/v3/bundled/config/document.json",
+  "contentVersion": "1.0.0",
+  "executionInformation": {
+    "duration": "PT191.741627S",
+    "startDatetime": "2026-12-04T11:44:08.700944800-08:00",
+    "endDatetime": "2026-12-04T11:47:20.442571800-08:00",
+    "executionType": "actual",
+    "operation": "export",
+    "version": "3.4.0-preview.4",
+    "futureExecutionField": { "nested": true }
+  },
+  "metadata": {
+    "Microsoft.DSC": {
+      "duration": "PT191.7415996S",
+      "operation": "export",
+      "securityContext": "restricted",
+      "version": "3.2.3"
+    },
+    "custom": { "value": 42 }
+  },
+  "resources": [
+    {
+      "type": "Microsoft.DSC/Include",
+      "name": "Include-0",
+      "properties": {
+        "name": "common",
+        "type": "Microsoft.DSC/Include",
+        "result": {
+          "actualState": {
+            "name": "tool",
+            "type": "Example/Package",
+            "result": {
+              "actualState": {
+                "_exist": true,
+                "id": "example.tool",
+                "largeInteger": 184467440737095516161234567890,
+                "decimal": 0.12345678901234567890123456789
+              },
+              "futureResponseField": "retained"
+            },
+            "futureResultField": false
+          }
+        }
+      }
+    },
+    {
+      "type": "Microsoft.DSC/Include",
+      "name": "Include-0",
+      "properties": {
+        "name": "common",
+        "type": "Microsoft.DSC/Include",
+        "result": [
+          {
+            "name": "tool",
+            "type": "Example/Package",
+            "result": { "actualState": { "_exist": false } }
+          },
+          {
+            "name": "setting",
+            "type": "Example/Setting",
+            "result": { "actualState": { "value": { "DWord": 1 } } }
+          }
+        ]
+      }
+    }
+  ]
+}

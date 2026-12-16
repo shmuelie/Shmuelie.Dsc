@@ -1,0 +1,53 @@
+{
+  "$schema": "https://aka.ms/dsc/schemas/v3/bundled/config/document.json",
+  "contentVersion": null,
+  "metadata": {
+    "vmCreation": { "configType": "test" }
+  },
+  "parameters": { "mode": { "type": "string" } },
+  "variables": { "enabled": true },
+  "functions": [],
+  "outputs": { "mode": { "type": "string", "value": "[parameters('mode')]" } },
+  "futureDocumentField": { "enabled": true },
+  "resources": [
+    {
+      "type": "Microsoft.DSC/Group",
+      "name": "common",
+      "metadata": { "description": "Outer group" },
+      "properties": {
+        "$schema": "https://aka.ms/dsc/schemas/v3/bundled/config/document.json",
+        "resources": [
+          {
+            "type": "Microsoft.DSC/Group",
+            "name": "common",
+            "properties": {
+              "$schema": "https://aka.ms/dsc/schemas/v3/bundled/config/document.json",
+              "resources": [
+                {
+                  "type": "Example/Package",
+                  "name": "tool",
+                  "requireVersion": ">=1.0.0",
+                  "condition": "[variables('enabled')]",
+                  "properties": { "id": "example.tool", "count": "2" },
+                  "futureResourceField": [1, null, false]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "Example/Container",
+      "dependsOn": ["[resourceId('Microsoft.DSC/Group','common')]"],
+      "resources": [{ "type": "Example/Child", "name": "child", "properties": null }],
+      "properties": {
+        "$schema": "not-a-dsc-configuration",
+        "resources": [{ "arbitrary": true }],
+        "name": "opaque",
+        "type": "opaque",
+        "result": { "notAGetResponse": true }
+      }
+    }
+  ]
+}

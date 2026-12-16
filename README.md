@@ -1,0 +1,37 @@
+# Shmuelie.Dsc
+
+Portable, trim-safe, NativeAOT-compatible .NET 10 libraries and tooling for Microsoft Desired State Configuration (DSC) v3. All packages disable reflection-based JSON serialization (`JsonSerializerIsReflectionEnabledByDefault=false`) and implement structural equality across models.
+
+## Packages
+
+### Core
+
+| Package | Description |
+| --- | --- |
+| [`Shmuelie.Dsc.Json`](src/Shmuelie.Dsc.Json/README.md) | Strongly-typed C# models and source-generated `System.Text.Json` serializer context (`DscJsonSerializerContext`) mirroring the DSC v3 configuration document and operation-result schemas, plus extensible `DscMetadata` and `DscConfigurationResourceBase` types. |
+| [`Shmuelie.Dsc.ExportMatcher`](src/Shmuelie.Dsc.ExportMatcher/README.md) | In-memory matcher (`DscExportMatcher.SelectBestMatch`) that ranks candidate exported DSC configurations against a target resolved configuration using resource alignment and property similarity. |
+| [`Shmuelie.Dsc.Resources`](src/Shmuelie.Dsc.Resources/README.md) | Strongly-typed models and `DscBuiltinResourcesJsonSerializerContext` for the 14 concrete-schema DSC 3.0 built-in resources. |
+| [`Shmuelie.Dsc.ResourceGen`](src/Shmuelie.Dsc.ResourceGen/README.md) | Schema-to-C# generator CLI and `.NET` tool (`dsc-resourcegen`) emitting NativeAOT-compatible resource models and optional `JsonSerializerContext` classes from DSC v3 JSON Schemas or local `dsc` discovery. |
+
+### Resource Provider Packages
+
+| Package | DSC Resource Type(s) |
+| --- | --- |
+| [`Shmuelie.Dsc.Resources.WinGet`](src/Shmuelie.Dsc.Resources.WinGet/README.md) | `Microsoft.WinGet/Package` and `DscWinGetMetadata` |
+| [`Shmuelie.Dsc.Resources.PSResourceGet`](src/Shmuelie.Dsc.Resources.PSResourceGet/README.md) | `Microsoft.PowerShell.PSResourceGet/PSResourceList` |
+| [`Shmuelie.Dsc.Resources.VisualStudio`](src/Shmuelie.Dsc.Resources.VisualStudio/README.md) | `Microsoft.VisualStudio.DSC/VSComponents` |
+| [`Shmuelie.Dsc.Resources.Appx`](src/Shmuelie.Dsc.Resources.Appx/README.md) | `Microsoft.Appx/Package` |
+| [`Shmuelie.Dsc.Resources.Git`](src/Shmuelie.Dsc.Resources.Git/README.md) | `Microsoft.Git/Clone` |
+
+## Build and Test
+
+```powershell
+dotnet build Shmuelie.Dsc.slnx -c Release
+dotnet test Shmuelie.Dsc.slnx -c Release --no-build
+dotnet pack Shmuelie.Dsc.slnx -c Release --no-build
+.\eng\package\Test-Packages.ps1
+```
+
+## License
+
+MIT — see [LICENSE](LICENSE).

@@ -1,0 +1,40 @@
+{
+  "executionInformation": { "operation": "test", "version": "3.4.0-preview.4" },
+  "results": [
+    {
+      "name": "common",
+      "type": "Microsoft.DSC/Include",
+      "result": [
+        {
+          "name": "nested",
+          "type": "Microsoft.DSC/Group",
+          "result": [
+            {
+              "name": "same",
+              "type": "Example/Setting",
+              "result": {
+                "desiredState": { "value": 1 },
+                "actualState": { "value": 1, "_inDesiredState": false },
+                "inDesiredState": true,
+                "differingProperties": []
+              }
+            },
+            {
+              "name": "same",
+              "type": "Example/Setting",
+              "result": {
+                "desiredState": { "value": 1 },
+                "actualState": { "value": 0 },
+                "inDesiredState": false,
+                "differingProperties": ["value"]
+              }
+            }
+          ]
+        },
+        { "name": "empty", "type": "Microsoft.DSC/Group", "result": [] }
+      ]
+    }
+  ],
+  "messages": [],
+  "hadErrors": false
+}

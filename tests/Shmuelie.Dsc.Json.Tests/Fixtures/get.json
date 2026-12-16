@@ -1,0 +1,33 @@
+{
+  "metadata": {
+    "Microsoft.DSC": {
+      "operation": "get",
+      "executionType": "actual",
+      "version": "3.2.3"
+    }
+  },
+  "results": [
+    {
+      "name": "group",
+      "type": "Microsoft.DSC/Group",
+      "result": [
+        {
+          "name": "available",
+          "type": "Example/Package",
+          "result": { "actualState": { "id": "example.tool", "installed": true } }
+        }
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "name": "unavailable",
+      "type": "Example/Package",
+      "level": "warning",
+      "message": "One resource could not be queried."
+    }
+  ],
+  "hadErrors": true,
+  "outputs": { "partial": true },
+  "futureEnvelopeField": ["retained"]
+}

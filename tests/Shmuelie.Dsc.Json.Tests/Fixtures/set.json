@@ -1,0 +1,43 @@
+{
+  "executionInformation": {
+    "operation": "set",
+    "executionType": "whatIf",
+    "version": "3.2.3",
+    "restartRequired": [],
+    "whatIf": true
+  },
+  "results": [
+    {
+      "name": "group",
+      "type": "Microsoft.DSC/Group",
+      "result": [
+        {
+          "name": "changed",
+          "type": "Example/Setting",
+          "result": {
+            "beforeState": { "value": 0 },
+            "afterState": { "value": 1 },
+            "changedProperties": ["value"]
+          }
+        },
+        {
+          "name": "null",
+          "type": "Example/Setting",
+          "result": { "beforeState": null, "afterState": null, "changedProperties": null }
+        },
+        {
+          "name": "absent",
+          "type": "Example/Setting",
+          "result": { "beforeState": false, "afterState": true }
+        },
+        {
+          "name": "empty",
+          "type": "Example/Setting",
+          "result": { "beforeState": {}, "afterState": {}, "changedProperties": [] }
+        }
+      ]
+    }
+  ],
+  "messages": [],
+  "hadErrors": false
+}
