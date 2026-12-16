@@ -20,5 +20,6 @@
     <Project Path="tests/Shmuelie.Dsc.Resources.Appx.Tests/Shmuelie.Dsc.Resources.Appx.Tests.csproj" />
     <Project Path="tests/Shmuelie.Dsc.Resources.Git.Tests/Shmuelie.Dsc.Resources.Git.Tests.csproj" />
     <Project Path="tests/Shmuelie.Dsc.ResourceGen.Tests/Shmuelie.Dsc.ResourceGen.Tests.csproj" />
+    <Project Path="tests/Shmuelie.Dsc.SchemaConformance.Tests/Shmuelie.Dsc.SchemaConformance.Tests.csproj" />
   </Folder>
 </Solution>

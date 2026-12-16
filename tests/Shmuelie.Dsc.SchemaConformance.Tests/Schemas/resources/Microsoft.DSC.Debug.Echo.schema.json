@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Echo",
+  "type": "object",
+  "properties": {
+    "output": {
+      "$ref": "#/$defs/Output"
+    },
+    "showSecrets": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "output"
+  ],
+  "$defs": {
+    "Output": {
+      "anyOf": [
+        {
+          "type": "array",
+          "items": true
+        },
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "integer",
+          "format": "int64"
+        },
+        {
+          "$ref": "#/$defs/SecureObject"
+        },
+        {
+          "$ref": "#/$defs/SecureString"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "type": "object",
+          "additionalProperties": true
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "SecureObject": {
+      "type": "object",
+      "properties": {
+        "secureObject": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "secureObject"
+      ]
+    },
+    "SecureString": {
+      "type": "object",
+      "properties": {
+        "secureString": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "secureString"
+      ]
+    }
+  }
+}

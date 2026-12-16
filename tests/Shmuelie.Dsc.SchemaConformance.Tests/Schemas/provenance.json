@@ -1,0 +1,120 @@
+{
+  "repository": "PowerShell/DSC",
+  "version": "v3.3.0",
+  "commit": "4b492407ef4a9875c78986bbb08e1db277581ec9",
+  "schemas": [
+    {
+      "localPath": "bundled/config/document.json",
+      "sourceKind": "github-bundled",
+      "sourcePath": "schemas/v3/bundled/config/document.json"
+    },
+    {
+      "localPath": "bundled/outputs/config/get.json",
+      "sourceKind": "github-bundled",
+      "sourcePath": "schemas/v3/bundled/outputs/config/get.json"
+    },
+    {
+      "localPath": "bundled/outputs/config/set.json",
+      "sourceKind": "github-bundled",
+      "sourcePath": "schemas/v3/bundled/outputs/config/set.json"
+    },
+    {
+      "localPath": "bundled/outputs/config/test.json",
+      "sourceKind": "github-bundled",
+      "sourcePath": "schemas/v3/bundled/outputs/config/test.json"
+    },
+    {
+      "localPath": "bundled/outputs/resource/get.json",
+      "sourceKind": "github-bundled",
+      "sourcePath": "schemas/v3/bundled/outputs/resource/get.json"
+    },
+    {
+      "localPath": "bundled/outputs/resource/set.json",
+      "sourceKind": "github-bundled",
+      "sourcePath": "schemas/v3/bundled/outputs/resource/set.json"
+    },
+    {
+      "localPath": "bundled/outputs/resource/test.json",
+      "sourceKind": "github-bundled",
+      "sourcePath": "schemas/v3/bundled/outputs/resource/test.json"
+    },
+    {
+      "localPath": "resources/Microsoft.OSInfo.schema.json",
+      "resourceType": "Microsoft/OSInfo",
+      "sourceKind": "github-manifest-embedded",
+      "sourcePath": "resources/osinfo/osinfo.dsc.resource.json"
+    },
+    {
+      "localPath": "resources/Microsoft.Windows.RebootPending.schema.json",
+      "resourceType": "Microsoft.Windows/RebootPending",
+      "sourceKind": "github-manifest-embedded",
+      "sourcePath": "resources/reboot_pending/reboot_pending.dsc.resource.json"
+    },
+    {
+      "localPath": "resources/Microsoft.Windows.Service.schema.json",
+      "resourceType": "Microsoft.Windows/Service",
+      "sourceKind": "github-manifest-embedded",
+      "sourcePath": "resources/windows_service/windows_service.dsc.resource.json"
+    },
+    {
+      "localPath": "resources/Microsoft.Windows.FeatureOnDemandList.schema.json",
+      "resourceType": "Microsoft.Windows/FeatureOnDemandList",
+      "sourceKind": "github-manifest-embedded",
+      "sourcePath": "resources/dism_dsc/featureondemand.dsc.resource.json"
+    },
+    {
+      "localPath": "resources/Microsoft.Windows.OptionalFeatureList.schema.json",
+      "resourceType": "Microsoft.Windows/OptionalFeatureList",
+      "sourceKind": "github-manifest-embedded",
+      "sourcePath": "resources/dism_dsc/optionalfeature.dsc.resource.json"
+    },
+    {
+      "localPath": "resources/Microsoft.Windows.FirewallRuleList.schema.json",
+      "resourceType": "Microsoft.Windows/FirewallRuleList",
+      "sourceKind": "github-manifest-embedded",
+      "sourcePath": "resources/windows_firewall/windows_firewall.dsc.resource.json"
+    },
+    {
+      "localPath": "resources/DSC.PackageManagement.Apt.schema.json",
+      "resourceType": "DSC.PackageManagement/Apt",
+      "sourceKind": "github-manifest-embedded",
+      "sourcePath": "resources/apt/apt.dsc.resource.json"
+    },
+    {
+      "localPath": "resources/DSC.PackageManagement.Brew.schema.json",
+      "resourceType": "DSC.PackageManagement/Brew",
+      "sourceKind": "github-manifest-embedded",
+      "sourcePath": "resources/brew/brew.dsc.resource.json"
+    },
+    {
+      "localPath": "resources/Microsoft.DSC.Transitional.RunCommandOnSet.schema.json",
+      "resourceType": "Microsoft.DSC.Transitional/RunCommandOnSet",
+      "sourceKind": "github-manifest-embedded",
+      "sourcePath": "resources/runcommandonset/RunCommandOnSet.dsc.resource.json"
+    },
+    {
+      "localPath": "resources/Microsoft.DSC.Transitional.PowerShellScript.schema.json",
+      "resourceType": "Microsoft.DSC.Transitional/PowerShellScript",
+      "sourceKind": "github-manifest-embedded",
+      "sourcePath": "resources/PSScript/psscript.dsc.resource.json"
+    },
+    {
+      "localPath": "resources/Microsoft.DSC.Transitional.WindowsPowerShellScript.schema.json",
+      "resourceType": "Microsoft.DSC.Transitional/WindowsPowerShellScript",
+      "sourceKind": "github-manifest-embedded",
+      "sourcePath": "resources/PSScript/winpsscript.dsc.resource.json"
+    },
+    {
+      "localPath": "resources/Microsoft.DSC.Debug.Echo.schema.json",
+      "resourceType": "Microsoft.DSC.Debug/Echo",
+      "sourceKind": "dsc-cli-command",
+      "command": "dsc resource schema -r Microsoft.DSC.Debug/Echo -o pretty-json"
+    },
+    {
+      "localPath": "resources/Microsoft.Windows.Registry.schema.json",
+      "resourceType": "Microsoft.Windows/Registry",
+      "sourceKind": "dsc-cli-command",
+      "command": "dsc resource schema -r Microsoft.Windows/Registry -o pretty-json"
+    }
+  ]
+}

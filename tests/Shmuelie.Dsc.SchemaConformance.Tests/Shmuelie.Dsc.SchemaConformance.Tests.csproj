@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>Shmuelie.Dsc.SchemaConformance.Tests</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="JsonSchema.Net" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Shmuelie.Dsc.Json\Shmuelie.Dsc.Json.csproj" />
+    <ProjectReference Include="..\..\src\Shmuelie.Dsc.Resources\Shmuelie.Dsc.Resources.csproj" />
+    <ProjectReference Include="..\..\src\Shmuelie.Dsc.Resources.WinGet\Shmuelie.Dsc.Resources.WinGet.csproj" />
+    <ProjectReference Include="..\..\src\Shmuelie.Dsc.Resources.PSResourceGet\Shmuelie.Dsc.Resources.PSResourceGet.csproj" />
+    <ProjectReference Include="..\..\src\Shmuelie.Dsc.Resources.VisualStudio\Shmuelie.Dsc.Resources.VisualStudio.csproj" />
+    <ProjectReference Include="..\..\src\Shmuelie.Dsc.Resources.Appx\Shmuelie.Dsc.Resources.Appx.csproj" />
+    <ProjectReference Include="..\..\src\Shmuelie.Dsc.Resources.Git\Shmuelie.Dsc.Resources.Git.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="Schemas\**\*.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>
