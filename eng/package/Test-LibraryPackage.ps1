@@ -102,6 +102,40 @@ function Assert-CommonMetadata {
         throw 'Declared package README is missing or empty.'
     }
 
+    $icon = Get-RequiredMetadata $metadata 'icon'
+    if ($icon -cne $Policy.icon) {
+        throw "Package icon '$icon' does not match policy '$($Policy.icon)'."
+    }
+    $iconEntry = $Zip.GetEntry($icon)
+    if ($null -eq $iconEntry -or $iconEntry.Length -eq 0) {
+        throw "Declared package icon '$icon' is missing or empty."
+    }
+    if ($iconEntry.Length -gt 1048576) {
+        throw "Declared package icon '$icon' exceeds NuGet's 1 MB limit ($($iconEntry.Length) bytes)."
+    }
+    $iconStream = Read-ZipBytes $iconEntry
+    try {
+        $iconBytes = $iconStream.ToArray()
+        if ($iconBytes.Length -lt 24 -or
+            $iconBytes[0] -ne 0x89 -or $iconBytes[1] -ne 0x50 -or $iconBytes[2] -ne 0x4E -or $iconBytes[3] -ne 0x47 -or
+            $iconBytes[4] -ne 0x0D -or $iconBytes[5] -ne 0x0A -or $iconBytes[6] -ne 0x1A -or $iconBytes[7] -ne 0x0A) {
+            throw "Declared package icon '$icon' is not a valid PNG image."
+        }
+        $iconWidth = [BitConverter]::ToInt32([byte[]]@($iconBytes[19], $iconBytes[18], $iconBytes[17], $iconBytes[16]), 0)
+        $iconHeight = [BitConverter]::ToInt32([byte[]]@($iconBytes[23], $iconBytes[22], $iconBytes[21], $iconBytes[20]), 0)
+        if ($iconWidth -ne 128 -or $iconHeight -ne 128) {
+            throw "Declared package icon '$icon' must be 128x128 PNG, found ${iconWidth}x${iconHeight}."
+        }
+    } finally {
+        $iconStream.Dispose()
+    }
+
+    $releaseNotes = Get-RequiredMetadata $metadata 'releaseNotes'
+    $expectedReleaseNotes = "https://github.com/$($Policy.repository)/releases/tag/v$ExpectedVersion"
+    if ($releaseNotes -cne $expectedReleaseNotes) {
+        throw "Package releaseNotes '$releaseNotes' does not match expected '$expectedReleaseNotes'."
+    }
+
     $license = Get-RequiredMetadata $metadata 'license'
     $licenseNode = $metadata.SelectSingleNode('*[local-name()="license"]')
     if ($licenseNode.GetAttribute('type') -cne $Policy.license.type -or $license -cne $Policy.license.value) {
