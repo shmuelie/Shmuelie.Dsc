@@ -26,6 +26,11 @@ Portable, trim-safe, NativeAOT-compatible .NET 10 libraries and tooling for Micr
 | [`Shmuelie.Dsc.Resources.VisualStudio`](src/Shmuelie.Dsc.Resources.VisualStudio/README.md) | `Microsoft.VisualStudio.DSC/VSComponents` |
 | [`Shmuelie.Dsc.Resources.Appx`](src/Shmuelie.Dsc.Resources.Appx/README.md) | `Microsoft.Appx/Package` |
 | [`Shmuelie.Dsc.Resources.Git`](src/Shmuelie.Dsc.Resources.Git/README.md) | `Microsoft.Git/Clone` |
+| [`Shmuelie.Dsc.Resources.FileSystem`](src/Shmuelie.Dsc.Resources.FileSystem/README.md) | `Microsoft.Filesystem.File/Content` |
+| [`Shmuelie.Dsc.Resources.WindowsUpdate`](src/Shmuelie.Dsc.Resources.WindowsUpdate/README.md) | `Microsoft.Windows/UpdateList` |
+| [`Shmuelie.Dsc.Resources.WindowsDeveloper`](src/Shmuelie.Dsc.Resources.WindowsDeveloper/README.md) | `Microsoft.Windows.Developer/{DeveloperMode,EnableDarkMode,ShowSecondsInClock,WindowsExplorer}` |
+
+Provider schema snapshots and provenance documentation live under [`schemas/providers/`](schemas/providers/README.md).
 
 ## Build and Test
 

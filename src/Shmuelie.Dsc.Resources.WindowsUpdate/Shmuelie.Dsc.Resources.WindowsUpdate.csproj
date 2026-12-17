@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>Shmuelie.Dsc.Resources.WindowsUpdate</RootNamespace>
+    <Description>Strongly-typed, NativeAOT-compatible .NET 10 DSC v3 resource models and System.Text.Json serializer context for Microsoft.Windows/UpdateList.</Description>
+    <PackageTags>$(PackageTags);WindowsUpdate;Windows</PackageTags>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Shmuelie.Dsc.Json\Shmuelie.Dsc.Json.csproj" />
+  </ItemGroup>
+
+</Project>

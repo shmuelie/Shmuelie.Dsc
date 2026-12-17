@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>Shmuelie.Dsc.Resources.WindowsUpdate.Tests</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Shmuelie.Dsc.Json\Shmuelie.Dsc.Json.csproj" />
+    <ProjectReference Include="..\..\src\Shmuelie.Dsc.Resources.WindowsUpdate\Shmuelie.Dsc.Resources.WindowsUpdate.csproj" />
+  </ItemGroup>
+
+</Project>

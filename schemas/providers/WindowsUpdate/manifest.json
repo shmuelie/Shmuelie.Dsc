@@ -1,0 +1,11 @@
+{
+  "rootNamespace": "Shmuelie.Dsc.Resources.WindowsUpdate",
+  "contextName": "WindowsUpdateResourcesJsonSerializerContext",
+  "resources": [
+    {
+      "resourceType": "Microsoft.Windows/UpdateList",
+      "schemaPath": "updatelist.schema.json",
+      "className": "UpdateList"
+    }
+  ]
+}

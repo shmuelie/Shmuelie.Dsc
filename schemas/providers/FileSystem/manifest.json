@@ -1,0 +1,11 @@
+{
+  "rootNamespace": "Shmuelie.Dsc.Resources.FileSystem",
+  "contextName": "FileSystemResourcesJsonSerializerContext",
+  "resources": [
+    {
+      "resourceType": "Microsoft.Filesystem.File/Content",
+      "schemaPath": "filecontent.schema.json",
+      "className": "FileContent"
+    }
+  ]
+}

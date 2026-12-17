@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "WindowsExplorer",
+  "description": "Configures Windows File Explorer developer settings.",
+  "type": "object",
+  "properties": {
+    "FileExtensions": {
+      "type": "string",
+      "enum": ["Show", "Hide"],
+      "description": "Show or hide known file name extensions."
+    },
+    "HiddenFiles": {
+      "type": "string",
+      "enum": ["Show", "Hide"],
+      "description": "Show or hide hidden files and folders."
+    },
+    "ItemCheckBoxes": {
+      "type": "string",
+      "enum": ["Show", "Hide"],
+      "description": "Show or hide item selection check boxes."
+    },
+    "RestartExplorer": {
+      "type": "boolean",
+      "description": "Whether to restart Windows Explorer after updating settings."
+    }
+  },
+  "additionalProperties": false
+}
