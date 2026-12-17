@@ -1,0 +1,41 @@
+<Project>
+  <PropertyGroup>
+    <DscResourceGenOutputDir Condition="'$(DscResourceGenOutputDir)' == ''">$(IntermediateOutputPath)DscResourceGen\</DscResourceGenOutputDir>
+  </PropertyGroup>
+
+  <UsingTask
+    TaskName="Shmuelie.Dsc.ResourceGen.Build.GenerateDscResourcesTask"
+    AssemblyFile="$(MSBuildThisFileDirectory)..\tasks\net10.0\Shmuelie.Dsc.ResourceGen.Build.dll" />
+
+  <Target
+    Name="GenerateDscResources"
+    BeforeTargets="BeforeCompile;CoreCompile;CompileDesignTime"
+    Condition="'@(DscResourceSchema)' != '' or '@(DscResourceManifest)' != '' or Exists('$(DscResourceGenOutputDir)DscResourceGen.stamp.json')">
+    <PropertyGroup>
+      <_DscResourceGenResolvedRootNamespace Condition="'$(DscResourceGenRootNamespace)' != ''">$(DscResourceGenRootNamespace)</_DscResourceGenResolvedRootNamespace>
+      <_DscResourceGenResolvedRootNamespace Condition="'$(_DscResourceGenResolvedRootNamespace)' == ''">$(RootNamespace)</_DscResourceGenResolvedRootNamespace>
+      <_DscResourceGenResolvedRootNamespace Condition="'$(_DscResourceGenResolvedRootNamespace)' == ''">Shmuelie.Dsc.GeneratedResources</_DscResourceGenResolvedRootNamespace>
+      <_DscResourceGenStampFile>$(DscResourceGenOutputDir)DscResourceGen.stamp.json</_DscResourceGenStampFile>
+    </PropertyGroup>
+
+    <GenerateDscResourcesTask
+      Schemas="@(DscResourceSchema)"
+      Manifests="@(DscResourceManifest)"
+      OutputDirectory="$(DscResourceGenOutputDir)"
+      StampFile="$(_DscResourceGenStampFile)"
+      RootNamespace="$(_DscResourceGenResolvedRootNamespace)"
+      ContextName="$(DscResourceGenContextName)"
+      MetadataType="$(DscResourceGenMetadataType)"
+      Layout="$(DscResourceGenLayout)"
+      FriendAssembly="$(DscResourceGenFriendAssembly)">
+      <Output TaskParameter="GeneratedFiles" ItemName="_DscResourceGenCompiledFiles" />
+    </GenerateDscResourcesTask>
+
+    <ItemGroup>
+      <Compile Remove="@(_DscResourceGenCompiledFiles)" />
+      <Compile Include="@(_DscResourceGenCompiledFiles)" />
+      <FileWrites Include="@(_DscResourceGenCompiledFiles)" />
+      <FileWrites Include="$(_DscResourceGenStampFile)" Condition="Exists('$(_DscResourceGenStampFile)')" />
+    </ItemGroup>
+  </Target>
+</Project>

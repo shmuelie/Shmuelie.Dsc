@@ -218,5 +218,14 @@
     "icon": "icon.png",
     "toolCommandName": "dsc-resourcegen",
     "tfm": "net10.0"
+  },
+  {
+    "packageId": "Shmuelie.Dsc.ResourceGen.Build",
+    "kind": "msbuildTask",
+    "repository": "shmuelie/Shmuelie.Dsc",
+    "authors": "Shmueli Englard",
+    "license": { "type": "expression", "value": "MIT" },
+    "icon": "icon.png",
+    "tfm": "net10.0"
   }
 ]

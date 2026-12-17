@@ -13,6 +13,7 @@
     <Project Path="src/Shmuelie.Dsc.Resources.Appx/Shmuelie.Dsc.Resources.Appx.csproj" />
     <Project Path="src/Shmuelie.Dsc.Resources.Git/Shmuelie.Dsc.Resources.Git.csproj" />
     <Project Path="src/Shmuelie.Dsc.ResourceGen/Shmuelie.Dsc.ResourceGen.csproj" />
+    <Project Path="src/Shmuelie.Dsc.ResourceGen.Build/Shmuelie.Dsc.ResourceGen.Build.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Shmuelie.Dsc.Json.Tests/Shmuelie.Dsc.Json.Tests.csproj" />
@@ -27,6 +28,7 @@
     <Project Path="tests/Shmuelie.Dsc.Resources.Appx.Tests/Shmuelie.Dsc.Resources.Appx.Tests.csproj" />
     <Project Path="tests/Shmuelie.Dsc.Resources.Git.Tests/Shmuelie.Dsc.Resources.Git.Tests.csproj" />
     <Project Path="tests/Shmuelie.Dsc.ResourceGen.Tests/Shmuelie.Dsc.ResourceGen.Tests.csproj" />
+    <Project Path="tests/Shmuelie.Dsc.ResourceGen.Build.Tests/Shmuelie.Dsc.ResourceGen.Build.Tests.csproj" />
     <Project Path="tests/Shmuelie.Dsc.SchemaConformance.Tests/Shmuelie.Dsc.SchemaConformance.Tests.csproj" />
   </Folder>
 </Solution>

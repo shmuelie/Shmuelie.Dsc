@@ -1,0 +1,42 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>Shmuelie.Dsc.ResourceGen.Build</RootNamespace>
+    <AssemblyName>Shmuelie.Dsc.ResourceGen.Build</AssemblyName>
+    <DevelopmentDependency>true</DevelopmentDependency>
+    <IncludeBuildOutput>false</IncludeBuildOutput>
+    <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
+    <NoPackageAnalysis>true</NoPackageAnalysis>
+    <IncludeSymbols>false</IncludeSymbols>
+    <IsAotCompatible>false</IsAotCompatible>
+    <Description>MSBuild task and build targets for Shmuelie.Dsc.ResourceGen that generate strongly-typed DSC v3 resource models before CoreCompile so System.Text.Json source generation can consume emitted types.</Description>
+    <PackageTags>$(PackageTags);msbuild;codegen;json-schema</PackageTags>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Shmuelie.Dsc.ResourceGen.Build.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Build.Framework" PrivateAssets="all" ExcludeAssets="runtime" />
+    <PackageReference Include="Microsoft.Build.Utilities.Core" PrivateAssets="all" ExcludeAssets="runtime" />
+  </ItemGroup>
+
+  <!-- Compile shared ResourceGen core directly into the self-contained task assembly -->
+  <ItemGroup>
+    <Compile Include="..\Shmuelie.Dsc.ResourceGen\Emission\*.cs" LinkBase="Core\Emission" />
+    <Compile Include="..\Shmuelie.Dsc.ResourceGen\Models\*.cs" LinkBase="Core\Models" />
+    <Compile Include="..\Shmuelie.Dsc.ResourceGen\Schema\*.cs" LinkBase="Core\Schema" />
+    <Compile Include="..\Shmuelie.Dsc.ResourceGen\ResourceGenerator.cs" Link="Core\ResourceGenerator.cs" />
+    <Compile Include="..\Shmuelie.Dsc.ResourceGen\ResourceGenJsonContext.cs" Link="Core\ResourceGenJsonContext.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="build\Shmuelie.Dsc.ResourceGen.Build.props" Pack="true" PackagePath="build\" />
+    <None Include="build\Shmuelie.Dsc.ResourceGen.Build.targets" Pack="true" PackagePath="build\" />
+    <None Include="build\Shmuelie.Dsc.ResourceGen.Build.props" Pack="true" PackagePath="buildTransitive\" />
+    <None Include="build\Shmuelie.Dsc.ResourceGen.Build.targets" Pack="true" PackagePath="buildTransitive\" />
+    <None Include="$(OutputPath)$(AssemblyName).dll" Pack="true" PackagePath="tasks\net10.0\" Visible="false" />
+  </ItemGroup>
+
+</Project>

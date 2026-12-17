@@ -172,6 +172,22 @@ try {
         throw 'dsc-resourcegen did not emit expected C# resource output.'
     }
 
+    # Isolated MSBuild ResourceGen.Build consumer smoke test (local feed only, with STJ source generation)
+    $msbuildConsumerDir = Join-Path $root 'eng' 'consumer-msbuild'
+    $msbuildConsumer = Join-Path $msbuildConsumerDir 'Shmuelie.Dsc.ResourceGenBuildSmoke.csproj'
+    $msbuildCache = Join-Path $root 'artifacts' 'msbuild-consumer-cache' $runId
+    try {
+        & dotnet restore $msbuildConsumer --configfile $consumerNuGetConfig --packages $msbuildCache "-p:DscPackageVersion=$Version"
+        if ($LASTEXITCODE -ne 0) { throw 'Local-package MSBuild consumer restore failed.' }
+
+        & dotnet run --project $msbuildConsumer --configuration $Configuration --no-restore "-p:DscPackageVersion=$Version"
+        if ($LASTEXITCODE -ne 0) { throw 'Local-package MSBuild consumer execution failed.' }
+    } finally {
+        if (Test-Path -LiteralPath $msbuildCache) {
+            Remove-Item -LiteralPath $msbuildCache -Recurse -Force
+        }
+    }
+
     $aotNote = if ($SkipAot) { ' (NativeAOT skipped)' } else { ', NativeAOT native binary' }
     Write-Host "All $($policies.Count) package archives, isolated consumer$aotNote, and dsc-resourcegen tool smoke tests passed."
 } finally {

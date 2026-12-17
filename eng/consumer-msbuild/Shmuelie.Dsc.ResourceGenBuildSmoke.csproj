@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <JsonSerializerIsReflectionEnabledByDefault>false</JsonSerializerIsReflectionEnabledByDefault>
+    <DscPackageVersion Condition="'$(DscPackageVersion)' == ''">0.1.0-alpha.1</DscPackageVersion>
+    <DscResourceGenRootNamespace>BuildSmoke.Dsc</DscResourceGenRootNamespace>
+    <DscResourceGenContextName>GeneratedWidgetJsonContext</DscResourceGenContextName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Shmuelie.Dsc.Json" Version="$(DscPackageVersion)" />
+    <PackageReference Include="Shmuelie.Dsc.ResourceGen.Build" Version="$(DscPackageVersion)" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <DscResourceSchema Include="schemas\widget.schema.json" ResourceType="Contoso.Example/Widget" />
+  </ItemGroup>
+
+</Project>
