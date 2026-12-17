@@ -1,4 +1,14 @@
 #nullable enable
+override Shmuelie.Dsc.JsonRpc.Client.DscClientInitializeResult.Equals(object? obj) -> bool
+override Shmuelie.Dsc.JsonRpc.Client.DscClientInitializeResult.GetHashCode() -> int
+override Shmuelie.Dsc.JsonRpc.Client.DscClientInitializeResult.ToString() -> string!
+override Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcClientError.Equals(object? obj) -> bool
+override Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcClientError.GetHashCode() -> int
+override Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcClientError.ToString() -> string!
+override Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcClientJsonContext.GetTypeInfo(System.Type! type) -> System.Text.Json.Serialization.Metadata.JsonTypeInfo?
+override Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcNotification.Equals(object? obj) -> bool
+override Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcNotification.GetHashCode() -> int
+override Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcNotification.ToString() -> string!
 Shmuelie.Dsc.JsonRpc.Client.DscClientInitializeResult
 Shmuelie.Dsc.JsonRpc.Client.DscClientInitializeResult.<Clone>$() -> Shmuelie.Dsc.JsonRpc.Client.DscClientInitializeResult!
 Shmuelie.Dsc.JsonRpc.Client.DscClientInitializeResult.DscClientInitializeResult() -> void
@@ -59,16 +69,6 @@ Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcNotification.Method.get -> string!
 Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcNotification.Method.init -> void
 Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcNotification.Params.get -> System.Text.Json.JsonElement?
 Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcNotification.Params.init -> void
-override Shmuelie.Dsc.JsonRpc.Client.DscClientInitializeResult.Equals(object? obj) -> bool
-override Shmuelie.Dsc.JsonRpc.Client.DscClientInitializeResult.GetHashCode() -> int
-override Shmuelie.Dsc.JsonRpc.Client.DscClientInitializeResult.ToString() -> string!
-override Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcClientError.Equals(object? obj) -> bool
-override Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcClientError.GetHashCode() -> int
-override Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcClientError.ToString() -> string!
-override Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcClientJsonContext.GetTypeInfo(System.Type! type) -> System.Text.Json.Serialization.Metadata.JsonTypeInfo?
-override Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcNotification.Equals(object? obj) -> bool
-override Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcNotification.GetHashCode() -> int
-override Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcNotification.ToString() -> string!
 static Shmuelie.Dsc.JsonRpc.Client.DscClientInitializeResult.operator !=(Shmuelie.Dsc.JsonRpc.Client.DscClientInitializeResult? left, Shmuelie.Dsc.JsonRpc.Client.DscClientInitializeResult? right) -> bool
 static Shmuelie.Dsc.JsonRpc.Client.DscClientInitializeResult.operator ==(Shmuelie.Dsc.JsonRpc.Client.DscClientInitializeResult? left, Shmuelie.Dsc.JsonRpc.Client.DscClientInitializeResult? right) -> bool
 static Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcClient.StartProcess(string! executablePath, System.Collections.Generic.IReadOnlyList<string!>? arguments = null, string? workingDirectory = null) -> Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcClient!

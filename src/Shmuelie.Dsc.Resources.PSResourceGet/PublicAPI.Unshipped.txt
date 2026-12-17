@@ -1,4 +1,69 @@
 #nullable enable
+~Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.Boolean.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<bool>
+~Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.DateTimeOffset.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.DateTimeOffset>
+~Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.DictionaryStringJsonElement.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.Dictionary<string, System.Text.Json.JsonElement>>
+~Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.DscConfigurationDirectives.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscConfigurationDirectives>
+~Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.DscCopy.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscCopy>
+~Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.DscCopyMode.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscCopyMode>
+~Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.DscDataType.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscDataType>
+~Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.DscExecutionInformation.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscExecutionInformation>
+~Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.DscExecutionKind.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscExecutionKind>
+~Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.DscMetadata.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscMetadata>
+~Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.DscOperation.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscOperation>
+~Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.DscOutput.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscOutput>
+~Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.DscParameter.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscParameter>
+~Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.DscResourceDirectives.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscResourceDirectives>
+~Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.DscResourceDiscoveryMode.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscResourceDiscoveryMode>
+~Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.DscRestartProcess.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscRestartProcess>
+~Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.DscRestartRequired.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscRestartRequired>
+~Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.DscSecurityContextKind.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscSecurityContextKind>
+~Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.DscTypedConfigurationDocumentPSResourceListResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscTypedConfigurationDocument<Shmuelie.Dsc.Resources.PSResourceGet.PSResourceListResource>>
+~Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.DscUserFunction.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscUserFunction>
+~Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.DscUserFunctionDefinition.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscUserFunctionDefinition>
+~Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.DscUserFunctionOutput.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscUserFunctionOutput>
+~Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.DscUserFunctionParameter.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscUserFunctionParameter>
+~Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.Int64.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<long>
+~Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.IReadOnlyDictionaryStringDscOutput.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyDictionary<string, Shmuelie.Dsc.Json.DscOutput>>
+~Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.IReadOnlyDictionaryStringDscParameter.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyDictionary<string, Shmuelie.Dsc.Json.DscParameter>>
+~Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.IReadOnlyDictionaryStringDscUserFunctionDefinition.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyDictionary<string, Shmuelie.Dsc.Json.DscUserFunctionDefinition>>
+~Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.IReadOnlyDictionaryStringJsonElement.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyDictionary<string, System.Text.Json.JsonElement>>
+~Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.IReadOnlyListDscRestartRequired.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Json.DscRestartRequired>>
+~Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.IReadOnlyListDscUserFunction.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Json.DscUserFunction>>
+~Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.IReadOnlyListDscUserFunctionParameter.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Json.DscUserFunctionParameter>>
+~Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.IReadOnlyListJsonElement.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<System.Text.Json.JsonElement>>
+~Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.IReadOnlyListPSResourceEntry.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.PSResourceGet.PSResourceEntry>>
+~Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.IReadOnlyListPSResourceListResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.PSResourceGet.PSResourceListResource>>
+~Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.IReadOnlyListString.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<string>>
+~Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.JsonElement.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Text.Json.JsonElement>
+~Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.NullableBoolean.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<bool?>
+~Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.NullableDateTimeOffset.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.DateTimeOffset?>
+~Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.NullableDscCopyMode.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscCopyMode?>
+~Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.NullableDscExecutionKind.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscExecutionKind?>
+~Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.NullableDscOperation.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscOperation?>
+~Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.NullableDscResourceDiscoveryMode.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscResourceDiscoveryMode?>
+~Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.NullableDscSecurityContextKind.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscSecurityContextKind?>
+~Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.NullableInt64.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<long?>
+~Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.NullableJsonElement.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Text.Json.JsonElement?>
+~Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.NullablePSResourceScope.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.PSResourceGet.PSResourceScope?>
+~Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.PSResourceEntry.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.PSResourceGet.PSResourceEntry>
+~Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.PSResourceListProperties.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.PSResourceGet.PSResourceListProperties>
+~Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.PSResourceListResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.PSResourceGet.PSResourceListResource>
+~Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.PSResourceScope.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.PSResourceGet.PSResourceScope>
+~Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.String.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<string>
+~Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.UInt32.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<uint>
+const Shmuelie.Dsc.Resources.PSResourceGet.PSResourceListResource.ResourceType = "Microsoft.PowerShell.PSResourceGet/PSResourceList" -> string!
+override sealed Shmuelie.Dsc.Resources.PSResourceGet.PSResourceListResource.Equals(Shmuelie.Dsc.Json.DscConfigurationResourceBase? other) -> bool
+override Shmuelie.Dsc.Resources.PSResourceGet.PSResourceEntry.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.PSResourceGet.PSResourceEntry.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.PSResourceGet.PSResourceEntry.ToString() -> string!
+override Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.GetTypeInfo(System.Type! type) -> System.Text.Json.Serialization.Metadata.JsonTypeInfo?
+override Shmuelie.Dsc.Resources.PSResourceGet.PSResourceListProperties.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.PSResourceGet.PSResourceListProperties.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.PSResourceGet.PSResourceListProperties.ToString() -> string!
+override Shmuelie.Dsc.Resources.PSResourceGet.PSResourceListResource.<Clone>$() -> Shmuelie.Dsc.Resources.PSResourceGet.PSResourceListResource!
+override Shmuelie.Dsc.Resources.PSResourceGet.PSResourceListResource.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.PSResourceGet.PSResourceListResource.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.PSResourceGet.PSResourceListResource.ToString() -> string!
 Shmuelie.Dsc.Resources.PSResourceGet.PSResourceEntry
 Shmuelie.Dsc.Resources.PSResourceGet.PSResourceEntry.<Clone>$() -> Shmuelie.Dsc.Resources.PSResourceGet.PSResourceEntry!
 Shmuelie.Dsc.Resources.PSResourceGet.PSResourceEntry.Equals(Shmuelie.Dsc.Resources.PSResourceGet.PSResourceEntry? other) -> bool
@@ -6,68 +71,16 @@ Shmuelie.Dsc.Resources.PSResourceGet.PSResourceEntry.Exist.get -> bool?
 Shmuelie.Dsc.Resources.PSResourceGet.PSResourceEntry.Exist.init -> void
 Shmuelie.Dsc.Resources.PSResourceGet.PSResourceEntry.Name.get -> string!
 Shmuelie.Dsc.Resources.PSResourceGet.PSResourceEntry.Name.init -> void
-Shmuelie.Dsc.Resources.PSResourceGet.PSResourceEntry.PSResourceEntry() -> void
 Shmuelie.Dsc.Resources.PSResourceGet.PSResourceEntry.PreRelease.get -> bool?
 Shmuelie.Dsc.Resources.PSResourceGet.PSResourceEntry.PreRelease.init -> void
+Shmuelie.Dsc.Resources.PSResourceGet.PSResourceEntry.PSResourceEntry() -> void
 Shmuelie.Dsc.Resources.PSResourceGet.PSResourceEntry.Scope.get -> Shmuelie.Dsc.Resources.PSResourceGet.PSResourceScope?
 Shmuelie.Dsc.Resources.PSResourceGet.PSResourceEntry.Scope.init -> void
 Shmuelie.Dsc.Resources.PSResourceGet.PSResourceEntry.Version.get -> string?
 Shmuelie.Dsc.Resources.PSResourceGet.PSResourceEntry.Version.init -> void
 Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext
-Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.Boolean.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<bool>
-Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.DateTimeOffset.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.DateTimeOffset>
-Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.DictionaryStringJsonElement.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.Dictionary<string, System.Text.Json.JsonElement>>
-Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.DscConfigurationDirectives.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscConfigurationDirectives>
-Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.DscCopy.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscCopy>
-Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.DscCopyMode.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscCopyMode>
-Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.DscDataType.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscDataType>
-Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.DscExecutionInformation.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscExecutionInformation>
-Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.DscExecutionKind.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscExecutionKind>
-Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.DscMetadata.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscMetadata>
-Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.DscOperation.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscOperation>
-Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.DscOutput.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscOutput>
-Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.DscParameter.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscParameter>
-Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.DscResourceDirectives.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscResourceDirectives>
-Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.DscResourceDiscoveryMode.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscResourceDiscoveryMode>
-Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.DscRestartProcess.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscRestartProcess>
-Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.DscRestartRequired.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscRestartRequired>
-Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.DscSecurityContextKind.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscSecurityContextKind>
-Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.DscTypedConfigurationDocumentPSResourceListResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscTypedConfigurationDocument<Shmuelie.Dsc.Resources.PSResourceGet.PSResourceListResource>>
-Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.DscUserFunction.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscUserFunction>
-Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.DscUserFunctionDefinition.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscUserFunctionDefinition>
-Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.DscUserFunctionOutput.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscUserFunctionOutput>
-Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.DscUserFunctionParameter.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscUserFunctionParameter>
-Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.IReadOnlyDictionaryStringDscOutput.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyDictionary<string, Shmuelie.Dsc.Json.DscOutput>>
-Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.IReadOnlyDictionaryStringDscParameter.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyDictionary<string, Shmuelie.Dsc.Json.DscParameter>>
-Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.IReadOnlyDictionaryStringDscUserFunctionDefinition.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyDictionary<string, Shmuelie.Dsc.Json.DscUserFunctionDefinition>>
-Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.IReadOnlyDictionaryStringJsonElement.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyDictionary<string, System.Text.Json.JsonElement>>
-Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.IReadOnlyListDscRestartRequired.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Json.DscRestartRequired>>
-Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.IReadOnlyListDscUserFunction.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Json.DscUserFunction>>
-Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.IReadOnlyListDscUserFunctionParameter.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Json.DscUserFunctionParameter>>
-Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.IReadOnlyListJsonElement.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<System.Text.Json.JsonElement>>
-Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.IReadOnlyListPSResourceEntry.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.PSResourceGet.PSResourceEntry>>
-Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.IReadOnlyListPSResourceListResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.PSResourceGet.PSResourceListResource>>
-Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.IReadOnlyListString.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<string>>
-Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.Int64.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<long>
-Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.JsonElement.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Text.Json.JsonElement>
-Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.NullableBoolean.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<bool?>
-Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.NullableDateTimeOffset.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.DateTimeOffset?>
-Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.NullableDscCopyMode.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscCopyMode?>
-Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.NullableDscExecutionKind.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscExecutionKind?>
-Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.NullableDscOperation.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscOperation?>
-Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.NullableDscResourceDiscoveryMode.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscResourceDiscoveryMode?>
-Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.NullableDscSecurityContextKind.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscSecurityContextKind?>
-Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.NullableInt64.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<long?>
-Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.NullableJsonElement.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Text.Json.JsonElement?>
-Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.NullablePSResourceScope.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.PSResourceGet.PSResourceScope?>
-Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.PSResourceEntry.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.PSResourceGet.PSResourceEntry>
 Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.PSResourceGetResourcesJsonSerializerContext() -> void
 Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.PSResourceGetResourcesJsonSerializerContext(System.Text.Json.JsonSerializerOptions! options) -> void
-Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.PSResourceListProperties.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.PSResourceGet.PSResourceListProperties>
-Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.PSResourceListResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.PSResourceGet.PSResourceListResource>
-Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.PSResourceScope.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.PSResourceGet.PSResourceScope>
-Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.String.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<string>
-Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.UInt32.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<uint>
 Shmuelie.Dsc.Resources.PSResourceGet.PSResourceListProperties
 Shmuelie.Dsc.Resources.PSResourceGet.PSResourceListProperties.<Clone>$() -> Shmuelie.Dsc.Resources.PSResourceGet.PSResourceListProperties!
 Shmuelie.Dsc.Resources.PSResourceGet.PSResourceListProperties.Equals(Shmuelie.Dsc.Resources.PSResourceGet.PSResourceListProperties? other) -> bool
@@ -84,25 +97,12 @@ Shmuelie.Dsc.Resources.PSResourceGet.PSResourceListResource
 Shmuelie.Dsc.Resources.PSResourceGet.PSResourceListResource.Equals(Shmuelie.Dsc.Resources.PSResourceGet.PSResourceListResource? other) -> bool
 Shmuelie.Dsc.Resources.PSResourceGet.PSResourceListResource.Metadata.get -> Shmuelie.Dsc.Json.DscMetadata?
 Shmuelie.Dsc.Resources.PSResourceGet.PSResourceListResource.Metadata.init -> void
-Shmuelie.Dsc.Resources.PSResourceGet.PSResourceListResource.PSResourceListResource() -> void
 Shmuelie.Dsc.Resources.PSResourceGet.PSResourceListResource.Properties.get -> Shmuelie.Dsc.Resources.PSResourceGet.PSResourceListProperties?
 Shmuelie.Dsc.Resources.PSResourceGet.PSResourceListResource.Properties.init -> void
+Shmuelie.Dsc.Resources.PSResourceGet.PSResourceListResource.PSResourceListResource() -> void
 Shmuelie.Dsc.Resources.PSResourceGet.PSResourceScope
 Shmuelie.Dsc.Resources.PSResourceGet.PSResourceScope.AllUsers = 1 -> Shmuelie.Dsc.Resources.PSResourceGet.PSResourceScope
 Shmuelie.Dsc.Resources.PSResourceGet.PSResourceScope.CurrentUser = 0 -> Shmuelie.Dsc.Resources.PSResourceGet.PSResourceScope
-const Shmuelie.Dsc.Resources.PSResourceGet.PSResourceListResource.ResourceType = "Microsoft.PowerShell.PSResourceGet/PSResourceList" -> string!
-override Shmuelie.Dsc.Resources.PSResourceGet.PSResourceEntry.Equals(object? obj) -> bool
-override Shmuelie.Dsc.Resources.PSResourceGet.PSResourceEntry.GetHashCode() -> int
-override Shmuelie.Dsc.Resources.PSResourceGet.PSResourceEntry.ToString() -> string!
-override Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.GetTypeInfo(System.Type! type) -> System.Text.Json.Serialization.Metadata.JsonTypeInfo?
-override Shmuelie.Dsc.Resources.PSResourceGet.PSResourceListProperties.Equals(object? obj) -> bool
-override Shmuelie.Dsc.Resources.PSResourceGet.PSResourceListProperties.GetHashCode() -> int
-override Shmuelie.Dsc.Resources.PSResourceGet.PSResourceListProperties.ToString() -> string!
-override Shmuelie.Dsc.Resources.PSResourceGet.PSResourceListResource.<Clone>$() -> Shmuelie.Dsc.Resources.PSResourceGet.PSResourceListResource!
-override Shmuelie.Dsc.Resources.PSResourceGet.PSResourceListResource.Equals(object? obj) -> bool
-override Shmuelie.Dsc.Resources.PSResourceGet.PSResourceListResource.GetHashCode() -> int
-override Shmuelie.Dsc.Resources.PSResourceGet.PSResourceListResource.ToString() -> string!
-override sealed Shmuelie.Dsc.Resources.PSResourceGet.PSResourceListResource.Equals(Shmuelie.Dsc.Json.DscConfigurationResourceBase? other) -> bool
 static Shmuelie.Dsc.Resources.PSResourceGet.PSResourceEntry.operator !=(Shmuelie.Dsc.Resources.PSResourceGet.PSResourceEntry? left, Shmuelie.Dsc.Resources.PSResourceGet.PSResourceEntry? right) -> bool
 static Shmuelie.Dsc.Resources.PSResourceGet.PSResourceEntry.operator ==(Shmuelie.Dsc.Resources.PSResourceGet.PSResourceEntry? left, Shmuelie.Dsc.Resources.PSResourceGet.PSResourceEntry? right) -> bool
 static Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext.Default.get -> Shmuelie.Dsc.Resources.PSResourceGet.PSResourceGetResourcesJsonSerializerContext!

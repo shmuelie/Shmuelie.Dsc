@@ -1,4 +1,7 @@
 #nullable enable
+override Shmuelie.Dsc.Yaml.DscYamlWriterOptions.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Yaml.DscYamlWriterOptions.GetHashCode() -> int
+override Shmuelie.Dsc.Yaml.DscYamlWriterOptions.ToString() -> string!
 Shmuelie.Dsc.Yaml.DscYamlException
 Shmuelie.Dsc.Yaml.DscYamlException.Column.get -> int
 Shmuelie.Dsc.Yaml.DscYamlException.DscYamlException(string! message, int line, int column, System.Exception? innerException = null) -> void
@@ -14,11 +17,8 @@ Shmuelie.Dsc.Yaml.DscYamlWriterOptions.IndentSize.get -> int
 Shmuelie.Dsc.Yaml.DscYamlWriterOptions.IndentSize.init -> void
 Shmuelie.Dsc.Yaml.DscYamlWriterOptions.UseBlockScalarsForMultilineStrings.get -> bool
 Shmuelie.Dsc.Yaml.DscYamlWriterOptions.UseBlockScalarsForMultilineStrings.init -> void
-override Shmuelie.Dsc.Yaml.DscYamlWriterOptions.Equals(object? obj) -> bool
-override Shmuelie.Dsc.Yaml.DscYamlWriterOptions.GetHashCode() -> int
-override Shmuelie.Dsc.Yaml.DscYamlWriterOptions.ToString() -> string!
-static Shmuelie.Dsc.Yaml.DscYamlSerializer.Deserialize<T>(System.IO.TextReader! reader, System.Text.Json.Serialization.Metadata.JsonTypeInfo<T>! jsonTypeInfo) -> T?
 static Shmuelie.Dsc.Yaml.DscYamlSerializer.Deserialize<T>(string! yaml, System.Text.Json.Serialization.Metadata.JsonTypeInfo<T>! jsonTypeInfo) -> T?
+static Shmuelie.Dsc.Yaml.DscYamlSerializer.Deserialize<T>(System.IO.TextReader! reader, System.Text.Json.Serialization.Metadata.JsonTypeInfo<T>! jsonTypeInfo) -> T?
 static Shmuelie.Dsc.Yaml.DscYamlSerializer.DeserializeDocument(string! yaml) -> Shmuelie.Dsc.Json.DscConfigurationDocument?
 static Shmuelie.Dsc.Yaml.DscYamlSerializer.DeserializeGetResult(string! yaml) -> Shmuelie.Dsc.Json.DscConfigurationGetResult?
 static Shmuelie.Dsc.Yaml.DscYamlSerializer.DeserializeSetResult(string! yaml) -> Shmuelie.Dsc.Json.DscConfigurationSetResult?

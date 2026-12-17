@@ -1,4 +1,77 @@
 #nullable enable
+~Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.DateTimeOffset.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.DateTimeOffset>
+~Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.DictionaryStringJsonElement.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.Dictionary<string, System.Text.Json.JsonElement>>
+~Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.DscConfigurationDirectives.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscConfigurationDirectives>
+~Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.DscConfigurationDocument.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscConfigurationDocument>
+~Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.DscConfigurationResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscConfigurationResource>
+~Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.DscCopy.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscCopy>
+~Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.DscCopyMode.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscCopyMode>
+~Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.DscDataType.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscDataType>
+~Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.DscExecutionInformation.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscExecutionInformation>
+~Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.DscExecutionKind.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscExecutionKind>
+~Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.DscMetadata.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscMetadata>
+~Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.DscOperation.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscOperation>
+~Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.DscOutput.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscOutput>
+~Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.DscParameter.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscParameter>
+~Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.DscResolveResult.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Cli.DscResolveResult>
+~Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.DscResourceDirectives.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscResourceDirectives>
+~Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.DscResourceDiscoveryMode.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscResourceDiscoveryMode>
+~Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.DscResourceKind.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscResourceKind>
+~Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.DscResourceListEntry.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Cli.DscResourceListEntry>
+~Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.DscRestartProcess.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscRestartProcess>
+~Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.DscRestartRequired.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscRestartRequired>
+~Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.DscSecurityContextKind.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscSecurityContextKind>
+~Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.DscUserFunction.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscUserFunction>
+~Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.DscUserFunctionDefinition.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscUserFunctionDefinition>
+~Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.DscUserFunctionOutput.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscUserFunctionOutput>
+~Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.DscUserFunctionParameter.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscUserFunctionParameter>
+~Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.Int64.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<long>
+~Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.IReadOnlyDictionaryStringDscOutput.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyDictionary<string, Shmuelie.Dsc.Json.DscOutput>>
+~Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.IReadOnlyDictionaryStringDscParameter.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyDictionary<string, Shmuelie.Dsc.Json.DscParameter>>
+~Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.IReadOnlyDictionaryStringDscUserFunctionDefinition.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyDictionary<string, Shmuelie.Dsc.Json.DscUserFunctionDefinition>>
+~Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.IReadOnlyDictionaryStringJsonElement.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyDictionary<string, System.Text.Json.JsonElement>>
+~Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.IReadOnlyListDscConfigurationResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Json.DscConfigurationResource>>
+~Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.IReadOnlyListDscRestartRequired.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Json.DscRestartRequired>>
+~Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.IReadOnlyListDscUserFunction.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Json.DscUserFunction>>
+~Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.IReadOnlyListDscUserFunctionParameter.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Json.DscUserFunctionParameter>>
+~Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.IReadOnlyListJsonElement.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<System.Text.Json.JsonElement>>
+~Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.IReadOnlyListString.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<string>>
+~Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.JsonElement.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Text.Json.JsonElement>
+~Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.NullableDateTimeOffset.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.DateTimeOffset?>
+~Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.NullableDscCopyMode.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscCopyMode?>
+~Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.NullableDscExecutionKind.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscExecutionKind?>
+~Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.NullableDscOperation.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscOperation?>
+~Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.NullableDscResourceDiscoveryMode.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscResourceDiscoveryMode?>
+~Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.NullableDscResourceKind.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscResourceKind?>
+~Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.NullableDscSecurityContextKind.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscSecurityContextKind?>
+~Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.NullableInt64.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<long?>
+~Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.NullableJsonElement.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Text.Json.JsonElement?>
+~Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.String.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<string>
+~Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.UInt32.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<uint>
+override sealed Shmuelie.Dsc.Cli.DscCliResult<T>.Equals(Shmuelie.Dsc.Cli.DscCliResult? other) -> bool
+override Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.GetTypeInfo(System.Type! type) -> System.Text.Json.Serialization.Metadata.JsonTypeInfo?
+override Shmuelie.Dsc.Cli.DscCliOptions.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Cli.DscCliOptions.GetHashCode() -> int
+override Shmuelie.Dsc.Cli.DscCliOptions.ToString() -> string!
+override Shmuelie.Dsc.Cli.DscCliResult.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Cli.DscCliResult.GetHashCode() -> int
+override Shmuelie.Dsc.Cli.DscCliResult.ToString() -> string!
+override Shmuelie.Dsc.Cli.DscCliResult<T>.<Clone>$() -> Shmuelie.Dsc.Cli.DscCliResult<T>!
+override Shmuelie.Dsc.Cli.DscCliResult<T>.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Cli.DscCliResult<T>.GetHashCode() -> int
+override Shmuelie.Dsc.Cli.DscCliResult<T>.ToString() -> string!
+override Shmuelie.Dsc.Cli.DscProcessRequest.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Cli.DscProcessRequest.GetHashCode() -> int
+override Shmuelie.Dsc.Cli.DscProcessRequest.ToString() -> string!
+override Shmuelie.Dsc.Cli.DscProcessResult.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Cli.DscProcessResult.GetHashCode() -> int
+override Shmuelie.Dsc.Cli.DscProcessResult.ToString() -> string!
+override Shmuelie.Dsc.Cli.DscResolveResult.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Cli.DscResolveResult.GetHashCode() -> int
+override Shmuelie.Dsc.Cli.DscResolveResult.ToString() -> string!
+override Shmuelie.Dsc.Cli.DscResourceListEntry.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Cli.DscResourceListEntry.GetHashCode() -> int
+override Shmuelie.Dsc.Cli.DscResourceListEntry.ToString() -> string!
 Shmuelie.Dsc.Cli.DscCliClient
 Shmuelie.Dsc.Cli.DscCliClient.ConfigExportAsync(Shmuelie.Dsc.Json.DscConfigurationDocument! document, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Shmuelie.Dsc.Cli.DscCliResult<Shmuelie.Dsc.Json.DscConfigurationDocument!>!>!
 Shmuelie.Dsc.Cli.DscCliClient.ConfigGetAsync(Shmuelie.Dsc.Json.DscConfigurationDocument! document, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Shmuelie.Dsc.Cli.DscCliResult<Shmuelie.Dsc.Json.DscConfigurationGetResult!>!>!
@@ -26,57 +99,8 @@ Shmuelie.Dsc.Cli.DscCliException.StandardError.get -> string!
 Shmuelie.Dsc.Cli.DscCliException.StandardOutput.get -> string!
 Shmuelie.Dsc.Cli.DscCliException.TraceLines.get -> System.Collections.Generic.IReadOnlyList<string!>!
 Shmuelie.Dsc.Cli.DscCliJsonSerializerContext
-Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.DateTimeOffset.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.DateTimeOffset>
-Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.DictionaryStringJsonElement.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.Dictionary<string, System.Text.Json.JsonElement>>
 Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.DscCliJsonSerializerContext() -> void
 Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.DscCliJsonSerializerContext(System.Text.Json.JsonSerializerOptions! options) -> void
-Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.DscConfigurationDirectives.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscConfigurationDirectives>
-Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.DscConfigurationDocument.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscConfigurationDocument>
-Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.DscConfigurationResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscConfigurationResource>
-Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.DscCopy.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscCopy>
-Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.DscCopyMode.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscCopyMode>
-Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.DscDataType.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscDataType>
-Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.DscExecutionInformation.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscExecutionInformation>
-Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.DscExecutionKind.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscExecutionKind>
-Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.DscMetadata.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscMetadata>
-Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.DscOperation.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscOperation>
-Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.DscOutput.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscOutput>
-Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.DscParameter.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscParameter>
-Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.DscResolveResult.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Cli.DscResolveResult>
-Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.DscResourceDirectives.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscResourceDirectives>
-Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.DscResourceDiscoveryMode.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscResourceDiscoveryMode>
-Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.DscResourceKind.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscResourceKind>
-Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.DscResourceListEntry.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Cli.DscResourceListEntry>
-Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.DscRestartProcess.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscRestartProcess>
-Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.DscRestartRequired.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscRestartRequired>
-Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.DscSecurityContextKind.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscSecurityContextKind>
-Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.DscUserFunction.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscUserFunction>
-Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.DscUserFunctionDefinition.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscUserFunctionDefinition>
-Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.DscUserFunctionOutput.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscUserFunctionOutput>
-Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.DscUserFunctionParameter.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscUserFunctionParameter>
-Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.IReadOnlyDictionaryStringDscOutput.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyDictionary<string, Shmuelie.Dsc.Json.DscOutput>>
-Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.IReadOnlyDictionaryStringDscParameter.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyDictionary<string, Shmuelie.Dsc.Json.DscParameter>>
-Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.IReadOnlyDictionaryStringDscUserFunctionDefinition.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyDictionary<string, Shmuelie.Dsc.Json.DscUserFunctionDefinition>>
-Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.IReadOnlyDictionaryStringJsonElement.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyDictionary<string, System.Text.Json.JsonElement>>
-Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.IReadOnlyListDscConfigurationResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Json.DscConfigurationResource>>
-Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.IReadOnlyListDscRestartRequired.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Json.DscRestartRequired>>
-Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.IReadOnlyListDscUserFunction.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Json.DscUserFunction>>
-Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.IReadOnlyListDscUserFunctionParameter.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Json.DscUserFunctionParameter>>
-Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.IReadOnlyListJsonElement.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<System.Text.Json.JsonElement>>
-Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.IReadOnlyListString.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<string>>
-Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.Int64.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<long>
-Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.JsonElement.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Text.Json.JsonElement>
-Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.NullableDateTimeOffset.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.DateTimeOffset?>
-Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.NullableDscCopyMode.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscCopyMode?>
-Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.NullableDscExecutionKind.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscExecutionKind?>
-Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.NullableDscOperation.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscOperation?>
-Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.NullableDscResourceDiscoveryMode.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscResourceDiscoveryMode?>
-Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.NullableDscResourceKind.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscResourceKind?>
-Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.NullableDscSecurityContextKind.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscSecurityContextKind?>
-Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.NullableInt64.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<long?>
-Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.NullableJsonElement.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Text.Json.JsonElement?>
-Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.String.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<string>
-Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.UInt32.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<uint>
 Shmuelie.Dsc.Cli.DscCliOptions
 Shmuelie.Dsc.Cli.DscCliOptions.<Clone>$() -> Shmuelie.Dsc.Cli.DscCliOptions!
 Shmuelie.Dsc.Cli.DscCliOptions.DscCliOptions() -> void
@@ -91,8 +115,8 @@ Shmuelie.Dsc.Cli.DscCliOptions.WorkingDirectory.get -> string?
 Shmuelie.Dsc.Cli.DscCliOptions.WorkingDirectory.init -> void
 Shmuelie.Dsc.Cli.DscCliResult
 Shmuelie.Dsc.Cli.DscCliResult.Deconstruct(out int ExitCode, out string! StandardError, out System.Collections.Generic.IReadOnlyList<string!>! TraceLines) -> void
-Shmuelie.Dsc.Cli.DscCliResult.DscCliResult(Shmuelie.Dsc.Cli.DscCliResult! original) -> void
 Shmuelie.Dsc.Cli.DscCliResult.DscCliResult(int ExitCode, string! StandardError, System.Collections.Generic.IReadOnlyList<string!>! TraceLines) -> void
+Shmuelie.Dsc.Cli.DscCliResult.DscCliResult(Shmuelie.Dsc.Cli.DscCliResult! original) -> void
 Shmuelie.Dsc.Cli.DscCliResult.ExitCode.get -> int
 Shmuelie.Dsc.Cli.DscCliResult.ExitCode.init -> void
 Shmuelie.Dsc.Cli.DscCliResult.StandardError.get -> string!
@@ -181,30 +205,6 @@ Shmuelie.Dsc.Cli.IDscProcessRunner.RunAsync(Shmuelie.Dsc.Cli.DscProcessRequest! 
 Shmuelie.Dsc.Cli.ProcessDscProcessRunner
 Shmuelie.Dsc.Cli.ProcessDscProcessRunner.ProcessDscProcessRunner() -> void
 Shmuelie.Dsc.Cli.ProcessDscProcessRunner.RunAsync(Shmuelie.Dsc.Cli.DscProcessRequest! request, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Shmuelie.Dsc.Cli.DscProcessResult!>!
-override Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.GetTypeInfo(System.Type! type) -> System.Text.Json.Serialization.Metadata.JsonTypeInfo?
-override Shmuelie.Dsc.Cli.DscCliOptions.Equals(object? obj) -> bool
-override Shmuelie.Dsc.Cli.DscCliOptions.GetHashCode() -> int
-override Shmuelie.Dsc.Cli.DscCliOptions.ToString() -> string!
-override Shmuelie.Dsc.Cli.DscCliResult.Equals(object? obj) -> bool
-override Shmuelie.Dsc.Cli.DscCliResult.GetHashCode() -> int
-override Shmuelie.Dsc.Cli.DscCliResult.ToString() -> string!
-override Shmuelie.Dsc.Cli.DscCliResult<T>.<Clone>$() -> Shmuelie.Dsc.Cli.DscCliResult<T>!
-override Shmuelie.Dsc.Cli.DscCliResult<T>.Equals(object? obj) -> bool
-override Shmuelie.Dsc.Cli.DscCliResult<T>.GetHashCode() -> int
-override Shmuelie.Dsc.Cli.DscCliResult<T>.ToString() -> string!
-override Shmuelie.Dsc.Cli.DscProcessRequest.Equals(object? obj) -> bool
-override Shmuelie.Dsc.Cli.DscProcessRequest.GetHashCode() -> int
-override Shmuelie.Dsc.Cli.DscProcessRequest.ToString() -> string!
-override Shmuelie.Dsc.Cli.DscProcessResult.Equals(object? obj) -> bool
-override Shmuelie.Dsc.Cli.DscProcessResult.GetHashCode() -> int
-override Shmuelie.Dsc.Cli.DscProcessResult.ToString() -> string!
-override Shmuelie.Dsc.Cli.DscResolveResult.Equals(object? obj) -> bool
-override Shmuelie.Dsc.Cli.DscResolveResult.GetHashCode() -> int
-override Shmuelie.Dsc.Cli.DscResolveResult.ToString() -> string!
-override Shmuelie.Dsc.Cli.DscResourceListEntry.Equals(object? obj) -> bool
-override Shmuelie.Dsc.Cli.DscResourceListEntry.GetHashCode() -> int
-override Shmuelie.Dsc.Cli.DscResourceListEntry.ToString() -> string!
-override sealed Shmuelie.Dsc.Cli.DscCliResult<T>.Equals(Shmuelie.Dsc.Cli.DscCliResult? other) -> bool
 static Shmuelie.Dsc.Cli.DscCliJsonSerializerContext.Default.get -> Shmuelie.Dsc.Cli.DscCliJsonSerializerContext!
 static Shmuelie.Dsc.Cli.DscCliOptions.operator !=(Shmuelie.Dsc.Cli.DscCliOptions? left, Shmuelie.Dsc.Cli.DscCliOptions? right) -> bool
 static Shmuelie.Dsc.Cli.DscCliOptions.operator ==(Shmuelie.Dsc.Cli.DscCliOptions? left, Shmuelie.Dsc.Cli.DscCliOptions? right) -> bool

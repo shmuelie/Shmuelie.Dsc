@@ -231,3 +231,7 @@ dotnet_diagnostic.CA2211.severity = none
 
 # xUnit1004: skipped test methods — preserve Skip argument required by xUnit v3 SkipUnless/SkipWhen
 dotnet_diagnostic.xUnit1004.severity = none
+
+# System.Text.Json source generator emits #nullable disable in generated JsonSerializerContext files.
+[*.g.cs]
+dotnet_diagnostic.RS0041.severity = none

@@ -1,4 +1,30 @@
 #nullable enable
+const Shmuelie.Dsc.JsonRpc.Server.DscJsonRpcErrorCodes.InternalError = -32603 -> int
+const Shmuelie.Dsc.JsonRpc.Server.DscJsonRpcErrorCodes.InvalidParams = -32602 -> int
+const Shmuelie.Dsc.JsonRpc.Server.DscJsonRpcErrorCodes.InvalidRequest = -32600 -> int
+const Shmuelie.Dsc.JsonRpc.Server.DscJsonRpcErrorCodes.MethodNotFound = -32601 -> int
+const Shmuelie.Dsc.JsonRpc.Server.DscJsonRpcErrorCodes.ParseError = -32700 -> int
+const Shmuelie.Dsc.JsonRpc.Server.DscJsonRpcErrorCodes.ResourceError = -32000 -> int
+const Shmuelie.Dsc.JsonRpc.Server.DscJsonRpcServer.SupportedProtocolVersion = 1 -> int
+override Shmuelie.Dsc.JsonRpc.Server.DscInitializeParams.Equals(object? obj) -> bool
+override Shmuelie.Dsc.JsonRpc.Server.DscInitializeParams.GetHashCode() -> int
+override Shmuelie.Dsc.JsonRpc.Server.DscInitializeParams.ToString() -> string!
+override Shmuelie.Dsc.JsonRpc.Server.DscInitializeResult.Equals(object? obj) -> bool
+override Shmuelie.Dsc.JsonRpc.Server.DscInitializeResult.GetHashCode() -> int
+override Shmuelie.Dsc.JsonRpc.Server.DscInitializeResult.ToString() -> string!
+override Shmuelie.Dsc.JsonRpc.Server.DscInvokeParams.Equals(object? obj) -> bool
+override Shmuelie.Dsc.JsonRpc.Server.DscInvokeParams.GetHashCode() -> int
+override Shmuelie.Dsc.JsonRpc.Server.DscInvokeParams.ToString() -> string!
+override Shmuelie.Dsc.JsonRpc.Server.DscJsonRpcError.Equals(object? obj) -> bool
+override Shmuelie.Dsc.JsonRpc.Server.DscJsonRpcError.GetHashCode() -> int
+override Shmuelie.Dsc.JsonRpc.Server.DscJsonRpcError.ToString() -> string!
+override Shmuelie.Dsc.JsonRpc.Server.DscJsonRpcServerJsonContext.GetTypeInfo(System.Type! type) -> System.Text.Json.Serialization.Metadata.JsonTypeInfo?
+override Shmuelie.Dsc.JsonRpc.Server.DscProgressNotificationParams.Equals(object? obj) -> bool
+override Shmuelie.Dsc.JsonRpc.Server.DscProgressNotificationParams.GetHashCode() -> int
+override Shmuelie.Dsc.JsonRpc.Server.DscProgressNotificationParams.ToString() -> string!
+override Shmuelie.Dsc.JsonRpc.Server.DscTraceNotificationParams.Equals(object? obj) -> bool
+override Shmuelie.Dsc.JsonRpc.Server.DscTraceNotificationParams.GetHashCode() -> int
+override Shmuelie.Dsc.JsonRpc.Server.DscTraceNotificationParams.ToString() -> string!
 Shmuelie.Dsc.JsonRpc.Server.DscInitializeParams
 Shmuelie.Dsc.JsonRpc.Server.DscInitializeParams.<Clone>$() -> Shmuelie.Dsc.JsonRpc.Server.DscInitializeParams!
 Shmuelie.Dsc.JsonRpc.Server.DscInitializeParams.DscInitializeParams() -> void
@@ -55,8 +81,8 @@ Shmuelie.Dsc.JsonRpc.Server.DscJsonRpcServerJsonContext.DscJsonRpcServerJsonCont
 Shmuelie.Dsc.JsonRpc.Server.DscJsonRpcServerJsonContext.DscMessageLevel.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscMessageLevel>
 Shmuelie.Dsc.JsonRpc.Server.DscJsonRpcServerJsonContext.DscProgressNotificationParams.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.JsonRpc.Server.DscProgressNotificationParams>
 Shmuelie.Dsc.JsonRpc.Server.DscJsonRpcServerJsonContext.DscTraceNotificationParams.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.JsonRpc.Server.DscTraceNotificationParams>
-Shmuelie.Dsc.JsonRpc.Server.DscJsonRpcServerJsonContext.IReadOnlyListInt32.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<int>>
 Shmuelie.Dsc.JsonRpc.Server.DscJsonRpcServerJsonContext.Int32.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<int>
+Shmuelie.Dsc.JsonRpc.Server.DscJsonRpcServerJsonContext.IReadOnlyListInt32.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<int>>
 Shmuelie.Dsc.JsonRpc.Server.DscJsonRpcServerJsonContext.JsonElement.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Text.Json.JsonElement>
 Shmuelie.Dsc.JsonRpc.Server.DscJsonRpcServerJsonContext.NullableDscExecutionKind.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscExecutionKind?>
 Shmuelie.Dsc.JsonRpc.Server.DscJsonRpcServerJsonContext.NullableInt32.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<int?>
@@ -98,32 +124,6 @@ Shmuelie.Dsc.JsonRpc.Server.IDscResourceRpcHandler.SchemaAsync(Shmuelie.Dsc.Json
 Shmuelie.Dsc.JsonRpc.Server.IDscResourceRpcHandler.SetAsync(System.Text.Json.JsonElement? properties, Shmuelie.Dsc.JsonRpc.Server.DscResourceRpcContext! context, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Shmuelie.Dsc.Json.DscSetResponse!>!
 Shmuelie.Dsc.JsonRpc.Server.IDscResourceRpcHandler.TestAsync(System.Text.Json.JsonElement? properties, Shmuelie.Dsc.JsonRpc.Server.DscResourceRpcContext! context, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Shmuelie.Dsc.Json.DscTestResponse!>!
 Shmuelie.Dsc.JsonRpc.Server.IDscResourceRpcHandler.ValidateAsync(System.Text.Json.JsonElement? properties, Shmuelie.Dsc.JsonRpc.Server.DscResourceRpcContext! context, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Text.Json.JsonElement>!
-const Shmuelie.Dsc.JsonRpc.Server.DscJsonRpcErrorCodes.InternalError = -32603 -> int
-const Shmuelie.Dsc.JsonRpc.Server.DscJsonRpcErrorCodes.InvalidParams = -32602 -> int
-const Shmuelie.Dsc.JsonRpc.Server.DscJsonRpcErrorCodes.InvalidRequest = -32600 -> int
-const Shmuelie.Dsc.JsonRpc.Server.DscJsonRpcErrorCodes.MethodNotFound = -32601 -> int
-const Shmuelie.Dsc.JsonRpc.Server.DscJsonRpcErrorCodes.ParseError = -32700 -> int
-const Shmuelie.Dsc.JsonRpc.Server.DscJsonRpcErrorCodes.ResourceError = -32000 -> int
-const Shmuelie.Dsc.JsonRpc.Server.DscJsonRpcServer.SupportedProtocolVersion = 1 -> int
-override Shmuelie.Dsc.JsonRpc.Server.DscInitializeParams.Equals(object? obj) -> bool
-override Shmuelie.Dsc.JsonRpc.Server.DscInitializeParams.GetHashCode() -> int
-override Shmuelie.Dsc.JsonRpc.Server.DscInitializeParams.ToString() -> string!
-override Shmuelie.Dsc.JsonRpc.Server.DscInitializeResult.Equals(object? obj) -> bool
-override Shmuelie.Dsc.JsonRpc.Server.DscInitializeResult.GetHashCode() -> int
-override Shmuelie.Dsc.JsonRpc.Server.DscInitializeResult.ToString() -> string!
-override Shmuelie.Dsc.JsonRpc.Server.DscInvokeParams.Equals(object? obj) -> bool
-override Shmuelie.Dsc.JsonRpc.Server.DscInvokeParams.GetHashCode() -> int
-override Shmuelie.Dsc.JsonRpc.Server.DscInvokeParams.ToString() -> string!
-override Shmuelie.Dsc.JsonRpc.Server.DscJsonRpcError.Equals(object? obj) -> bool
-override Shmuelie.Dsc.JsonRpc.Server.DscJsonRpcError.GetHashCode() -> int
-override Shmuelie.Dsc.JsonRpc.Server.DscJsonRpcError.ToString() -> string!
-override Shmuelie.Dsc.JsonRpc.Server.DscJsonRpcServerJsonContext.GetTypeInfo(System.Type! type) -> System.Text.Json.Serialization.Metadata.JsonTypeInfo?
-override Shmuelie.Dsc.JsonRpc.Server.DscProgressNotificationParams.Equals(object? obj) -> bool
-override Shmuelie.Dsc.JsonRpc.Server.DscProgressNotificationParams.GetHashCode() -> int
-override Shmuelie.Dsc.JsonRpc.Server.DscProgressNotificationParams.ToString() -> string!
-override Shmuelie.Dsc.JsonRpc.Server.DscTraceNotificationParams.Equals(object? obj) -> bool
-override Shmuelie.Dsc.JsonRpc.Server.DscTraceNotificationParams.GetHashCode() -> int
-override Shmuelie.Dsc.JsonRpc.Server.DscTraceNotificationParams.ToString() -> string!
 static Shmuelie.Dsc.JsonRpc.Server.DscInitializeParams.operator !=(Shmuelie.Dsc.JsonRpc.Server.DscInitializeParams? left, Shmuelie.Dsc.JsonRpc.Server.DscInitializeParams? right) -> bool
 static Shmuelie.Dsc.JsonRpc.Server.DscInitializeParams.operator ==(Shmuelie.Dsc.JsonRpc.Server.DscInitializeParams? left, Shmuelie.Dsc.JsonRpc.Server.DscInitializeParams? right) -> bool
 static Shmuelie.Dsc.JsonRpc.Server.DscInitializeResult.operator !=(Shmuelie.Dsc.JsonRpc.Server.DscInitializeResult? left, Shmuelie.Dsc.JsonRpc.Server.DscInitializeResult? right) -> bool
