@@ -139,10 +139,34 @@ public sealed class DscJsonRpcClient : IAsyncDisposable
     /// <summary>
     /// Invokes <c>dsc_invoke</c> for <paramref name="resourceType"/> with operation <c>get</c>.
     /// </summary>
+    public Task<DscGetResponse> ResourceGetAsync(string resourceType)
+    {
+        return ResourceGetAsync(resourceType, properties: null, CancellationToken.None);
+    }
+
+    /// <summary>
+    /// Invokes <c>dsc_invoke</c> for <paramref name="resourceType"/> with operation <c>get</c>.
+    /// </summary>
+    public Task<DscGetResponse> ResourceGetAsync(string resourceType, CancellationToken cancellationToken)
+    {
+        return ResourceGetAsync(resourceType, properties: null, cancellationToken);
+    }
+
+    /// <summary>
+    /// Invokes <c>dsc_invoke</c> for <paramref name="resourceType"/> with operation <c>get</c>.
+    /// </summary>
+    public Task<DscGetResponse> ResourceGetAsync(string resourceType, JsonElement? properties)
+    {
+        return ResourceGetAsync(resourceType, properties, CancellationToken.None);
+    }
+
+    /// <summary>
+    /// Invokes <c>dsc_invoke</c> for <paramref name="resourceType"/> with operation <c>get</c>.
+    /// </summary>
     public Task<DscGetResponse> ResourceGetAsync(
         string resourceType,
-        JsonElement? properties = null,
-        CancellationToken cancellationToken = default)
+        JsonElement? properties,
+        CancellationToken cancellationToken)
     {
         return InvokeResourceAsync(
             "get",
@@ -159,8 +183,19 @@ public sealed class DscJsonRpcClient : IAsyncDisposable
     public Task<DscGetResponse> ResourceGetAsync<TProperties>(
         string resourceType,
         TProperties properties,
+        JsonTypeInfo<TProperties> propertiesTypeInfo)
+    {
+        return ResourceGetAsync(resourceType, properties, propertiesTypeInfo, CancellationToken.None);
+    }
+
+    /// <summary>
+    /// Invokes <c>dsc_invoke</c> for <paramref name="resourceType"/> with operation <c>get</c> using strongly-typed properties.
+    /// </summary>
+    public Task<DscGetResponse> ResourceGetAsync<TProperties>(
+        string resourceType,
+        TProperties properties,
         JsonTypeInfo<TProperties> propertiesTypeInfo,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(propertiesTypeInfo);
         JsonElement element = JsonSerializer.SerializeToElement(properties, propertiesTypeInfo);
@@ -170,10 +205,34 @@ public sealed class DscJsonRpcClient : IAsyncDisposable
     /// <summary>
     /// Invokes <c>dsc_invoke</c> for <paramref name="resourceType"/> with operation <c>test</c>.
     /// </summary>
+    public Task<DscTestResponse> ResourceTestAsync(string resourceType)
+    {
+        return ResourceTestAsync(resourceType, properties: null, CancellationToken.None);
+    }
+
+    /// <summary>
+    /// Invokes <c>dsc_invoke</c> for <paramref name="resourceType"/> with operation <c>test</c>.
+    /// </summary>
+    public Task<DscTestResponse> ResourceTestAsync(string resourceType, CancellationToken cancellationToken)
+    {
+        return ResourceTestAsync(resourceType, properties: null, cancellationToken);
+    }
+
+    /// <summary>
+    /// Invokes <c>dsc_invoke</c> for <paramref name="resourceType"/> with operation <c>test</c>.
+    /// </summary>
+    public Task<DscTestResponse> ResourceTestAsync(string resourceType, JsonElement? properties)
+    {
+        return ResourceTestAsync(resourceType, properties, CancellationToken.None);
+    }
+
+    /// <summary>
+    /// Invokes <c>dsc_invoke</c> for <paramref name="resourceType"/> with operation <c>test</c>.
+    /// </summary>
     public Task<DscTestResponse> ResourceTestAsync(
         string resourceType,
-        JsonElement? properties = null,
-        CancellationToken cancellationToken = default)
+        JsonElement? properties,
+        CancellationToken cancellationToken)
     {
         return InvokeResourceAsync(
             "test",
@@ -190,8 +249,19 @@ public sealed class DscJsonRpcClient : IAsyncDisposable
     public Task<DscTestResponse> ResourceTestAsync<TProperties>(
         string resourceType,
         TProperties properties,
+        JsonTypeInfo<TProperties> propertiesTypeInfo)
+    {
+        return ResourceTestAsync(resourceType, properties, propertiesTypeInfo, CancellationToken.None);
+    }
+
+    /// <summary>
+    /// Invokes <c>dsc_invoke</c> for <paramref name="resourceType"/> with operation <c>test</c> using strongly-typed properties.
+    /// </summary>
+    public Task<DscTestResponse> ResourceTestAsync<TProperties>(
+        string resourceType,
+        TProperties properties,
         JsonTypeInfo<TProperties> propertiesTypeInfo,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(propertiesTypeInfo);
         JsonElement element = JsonSerializer.SerializeToElement(properties, propertiesTypeInfo);
@@ -199,13 +269,29 @@ public sealed class DscJsonRpcClient : IAsyncDisposable
     }
 
     /// <summary>
+    /// Invokes <c>dsc_invoke</c> for <paramref name="resourceType"/> with operation <c>set</c>.
+    /// </summary>
+    public Task<DscSetResponse> ResourceSetAsync(string resourceType, JsonElement? properties)
+    {
+        return ResourceSetAsync(resourceType, properties, whatIf: false, CancellationToken.None);
+    }
+
+    /// <summary>
+    /// Invokes <c>dsc_invoke</c> for <paramref name="resourceType"/> with operation <c>set</c> (or <c>whatIf</c>).
+    /// </summary>
+    public Task<DscSetResponse> ResourceSetAsync(string resourceType, JsonElement? properties, bool whatIf)
+    {
+        return ResourceSetAsync(resourceType, properties, whatIf, CancellationToken.None);
+    }
+
+    /// <summary>
     /// Invokes <c>dsc_invoke</c> for <paramref name="resourceType"/> with operation <c>set</c> (or <c>whatIf</c>).
     /// </summary>
     public Task<DscSetResponse> ResourceSetAsync(
         string resourceType,
-        JsonElement? properties = null,
-        bool whatIf = false,
-        CancellationToken cancellationToken = default)
+        JsonElement? properties,
+        bool whatIf,
+        CancellationToken cancellationToken)
     {
         return InvokeResourceAsync(
             whatIf ? "whatIf" : "set",
@@ -222,9 +308,32 @@ public sealed class DscJsonRpcClient : IAsyncDisposable
     public Task<DscSetResponse> ResourceSetAsync<TProperties>(
         string resourceType,
         TProperties properties,
+        JsonTypeInfo<TProperties> propertiesTypeInfo)
+    {
+        return ResourceSetAsync(resourceType, properties, propertiesTypeInfo, whatIf: false, CancellationToken.None);
+    }
+
+    /// <summary>
+    /// Invokes <c>dsc_invoke</c> for <paramref name="resourceType"/> with operation <c>set</c> (or <c>whatIf</c>) using strongly-typed properties.
+    /// </summary>
+    public Task<DscSetResponse> ResourceSetAsync<TProperties>(
+        string resourceType,
+        TProperties properties,
         JsonTypeInfo<TProperties> propertiesTypeInfo,
-        bool whatIf = false,
-        CancellationToken cancellationToken = default)
+        bool whatIf)
+    {
+        return ResourceSetAsync(resourceType, properties, propertiesTypeInfo, whatIf, CancellationToken.None);
+    }
+
+    /// <summary>
+    /// Invokes <c>dsc_invoke</c> for <paramref name="resourceType"/> with operation <c>set</c> using strongly-typed properties.
+    /// </summary>
+    public Task<DscSetResponse> ResourceSetAsync<TProperties>(
+        string resourceType,
+        TProperties properties,
+        JsonTypeInfo<TProperties> propertiesTypeInfo,
+        bool whatIf,
+        CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(propertiesTypeInfo);
         JsonElement element = JsonSerializer.SerializeToElement(properties, propertiesTypeInfo);

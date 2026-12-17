@@ -211,9 +211,19 @@ public sealed class DscConfigurationDocumentBuilder
     /// <summary>
     /// Adds an untyped <see cref="DscConfigurationResource"/> to the document.
     /// </summary>
+    public DscConfigurationDocumentBuilder AddResource(DscConfigurationResource resource)
+    {
+        ArgumentNullException.ThrowIfNull(resource);
+        _resources.Add(new DscResourceBuilder(resource).Build());
+        return this;
+    }
+
+    /// <summary>
+    /// Adds an untyped <see cref="DscConfigurationResource"/> to the document with additional resource configuration.
+    /// </summary>
     public DscConfigurationDocumentBuilder AddResource(
         DscConfigurationResource resource,
-        Action<DscResourceBuilder>? configure = null)
+        Action<DscResourceBuilder>? configure)
     {
         ArgumentNullException.ThrowIfNull(resource);
         DscResourceBuilder builder = new(resource);
@@ -227,8 +237,18 @@ public sealed class DscConfigurationDocumentBuilder
     /// </summary>
     public DscConfigurationDocumentBuilder AddResource(
         DscConfigurationResource resource,
+        out DscResourceReference reference)
+    {
+        return AddResource(resource, out reference, configure: null);
+    }
+
+    /// <summary>
+    /// Adds an untyped <see cref="DscConfigurationResource"/> to the document with additional configuration and outputs its <see cref="DscResourceReference"/>.
+    /// </summary>
+    public DscConfigurationDocumentBuilder AddResource(
+        DscConfigurationResource resource,
         out DscResourceReference reference,
-        Action<DscResourceBuilder>? configure = null)
+        Action<DscResourceBuilder>? configure)
     {
         ArgumentNullException.ThrowIfNull(resource);
         reference = DscResourceReference.From(resource);
@@ -240,8 +260,19 @@ public sealed class DscConfigurationDocumentBuilder
     /// </summary>
     public DscConfigurationDocumentBuilder AddResource<TResource>(
         TResource resource,
+        JsonTypeInfo<TResource> jsonTypeInfo)
+        where TResource : DscConfigurationResourceBase
+    {
+        return AddResource(resource, jsonTypeInfo, configure: null);
+    }
+
+    /// <summary>
+    /// Adds a strongly-typed resource (from <c>Shmuelie.Dsc.Resources</c> or any provider package) via <paramref name="jsonTypeInfo"/> with additional configuration.
+    /// </summary>
+    public DscConfigurationDocumentBuilder AddResource<TResource>(
+        TResource resource,
         JsonTypeInfo<TResource> jsonTypeInfo,
-        Action<DscResourceBuilder>? configure = null)
+        Action<DscResourceBuilder>? configure)
         where TResource : DscConfigurationResourceBase
     {
         ArgumentNullException.ThrowIfNull(resource);
@@ -256,8 +287,20 @@ public sealed class DscConfigurationDocumentBuilder
     public DscConfigurationDocumentBuilder AddResource<TResource>(
         TResource resource,
         JsonTypeInfo<TResource> jsonTypeInfo,
+        out DscResourceReference reference)
+        where TResource : DscConfigurationResourceBase
+    {
+        return AddResource(resource, jsonTypeInfo, out reference, configure: null);
+    }
+
+    /// <summary>
+    /// Adds a strongly-typed resource via <paramref name="jsonTypeInfo"/> with additional configuration and outputs its <see cref="DscResourceReference"/>.
+    /// </summary>
+    public DscConfigurationDocumentBuilder AddResource<TResource>(
+        TResource resource,
+        JsonTypeInfo<TResource> jsonTypeInfo,
         out DscResourceReference reference,
-        Action<DscResourceBuilder>? configure = null)
+        Action<DscResourceBuilder>? configure)
         where TResource : DscConfigurationResourceBase
     {
         ArgumentNullException.ThrowIfNull(resource);
@@ -297,11 +340,19 @@ public sealed class DscConfigurationDocumentBuilder
     /// <summary>
     /// Adds a <c>Microsoft.DSC/Include</c> resource referencing <paramref name="configurationFile"/>.
     /// </summary>
+    public DscConfigurationDocumentBuilder AddInclude(string name, string configurationFile)
+    {
+        return AddInclude(name, configurationFile, out _, parametersFile: null, configure: null);
+    }
+
+    /// <summary>
+    /// Adds a <c>Microsoft.DSC/Include</c> resource referencing <paramref name="configurationFile"/> with optional parameters file and resource configuration.
+    /// </summary>
     public DscConfigurationDocumentBuilder AddInclude(
         string name,
         string configurationFile,
-        string? parametersFile = null,
-        Action<DscResourceBuilder>? configure = null)
+        string? parametersFile,
+        Action<DscResourceBuilder>? configure)
     {
         return AddInclude(name, configurationFile, out _, parametersFile, configure);
     }
@@ -313,9 +364,21 @@ public sealed class DscConfigurationDocumentBuilder
     public DscConfigurationDocumentBuilder AddInclude(
         string name,
         string configurationFile,
+        out DscResourceReference reference)
+    {
+        return AddInclude(name, configurationFile, out reference, parametersFile: null, configure: null);
+    }
+
+    /// <summary>
+    /// Adds a <c>Microsoft.DSC/Include</c> resource referencing <paramref name="configurationFile"/>
+    /// with optional parameters file and resource configuration, and outputs its <see cref="DscResourceReference"/>.
+    /// </summary>
+    public DscConfigurationDocumentBuilder AddInclude(
+        string name,
+        string configurationFile,
         out DscResourceReference reference,
-        string? parametersFile = null,
-        Action<DscResourceBuilder>? configure = null)
+        string? parametersFile,
+        Action<DscResourceBuilder>? configure)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(name);
         ArgumentException.ThrowIfNullOrWhiteSpace(configurationFile);

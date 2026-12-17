@@ -197,9 +197,18 @@ public sealed class DscGroupResourceBuilder
     /// <summary>
     /// Adds an untyped resource to the nested group configuration document.
     /// </summary>
+    public DscGroupResourceBuilder AddResource(DscConfigurationResource resource)
+    {
+        _documentBuilder.AddResource(resource);
+        return this;
+    }
+
+    /// <summary>
+    /// Adds an untyped resource to the nested group configuration document with additional resource configuration.
+    /// </summary>
     public DscGroupResourceBuilder AddResource(
         DscConfigurationResource resource,
-        Action<DscResourceBuilder>? configure = null)
+        Action<DscResourceBuilder>? configure)
     {
         _documentBuilder.AddResource(resource, configure);
         return this;
@@ -210,8 +219,19 @@ public sealed class DscGroupResourceBuilder
     /// </summary>
     public DscGroupResourceBuilder AddResource(
         DscConfigurationResource resource,
+        out DscResourceReference reference)
+    {
+        _documentBuilder.AddResource(resource, out reference);
+        return this;
+    }
+
+    /// <summary>
+    /// Adds an untyped resource to the nested group configuration document with additional configuration and outputs its <see cref="DscResourceReference"/>.
+    /// </summary>
+    public DscGroupResourceBuilder AddResource(
+        DscConfigurationResource resource,
         out DscResourceReference reference,
-        Action<DscResourceBuilder>? configure = null)
+        Action<DscResourceBuilder>? configure)
     {
         _documentBuilder.AddResource(resource, out reference, configure);
         return this;
@@ -222,8 +242,20 @@ public sealed class DscGroupResourceBuilder
     /// </summary>
     public DscGroupResourceBuilder AddResource<TResource>(
         TResource resource,
+        JsonTypeInfo<TResource> jsonTypeInfo)
+        where TResource : DscConfigurationResourceBase
+    {
+        _documentBuilder.AddResource(resource, jsonTypeInfo);
+        return this;
+    }
+
+    /// <summary>
+    /// Adds a strongly-typed resource to the nested group configuration document via <paramref name="jsonTypeInfo"/> with additional configuration.
+    /// </summary>
+    public DscGroupResourceBuilder AddResource<TResource>(
+        TResource resource,
         JsonTypeInfo<TResource> jsonTypeInfo,
-        Action<DscResourceBuilder>? configure = null)
+        Action<DscResourceBuilder>? configure)
         where TResource : DscConfigurationResourceBase
     {
         _documentBuilder.AddResource(resource, jsonTypeInfo, configure);
@@ -237,8 +269,22 @@ public sealed class DscGroupResourceBuilder
     public DscGroupResourceBuilder AddResource<TResource>(
         TResource resource,
         JsonTypeInfo<TResource> jsonTypeInfo,
+        out DscResourceReference reference)
+        where TResource : DscConfigurationResourceBase
+    {
+        _documentBuilder.AddResource(resource, jsonTypeInfo, out reference);
+        return this;
+    }
+
+    /// <summary>
+    /// Adds a strongly-typed resource to the nested group configuration document via <paramref name="jsonTypeInfo"/> with additional configuration
+    /// and outputs its <see cref="DscResourceReference"/>.
+    /// </summary>
+    public DscGroupResourceBuilder AddResource<TResource>(
+        TResource resource,
+        JsonTypeInfo<TResource> jsonTypeInfo,
         out DscResourceReference reference,
-        Action<DscResourceBuilder>? configure = null)
+        Action<DscResourceBuilder>? configure)
         where TResource : DscConfigurationResourceBase
     {
         _documentBuilder.AddResource(resource, jsonTypeInfo, out reference, configure);

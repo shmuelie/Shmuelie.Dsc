@@ -1,0 +1,133 @@
+#nullable enable
+override Shmuelie.Dsc.ExportMatcher.DscExportCandidate.Equals(object? obj) -> bool
+override Shmuelie.Dsc.ExportMatcher.DscExportCandidate.GetHashCode() -> int
+override Shmuelie.Dsc.ExportMatcher.DscExportCandidate.ToString() -> string!
+override Shmuelie.Dsc.ExportMatcher.DscExportMatchOptions.Equals(object? obj) -> bool
+override Shmuelie.Dsc.ExportMatcher.DscExportMatchOptions.GetHashCode() -> int
+override Shmuelie.Dsc.ExportMatcher.DscExportMatchOptions.ToString() -> string!
+override Shmuelie.Dsc.ExportMatcher.DscExportSelectionResult.Equals(object? obj) -> bool
+override Shmuelie.Dsc.ExportMatcher.DscExportSelectionResult.GetHashCode() -> int
+override Shmuelie.Dsc.ExportMatcher.DscExportSelectionResult.ToString() -> string!
+override Shmuelie.Dsc.ExportMatcher.DscPropertyDiff.Equals(object? obj) -> bool
+override Shmuelie.Dsc.ExportMatcher.DscPropertyDiff.GetHashCode() -> int
+override Shmuelie.Dsc.ExportMatcher.DscPropertyDiff.ToString() -> string!
+override Shmuelie.Dsc.ExportMatcher.DscRankedExport.Equals(object? obj) -> bool
+override Shmuelie.Dsc.ExportMatcher.DscRankedExport.GetHashCode() -> int
+override Shmuelie.Dsc.ExportMatcher.DscRankedExport.ToString() -> string!
+override Shmuelie.Dsc.ExportMatcher.DscResourceMatch.Equals(object? obj) -> bool
+override Shmuelie.Dsc.ExportMatcher.DscResourceMatch.GetHashCode() -> int
+override Shmuelie.Dsc.ExportMatcher.DscResourceMatch.ToString() -> string!
+Shmuelie.Dsc.ExportMatcher.DscExportCandidate
+Shmuelie.Dsc.ExportMatcher.DscExportCandidate.<Clone>$() -> Shmuelie.Dsc.ExportMatcher.DscExportCandidate!
+Shmuelie.Dsc.ExportMatcher.DscExportCandidate.Document.get -> Shmuelie.Dsc.Json.DscConfigurationDocumentBase!
+Shmuelie.Dsc.ExportMatcher.DscExportCandidate.DscExportCandidate(string! id, Shmuelie.Dsc.Json.DscConfigurationDocumentBase! document) -> void
+Shmuelie.Dsc.ExportMatcher.DscExportCandidate.Equals(Shmuelie.Dsc.ExportMatcher.DscExportCandidate? other) -> bool
+Shmuelie.Dsc.ExportMatcher.DscExportCandidate.Id.get -> string!
+Shmuelie.Dsc.ExportMatcher.DscExportMatcher
+Shmuelie.Dsc.ExportMatcher.DscExportMatchOptions
+Shmuelie.Dsc.ExportMatcher.DscExportMatchOptions.<Clone>$() -> Shmuelie.Dsc.ExportMatcher.DscExportMatchOptions!
+Shmuelie.Dsc.ExportMatcher.DscExportMatchOptions.DscExportMatchOptions() -> void
+Shmuelie.Dsc.ExportMatcher.DscExportMatchOptions.EnforceImplicitExistence.get -> bool
+Shmuelie.Dsc.ExportMatcher.DscExportMatchOptions.EnforceImplicitExistence.init -> void
+Shmuelie.Dsc.ExportMatcher.DscExportMatchOptions.Equals(Shmuelie.Dsc.ExportMatcher.DscExportMatchOptions? other) -> bool
+Shmuelie.Dsc.ExportMatcher.DscExportMatchOptions.ExtraResourcePenaltyWeight.get -> double
+Shmuelie.Dsc.ExportMatcher.DscExportMatchOptions.ExtraResourcePenaltyWeight.init -> void
+Shmuelie.Dsc.ExportMatcher.DscExportMatchOptions.MaxOptimalAssignmentSize.get -> int
+Shmuelie.Dsc.ExportMatcher.DscExportMatchOptions.MaxOptimalAssignmentSize.init -> void
+Shmuelie.Dsc.ExportMatcher.DscExportMatchOptions.MaxPropertyComparisons.get -> int
+Shmuelie.Dsc.ExportMatcher.DscExportMatchOptions.MaxPropertyComparisons.init -> void
+Shmuelie.Dsc.ExportMatcher.DscExportSelectionResult
+Shmuelie.Dsc.ExportMatcher.DscExportSelectionResult.<Clone>$() -> Shmuelie.Dsc.ExportMatcher.DscExportSelectionResult!
+Shmuelie.Dsc.ExportMatcher.DscExportSelectionResult.BestMatch.get -> Shmuelie.Dsc.ExportMatcher.DscRankedExport!
+Shmuelie.Dsc.ExportMatcher.DscExportSelectionResult.BestMatch.init -> void
+Shmuelie.Dsc.ExportMatcher.DscExportSelectionResult.Deconstruct(out Shmuelie.Dsc.ExportMatcher.DscRankedExport! BestMatch, out System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.ExportMatcher.DscRankedExport!>! RankedCandidates) -> void
+Shmuelie.Dsc.ExportMatcher.DscExportSelectionResult.DscExportSelectionResult(Shmuelie.Dsc.ExportMatcher.DscRankedExport! BestMatch, System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.ExportMatcher.DscRankedExport!>! RankedCandidates) -> void
+Shmuelie.Dsc.ExportMatcher.DscExportSelectionResult.Equals(Shmuelie.Dsc.ExportMatcher.DscExportSelectionResult? other) -> bool
+Shmuelie.Dsc.ExportMatcher.DscExportSelectionResult.RankedCandidates.get -> System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.ExportMatcher.DscRankedExport!>!
+Shmuelie.Dsc.ExportMatcher.DscExportSelectionResult.RankedCandidates.init -> void
+Shmuelie.Dsc.ExportMatcher.DscPropertyDiff
+Shmuelie.Dsc.ExportMatcher.DscPropertyDiff.<Clone>$() -> Shmuelie.Dsc.ExportMatcher.DscPropertyDiff!
+Shmuelie.Dsc.ExportMatcher.DscPropertyDiff.Deconstruct(out string! PropertyPath, out Shmuelie.Dsc.ExportMatcher.DscPropertyDiffKind Kind, out System.Text.Json.JsonElement DesiredValue, out System.Text.Json.JsonElement ObservedValue) -> void
+Shmuelie.Dsc.ExportMatcher.DscPropertyDiff.DesiredValue.get -> System.Text.Json.JsonElement
+Shmuelie.Dsc.ExportMatcher.DscPropertyDiff.DesiredValue.init -> void
+Shmuelie.Dsc.ExportMatcher.DscPropertyDiff.DscPropertyDiff(string! PropertyPath, Shmuelie.Dsc.ExportMatcher.DscPropertyDiffKind Kind, System.Text.Json.JsonElement DesiredValue, System.Text.Json.JsonElement ObservedValue) -> void
+Shmuelie.Dsc.ExportMatcher.DscPropertyDiff.Equals(Shmuelie.Dsc.ExportMatcher.DscPropertyDiff? other) -> bool
+Shmuelie.Dsc.ExportMatcher.DscPropertyDiff.Kind.get -> Shmuelie.Dsc.ExportMatcher.DscPropertyDiffKind
+Shmuelie.Dsc.ExportMatcher.DscPropertyDiff.Kind.init -> void
+Shmuelie.Dsc.ExportMatcher.DscPropertyDiff.ObservedValue.get -> System.Text.Json.JsonElement
+Shmuelie.Dsc.ExportMatcher.DscPropertyDiff.ObservedValue.init -> void
+Shmuelie.Dsc.ExportMatcher.DscPropertyDiff.PropertyPath.get -> string!
+Shmuelie.Dsc.ExportMatcher.DscPropertyDiff.PropertyPath.init -> void
+Shmuelie.Dsc.ExportMatcher.DscPropertyDiffKind
+Shmuelie.Dsc.ExportMatcher.DscPropertyDiffKind.Conflicted = 1 -> Shmuelie.Dsc.ExportMatcher.DscPropertyDiffKind
+Shmuelie.Dsc.ExportMatcher.DscPropertyDiffKind.ExtraObserved = 3 -> Shmuelie.Dsc.ExportMatcher.DscPropertyDiffKind
+Shmuelie.Dsc.ExportMatcher.DscPropertyDiffKind.Matched = 0 -> Shmuelie.Dsc.ExportMatcher.DscPropertyDiffKind
+Shmuelie.Dsc.ExportMatcher.DscPropertyDiffKind.Missing = 2 -> Shmuelie.Dsc.ExportMatcher.DscPropertyDiffKind
+Shmuelie.Dsc.ExportMatcher.DscRankedExport
+Shmuelie.Dsc.ExportMatcher.DscRankedExport.<Clone>$() -> Shmuelie.Dsc.ExportMatcher.DscRankedExport!
+Shmuelie.Dsc.ExportMatcher.DscRankedExport.Candidate.get -> Shmuelie.Dsc.ExportMatcher.DscExportCandidate!
+Shmuelie.Dsc.ExportMatcher.DscRankedExport.Candidate.init -> void
+Shmuelie.Dsc.ExportMatcher.DscRankedExport.ConflictedPropertyCount.get -> int
+Shmuelie.Dsc.ExportMatcher.DscRankedExport.ConflictedPropertyCount.init -> void
+Shmuelie.Dsc.ExportMatcher.DscRankedExport.Deconstruct(out Shmuelie.Dsc.ExportMatcher.DscExportCandidate! Candidate, out int Rank, out double Score, out int MatchedResourceCount, out int DriftedResourceCount, out int MissingResourceCount, out int ExtraResourceCount, out int MatchedPropertyCount, out int ConflictedPropertyCount, out int MissingPropertyCount, out int ExtraPropertyCount, out System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.ExportMatcher.DscResourceMatch!>! ResourceMatches) -> void
+Shmuelie.Dsc.ExportMatcher.DscRankedExport.DriftedResourceCount.get -> int
+Shmuelie.Dsc.ExportMatcher.DscRankedExport.DriftedResourceCount.init -> void
+Shmuelie.Dsc.ExportMatcher.DscRankedExport.DscRankedExport(Shmuelie.Dsc.ExportMatcher.DscExportCandidate! Candidate, int Rank, double Score, int MatchedResourceCount, int DriftedResourceCount, int MissingResourceCount, int ExtraResourceCount, int MatchedPropertyCount, int ConflictedPropertyCount, int MissingPropertyCount, int ExtraPropertyCount, System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.ExportMatcher.DscResourceMatch!>! ResourceMatches) -> void
+Shmuelie.Dsc.ExportMatcher.DscRankedExport.Equals(Shmuelie.Dsc.ExportMatcher.DscRankedExport? other) -> bool
+Shmuelie.Dsc.ExportMatcher.DscRankedExport.ExtraPropertyCount.get -> int
+Shmuelie.Dsc.ExportMatcher.DscRankedExport.ExtraPropertyCount.init -> void
+Shmuelie.Dsc.ExportMatcher.DscRankedExport.ExtraResourceCount.get -> int
+Shmuelie.Dsc.ExportMatcher.DscRankedExport.ExtraResourceCount.init -> void
+Shmuelie.Dsc.ExportMatcher.DscRankedExport.MatchedPropertyCount.get -> int
+Shmuelie.Dsc.ExportMatcher.DscRankedExport.MatchedPropertyCount.init -> void
+Shmuelie.Dsc.ExportMatcher.DscRankedExport.MatchedResourceCount.get -> int
+Shmuelie.Dsc.ExportMatcher.DscRankedExport.MatchedResourceCount.init -> void
+Shmuelie.Dsc.ExportMatcher.DscRankedExport.MissingPropertyCount.get -> int
+Shmuelie.Dsc.ExportMatcher.DscRankedExport.MissingPropertyCount.init -> void
+Shmuelie.Dsc.ExportMatcher.DscRankedExport.MissingResourceCount.get -> int
+Shmuelie.Dsc.ExportMatcher.DscRankedExport.MissingResourceCount.init -> void
+Shmuelie.Dsc.ExportMatcher.DscRankedExport.Rank.get -> int
+Shmuelie.Dsc.ExportMatcher.DscRankedExport.Rank.init -> void
+Shmuelie.Dsc.ExportMatcher.DscRankedExport.ResourceMatches.get -> System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.ExportMatcher.DscResourceMatch!>!
+Shmuelie.Dsc.ExportMatcher.DscRankedExport.ResourceMatches.init -> void
+Shmuelie.Dsc.ExportMatcher.DscRankedExport.Score.get -> double
+Shmuelie.Dsc.ExportMatcher.DscRankedExport.Score.init -> void
+Shmuelie.Dsc.ExportMatcher.DscResourceMatch
+Shmuelie.Dsc.ExportMatcher.DscResourceMatch.<Clone>$() -> Shmuelie.Dsc.ExportMatcher.DscResourceMatch!
+Shmuelie.Dsc.ExportMatcher.DscResourceMatch.Deconstruct(out string! Type, out string? ResolveName, out string? ExportName, out string? ResolveJsonPath, out string? ExportJsonPath, out Shmuelie.Dsc.ExportMatcher.DscResourceMatchStatus Status, out double Similarity, out System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.ExportMatcher.DscPropertyDiff!>! PropertyDiffs) -> void
+Shmuelie.Dsc.ExportMatcher.DscResourceMatch.DscResourceMatch(string! Type, string? ResolveName, string? ExportName, string? ResolveJsonPath, string? ExportJsonPath, Shmuelie.Dsc.ExportMatcher.DscResourceMatchStatus Status, double Similarity, System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.ExportMatcher.DscPropertyDiff!>! PropertyDiffs) -> void
+Shmuelie.Dsc.ExportMatcher.DscResourceMatch.Equals(Shmuelie.Dsc.ExportMatcher.DscResourceMatch? other) -> bool
+Shmuelie.Dsc.ExportMatcher.DscResourceMatch.ExportJsonPath.get -> string?
+Shmuelie.Dsc.ExportMatcher.DscResourceMatch.ExportJsonPath.init -> void
+Shmuelie.Dsc.ExportMatcher.DscResourceMatch.ExportName.get -> string?
+Shmuelie.Dsc.ExportMatcher.DscResourceMatch.ExportName.init -> void
+Shmuelie.Dsc.ExportMatcher.DscResourceMatch.PropertyDiffs.get -> System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.ExportMatcher.DscPropertyDiff!>!
+Shmuelie.Dsc.ExportMatcher.DscResourceMatch.PropertyDiffs.init -> void
+Shmuelie.Dsc.ExportMatcher.DscResourceMatch.ResolveJsonPath.get -> string?
+Shmuelie.Dsc.ExportMatcher.DscResourceMatch.ResolveJsonPath.init -> void
+Shmuelie.Dsc.ExportMatcher.DscResourceMatch.ResolveName.get -> string?
+Shmuelie.Dsc.ExportMatcher.DscResourceMatch.ResolveName.init -> void
+Shmuelie.Dsc.ExportMatcher.DscResourceMatch.Similarity.get -> double
+Shmuelie.Dsc.ExportMatcher.DscResourceMatch.Similarity.init -> void
+Shmuelie.Dsc.ExportMatcher.DscResourceMatch.Status.get -> Shmuelie.Dsc.ExportMatcher.DscResourceMatchStatus
+Shmuelie.Dsc.ExportMatcher.DscResourceMatch.Status.init -> void
+Shmuelie.Dsc.ExportMatcher.DscResourceMatch.Type.get -> string!
+Shmuelie.Dsc.ExportMatcher.DscResourceMatch.Type.init -> void
+Shmuelie.Dsc.ExportMatcher.DscResourceMatchStatus
+Shmuelie.Dsc.ExportMatcher.DscResourceMatchStatus.Drifted = 1 -> Shmuelie.Dsc.ExportMatcher.DscResourceMatchStatus
+Shmuelie.Dsc.ExportMatcher.DscResourceMatchStatus.ExtraInExport = 3 -> Shmuelie.Dsc.ExportMatcher.DscResourceMatchStatus
+Shmuelie.Dsc.ExportMatcher.DscResourceMatchStatus.Matched = 0 -> Shmuelie.Dsc.ExportMatcher.DscResourceMatchStatus
+Shmuelie.Dsc.ExportMatcher.DscResourceMatchStatus.MissingInExport = 2 -> Shmuelie.Dsc.ExportMatcher.DscResourceMatchStatus
+static Shmuelie.Dsc.ExportMatcher.DscExportCandidate.operator !=(Shmuelie.Dsc.ExportMatcher.DscExportCandidate? left, Shmuelie.Dsc.ExportMatcher.DscExportCandidate? right) -> bool
+static Shmuelie.Dsc.ExportMatcher.DscExportCandidate.operator ==(Shmuelie.Dsc.ExportMatcher.DscExportCandidate? left, Shmuelie.Dsc.ExportMatcher.DscExportCandidate? right) -> bool
+static Shmuelie.Dsc.ExportMatcher.DscExportMatcher.SelectBestMatch(Shmuelie.Dsc.Json.DscConfigurationDocumentBase! resolve, System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.ExportMatcher.DscExportCandidate!>! exports, Shmuelie.Dsc.ExportMatcher.DscExportMatchOptions? options = null) -> Shmuelie.Dsc.ExportMatcher.DscExportSelectionResult!
+static Shmuelie.Dsc.ExportMatcher.DscExportMatchOptions.operator !=(Shmuelie.Dsc.ExportMatcher.DscExportMatchOptions? left, Shmuelie.Dsc.ExportMatcher.DscExportMatchOptions? right) -> bool
+static Shmuelie.Dsc.ExportMatcher.DscExportMatchOptions.operator ==(Shmuelie.Dsc.ExportMatcher.DscExportMatchOptions? left, Shmuelie.Dsc.ExportMatcher.DscExportMatchOptions? right) -> bool
+static Shmuelie.Dsc.ExportMatcher.DscExportSelectionResult.operator !=(Shmuelie.Dsc.ExportMatcher.DscExportSelectionResult? left, Shmuelie.Dsc.ExportMatcher.DscExportSelectionResult? right) -> bool
+static Shmuelie.Dsc.ExportMatcher.DscExportSelectionResult.operator ==(Shmuelie.Dsc.ExportMatcher.DscExportSelectionResult? left, Shmuelie.Dsc.ExportMatcher.DscExportSelectionResult? right) -> bool
+static Shmuelie.Dsc.ExportMatcher.DscPropertyDiff.operator !=(Shmuelie.Dsc.ExportMatcher.DscPropertyDiff? left, Shmuelie.Dsc.ExportMatcher.DscPropertyDiff? right) -> bool
+static Shmuelie.Dsc.ExportMatcher.DscPropertyDiff.operator ==(Shmuelie.Dsc.ExportMatcher.DscPropertyDiff? left, Shmuelie.Dsc.ExportMatcher.DscPropertyDiff? right) -> bool
+static Shmuelie.Dsc.ExportMatcher.DscRankedExport.operator !=(Shmuelie.Dsc.ExportMatcher.DscRankedExport? left, Shmuelie.Dsc.ExportMatcher.DscRankedExport? right) -> bool
+static Shmuelie.Dsc.ExportMatcher.DscRankedExport.operator ==(Shmuelie.Dsc.ExportMatcher.DscRankedExport? left, Shmuelie.Dsc.ExportMatcher.DscRankedExport? right) -> bool
+static Shmuelie.Dsc.ExportMatcher.DscResourceMatch.operator !=(Shmuelie.Dsc.ExportMatcher.DscResourceMatch? left, Shmuelie.Dsc.ExportMatcher.DscResourceMatch? right) -> bool
+static Shmuelie.Dsc.ExportMatcher.DscResourceMatch.operator ==(Shmuelie.Dsc.ExportMatcher.DscResourceMatch? left, Shmuelie.Dsc.ExportMatcher.DscResourceMatch? right) -> bool

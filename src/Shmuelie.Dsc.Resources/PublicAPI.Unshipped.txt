@@ -1,0 +1,836 @@
+#nullable enable
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.AptPackageProperties.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.PackageManagement.AptPackageProperties>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.AptPackageResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.PackageManagement.AptPackageResource>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.Boolean.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<bool>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.BrewPackageProperties.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.PackageManagement.BrewPackageProperties>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.BrewPackageResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.PackageManagement.BrewPackageResource>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.Byte.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<byte>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.DateTimeOffset.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.DateTimeOffset>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.DictionaryStringJsonElement.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.Dictionary<string, System.Text.Json.JsonElement>>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.DismFeatureState.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Windows.DismFeatureState>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.DscAssertionResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Dsc.DscAssertionResource>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.DscConfigurationDirectives.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscConfigurationDirectives>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.DscConfigurationDocument.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscConfigurationDocument>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.DscConfigurationResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscConfigurationResource>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.DscCopy.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscCopy>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.DscCopyMode.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscCopyMode>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.DscDataType.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscDataType>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.DscEchoProperties.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Debug.DscEchoProperties>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.DscEchoResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Debug.DscEchoResource>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.DscExecutionInformation.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscExecutionInformation>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.DscExecutionKind.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscExecutionKind>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.DscMetadata.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscMetadata>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.DscOperation.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscOperation>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.DscOutput.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscOutput>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.DscParameter.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscParameter>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.DscResourceDirectives.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscResourceDirectives>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.DscResourceDiscoveryMode.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscResourceDiscoveryMode>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.DscRestartProcess.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscRestartProcess>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.DscRestartRequired.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscRestartRequired>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.DscSecurityContextKind.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscSecurityContextKind>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.DscTypedConfigurationDocumentAptPackageResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscTypedConfigurationDocument<Shmuelie.Dsc.Resources.PackageManagement.AptPackageResource>>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.DscTypedConfigurationDocumentBrewPackageResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscTypedConfigurationDocument<Shmuelie.Dsc.Resources.PackageManagement.BrewPackageResource>>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.DscTypedConfigurationDocumentDscAssertionResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscTypedConfigurationDocument<Shmuelie.Dsc.Resources.Dsc.DscAssertionResource>>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.DscTypedConfigurationDocumentDscEchoResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscTypedConfigurationDocument<Shmuelie.Dsc.Resources.Debug.DscEchoResource>>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.DscTypedConfigurationDocumentFeatureOnDemandListResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscTypedConfigurationDocument<Shmuelie.Dsc.Resources.Windows.FeatureOnDemandListResource>>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.DscTypedConfigurationDocumentFirewallRuleListResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscTypedConfigurationDocument<Shmuelie.Dsc.Resources.Windows.FirewallRuleListResource>>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.DscTypedConfigurationDocumentOptionalFeatureListResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscTypedConfigurationDocument<Shmuelie.Dsc.Resources.Windows.OptionalFeatureListResource>>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.DscTypedConfigurationDocumentOSInfoResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscTypedConfigurationDocument<Shmuelie.Dsc.Resources.OS.OSInfoResource>>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.DscTypedConfigurationDocumentPowerShellScriptResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscTypedConfigurationDocument<Shmuelie.Dsc.Resources.Transitional.PowerShellScriptResource>>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.DscTypedConfigurationDocumentRebootPendingResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscTypedConfigurationDocument<Shmuelie.Dsc.Resources.Windows.RebootPendingResource>>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.DscTypedConfigurationDocumentRegistryResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscTypedConfigurationDocument<Shmuelie.Dsc.Resources.Windows.RegistryResource>>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.DscTypedConfigurationDocumentRunCommandOnSetResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscTypedConfigurationDocument<Shmuelie.Dsc.Resources.Transitional.RunCommandOnSetResource>>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.DscTypedConfigurationDocumentServiceResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscTypedConfigurationDocument<Shmuelie.Dsc.Resources.Windows.ServiceResource>>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.DscTypedConfigurationDocumentWindowsPowerShellScriptResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscTypedConfigurationDocument<Shmuelie.Dsc.Resources.Transitional.WindowsPowerShellScriptResource>>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.DscUserFunction.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscUserFunction>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.DscUserFunctionDefinition.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscUserFunctionDefinition>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.DscUserFunctionOutput.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscUserFunctionOutput>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.DscUserFunctionParameter.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscUserFunctionParameter>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.FeatureOnDemandCapability.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Windows.FeatureOnDemandCapability>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.FeatureOnDemandListProperties.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Windows.FeatureOnDemandListProperties>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.FeatureOnDemandListResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Windows.FeatureOnDemandListResource>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.FirewallInterfaceType.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Windows.FirewallInterfaceType>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.FirewallProfile.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Windows.FirewallProfile>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.FirewallRule.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Windows.FirewallRule>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.FirewallRuleAction.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Windows.FirewallRuleAction>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.FirewallRuleDirection.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Windows.FirewallRuleDirection>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.FirewallRuleListProperties.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Windows.FirewallRuleListProperties>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.FirewallRuleListResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Windows.FirewallRuleListResource>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.Int32.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<int>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.Int64.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<long>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.IReadOnlyDictionaryStringDscOutput.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyDictionary<string, Shmuelie.Dsc.Json.DscOutput>>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.IReadOnlyDictionaryStringDscParameter.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyDictionary<string, Shmuelie.Dsc.Json.DscParameter>>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.IReadOnlyDictionaryStringDscUserFunctionDefinition.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyDictionary<string, Shmuelie.Dsc.Json.DscUserFunctionDefinition>>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.IReadOnlyDictionaryStringJsonElement.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyDictionary<string, System.Text.Json.JsonElement>>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.IReadOnlyListAptPackageResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.PackageManagement.AptPackageResource>>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.IReadOnlyListBrewPackageResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.PackageManagement.BrewPackageResource>>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.IReadOnlyListByte.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<byte>>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.IReadOnlyListDscAssertionResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.Dsc.DscAssertionResource>>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.IReadOnlyListDscConfigurationResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Json.DscConfigurationResource>>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.IReadOnlyListDscEchoResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.Debug.DscEchoResource>>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.IReadOnlyListDscRestartRequired.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Json.DscRestartRequired>>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.IReadOnlyListDscUserFunction.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Json.DscUserFunction>>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.IReadOnlyListDscUserFunctionParameter.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Json.DscUserFunctionParameter>>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.IReadOnlyListFeatureOnDemandCapability.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.Windows.FeatureOnDemandCapability>>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.IReadOnlyListFeatureOnDemandListResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.Windows.FeatureOnDemandListResource>>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.IReadOnlyListFirewallInterfaceType.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.Windows.FirewallInterfaceType>>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.IReadOnlyListFirewallProfile.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.Windows.FirewallProfile>>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.IReadOnlyListFirewallRule.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.Windows.FirewallRule>>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.IReadOnlyListFirewallRuleListResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.Windows.FirewallRuleListResource>>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.IReadOnlyListJsonElement.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<System.Text.Json.JsonElement>>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.IReadOnlyListOptionalFeatureEntry.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.Windows.OptionalFeatureEntry>>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.IReadOnlyListOptionalFeatureListResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.Windows.OptionalFeatureListResource>>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.IReadOnlyListOSInfoResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.OS.OSInfoResource>>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.IReadOnlyListPowerShellScriptResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.Transitional.PowerShellScriptResource>>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.IReadOnlyListRebootPendingResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.Windows.RebootPendingResource>>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.IReadOnlyListRegistryResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.Windows.RegistryResource>>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.IReadOnlyListRunCommandOnSetResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.Transitional.RunCommandOnSetResource>>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.IReadOnlyListServiceResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.Windows.ServiceResource>>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.IReadOnlyListString.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<string>>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.IReadOnlyListWindowsPowerShellScriptResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.Transitional.WindowsPowerShellScriptResource>>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.JsonElement.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Text.Json.JsonElement>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.NullableBoolean.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<bool?>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.NullableDateTimeOffset.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.DateTimeOffset?>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.NullableDismFeatureState.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Windows.DismFeatureState?>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.NullableDscCopyMode.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscCopyMode?>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.NullableDscExecutionKind.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscExecutionKind?>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.NullableDscOperation.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscOperation?>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.NullableDscResourceDiscoveryMode.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscResourceDiscoveryMode?>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.NullableDscSecurityContextKind.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscSecurityContextKind?>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.NullableFirewallRuleAction.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Windows.FirewallRuleAction?>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.NullableFirewallRuleDirection.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Windows.FirewallRuleDirection?>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.NullableInt32.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<int?>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.NullableInt64.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<long?>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.NullableJsonElement.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Text.Json.JsonElement?>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.NullableOptionalFeatureRestartRequired.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Windows.OptionalFeatureRestartRequired?>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.NullableOSFamily.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.OS.OSFamily?>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.NullableServiceErrorControl.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Windows.ServiceErrorControl?>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.NullableServiceStartType.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Windows.ServiceStartType?>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.NullableServiceStatus.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Windows.ServiceStatus?>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.OptionalFeatureEntry.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Windows.OptionalFeatureEntry>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.OptionalFeatureListProperties.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Windows.OptionalFeatureListProperties>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.OptionalFeatureListResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Windows.OptionalFeatureListResource>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.OptionalFeatureRestartRequired.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Windows.OptionalFeatureRestartRequired>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.OSFamily.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.OS.OSFamily>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.OSInfoProperties.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.OS.OSInfoProperties>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.OSInfoResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.OS.OSInfoResource>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.PowerShellScriptProperties.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Transitional.PowerShellScriptProperties>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.PowerShellScriptResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Transitional.PowerShellScriptResource>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.RebootPendingProperties.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Windows.RebootPendingProperties>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.RebootPendingResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Windows.RebootPendingResource>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.RegistryBinaryValueData.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Windows.RegistryBinaryValueData>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.RegistryDWordValueData.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Windows.RegistryDWordValueData>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.RegistryExpandStringValueData.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Windows.RegistryExpandStringValueData>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.RegistryMultiStringValueData.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Windows.RegistryMultiStringValueData>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.RegistryNoneValueData.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Windows.RegistryNoneValueData>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.RegistryProperties.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Windows.RegistryProperties>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.RegistryQWordValueData.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Windows.RegistryQWordValueData>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.RegistryResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Windows.RegistryResource>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.RegistryStringValueData.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Windows.RegistryStringValueData>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.RegistryValueData.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Windows.RegistryValueData>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.RegistryWhatIfMetadata.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Windows.RegistryWhatIfMetadata>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.RunCommandOnSetProperties.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Transitional.RunCommandOnSetProperties>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.RunCommandOnSetResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Transitional.RunCommandOnSetResource>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.ServiceErrorControl.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Windows.ServiceErrorControl>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.ServiceProperties.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Windows.ServiceProperties>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.ServiceResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Windows.ServiceResource>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.ServiceStartType.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Windows.ServiceStartType>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.ServiceStatus.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Windows.ServiceStatus>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.String.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<string>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.UInt32.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<uint>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.UInt64.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<ulong>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.WindowsPowerShellScriptProperties.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Transitional.WindowsPowerShellScriptProperties>
+~Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.WindowsPowerShellScriptResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Transitional.WindowsPowerShellScriptResource>
+abstract Shmuelie.Dsc.Resources.Windows.RegistryValueData.<Clone>$() -> Shmuelie.Dsc.Resources.Windows.RegistryValueData!
+const Shmuelie.Dsc.Resources.Debug.DscEchoResource.ResourceType = "Microsoft.DSC.Debug/Echo" -> string!
+const Shmuelie.Dsc.Resources.Dsc.DscAssertionResource.ResourceType = "Microsoft.DSC/Assertion" -> string!
+const Shmuelie.Dsc.Resources.OS.OSInfoResource.ResourceType = "Microsoft/OSInfo" -> string!
+const Shmuelie.Dsc.Resources.PackageManagement.AptPackageResource.ResourceType = "DSC.PackageManagement/Apt" -> string!
+const Shmuelie.Dsc.Resources.PackageManagement.BrewPackageResource.ResourceType = "DSC.PackageManagement/Brew" -> string!
+const Shmuelie.Dsc.Resources.Transitional.PowerShellScriptResource.ResourceType = "Microsoft.DSC.Transitional/PowerShellScript" -> string!
+const Shmuelie.Dsc.Resources.Transitional.RunCommandOnSetResource.ResourceType = "Microsoft.DSC.Transitional/RunCommandOnSet" -> string!
+const Shmuelie.Dsc.Resources.Transitional.WindowsPowerShellScriptResource.ResourceType = "Microsoft.DSC.Transitional/WindowsPowerShellScript" -> string!
+const Shmuelie.Dsc.Resources.Windows.FeatureOnDemandListResource.ResourceType = "Microsoft.Windows/FeatureOnDemandList" -> string!
+const Shmuelie.Dsc.Resources.Windows.FirewallRuleListResource.ResourceType = "Microsoft.Windows/FirewallRuleList" -> string!
+const Shmuelie.Dsc.Resources.Windows.OptionalFeatureListResource.ResourceType = "Microsoft.Windows/OptionalFeatureList" -> string!
+const Shmuelie.Dsc.Resources.Windows.RebootPendingResource.ResourceType = "Microsoft.Windows/RebootPending" -> string!
+const Shmuelie.Dsc.Resources.Windows.RegistryResource.ResourceType = "Microsoft.Windows/Registry" -> string!
+const Shmuelie.Dsc.Resources.Windows.ServiceResource.ResourceType = "Microsoft.Windows/Service" -> string!
+override sealed Shmuelie.Dsc.Resources.Debug.DscEchoResource.Equals(Shmuelie.Dsc.Json.DscConfigurationResourceBase? other) -> bool
+override sealed Shmuelie.Dsc.Resources.Dsc.DscAssertionResource.Equals(Shmuelie.Dsc.Json.DscConfigurationResourceBase? other) -> bool
+override sealed Shmuelie.Dsc.Resources.OS.OSInfoResource.Equals(Shmuelie.Dsc.Json.DscConfigurationResourceBase? other) -> bool
+override sealed Shmuelie.Dsc.Resources.PackageManagement.AptPackageResource.Equals(Shmuelie.Dsc.Json.DscConfigurationResourceBase? other) -> bool
+override sealed Shmuelie.Dsc.Resources.PackageManagement.BrewPackageResource.Equals(Shmuelie.Dsc.Json.DscConfigurationResourceBase? other) -> bool
+override sealed Shmuelie.Dsc.Resources.Transitional.PowerShellScriptResource.Equals(Shmuelie.Dsc.Json.DscConfigurationResourceBase? other) -> bool
+override sealed Shmuelie.Dsc.Resources.Transitional.RunCommandOnSetResource.Equals(Shmuelie.Dsc.Json.DscConfigurationResourceBase? other) -> bool
+override sealed Shmuelie.Dsc.Resources.Transitional.WindowsPowerShellScriptResource.Equals(Shmuelie.Dsc.Json.DscConfigurationResourceBase? other) -> bool
+override sealed Shmuelie.Dsc.Resources.Windows.FeatureOnDemandListResource.Equals(Shmuelie.Dsc.Json.DscConfigurationResourceBase? other) -> bool
+override sealed Shmuelie.Dsc.Resources.Windows.FirewallRuleListResource.Equals(Shmuelie.Dsc.Json.DscConfigurationResourceBase? other) -> bool
+override sealed Shmuelie.Dsc.Resources.Windows.OptionalFeatureListResource.Equals(Shmuelie.Dsc.Json.DscConfigurationResourceBase? other) -> bool
+override sealed Shmuelie.Dsc.Resources.Windows.RebootPendingResource.Equals(Shmuelie.Dsc.Json.DscConfigurationResourceBase? other) -> bool
+override sealed Shmuelie.Dsc.Resources.Windows.RegistryBinaryValueData.Equals(Shmuelie.Dsc.Resources.Windows.RegistryValueData? other) -> bool
+override sealed Shmuelie.Dsc.Resources.Windows.RegistryDWordValueData.Equals(Shmuelie.Dsc.Resources.Windows.RegistryValueData? other) -> bool
+override sealed Shmuelie.Dsc.Resources.Windows.RegistryExpandStringValueData.Equals(Shmuelie.Dsc.Resources.Windows.RegistryValueData? other) -> bool
+override sealed Shmuelie.Dsc.Resources.Windows.RegistryMultiStringValueData.Equals(Shmuelie.Dsc.Resources.Windows.RegistryValueData? other) -> bool
+override sealed Shmuelie.Dsc.Resources.Windows.RegistryNoneValueData.Equals(Shmuelie.Dsc.Resources.Windows.RegistryValueData? other) -> bool
+override sealed Shmuelie.Dsc.Resources.Windows.RegistryQWordValueData.Equals(Shmuelie.Dsc.Resources.Windows.RegistryValueData? other) -> bool
+override sealed Shmuelie.Dsc.Resources.Windows.RegistryResource.Equals(Shmuelie.Dsc.Json.DscConfigurationResourceBase? other) -> bool
+override sealed Shmuelie.Dsc.Resources.Windows.RegistryStringValueData.Equals(Shmuelie.Dsc.Resources.Windows.RegistryValueData? other) -> bool
+override sealed Shmuelie.Dsc.Resources.Windows.ServiceResource.Equals(Shmuelie.Dsc.Json.DscConfigurationResourceBase? other) -> bool
+override Shmuelie.Dsc.Resources.Debug.DscEchoProperties.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.Debug.DscEchoProperties.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.Debug.DscEchoProperties.ToString() -> string!
+override Shmuelie.Dsc.Resources.Debug.DscEchoResource.<Clone>$() -> Shmuelie.Dsc.Resources.Debug.DscEchoResource!
+override Shmuelie.Dsc.Resources.Debug.DscEchoResource.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.Debug.DscEchoResource.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.Debug.DscEchoResource.ToString() -> string!
+override Shmuelie.Dsc.Resources.Dsc.DscAssertionResource.<Clone>$() -> Shmuelie.Dsc.Resources.Dsc.DscAssertionResource!
+override Shmuelie.Dsc.Resources.Dsc.DscAssertionResource.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.Dsc.DscAssertionResource.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.Dsc.DscAssertionResource.ToString() -> string!
+override Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.GetTypeInfo(System.Type! type) -> System.Text.Json.Serialization.Metadata.JsonTypeInfo?
+override Shmuelie.Dsc.Resources.OS.OSInfoProperties.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.OS.OSInfoProperties.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.OS.OSInfoProperties.ToString() -> string!
+override Shmuelie.Dsc.Resources.OS.OSInfoResource.<Clone>$() -> Shmuelie.Dsc.Resources.OS.OSInfoResource!
+override Shmuelie.Dsc.Resources.OS.OSInfoResource.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.OS.OSInfoResource.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.OS.OSInfoResource.ToString() -> string!
+override Shmuelie.Dsc.Resources.PackageManagement.AptPackageProperties.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.PackageManagement.AptPackageProperties.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.PackageManagement.AptPackageProperties.ToString() -> string!
+override Shmuelie.Dsc.Resources.PackageManagement.AptPackageResource.<Clone>$() -> Shmuelie.Dsc.Resources.PackageManagement.AptPackageResource!
+override Shmuelie.Dsc.Resources.PackageManagement.AptPackageResource.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.PackageManagement.AptPackageResource.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.PackageManagement.AptPackageResource.ToString() -> string!
+override Shmuelie.Dsc.Resources.PackageManagement.BrewPackageProperties.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.PackageManagement.BrewPackageProperties.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.PackageManagement.BrewPackageProperties.ToString() -> string!
+override Shmuelie.Dsc.Resources.PackageManagement.BrewPackageResource.<Clone>$() -> Shmuelie.Dsc.Resources.PackageManagement.BrewPackageResource!
+override Shmuelie.Dsc.Resources.PackageManagement.BrewPackageResource.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.PackageManagement.BrewPackageResource.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.PackageManagement.BrewPackageResource.ToString() -> string!
+override Shmuelie.Dsc.Resources.Transitional.PowerShellScriptProperties.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.Transitional.PowerShellScriptProperties.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.Transitional.PowerShellScriptProperties.ToString() -> string!
+override Shmuelie.Dsc.Resources.Transitional.PowerShellScriptResource.<Clone>$() -> Shmuelie.Dsc.Resources.Transitional.PowerShellScriptResource!
+override Shmuelie.Dsc.Resources.Transitional.PowerShellScriptResource.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.Transitional.PowerShellScriptResource.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.Transitional.PowerShellScriptResource.ToString() -> string!
+override Shmuelie.Dsc.Resources.Transitional.RunCommandOnSetProperties.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.Transitional.RunCommandOnSetProperties.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.Transitional.RunCommandOnSetProperties.ToString() -> string!
+override Shmuelie.Dsc.Resources.Transitional.RunCommandOnSetResource.<Clone>$() -> Shmuelie.Dsc.Resources.Transitional.RunCommandOnSetResource!
+override Shmuelie.Dsc.Resources.Transitional.RunCommandOnSetResource.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.Transitional.RunCommandOnSetResource.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.Transitional.RunCommandOnSetResource.ToString() -> string!
+override Shmuelie.Dsc.Resources.Transitional.WindowsPowerShellScriptProperties.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.Transitional.WindowsPowerShellScriptProperties.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.Transitional.WindowsPowerShellScriptProperties.ToString() -> string!
+override Shmuelie.Dsc.Resources.Transitional.WindowsPowerShellScriptResource.<Clone>$() -> Shmuelie.Dsc.Resources.Transitional.WindowsPowerShellScriptResource!
+override Shmuelie.Dsc.Resources.Transitional.WindowsPowerShellScriptResource.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.Transitional.WindowsPowerShellScriptResource.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.Transitional.WindowsPowerShellScriptResource.ToString() -> string!
+override Shmuelie.Dsc.Resources.Windows.FeatureOnDemandCapability.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.Windows.FeatureOnDemandCapability.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.Windows.FeatureOnDemandCapability.ToString() -> string!
+override Shmuelie.Dsc.Resources.Windows.FeatureOnDemandListProperties.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.Windows.FeatureOnDemandListProperties.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.Windows.FeatureOnDemandListProperties.ToString() -> string!
+override Shmuelie.Dsc.Resources.Windows.FeatureOnDemandListResource.<Clone>$() -> Shmuelie.Dsc.Resources.Windows.FeatureOnDemandListResource!
+override Shmuelie.Dsc.Resources.Windows.FeatureOnDemandListResource.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.Windows.FeatureOnDemandListResource.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.Windows.FeatureOnDemandListResource.ToString() -> string!
+override Shmuelie.Dsc.Resources.Windows.FirewallRule.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.Windows.FirewallRule.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.Windows.FirewallRule.ToString() -> string!
+override Shmuelie.Dsc.Resources.Windows.FirewallRuleListProperties.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.Windows.FirewallRuleListProperties.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.Windows.FirewallRuleListProperties.ToString() -> string!
+override Shmuelie.Dsc.Resources.Windows.FirewallRuleListResource.<Clone>$() -> Shmuelie.Dsc.Resources.Windows.FirewallRuleListResource!
+override Shmuelie.Dsc.Resources.Windows.FirewallRuleListResource.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.Windows.FirewallRuleListResource.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.Windows.FirewallRuleListResource.ToString() -> string!
+override Shmuelie.Dsc.Resources.Windows.OptionalFeatureEntry.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.Windows.OptionalFeatureEntry.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.Windows.OptionalFeatureEntry.ToString() -> string!
+override Shmuelie.Dsc.Resources.Windows.OptionalFeatureListProperties.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.Windows.OptionalFeatureListProperties.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.Windows.OptionalFeatureListProperties.ToString() -> string!
+override Shmuelie.Dsc.Resources.Windows.OptionalFeatureListResource.<Clone>$() -> Shmuelie.Dsc.Resources.Windows.OptionalFeatureListResource!
+override Shmuelie.Dsc.Resources.Windows.OptionalFeatureListResource.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.Windows.OptionalFeatureListResource.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.Windows.OptionalFeatureListResource.ToString() -> string!
+override Shmuelie.Dsc.Resources.Windows.RebootPendingProperties.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.Windows.RebootPendingProperties.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.Windows.RebootPendingProperties.ToString() -> string!
+override Shmuelie.Dsc.Resources.Windows.RebootPendingResource.<Clone>$() -> Shmuelie.Dsc.Resources.Windows.RebootPendingResource!
+override Shmuelie.Dsc.Resources.Windows.RebootPendingResource.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.Windows.RebootPendingResource.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.Windows.RebootPendingResource.ToString() -> string!
+override Shmuelie.Dsc.Resources.Windows.RegistryBinaryValueData.<Clone>$() -> Shmuelie.Dsc.Resources.Windows.RegistryBinaryValueData!
+override Shmuelie.Dsc.Resources.Windows.RegistryBinaryValueData.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.Windows.RegistryBinaryValueData.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.Windows.RegistryBinaryValueData.ToString() -> string!
+override Shmuelie.Dsc.Resources.Windows.RegistryDWordValueData.<Clone>$() -> Shmuelie.Dsc.Resources.Windows.RegistryDWordValueData!
+override Shmuelie.Dsc.Resources.Windows.RegistryDWordValueData.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.Windows.RegistryDWordValueData.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.Windows.RegistryDWordValueData.ToString() -> string!
+override Shmuelie.Dsc.Resources.Windows.RegistryExpandStringValueData.<Clone>$() -> Shmuelie.Dsc.Resources.Windows.RegistryExpandStringValueData!
+override Shmuelie.Dsc.Resources.Windows.RegistryExpandStringValueData.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.Windows.RegistryExpandStringValueData.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.Windows.RegistryExpandStringValueData.ToString() -> string!
+override Shmuelie.Dsc.Resources.Windows.RegistryMultiStringValueData.<Clone>$() -> Shmuelie.Dsc.Resources.Windows.RegistryMultiStringValueData!
+override Shmuelie.Dsc.Resources.Windows.RegistryMultiStringValueData.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.Windows.RegistryMultiStringValueData.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.Windows.RegistryMultiStringValueData.ToString() -> string!
+override Shmuelie.Dsc.Resources.Windows.RegistryNoneValueData.<Clone>$() -> Shmuelie.Dsc.Resources.Windows.RegistryNoneValueData!
+override Shmuelie.Dsc.Resources.Windows.RegistryNoneValueData.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.Windows.RegistryNoneValueData.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.Windows.RegistryNoneValueData.ToString() -> string!
+override Shmuelie.Dsc.Resources.Windows.RegistryProperties.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.Windows.RegistryProperties.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.Windows.RegistryProperties.ToString() -> string!
+override Shmuelie.Dsc.Resources.Windows.RegistryQWordValueData.<Clone>$() -> Shmuelie.Dsc.Resources.Windows.RegistryQWordValueData!
+override Shmuelie.Dsc.Resources.Windows.RegistryQWordValueData.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.Windows.RegistryQWordValueData.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.Windows.RegistryQWordValueData.ToString() -> string!
+override Shmuelie.Dsc.Resources.Windows.RegistryResource.<Clone>$() -> Shmuelie.Dsc.Resources.Windows.RegistryResource!
+override Shmuelie.Dsc.Resources.Windows.RegistryResource.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.Windows.RegistryResource.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.Windows.RegistryResource.ToString() -> string!
+override Shmuelie.Dsc.Resources.Windows.RegistryStringValueData.<Clone>$() -> Shmuelie.Dsc.Resources.Windows.RegistryStringValueData!
+override Shmuelie.Dsc.Resources.Windows.RegistryStringValueData.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.Windows.RegistryStringValueData.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.Windows.RegistryStringValueData.ToString() -> string!
+override Shmuelie.Dsc.Resources.Windows.RegistryValueData.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.Windows.RegistryValueData.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.Windows.RegistryValueData.ToString() -> string!
+override Shmuelie.Dsc.Resources.Windows.RegistryWhatIfMetadata.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.Windows.RegistryWhatIfMetadata.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.Windows.RegistryWhatIfMetadata.ToString() -> string!
+override Shmuelie.Dsc.Resources.Windows.ServiceProperties.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.Windows.ServiceProperties.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.Windows.ServiceProperties.ToString() -> string!
+override Shmuelie.Dsc.Resources.Windows.ServiceResource.<Clone>$() -> Shmuelie.Dsc.Resources.Windows.ServiceResource!
+override Shmuelie.Dsc.Resources.Windows.ServiceResource.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.Windows.ServiceResource.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.Windows.ServiceResource.ToString() -> string!
+Shmuelie.Dsc.Resources.Debug.DscEchoProperties
+Shmuelie.Dsc.Resources.Debug.DscEchoProperties.<Clone>$() -> Shmuelie.Dsc.Resources.Debug.DscEchoProperties!
+Shmuelie.Dsc.Resources.Debug.DscEchoProperties.DscEchoProperties() -> void
+Shmuelie.Dsc.Resources.Debug.DscEchoProperties.Equals(Shmuelie.Dsc.Resources.Debug.DscEchoProperties? other) -> bool
+Shmuelie.Dsc.Resources.Debug.DscEchoProperties.Output.get -> System.Text.Json.JsonElement
+Shmuelie.Dsc.Resources.Debug.DscEchoProperties.Output.init -> void
+Shmuelie.Dsc.Resources.Debug.DscEchoResource
+Shmuelie.Dsc.Resources.Debug.DscEchoResource.DscEchoResource() -> void
+Shmuelie.Dsc.Resources.Debug.DscEchoResource.Equals(Shmuelie.Dsc.Resources.Debug.DscEchoResource? other) -> bool
+Shmuelie.Dsc.Resources.Debug.DscEchoResource.Metadata.get -> Shmuelie.Dsc.Json.DscMetadata?
+Shmuelie.Dsc.Resources.Debug.DscEchoResource.Metadata.init -> void
+Shmuelie.Dsc.Resources.Debug.DscEchoResource.Properties.get -> Shmuelie.Dsc.Resources.Debug.DscEchoProperties?
+Shmuelie.Dsc.Resources.Debug.DscEchoResource.Properties.init -> void
+Shmuelie.Dsc.Resources.Dsc.DscAssertionResource
+Shmuelie.Dsc.Resources.Dsc.DscAssertionResource.DscAssertionResource() -> void
+Shmuelie.Dsc.Resources.Dsc.DscAssertionResource.Equals(Shmuelie.Dsc.Resources.Dsc.DscAssertionResource? other) -> bool
+Shmuelie.Dsc.Resources.Dsc.DscAssertionResource.Metadata.get -> Shmuelie.Dsc.Json.DscMetadata?
+Shmuelie.Dsc.Resources.Dsc.DscAssertionResource.Metadata.init -> void
+Shmuelie.Dsc.Resources.Dsc.DscAssertionResource.Properties.get -> Shmuelie.Dsc.Json.DscConfigurationDocument?
+Shmuelie.Dsc.Resources.Dsc.DscAssertionResource.Properties.init -> void
+Shmuelie.Dsc.Resources.Dsc.DscAssertionResource.Resources.get -> System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Json.DscConfigurationResource!>?
+Shmuelie.Dsc.Resources.Dsc.DscAssertionResource.Resources.init -> void
+Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext
+Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.DscBuiltinResourcesJsonSerializerContext() -> void
+Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.DscBuiltinResourcesJsonSerializerContext(System.Text.Json.JsonSerializerOptions! options) -> void
+Shmuelie.Dsc.Resources.OS.OSFamily
+Shmuelie.Dsc.Resources.OS.OSFamily.Linux = 0 -> Shmuelie.Dsc.Resources.OS.OSFamily
+Shmuelie.Dsc.Resources.OS.OSFamily.MacOS = 1 -> Shmuelie.Dsc.Resources.OS.OSFamily
+Shmuelie.Dsc.Resources.OS.OSFamily.Windows = 2 -> Shmuelie.Dsc.Resources.OS.OSFamily
+Shmuelie.Dsc.Resources.OS.OSInfoProperties
+Shmuelie.Dsc.Resources.OS.OSInfoProperties.<Clone>$() -> Shmuelie.Dsc.Resources.OS.OSInfoProperties!
+Shmuelie.Dsc.Resources.OS.OSInfoProperties.Architecture.get -> string?
+Shmuelie.Dsc.Resources.OS.OSInfoProperties.Architecture.init -> void
+Shmuelie.Dsc.Resources.OS.OSInfoProperties.Bitness.get -> int?
+Shmuelie.Dsc.Resources.OS.OSInfoProperties.Bitness.init -> void
+Shmuelie.Dsc.Resources.OS.OSInfoProperties.Codename.get -> string?
+Shmuelie.Dsc.Resources.OS.OSInfoProperties.Codename.init -> void
+Shmuelie.Dsc.Resources.OS.OSInfoProperties.Edition.get -> string?
+Shmuelie.Dsc.Resources.OS.OSInfoProperties.Edition.init -> void
+Shmuelie.Dsc.Resources.OS.OSInfoProperties.Equals(Shmuelie.Dsc.Resources.OS.OSInfoProperties? other) -> bool
+Shmuelie.Dsc.Resources.OS.OSInfoProperties.Family.get -> Shmuelie.Dsc.Resources.OS.OSFamily?
+Shmuelie.Dsc.Resources.OS.OSInfoProperties.Family.init -> void
+Shmuelie.Dsc.Resources.OS.OSInfoProperties.InDesiredState.get -> bool?
+Shmuelie.Dsc.Resources.OS.OSInfoProperties.InDesiredState.init -> void
+Shmuelie.Dsc.Resources.OS.OSInfoProperties.InstanceName.get -> string?
+Shmuelie.Dsc.Resources.OS.OSInfoProperties.InstanceName.init -> void
+Shmuelie.Dsc.Resources.OS.OSInfoProperties.OSInfoProperties() -> void
+Shmuelie.Dsc.Resources.OS.OSInfoProperties.SchemaId.get -> string?
+Shmuelie.Dsc.Resources.OS.OSInfoProperties.SchemaId.init -> void
+Shmuelie.Dsc.Resources.OS.OSInfoProperties.Version.get -> string?
+Shmuelie.Dsc.Resources.OS.OSInfoProperties.Version.init -> void
+Shmuelie.Dsc.Resources.OS.OSInfoResource
+Shmuelie.Dsc.Resources.OS.OSInfoResource.Equals(Shmuelie.Dsc.Resources.OS.OSInfoResource? other) -> bool
+Shmuelie.Dsc.Resources.OS.OSInfoResource.Metadata.get -> Shmuelie.Dsc.Json.DscMetadata?
+Shmuelie.Dsc.Resources.OS.OSInfoResource.Metadata.init -> void
+Shmuelie.Dsc.Resources.OS.OSInfoResource.OSInfoResource() -> void
+Shmuelie.Dsc.Resources.OS.OSInfoResource.Properties.get -> Shmuelie.Dsc.Resources.OS.OSInfoProperties?
+Shmuelie.Dsc.Resources.OS.OSInfoResource.Properties.init -> void
+Shmuelie.Dsc.Resources.PackageManagement.AptPackageProperties
+Shmuelie.Dsc.Resources.PackageManagement.AptPackageProperties.<Clone>$() -> Shmuelie.Dsc.Resources.PackageManagement.AptPackageProperties!
+Shmuelie.Dsc.Resources.PackageManagement.AptPackageProperties.AptPackageProperties() -> void
+Shmuelie.Dsc.Resources.PackageManagement.AptPackageProperties.Equals(Shmuelie.Dsc.Resources.PackageManagement.AptPackageProperties? other) -> bool
+Shmuelie.Dsc.Resources.PackageManagement.AptPackageProperties.Exist.get -> bool?
+Shmuelie.Dsc.Resources.PackageManagement.AptPackageProperties.Exist.init -> void
+Shmuelie.Dsc.Resources.PackageManagement.AptPackageProperties.PackageName.get -> string!
+Shmuelie.Dsc.Resources.PackageManagement.AptPackageProperties.PackageName.init -> void
+Shmuelie.Dsc.Resources.PackageManagement.AptPackageProperties.Source.get -> string?
+Shmuelie.Dsc.Resources.PackageManagement.AptPackageProperties.Source.init -> void
+Shmuelie.Dsc.Resources.PackageManagement.AptPackageProperties.Version.get -> string?
+Shmuelie.Dsc.Resources.PackageManagement.AptPackageProperties.Version.init -> void
+Shmuelie.Dsc.Resources.PackageManagement.AptPackageResource
+Shmuelie.Dsc.Resources.PackageManagement.AptPackageResource.AptPackageResource() -> void
+Shmuelie.Dsc.Resources.PackageManagement.AptPackageResource.Equals(Shmuelie.Dsc.Resources.PackageManagement.AptPackageResource? other) -> bool
+Shmuelie.Dsc.Resources.PackageManagement.AptPackageResource.Metadata.get -> Shmuelie.Dsc.Json.DscMetadata?
+Shmuelie.Dsc.Resources.PackageManagement.AptPackageResource.Metadata.init -> void
+Shmuelie.Dsc.Resources.PackageManagement.AptPackageResource.Properties.get -> Shmuelie.Dsc.Resources.PackageManagement.AptPackageProperties?
+Shmuelie.Dsc.Resources.PackageManagement.AptPackageResource.Properties.init -> void
+Shmuelie.Dsc.Resources.PackageManagement.BrewPackageProperties
+Shmuelie.Dsc.Resources.PackageManagement.BrewPackageProperties.<Clone>$() -> Shmuelie.Dsc.Resources.PackageManagement.BrewPackageProperties!
+Shmuelie.Dsc.Resources.PackageManagement.BrewPackageProperties.BrewPackageProperties() -> void
+Shmuelie.Dsc.Resources.PackageManagement.BrewPackageProperties.Equals(Shmuelie.Dsc.Resources.PackageManagement.BrewPackageProperties? other) -> bool
+Shmuelie.Dsc.Resources.PackageManagement.BrewPackageProperties.Exist.get -> bool?
+Shmuelie.Dsc.Resources.PackageManagement.BrewPackageProperties.Exist.init -> void
+Shmuelie.Dsc.Resources.PackageManagement.BrewPackageProperties.PackageName.get -> string!
+Shmuelie.Dsc.Resources.PackageManagement.BrewPackageProperties.PackageName.init -> void
+Shmuelie.Dsc.Resources.PackageManagement.BrewPackageProperties.Version.get -> string?
+Shmuelie.Dsc.Resources.PackageManagement.BrewPackageProperties.Version.init -> void
+Shmuelie.Dsc.Resources.PackageManagement.BrewPackageResource
+Shmuelie.Dsc.Resources.PackageManagement.BrewPackageResource.BrewPackageResource() -> void
+Shmuelie.Dsc.Resources.PackageManagement.BrewPackageResource.Equals(Shmuelie.Dsc.Resources.PackageManagement.BrewPackageResource? other) -> bool
+Shmuelie.Dsc.Resources.PackageManagement.BrewPackageResource.Metadata.get -> Shmuelie.Dsc.Json.DscMetadata?
+Shmuelie.Dsc.Resources.PackageManagement.BrewPackageResource.Metadata.init -> void
+Shmuelie.Dsc.Resources.PackageManagement.BrewPackageResource.Properties.get -> Shmuelie.Dsc.Resources.PackageManagement.BrewPackageProperties?
+Shmuelie.Dsc.Resources.PackageManagement.BrewPackageResource.Properties.init -> void
+Shmuelie.Dsc.Resources.Transitional.PowerShellScriptProperties
+Shmuelie.Dsc.Resources.Transitional.PowerShellScriptProperties.<Clone>$() -> Shmuelie.Dsc.Resources.Transitional.PowerShellScriptProperties!
+Shmuelie.Dsc.Resources.Transitional.PowerShellScriptProperties.Equals(Shmuelie.Dsc.Resources.Transitional.PowerShellScriptProperties? other) -> bool
+Shmuelie.Dsc.Resources.Transitional.PowerShellScriptProperties.GetScript.get -> string?
+Shmuelie.Dsc.Resources.Transitional.PowerShellScriptProperties.GetScript.init -> void
+Shmuelie.Dsc.Resources.Transitional.PowerShellScriptProperties.InDesiredState.get -> bool?
+Shmuelie.Dsc.Resources.Transitional.PowerShellScriptProperties.InDesiredState.init -> void
+Shmuelie.Dsc.Resources.Transitional.PowerShellScriptProperties.Input.get -> System.Text.Json.JsonElement?
+Shmuelie.Dsc.Resources.Transitional.PowerShellScriptProperties.Input.init -> void
+Shmuelie.Dsc.Resources.Transitional.PowerShellScriptProperties.Output.get -> System.Collections.Generic.IReadOnlyList<System.Text.Json.JsonElement>?
+Shmuelie.Dsc.Resources.Transitional.PowerShellScriptProperties.Output.init -> void
+Shmuelie.Dsc.Resources.Transitional.PowerShellScriptProperties.PowerShellScriptProperties() -> void
+Shmuelie.Dsc.Resources.Transitional.PowerShellScriptProperties.SetScript.get -> string?
+Shmuelie.Dsc.Resources.Transitional.PowerShellScriptProperties.SetScript.init -> void
+Shmuelie.Dsc.Resources.Transitional.PowerShellScriptProperties.TestScript.get -> string?
+Shmuelie.Dsc.Resources.Transitional.PowerShellScriptProperties.TestScript.init -> void
+Shmuelie.Dsc.Resources.Transitional.PowerShellScriptResource
+Shmuelie.Dsc.Resources.Transitional.PowerShellScriptResource.Equals(Shmuelie.Dsc.Resources.Transitional.PowerShellScriptResource? other) -> bool
+Shmuelie.Dsc.Resources.Transitional.PowerShellScriptResource.Metadata.get -> Shmuelie.Dsc.Json.DscMetadata?
+Shmuelie.Dsc.Resources.Transitional.PowerShellScriptResource.Metadata.init -> void
+Shmuelie.Dsc.Resources.Transitional.PowerShellScriptResource.PowerShellScriptResource() -> void
+Shmuelie.Dsc.Resources.Transitional.PowerShellScriptResource.Properties.get -> Shmuelie.Dsc.Resources.Transitional.PowerShellScriptProperties?
+Shmuelie.Dsc.Resources.Transitional.PowerShellScriptResource.Properties.init -> void
+Shmuelie.Dsc.Resources.Transitional.RunCommandOnSetProperties
+Shmuelie.Dsc.Resources.Transitional.RunCommandOnSetProperties.<Clone>$() -> Shmuelie.Dsc.Resources.Transitional.RunCommandOnSetProperties!
+Shmuelie.Dsc.Resources.Transitional.RunCommandOnSetProperties.Arguments.get -> System.Collections.Generic.IReadOnlyList<string!>?
+Shmuelie.Dsc.Resources.Transitional.RunCommandOnSetProperties.Arguments.init -> void
+Shmuelie.Dsc.Resources.Transitional.RunCommandOnSetProperties.Equals(Shmuelie.Dsc.Resources.Transitional.RunCommandOnSetProperties? other) -> bool
+Shmuelie.Dsc.Resources.Transitional.RunCommandOnSetProperties.Executable.get -> string!
+Shmuelie.Dsc.Resources.Transitional.RunCommandOnSetProperties.Executable.init -> void
+Shmuelie.Dsc.Resources.Transitional.RunCommandOnSetProperties.ExitCode.get -> int?
+Shmuelie.Dsc.Resources.Transitional.RunCommandOnSetProperties.ExitCode.init -> void
+Shmuelie.Dsc.Resources.Transitional.RunCommandOnSetProperties.RunCommandOnSetProperties() -> void
+Shmuelie.Dsc.Resources.Transitional.RunCommandOnSetResource
+Shmuelie.Dsc.Resources.Transitional.RunCommandOnSetResource.Equals(Shmuelie.Dsc.Resources.Transitional.RunCommandOnSetResource? other) -> bool
+Shmuelie.Dsc.Resources.Transitional.RunCommandOnSetResource.Metadata.get -> Shmuelie.Dsc.Json.DscMetadata?
+Shmuelie.Dsc.Resources.Transitional.RunCommandOnSetResource.Metadata.init -> void
+Shmuelie.Dsc.Resources.Transitional.RunCommandOnSetResource.Properties.get -> Shmuelie.Dsc.Resources.Transitional.RunCommandOnSetProperties?
+Shmuelie.Dsc.Resources.Transitional.RunCommandOnSetResource.Properties.init -> void
+Shmuelie.Dsc.Resources.Transitional.RunCommandOnSetResource.RunCommandOnSetResource() -> void
+Shmuelie.Dsc.Resources.Transitional.WindowsPowerShellScriptProperties
+Shmuelie.Dsc.Resources.Transitional.WindowsPowerShellScriptProperties.<Clone>$() -> Shmuelie.Dsc.Resources.Transitional.WindowsPowerShellScriptProperties!
+Shmuelie.Dsc.Resources.Transitional.WindowsPowerShellScriptProperties.Equals(Shmuelie.Dsc.Resources.Transitional.WindowsPowerShellScriptProperties? other) -> bool
+Shmuelie.Dsc.Resources.Transitional.WindowsPowerShellScriptProperties.GetScript.get -> string?
+Shmuelie.Dsc.Resources.Transitional.WindowsPowerShellScriptProperties.GetScript.init -> void
+Shmuelie.Dsc.Resources.Transitional.WindowsPowerShellScriptProperties.InDesiredState.get -> bool?
+Shmuelie.Dsc.Resources.Transitional.WindowsPowerShellScriptProperties.InDesiredState.init -> void
+Shmuelie.Dsc.Resources.Transitional.WindowsPowerShellScriptProperties.Input.get -> System.Text.Json.JsonElement?
+Shmuelie.Dsc.Resources.Transitional.WindowsPowerShellScriptProperties.Input.init -> void
+Shmuelie.Dsc.Resources.Transitional.WindowsPowerShellScriptProperties.Output.get -> System.Collections.Generic.IReadOnlyList<System.Text.Json.JsonElement>?
+Shmuelie.Dsc.Resources.Transitional.WindowsPowerShellScriptProperties.Output.init -> void
+Shmuelie.Dsc.Resources.Transitional.WindowsPowerShellScriptProperties.SetScript.get -> string?
+Shmuelie.Dsc.Resources.Transitional.WindowsPowerShellScriptProperties.SetScript.init -> void
+Shmuelie.Dsc.Resources.Transitional.WindowsPowerShellScriptProperties.TestScript.get -> string?
+Shmuelie.Dsc.Resources.Transitional.WindowsPowerShellScriptProperties.TestScript.init -> void
+Shmuelie.Dsc.Resources.Transitional.WindowsPowerShellScriptProperties.WindowsPowerShellScriptProperties() -> void
+Shmuelie.Dsc.Resources.Transitional.WindowsPowerShellScriptResource
+Shmuelie.Dsc.Resources.Transitional.WindowsPowerShellScriptResource.Equals(Shmuelie.Dsc.Resources.Transitional.WindowsPowerShellScriptResource? other) -> bool
+Shmuelie.Dsc.Resources.Transitional.WindowsPowerShellScriptResource.Metadata.get -> Shmuelie.Dsc.Json.DscMetadata?
+Shmuelie.Dsc.Resources.Transitional.WindowsPowerShellScriptResource.Metadata.init -> void
+Shmuelie.Dsc.Resources.Transitional.WindowsPowerShellScriptResource.Properties.get -> Shmuelie.Dsc.Resources.Transitional.WindowsPowerShellScriptProperties?
+Shmuelie.Dsc.Resources.Transitional.WindowsPowerShellScriptResource.Properties.init -> void
+Shmuelie.Dsc.Resources.Transitional.WindowsPowerShellScriptResource.WindowsPowerShellScriptResource() -> void
+Shmuelie.Dsc.Resources.Windows.DismFeatureState
+Shmuelie.Dsc.Resources.Windows.DismFeatureState.Installed = 4 -> Shmuelie.Dsc.Resources.Windows.DismFeatureState
+Shmuelie.Dsc.Resources.Windows.DismFeatureState.InstallPending = 5 -> Shmuelie.Dsc.Resources.Windows.DismFeatureState
+Shmuelie.Dsc.Resources.Windows.DismFeatureState.NotPresent = 0 -> Shmuelie.Dsc.Resources.Windows.DismFeatureState
+Shmuelie.Dsc.Resources.Windows.DismFeatureState.PartiallyInstalled = 7 -> Shmuelie.Dsc.Resources.Windows.DismFeatureState
+Shmuelie.Dsc.Resources.Windows.DismFeatureState.Removed = 3 -> Shmuelie.Dsc.Resources.Windows.DismFeatureState
+Shmuelie.Dsc.Resources.Windows.DismFeatureState.Staged = 2 -> Shmuelie.Dsc.Resources.Windows.DismFeatureState
+Shmuelie.Dsc.Resources.Windows.DismFeatureState.Superseded = 6 -> Shmuelie.Dsc.Resources.Windows.DismFeatureState
+Shmuelie.Dsc.Resources.Windows.DismFeatureState.UninstallPending = 1 -> Shmuelie.Dsc.Resources.Windows.DismFeatureState
+Shmuelie.Dsc.Resources.Windows.FeatureOnDemandCapability
+Shmuelie.Dsc.Resources.Windows.FeatureOnDemandCapability.<Clone>$() -> Shmuelie.Dsc.Resources.Windows.FeatureOnDemandCapability!
+Shmuelie.Dsc.Resources.Windows.FeatureOnDemandCapability.Description.get -> string?
+Shmuelie.Dsc.Resources.Windows.FeatureOnDemandCapability.Description.init -> void
+Shmuelie.Dsc.Resources.Windows.FeatureOnDemandCapability.DisplayName.get -> string?
+Shmuelie.Dsc.Resources.Windows.FeatureOnDemandCapability.DisplayName.init -> void
+Shmuelie.Dsc.Resources.Windows.FeatureOnDemandCapability.DownloadSize.get -> long?
+Shmuelie.Dsc.Resources.Windows.FeatureOnDemandCapability.DownloadSize.init -> void
+Shmuelie.Dsc.Resources.Windows.FeatureOnDemandCapability.Equals(Shmuelie.Dsc.Resources.Windows.FeatureOnDemandCapability? other) -> bool
+Shmuelie.Dsc.Resources.Windows.FeatureOnDemandCapability.Exist.get -> bool?
+Shmuelie.Dsc.Resources.Windows.FeatureOnDemandCapability.Exist.init -> void
+Shmuelie.Dsc.Resources.Windows.FeatureOnDemandCapability.FeatureOnDemandCapability() -> void
+Shmuelie.Dsc.Resources.Windows.FeatureOnDemandCapability.Identity.get -> string?
+Shmuelie.Dsc.Resources.Windows.FeatureOnDemandCapability.Identity.init -> void
+Shmuelie.Dsc.Resources.Windows.FeatureOnDemandCapability.InstallSize.get -> long?
+Shmuelie.Dsc.Resources.Windows.FeatureOnDemandCapability.InstallSize.init -> void
+Shmuelie.Dsc.Resources.Windows.FeatureOnDemandCapability.State.get -> Shmuelie.Dsc.Resources.Windows.DismFeatureState?
+Shmuelie.Dsc.Resources.Windows.FeatureOnDemandCapability.State.init -> void
+Shmuelie.Dsc.Resources.Windows.FeatureOnDemandListProperties
+Shmuelie.Dsc.Resources.Windows.FeatureOnDemandListProperties.<Clone>$() -> Shmuelie.Dsc.Resources.Windows.FeatureOnDemandListProperties!
+Shmuelie.Dsc.Resources.Windows.FeatureOnDemandListProperties.Capabilities.get -> System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.Windows.FeatureOnDemandCapability!>!
+Shmuelie.Dsc.Resources.Windows.FeatureOnDemandListProperties.Capabilities.init -> void
+Shmuelie.Dsc.Resources.Windows.FeatureOnDemandListProperties.Equals(Shmuelie.Dsc.Resources.Windows.FeatureOnDemandListProperties? other) -> bool
+Shmuelie.Dsc.Resources.Windows.FeatureOnDemandListProperties.FeatureOnDemandListProperties() -> void
+Shmuelie.Dsc.Resources.Windows.FeatureOnDemandListProperties.RestartRequired.get -> System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Json.DscRestartRequired!>?
+Shmuelie.Dsc.Resources.Windows.FeatureOnDemandListProperties.RestartRequired.init -> void
+Shmuelie.Dsc.Resources.Windows.FeatureOnDemandListResource
+Shmuelie.Dsc.Resources.Windows.FeatureOnDemandListResource.Equals(Shmuelie.Dsc.Resources.Windows.FeatureOnDemandListResource? other) -> bool
+Shmuelie.Dsc.Resources.Windows.FeatureOnDemandListResource.FeatureOnDemandListResource() -> void
+Shmuelie.Dsc.Resources.Windows.FeatureOnDemandListResource.Metadata.get -> Shmuelie.Dsc.Json.DscMetadata?
+Shmuelie.Dsc.Resources.Windows.FeatureOnDemandListResource.Metadata.init -> void
+Shmuelie.Dsc.Resources.Windows.FeatureOnDemandListResource.Properties.get -> Shmuelie.Dsc.Resources.Windows.FeatureOnDemandListProperties?
+Shmuelie.Dsc.Resources.Windows.FeatureOnDemandListResource.Properties.init -> void
+Shmuelie.Dsc.Resources.Windows.FirewallInterfaceType
+Shmuelie.Dsc.Resources.Windows.FirewallInterfaceType.All = 3 -> Shmuelie.Dsc.Resources.Windows.FirewallInterfaceType
+Shmuelie.Dsc.Resources.Windows.FirewallInterfaceType.Lan = 2 -> Shmuelie.Dsc.Resources.Windows.FirewallInterfaceType
+Shmuelie.Dsc.Resources.Windows.FirewallInterfaceType.RemoteAccess = 0 -> Shmuelie.Dsc.Resources.Windows.FirewallInterfaceType
+Shmuelie.Dsc.Resources.Windows.FirewallInterfaceType.Wireless = 1 -> Shmuelie.Dsc.Resources.Windows.FirewallInterfaceType
+Shmuelie.Dsc.Resources.Windows.FirewallProfile
+Shmuelie.Dsc.Resources.Windows.FirewallProfile.All = 3 -> Shmuelie.Dsc.Resources.Windows.FirewallProfile
+Shmuelie.Dsc.Resources.Windows.FirewallProfile.Domain = 0 -> Shmuelie.Dsc.Resources.Windows.FirewallProfile
+Shmuelie.Dsc.Resources.Windows.FirewallProfile.Private = 1 -> Shmuelie.Dsc.Resources.Windows.FirewallProfile
+Shmuelie.Dsc.Resources.Windows.FirewallProfile.Public = 2 -> Shmuelie.Dsc.Resources.Windows.FirewallProfile
+Shmuelie.Dsc.Resources.Windows.FirewallRule
+Shmuelie.Dsc.Resources.Windows.FirewallRule.<Clone>$() -> Shmuelie.Dsc.Resources.Windows.FirewallRule!
+Shmuelie.Dsc.Resources.Windows.FirewallRule.Action.get -> Shmuelie.Dsc.Resources.Windows.FirewallRuleAction?
+Shmuelie.Dsc.Resources.Windows.FirewallRule.Action.init -> void
+Shmuelie.Dsc.Resources.Windows.FirewallRule.ApplicationName.get -> string?
+Shmuelie.Dsc.Resources.Windows.FirewallRule.ApplicationName.init -> void
+Shmuelie.Dsc.Resources.Windows.FirewallRule.Description.get -> string?
+Shmuelie.Dsc.Resources.Windows.FirewallRule.Description.init -> void
+Shmuelie.Dsc.Resources.Windows.FirewallRule.Direction.get -> Shmuelie.Dsc.Resources.Windows.FirewallRuleDirection?
+Shmuelie.Dsc.Resources.Windows.FirewallRule.Direction.init -> void
+Shmuelie.Dsc.Resources.Windows.FirewallRule.EdgeTraversal.get -> bool?
+Shmuelie.Dsc.Resources.Windows.FirewallRule.EdgeTraversal.init -> void
+Shmuelie.Dsc.Resources.Windows.FirewallRule.Enabled.get -> bool?
+Shmuelie.Dsc.Resources.Windows.FirewallRule.Enabled.init -> void
+Shmuelie.Dsc.Resources.Windows.FirewallRule.Equals(Shmuelie.Dsc.Resources.Windows.FirewallRule? other) -> bool
+Shmuelie.Dsc.Resources.Windows.FirewallRule.Exist.get -> bool?
+Shmuelie.Dsc.Resources.Windows.FirewallRule.Exist.init -> void
+Shmuelie.Dsc.Resources.Windows.FirewallRule.FirewallRule() -> void
+Shmuelie.Dsc.Resources.Windows.FirewallRule.Grouping.get -> string?
+Shmuelie.Dsc.Resources.Windows.FirewallRule.Grouping.init -> void
+Shmuelie.Dsc.Resources.Windows.FirewallRule.InterfaceTypes.get -> System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.Windows.FirewallInterfaceType>?
+Shmuelie.Dsc.Resources.Windows.FirewallRule.InterfaceTypes.init -> void
+Shmuelie.Dsc.Resources.Windows.FirewallRule.LocalAddresses.get -> string?
+Shmuelie.Dsc.Resources.Windows.FirewallRule.LocalAddresses.init -> void
+Shmuelie.Dsc.Resources.Windows.FirewallRule.LocalPorts.get -> string?
+Shmuelie.Dsc.Resources.Windows.FirewallRule.LocalPorts.init -> void
+Shmuelie.Dsc.Resources.Windows.FirewallRule.Name.get -> string?
+Shmuelie.Dsc.Resources.Windows.FirewallRule.Name.init -> void
+Shmuelie.Dsc.Resources.Windows.FirewallRule.Profiles.get -> System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.Windows.FirewallProfile>?
+Shmuelie.Dsc.Resources.Windows.FirewallRule.Profiles.init -> void
+Shmuelie.Dsc.Resources.Windows.FirewallRule.Protocol.get -> int?
+Shmuelie.Dsc.Resources.Windows.FirewallRule.Protocol.init -> void
+Shmuelie.Dsc.Resources.Windows.FirewallRule.RemoteAddresses.get -> string?
+Shmuelie.Dsc.Resources.Windows.FirewallRule.RemoteAddresses.init -> void
+Shmuelie.Dsc.Resources.Windows.FirewallRule.RemotePorts.get -> string?
+Shmuelie.Dsc.Resources.Windows.FirewallRule.RemotePorts.init -> void
+Shmuelie.Dsc.Resources.Windows.FirewallRule.ServiceName.get -> string?
+Shmuelie.Dsc.Resources.Windows.FirewallRule.ServiceName.init -> void
+Shmuelie.Dsc.Resources.Windows.FirewallRuleAction
+Shmuelie.Dsc.Resources.Windows.FirewallRuleAction.Allow = 0 -> Shmuelie.Dsc.Resources.Windows.FirewallRuleAction
+Shmuelie.Dsc.Resources.Windows.FirewallRuleAction.Block = 1 -> Shmuelie.Dsc.Resources.Windows.FirewallRuleAction
+Shmuelie.Dsc.Resources.Windows.FirewallRuleDirection
+Shmuelie.Dsc.Resources.Windows.FirewallRuleDirection.Inbound = 0 -> Shmuelie.Dsc.Resources.Windows.FirewallRuleDirection
+Shmuelie.Dsc.Resources.Windows.FirewallRuleDirection.Outbound = 1 -> Shmuelie.Dsc.Resources.Windows.FirewallRuleDirection
+Shmuelie.Dsc.Resources.Windows.FirewallRuleListProperties
+Shmuelie.Dsc.Resources.Windows.FirewallRuleListProperties.<Clone>$() -> Shmuelie.Dsc.Resources.Windows.FirewallRuleListProperties!
+Shmuelie.Dsc.Resources.Windows.FirewallRuleListProperties.Equals(Shmuelie.Dsc.Resources.Windows.FirewallRuleListProperties? other) -> bool
+Shmuelie.Dsc.Resources.Windows.FirewallRuleListProperties.FirewallRuleListProperties() -> void
+Shmuelie.Dsc.Resources.Windows.FirewallRuleListProperties.Rules.get -> System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.Windows.FirewallRule!>!
+Shmuelie.Dsc.Resources.Windows.FirewallRuleListProperties.Rules.init -> void
+Shmuelie.Dsc.Resources.Windows.FirewallRuleListResource
+Shmuelie.Dsc.Resources.Windows.FirewallRuleListResource.Equals(Shmuelie.Dsc.Resources.Windows.FirewallRuleListResource? other) -> bool
+Shmuelie.Dsc.Resources.Windows.FirewallRuleListResource.FirewallRuleListResource() -> void
+Shmuelie.Dsc.Resources.Windows.FirewallRuleListResource.Metadata.get -> Shmuelie.Dsc.Json.DscMetadata?
+Shmuelie.Dsc.Resources.Windows.FirewallRuleListResource.Metadata.init -> void
+Shmuelie.Dsc.Resources.Windows.FirewallRuleListResource.Properties.get -> Shmuelie.Dsc.Resources.Windows.FirewallRuleListProperties?
+Shmuelie.Dsc.Resources.Windows.FirewallRuleListResource.Properties.init -> void
+Shmuelie.Dsc.Resources.Windows.OptionalFeatureEntry
+Shmuelie.Dsc.Resources.Windows.OptionalFeatureEntry.<Clone>$() -> Shmuelie.Dsc.Resources.Windows.OptionalFeatureEntry!
+Shmuelie.Dsc.Resources.Windows.OptionalFeatureEntry.Description.get -> string?
+Shmuelie.Dsc.Resources.Windows.OptionalFeatureEntry.Description.init -> void
+Shmuelie.Dsc.Resources.Windows.OptionalFeatureEntry.DisplayName.get -> string?
+Shmuelie.Dsc.Resources.Windows.OptionalFeatureEntry.DisplayName.init -> void
+Shmuelie.Dsc.Resources.Windows.OptionalFeatureEntry.Equals(Shmuelie.Dsc.Resources.Windows.OptionalFeatureEntry? other) -> bool
+Shmuelie.Dsc.Resources.Windows.OptionalFeatureEntry.Exist.get -> bool?
+Shmuelie.Dsc.Resources.Windows.OptionalFeatureEntry.Exist.init -> void
+Shmuelie.Dsc.Resources.Windows.OptionalFeatureEntry.FeatureName.get -> string?
+Shmuelie.Dsc.Resources.Windows.OptionalFeatureEntry.FeatureName.init -> void
+Shmuelie.Dsc.Resources.Windows.OptionalFeatureEntry.OptionalFeatureEntry() -> void
+Shmuelie.Dsc.Resources.Windows.OptionalFeatureEntry.RestartRequired.get -> Shmuelie.Dsc.Resources.Windows.OptionalFeatureRestartRequired?
+Shmuelie.Dsc.Resources.Windows.OptionalFeatureEntry.RestartRequired.init -> void
+Shmuelie.Dsc.Resources.Windows.OptionalFeatureEntry.State.get -> Shmuelie.Dsc.Resources.Windows.DismFeatureState?
+Shmuelie.Dsc.Resources.Windows.OptionalFeatureEntry.State.init -> void
+Shmuelie.Dsc.Resources.Windows.OptionalFeatureListProperties
+Shmuelie.Dsc.Resources.Windows.OptionalFeatureListProperties.<Clone>$() -> Shmuelie.Dsc.Resources.Windows.OptionalFeatureListProperties!
+Shmuelie.Dsc.Resources.Windows.OptionalFeatureListProperties.Equals(Shmuelie.Dsc.Resources.Windows.OptionalFeatureListProperties? other) -> bool
+Shmuelie.Dsc.Resources.Windows.OptionalFeatureListProperties.Features.get -> System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.Windows.OptionalFeatureEntry!>!
+Shmuelie.Dsc.Resources.Windows.OptionalFeatureListProperties.Features.init -> void
+Shmuelie.Dsc.Resources.Windows.OptionalFeatureListProperties.OptionalFeatureListProperties() -> void
+Shmuelie.Dsc.Resources.Windows.OptionalFeatureListProperties.RestartRequired.get -> System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Json.DscRestartRequired!>?
+Shmuelie.Dsc.Resources.Windows.OptionalFeatureListProperties.RestartRequired.init -> void
+Shmuelie.Dsc.Resources.Windows.OptionalFeatureListResource
+Shmuelie.Dsc.Resources.Windows.OptionalFeatureListResource.Equals(Shmuelie.Dsc.Resources.Windows.OptionalFeatureListResource? other) -> bool
+Shmuelie.Dsc.Resources.Windows.OptionalFeatureListResource.Metadata.get -> Shmuelie.Dsc.Json.DscMetadata?
+Shmuelie.Dsc.Resources.Windows.OptionalFeatureListResource.Metadata.init -> void
+Shmuelie.Dsc.Resources.Windows.OptionalFeatureListResource.OptionalFeatureListResource() -> void
+Shmuelie.Dsc.Resources.Windows.OptionalFeatureListResource.Properties.get -> Shmuelie.Dsc.Resources.Windows.OptionalFeatureListProperties?
+Shmuelie.Dsc.Resources.Windows.OptionalFeatureListResource.Properties.init -> void
+Shmuelie.Dsc.Resources.Windows.OptionalFeatureRestartRequired
+Shmuelie.Dsc.Resources.Windows.OptionalFeatureRestartRequired.No = 0 -> Shmuelie.Dsc.Resources.Windows.OptionalFeatureRestartRequired
+Shmuelie.Dsc.Resources.Windows.OptionalFeatureRestartRequired.Possible = 1 -> Shmuelie.Dsc.Resources.Windows.OptionalFeatureRestartRequired
+Shmuelie.Dsc.Resources.Windows.OptionalFeatureRestartRequired.Required = 2 -> Shmuelie.Dsc.Resources.Windows.OptionalFeatureRestartRequired
+Shmuelie.Dsc.Resources.Windows.RebootPendingProperties
+Shmuelie.Dsc.Resources.Windows.RebootPendingProperties.<Clone>$() -> Shmuelie.Dsc.Resources.Windows.RebootPendingProperties!
+Shmuelie.Dsc.Resources.Windows.RebootPendingProperties.Equals(Shmuelie.Dsc.Resources.Windows.RebootPendingProperties? other) -> bool
+Shmuelie.Dsc.Resources.Windows.RebootPendingProperties.Reasons.get -> System.Collections.Generic.IReadOnlyList<string!>?
+Shmuelie.Dsc.Resources.Windows.RebootPendingProperties.Reasons.init -> void
+Shmuelie.Dsc.Resources.Windows.RebootPendingProperties.RebootPending.get -> bool?
+Shmuelie.Dsc.Resources.Windows.RebootPendingProperties.RebootPending.init -> void
+Shmuelie.Dsc.Resources.Windows.RebootPendingProperties.RebootPendingProperties() -> void
+Shmuelie.Dsc.Resources.Windows.RebootPendingResource
+Shmuelie.Dsc.Resources.Windows.RebootPendingResource.Equals(Shmuelie.Dsc.Resources.Windows.RebootPendingResource? other) -> bool
+Shmuelie.Dsc.Resources.Windows.RebootPendingResource.Metadata.get -> Shmuelie.Dsc.Json.DscMetadata?
+Shmuelie.Dsc.Resources.Windows.RebootPendingResource.Metadata.init -> void
+Shmuelie.Dsc.Resources.Windows.RebootPendingResource.Properties.get -> Shmuelie.Dsc.Resources.Windows.RebootPendingProperties?
+Shmuelie.Dsc.Resources.Windows.RebootPendingResource.Properties.init -> void
+Shmuelie.Dsc.Resources.Windows.RebootPendingResource.RebootPendingResource() -> void
+Shmuelie.Dsc.Resources.Windows.RegistryBinaryValueData
+Shmuelie.Dsc.Resources.Windows.RegistryBinaryValueData.Deconstruct(out System.Collections.Generic.IReadOnlyList<byte>! Value) -> void
+Shmuelie.Dsc.Resources.Windows.RegistryBinaryValueData.Equals(Shmuelie.Dsc.Resources.Windows.RegistryBinaryValueData? other) -> bool
+Shmuelie.Dsc.Resources.Windows.RegistryBinaryValueData.RegistryBinaryValueData(System.Collections.Generic.IReadOnlyList<byte>! Value) -> void
+Shmuelie.Dsc.Resources.Windows.RegistryBinaryValueData.Value.get -> System.Collections.Generic.IReadOnlyList<byte>!
+Shmuelie.Dsc.Resources.Windows.RegistryBinaryValueData.Value.init -> void
+Shmuelie.Dsc.Resources.Windows.RegistryDWordValueData
+Shmuelie.Dsc.Resources.Windows.RegistryDWordValueData.Deconstruct(out uint Value) -> void
+Shmuelie.Dsc.Resources.Windows.RegistryDWordValueData.Equals(Shmuelie.Dsc.Resources.Windows.RegistryDWordValueData? other) -> bool
+Shmuelie.Dsc.Resources.Windows.RegistryDWordValueData.RegistryDWordValueData(uint Value) -> void
+Shmuelie.Dsc.Resources.Windows.RegistryDWordValueData.Value.get -> uint
+Shmuelie.Dsc.Resources.Windows.RegistryDWordValueData.Value.init -> void
+Shmuelie.Dsc.Resources.Windows.RegistryExpandStringValueData
+Shmuelie.Dsc.Resources.Windows.RegistryExpandStringValueData.Deconstruct(out string! Value) -> void
+Shmuelie.Dsc.Resources.Windows.RegistryExpandStringValueData.Equals(Shmuelie.Dsc.Resources.Windows.RegistryExpandStringValueData? other) -> bool
+Shmuelie.Dsc.Resources.Windows.RegistryExpandStringValueData.RegistryExpandStringValueData(string! Value) -> void
+Shmuelie.Dsc.Resources.Windows.RegistryExpandStringValueData.Value.get -> string!
+Shmuelie.Dsc.Resources.Windows.RegistryExpandStringValueData.Value.init -> void
+Shmuelie.Dsc.Resources.Windows.RegistryMultiStringValueData
+Shmuelie.Dsc.Resources.Windows.RegistryMultiStringValueData.Deconstruct(out System.Collections.Generic.IReadOnlyList<string!>! Value) -> void
+Shmuelie.Dsc.Resources.Windows.RegistryMultiStringValueData.Equals(Shmuelie.Dsc.Resources.Windows.RegistryMultiStringValueData? other) -> bool
+Shmuelie.Dsc.Resources.Windows.RegistryMultiStringValueData.RegistryMultiStringValueData(System.Collections.Generic.IReadOnlyList<string!>! Value) -> void
+Shmuelie.Dsc.Resources.Windows.RegistryMultiStringValueData.Value.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Shmuelie.Dsc.Resources.Windows.RegistryMultiStringValueData.Value.init -> void
+Shmuelie.Dsc.Resources.Windows.RegistryNoneValueData
+Shmuelie.Dsc.Resources.Windows.RegistryNoneValueData.Equals(Shmuelie.Dsc.Resources.Windows.RegistryNoneValueData? other) -> bool
+Shmuelie.Dsc.Resources.Windows.RegistryNoneValueData.RegistryNoneValueData() -> void
+Shmuelie.Dsc.Resources.Windows.RegistryProperties
+Shmuelie.Dsc.Resources.Windows.RegistryProperties.<Clone>$() -> Shmuelie.Dsc.Resources.Windows.RegistryProperties!
+Shmuelie.Dsc.Resources.Windows.RegistryProperties.Equals(Shmuelie.Dsc.Resources.Windows.RegistryProperties? other) -> bool
+Shmuelie.Dsc.Resources.Windows.RegistryProperties.Exist.get -> bool?
+Shmuelie.Dsc.Resources.Windows.RegistryProperties.Exist.init -> void
+Shmuelie.Dsc.Resources.Windows.RegistryProperties.KeyPath.get -> string!
+Shmuelie.Dsc.Resources.Windows.RegistryProperties.KeyPath.init -> void
+Shmuelie.Dsc.Resources.Windows.RegistryProperties.RegistryFilePath.get -> string?
+Shmuelie.Dsc.Resources.Windows.RegistryProperties.RegistryFilePath.init -> void
+Shmuelie.Dsc.Resources.Windows.RegistryProperties.RegistryProperties() -> void
+Shmuelie.Dsc.Resources.Windows.RegistryProperties.ResourceMetadata.get -> Shmuelie.Dsc.Resources.Windows.RegistryWhatIfMetadata?
+Shmuelie.Dsc.Resources.Windows.RegistryProperties.ResourceMetadata.init -> void
+Shmuelie.Dsc.Resources.Windows.RegistryProperties.ValueData.get -> Shmuelie.Dsc.Resources.Windows.RegistryValueData?
+Shmuelie.Dsc.Resources.Windows.RegistryProperties.ValueData.init -> void
+Shmuelie.Dsc.Resources.Windows.RegistryProperties.ValueName.get -> string?
+Shmuelie.Dsc.Resources.Windows.RegistryProperties.ValueName.init -> void
+Shmuelie.Dsc.Resources.Windows.RegistryQWordValueData
+Shmuelie.Dsc.Resources.Windows.RegistryQWordValueData.Deconstruct(out ulong Value) -> void
+Shmuelie.Dsc.Resources.Windows.RegistryQWordValueData.Equals(Shmuelie.Dsc.Resources.Windows.RegistryQWordValueData? other) -> bool
+Shmuelie.Dsc.Resources.Windows.RegistryQWordValueData.RegistryQWordValueData(ulong Value) -> void
+Shmuelie.Dsc.Resources.Windows.RegistryQWordValueData.Value.get -> ulong
+Shmuelie.Dsc.Resources.Windows.RegistryQWordValueData.Value.init -> void
+Shmuelie.Dsc.Resources.Windows.RegistryResource
+Shmuelie.Dsc.Resources.Windows.RegistryResource.Equals(Shmuelie.Dsc.Resources.Windows.RegistryResource? other) -> bool
+Shmuelie.Dsc.Resources.Windows.RegistryResource.Metadata.get -> Shmuelie.Dsc.Json.DscMetadata?
+Shmuelie.Dsc.Resources.Windows.RegistryResource.Metadata.init -> void
+Shmuelie.Dsc.Resources.Windows.RegistryResource.Properties.get -> Shmuelie.Dsc.Resources.Windows.RegistryProperties?
+Shmuelie.Dsc.Resources.Windows.RegistryResource.Properties.init -> void
+Shmuelie.Dsc.Resources.Windows.RegistryResource.RegistryResource() -> void
+Shmuelie.Dsc.Resources.Windows.RegistryStringValueData
+Shmuelie.Dsc.Resources.Windows.RegistryStringValueData.Deconstruct(out string! Value) -> void
+Shmuelie.Dsc.Resources.Windows.RegistryStringValueData.Equals(Shmuelie.Dsc.Resources.Windows.RegistryStringValueData? other) -> bool
+Shmuelie.Dsc.Resources.Windows.RegistryStringValueData.RegistryStringValueData(string! Value) -> void
+Shmuelie.Dsc.Resources.Windows.RegistryStringValueData.Value.get -> string!
+Shmuelie.Dsc.Resources.Windows.RegistryStringValueData.Value.init -> void
+Shmuelie.Dsc.Resources.Windows.RegistryValueData
+Shmuelie.Dsc.Resources.Windows.RegistryValueData.RegistryValueData(Shmuelie.Dsc.Resources.Windows.RegistryValueData! original) -> void
+Shmuelie.Dsc.Resources.Windows.RegistryWhatIfMetadata
+Shmuelie.Dsc.Resources.Windows.RegistryWhatIfMetadata.<Clone>$() -> Shmuelie.Dsc.Resources.Windows.RegistryWhatIfMetadata!
+Shmuelie.Dsc.Resources.Windows.RegistryWhatIfMetadata.Equals(Shmuelie.Dsc.Resources.Windows.RegistryWhatIfMetadata? other) -> bool
+Shmuelie.Dsc.Resources.Windows.RegistryWhatIfMetadata.RegistryWhatIfMetadata() -> void
+Shmuelie.Dsc.Resources.Windows.RegistryWhatIfMetadata.WhatIf.get -> System.Collections.Generic.IReadOnlyList<string!>?
+Shmuelie.Dsc.Resources.Windows.RegistryWhatIfMetadata.WhatIf.init -> void
+Shmuelie.Dsc.Resources.Windows.ServiceErrorControl
+Shmuelie.Dsc.Resources.Windows.ServiceErrorControl.Critical = 3 -> Shmuelie.Dsc.Resources.Windows.ServiceErrorControl
+Shmuelie.Dsc.Resources.Windows.ServiceErrorControl.Ignore = 0 -> Shmuelie.Dsc.Resources.Windows.ServiceErrorControl
+Shmuelie.Dsc.Resources.Windows.ServiceErrorControl.Normal = 1 -> Shmuelie.Dsc.Resources.Windows.ServiceErrorControl
+Shmuelie.Dsc.Resources.Windows.ServiceErrorControl.Severe = 2 -> Shmuelie.Dsc.Resources.Windows.ServiceErrorControl
+Shmuelie.Dsc.Resources.Windows.ServiceProperties
+Shmuelie.Dsc.Resources.Windows.ServiceProperties.<Clone>$() -> Shmuelie.Dsc.Resources.Windows.ServiceProperties!
+Shmuelie.Dsc.Resources.Windows.ServiceProperties.Dependencies.get -> System.Collections.Generic.IReadOnlyList<string!>?
+Shmuelie.Dsc.Resources.Windows.ServiceProperties.Dependencies.init -> void
+Shmuelie.Dsc.Resources.Windows.ServiceProperties.Description.get -> string?
+Shmuelie.Dsc.Resources.Windows.ServiceProperties.Description.init -> void
+Shmuelie.Dsc.Resources.Windows.ServiceProperties.DisplayName.get -> string?
+Shmuelie.Dsc.Resources.Windows.ServiceProperties.DisplayName.init -> void
+Shmuelie.Dsc.Resources.Windows.ServiceProperties.Equals(Shmuelie.Dsc.Resources.Windows.ServiceProperties? other) -> bool
+Shmuelie.Dsc.Resources.Windows.ServiceProperties.ErrorControl.get -> Shmuelie.Dsc.Resources.Windows.ServiceErrorControl?
+Shmuelie.Dsc.Resources.Windows.ServiceProperties.ErrorControl.init -> void
+Shmuelie.Dsc.Resources.Windows.ServiceProperties.ExecutablePath.get -> string?
+Shmuelie.Dsc.Resources.Windows.ServiceProperties.ExecutablePath.init -> void
+Shmuelie.Dsc.Resources.Windows.ServiceProperties.Exist.get -> bool?
+Shmuelie.Dsc.Resources.Windows.ServiceProperties.Exist.init -> void
+Shmuelie.Dsc.Resources.Windows.ServiceProperties.LogonAccount.get -> string?
+Shmuelie.Dsc.Resources.Windows.ServiceProperties.LogonAccount.init -> void
+Shmuelie.Dsc.Resources.Windows.ServiceProperties.Name.get -> string?
+Shmuelie.Dsc.Resources.Windows.ServiceProperties.Name.init -> void
+Shmuelie.Dsc.Resources.Windows.ServiceProperties.ServiceProperties() -> void
+Shmuelie.Dsc.Resources.Windows.ServiceProperties.StartType.get -> Shmuelie.Dsc.Resources.Windows.ServiceStartType?
+Shmuelie.Dsc.Resources.Windows.ServiceProperties.StartType.init -> void
+Shmuelie.Dsc.Resources.Windows.ServiceProperties.Status.get -> Shmuelie.Dsc.Resources.Windows.ServiceStatus?
+Shmuelie.Dsc.Resources.Windows.ServiceProperties.Status.init -> void
+Shmuelie.Dsc.Resources.Windows.ServiceResource
+Shmuelie.Dsc.Resources.Windows.ServiceResource.Equals(Shmuelie.Dsc.Resources.Windows.ServiceResource? other) -> bool
+Shmuelie.Dsc.Resources.Windows.ServiceResource.Metadata.get -> Shmuelie.Dsc.Json.DscMetadata?
+Shmuelie.Dsc.Resources.Windows.ServiceResource.Metadata.init -> void
+Shmuelie.Dsc.Resources.Windows.ServiceResource.Properties.get -> Shmuelie.Dsc.Resources.Windows.ServiceProperties?
+Shmuelie.Dsc.Resources.Windows.ServiceResource.Properties.init -> void
+Shmuelie.Dsc.Resources.Windows.ServiceResource.ServiceResource() -> void
+Shmuelie.Dsc.Resources.Windows.ServiceStartType
+Shmuelie.Dsc.Resources.Windows.ServiceStartType.Automatic = 0 -> Shmuelie.Dsc.Resources.Windows.ServiceStartType
+Shmuelie.Dsc.Resources.Windows.ServiceStartType.AutomaticDelayedStart = 1 -> Shmuelie.Dsc.Resources.Windows.ServiceStartType
+Shmuelie.Dsc.Resources.Windows.ServiceStartType.Disabled = 3 -> Shmuelie.Dsc.Resources.Windows.ServiceStartType
+Shmuelie.Dsc.Resources.Windows.ServiceStartType.Manual = 2 -> Shmuelie.Dsc.Resources.Windows.ServiceStartType
+Shmuelie.Dsc.Resources.Windows.ServiceStatus
+Shmuelie.Dsc.Resources.Windows.ServiceStatus.ContinuePending = 6 -> Shmuelie.Dsc.Resources.Windows.ServiceStatus
+Shmuelie.Dsc.Resources.Windows.ServiceStatus.Paused = 2 -> Shmuelie.Dsc.Resources.Windows.ServiceStatus
+Shmuelie.Dsc.Resources.Windows.ServiceStatus.PausePending = 5 -> Shmuelie.Dsc.Resources.Windows.ServiceStatus
+Shmuelie.Dsc.Resources.Windows.ServiceStatus.Running = 0 -> Shmuelie.Dsc.Resources.Windows.ServiceStatus
+Shmuelie.Dsc.Resources.Windows.ServiceStatus.StartPending = 3 -> Shmuelie.Dsc.Resources.Windows.ServiceStatus
+Shmuelie.Dsc.Resources.Windows.ServiceStatus.Stopped = 1 -> Shmuelie.Dsc.Resources.Windows.ServiceStatus
+Shmuelie.Dsc.Resources.Windows.ServiceStatus.StopPending = 4 -> Shmuelie.Dsc.Resources.Windows.ServiceStatus
+static Shmuelie.Dsc.Resources.Debug.DscEchoProperties.operator !=(Shmuelie.Dsc.Resources.Debug.DscEchoProperties? left, Shmuelie.Dsc.Resources.Debug.DscEchoProperties? right) -> bool
+static Shmuelie.Dsc.Resources.Debug.DscEchoProperties.operator ==(Shmuelie.Dsc.Resources.Debug.DscEchoProperties? left, Shmuelie.Dsc.Resources.Debug.DscEchoProperties? right) -> bool
+static Shmuelie.Dsc.Resources.Debug.DscEchoResource.operator !=(Shmuelie.Dsc.Resources.Debug.DscEchoResource? left, Shmuelie.Dsc.Resources.Debug.DscEchoResource? right) -> bool
+static Shmuelie.Dsc.Resources.Debug.DscEchoResource.operator ==(Shmuelie.Dsc.Resources.Debug.DscEchoResource? left, Shmuelie.Dsc.Resources.Debug.DscEchoResource? right) -> bool
+static Shmuelie.Dsc.Resources.Dsc.DscAssertionResource.operator !=(Shmuelie.Dsc.Resources.Dsc.DscAssertionResource? left, Shmuelie.Dsc.Resources.Dsc.DscAssertionResource? right) -> bool
+static Shmuelie.Dsc.Resources.Dsc.DscAssertionResource.operator ==(Shmuelie.Dsc.Resources.Dsc.DscAssertionResource? left, Shmuelie.Dsc.Resources.Dsc.DscAssertionResource? right) -> bool
+static Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext.Default.get -> Shmuelie.Dsc.Resources.DscBuiltinResourcesJsonSerializerContext!
+static Shmuelie.Dsc.Resources.OS.OSInfoProperties.operator !=(Shmuelie.Dsc.Resources.OS.OSInfoProperties? left, Shmuelie.Dsc.Resources.OS.OSInfoProperties? right) -> bool
+static Shmuelie.Dsc.Resources.OS.OSInfoProperties.operator ==(Shmuelie.Dsc.Resources.OS.OSInfoProperties? left, Shmuelie.Dsc.Resources.OS.OSInfoProperties? right) -> bool
+static Shmuelie.Dsc.Resources.OS.OSInfoResource.operator !=(Shmuelie.Dsc.Resources.OS.OSInfoResource? left, Shmuelie.Dsc.Resources.OS.OSInfoResource? right) -> bool
+static Shmuelie.Dsc.Resources.OS.OSInfoResource.operator ==(Shmuelie.Dsc.Resources.OS.OSInfoResource? left, Shmuelie.Dsc.Resources.OS.OSInfoResource? right) -> bool
+static Shmuelie.Dsc.Resources.PackageManagement.AptPackageProperties.operator !=(Shmuelie.Dsc.Resources.PackageManagement.AptPackageProperties? left, Shmuelie.Dsc.Resources.PackageManagement.AptPackageProperties? right) -> bool
+static Shmuelie.Dsc.Resources.PackageManagement.AptPackageProperties.operator ==(Shmuelie.Dsc.Resources.PackageManagement.AptPackageProperties? left, Shmuelie.Dsc.Resources.PackageManagement.AptPackageProperties? right) -> bool
+static Shmuelie.Dsc.Resources.PackageManagement.AptPackageResource.operator !=(Shmuelie.Dsc.Resources.PackageManagement.AptPackageResource? left, Shmuelie.Dsc.Resources.PackageManagement.AptPackageResource? right) -> bool
+static Shmuelie.Dsc.Resources.PackageManagement.AptPackageResource.operator ==(Shmuelie.Dsc.Resources.PackageManagement.AptPackageResource? left, Shmuelie.Dsc.Resources.PackageManagement.AptPackageResource? right) -> bool
+static Shmuelie.Dsc.Resources.PackageManagement.BrewPackageProperties.operator !=(Shmuelie.Dsc.Resources.PackageManagement.BrewPackageProperties? left, Shmuelie.Dsc.Resources.PackageManagement.BrewPackageProperties? right) -> bool
+static Shmuelie.Dsc.Resources.PackageManagement.BrewPackageProperties.operator ==(Shmuelie.Dsc.Resources.PackageManagement.BrewPackageProperties? left, Shmuelie.Dsc.Resources.PackageManagement.BrewPackageProperties? right) -> bool
+static Shmuelie.Dsc.Resources.PackageManagement.BrewPackageResource.operator !=(Shmuelie.Dsc.Resources.PackageManagement.BrewPackageResource? left, Shmuelie.Dsc.Resources.PackageManagement.BrewPackageResource? right) -> bool
+static Shmuelie.Dsc.Resources.PackageManagement.BrewPackageResource.operator ==(Shmuelie.Dsc.Resources.PackageManagement.BrewPackageResource? left, Shmuelie.Dsc.Resources.PackageManagement.BrewPackageResource? right) -> bool
+static Shmuelie.Dsc.Resources.Transitional.PowerShellScriptProperties.operator !=(Shmuelie.Dsc.Resources.Transitional.PowerShellScriptProperties? left, Shmuelie.Dsc.Resources.Transitional.PowerShellScriptProperties? right) -> bool
+static Shmuelie.Dsc.Resources.Transitional.PowerShellScriptProperties.operator ==(Shmuelie.Dsc.Resources.Transitional.PowerShellScriptProperties? left, Shmuelie.Dsc.Resources.Transitional.PowerShellScriptProperties? right) -> bool
+static Shmuelie.Dsc.Resources.Transitional.PowerShellScriptResource.operator !=(Shmuelie.Dsc.Resources.Transitional.PowerShellScriptResource? left, Shmuelie.Dsc.Resources.Transitional.PowerShellScriptResource? right) -> bool
+static Shmuelie.Dsc.Resources.Transitional.PowerShellScriptResource.operator ==(Shmuelie.Dsc.Resources.Transitional.PowerShellScriptResource? left, Shmuelie.Dsc.Resources.Transitional.PowerShellScriptResource? right) -> bool
+static Shmuelie.Dsc.Resources.Transitional.RunCommandOnSetProperties.operator !=(Shmuelie.Dsc.Resources.Transitional.RunCommandOnSetProperties? left, Shmuelie.Dsc.Resources.Transitional.RunCommandOnSetProperties? right) -> bool
+static Shmuelie.Dsc.Resources.Transitional.RunCommandOnSetProperties.operator ==(Shmuelie.Dsc.Resources.Transitional.RunCommandOnSetProperties? left, Shmuelie.Dsc.Resources.Transitional.RunCommandOnSetProperties? right) -> bool
+static Shmuelie.Dsc.Resources.Transitional.RunCommandOnSetResource.operator !=(Shmuelie.Dsc.Resources.Transitional.RunCommandOnSetResource? left, Shmuelie.Dsc.Resources.Transitional.RunCommandOnSetResource? right) -> bool
+static Shmuelie.Dsc.Resources.Transitional.RunCommandOnSetResource.operator ==(Shmuelie.Dsc.Resources.Transitional.RunCommandOnSetResource? left, Shmuelie.Dsc.Resources.Transitional.RunCommandOnSetResource? right) -> bool
+static Shmuelie.Dsc.Resources.Transitional.WindowsPowerShellScriptProperties.operator !=(Shmuelie.Dsc.Resources.Transitional.WindowsPowerShellScriptProperties? left, Shmuelie.Dsc.Resources.Transitional.WindowsPowerShellScriptProperties? right) -> bool
+static Shmuelie.Dsc.Resources.Transitional.WindowsPowerShellScriptProperties.operator ==(Shmuelie.Dsc.Resources.Transitional.WindowsPowerShellScriptProperties? left, Shmuelie.Dsc.Resources.Transitional.WindowsPowerShellScriptProperties? right) -> bool
+static Shmuelie.Dsc.Resources.Transitional.WindowsPowerShellScriptResource.operator !=(Shmuelie.Dsc.Resources.Transitional.WindowsPowerShellScriptResource? left, Shmuelie.Dsc.Resources.Transitional.WindowsPowerShellScriptResource? right) -> bool
+static Shmuelie.Dsc.Resources.Transitional.WindowsPowerShellScriptResource.operator ==(Shmuelie.Dsc.Resources.Transitional.WindowsPowerShellScriptResource? left, Shmuelie.Dsc.Resources.Transitional.WindowsPowerShellScriptResource? right) -> bool
+static Shmuelie.Dsc.Resources.Windows.FeatureOnDemandCapability.operator !=(Shmuelie.Dsc.Resources.Windows.FeatureOnDemandCapability? left, Shmuelie.Dsc.Resources.Windows.FeatureOnDemandCapability? right) -> bool
+static Shmuelie.Dsc.Resources.Windows.FeatureOnDemandCapability.operator ==(Shmuelie.Dsc.Resources.Windows.FeatureOnDemandCapability? left, Shmuelie.Dsc.Resources.Windows.FeatureOnDemandCapability? right) -> bool
+static Shmuelie.Dsc.Resources.Windows.FeatureOnDemandListProperties.operator !=(Shmuelie.Dsc.Resources.Windows.FeatureOnDemandListProperties? left, Shmuelie.Dsc.Resources.Windows.FeatureOnDemandListProperties? right) -> bool
+static Shmuelie.Dsc.Resources.Windows.FeatureOnDemandListProperties.operator ==(Shmuelie.Dsc.Resources.Windows.FeatureOnDemandListProperties? left, Shmuelie.Dsc.Resources.Windows.FeatureOnDemandListProperties? right) -> bool
+static Shmuelie.Dsc.Resources.Windows.FeatureOnDemandListResource.operator !=(Shmuelie.Dsc.Resources.Windows.FeatureOnDemandListResource? left, Shmuelie.Dsc.Resources.Windows.FeatureOnDemandListResource? right) -> bool
+static Shmuelie.Dsc.Resources.Windows.FeatureOnDemandListResource.operator ==(Shmuelie.Dsc.Resources.Windows.FeatureOnDemandListResource? left, Shmuelie.Dsc.Resources.Windows.FeatureOnDemandListResource? right) -> bool
+static Shmuelie.Dsc.Resources.Windows.FirewallRule.operator !=(Shmuelie.Dsc.Resources.Windows.FirewallRule? left, Shmuelie.Dsc.Resources.Windows.FirewallRule? right) -> bool
+static Shmuelie.Dsc.Resources.Windows.FirewallRule.operator ==(Shmuelie.Dsc.Resources.Windows.FirewallRule? left, Shmuelie.Dsc.Resources.Windows.FirewallRule? right) -> bool
+static Shmuelie.Dsc.Resources.Windows.FirewallRuleListProperties.operator !=(Shmuelie.Dsc.Resources.Windows.FirewallRuleListProperties? left, Shmuelie.Dsc.Resources.Windows.FirewallRuleListProperties? right) -> bool
+static Shmuelie.Dsc.Resources.Windows.FirewallRuleListProperties.operator ==(Shmuelie.Dsc.Resources.Windows.FirewallRuleListProperties? left, Shmuelie.Dsc.Resources.Windows.FirewallRuleListProperties? right) -> bool
+static Shmuelie.Dsc.Resources.Windows.FirewallRuleListResource.operator !=(Shmuelie.Dsc.Resources.Windows.FirewallRuleListResource? left, Shmuelie.Dsc.Resources.Windows.FirewallRuleListResource? right) -> bool
+static Shmuelie.Dsc.Resources.Windows.FirewallRuleListResource.operator ==(Shmuelie.Dsc.Resources.Windows.FirewallRuleListResource? left, Shmuelie.Dsc.Resources.Windows.FirewallRuleListResource? right) -> bool
+static Shmuelie.Dsc.Resources.Windows.OptionalFeatureEntry.operator !=(Shmuelie.Dsc.Resources.Windows.OptionalFeatureEntry? left, Shmuelie.Dsc.Resources.Windows.OptionalFeatureEntry? right) -> bool
+static Shmuelie.Dsc.Resources.Windows.OptionalFeatureEntry.operator ==(Shmuelie.Dsc.Resources.Windows.OptionalFeatureEntry? left, Shmuelie.Dsc.Resources.Windows.OptionalFeatureEntry? right) -> bool
+static Shmuelie.Dsc.Resources.Windows.OptionalFeatureListProperties.operator !=(Shmuelie.Dsc.Resources.Windows.OptionalFeatureListProperties? left, Shmuelie.Dsc.Resources.Windows.OptionalFeatureListProperties? right) -> bool
+static Shmuelie.Dsc.Resources.Windows.OptionalFeatureListProperties.operator ==(Shmuelie.Dsc.Resources.Windows.OptionalFeatureListProperties? left, Shmuelie.Dsc.Resources.Windows.OptionalFeatureListProperties? right) -> bool
+static Shmuelie.Dsc.Resources.Windows.OptionalFeatureListResource.operator !=(Shmuelie.Dsc.Resources.Windows.OptionalFeatureListResource? left, Shmuelie.Dsc.Resources.Windows.OptionalFeatureListResource? right) -> bool
+static Shmuelie.Dsc.Resources.Windows.OptionalFeatureListResource.operator ==(Shmuelie.Dsc.Resources.Windows.OptionalFeatureListResource? left, Shmuelie.Dsc.Resources.Windows.OptionalFeatureListResource? right) -> bool
+static Shmuelie.Dsc.Resources.Windows.RebootPendingProperties.operator !=(Shmuelie.Dsc.Resources.Windows.RebootPendingProperties? left, Shmuelie.Dsc.Resources.Windows.RebootPendingProperties? right) -> bool
+static Shmuelie.Dsc.Resources.Windows.RebootPendingProperties.operator ==(Shmuelie.Dsc.Resources.Windows.RebootPendingProperties? left, Shmuelie.Dsc.Resources.Windows.RebootPendingProperties? right) -> bool
+static Shmuelie.Dsc.Resources.Windows.RebootPendingResource.operator !=(Shmuelie.Dsc.Resources.Windows.RebootPendingResource? left, Shmuelie.Dsc.Resources.Windows.RebootPendingResource? right) -> bool
+static Shmuelie.Dsc.Resources.Windows.RebootPendingResource.operator ==(Shmuelie.Dsc.Resources.Windows.RebootPendingResource? left, Shmuelie.Dsc.Resources.Windows.RebootPendingResource? right) -> bool
+static Shmuelie.Dsc.Resources.Windows.RegistryBinaryValueData.operator !=(Shmuelie.Dsc.Resources.Windows.RegistryBinaryValueData? left, Shmuelie.Dsc.Resources.Windows.RegistryBinaryValueData? right) -> bool
+static Shmuelie.Dsc.Resources.Windows.RegistryBinaryValueData.operator ==(Shmuelie.Dsc.Resources.Windows.RegistryBinaryValueData? left, Shmuelie.Dsc.Resources.Windows.RegistryBinaryValueData? right) -> bool
+static Shmuelie.Dsc.Resources.Windows.RegistryDWordValueData.operator !=(Shmuelie.Dsc.Resources.Windows.RegistryDWordValueData? left, Shmuelie.Dsc.Resources.Windows.RegistryDWordValueData? right) -> bool
+static Shmuelie.Dsc.Resources.Windows.RegistryDWordValueData.operator ==(Shmuelie.Dsc.Resources.Windows.RegistryDWordValueData? left, Shmuelie.Dsc.Resources.Windows.RegistryDWordValueData? right) -> bool
+static Shmuelie.Dsc.Resources.Windows.RegistryExpandStringValueData.operator !=(Shmuelie.Dsc.Resources.Windows.RegistryExpandStringValueData? left, Shmuelie.Dsc.Resources.Windows.RegistryExpandStringValueData? right) -> bool
+static Shmuelie.Dsc.Resources.Windows.RegistryExpandStringValueData.operator ==(Shmuelie.Dsc.Resources.Windows.RegistryExpandStringValueData? left, Shmuelie.Dsc.Resources.Windows.RegistryExpandStringValueData? right) -> bool
+static Shmuelie.Dsc.Resources.Windows.RegistryMultiStringValueData.operator !=(Shmuelie.Dsc.Resources.Windows.RegistryMultiStringValueData? left, Shmuelie.Dsc.Resources.Windows.RegistryMultiStringValueData? right) -> bool
+static Shmuelie.Dsc.Resources.Windows.RegistryMultiStringValueData.operator ==(Shmuelie.Dsc.Resources.Windows.RegistryMultiStringValueData? left, Shmuelie.Dsc.Resources.Windows.RegistryMultiStringValueData? right) -> bool
+static Shmuelie.Dsc.Resources.Windows.RegistryNoneValueData.Instance.get -> Shmuelie.Dsc.Resources.Windows.RegistryNoneValueData!
+static Shmuelie.Dsc.Resources.Windows.RegistryNoneValueData.operator !=(Shmuelie.Dsc.Resources.Windows.RegistryNoneValueData? left, Shmuelie.Dsc.Resources.Windows.RegistryNoneValueData? right) -> bool
+static Shmuelie.Dsc.Resources.Windows.RegistryNoneValueData.operator ==(Shmuelie.Dsc.Resources.Windows.RegistryNoneValueData? left, Shmuelie.Dsc.Resources.Windows.RegistryNoneValueData? right) -> bool
+static Shmuelie.Dsc.Resources.Windows.RegistryProperties.operator !=(Shmuelie.Dsc.Resources.Windows.RegistryProperties? left, Shmuelie.Dsc.Resources.Windows.RegistryProperties? right) -> bool
+static Shmuelie.Dsc.Resources.Windows.RegistryProperties.operator ==(Shmuelie.Dsc.Resources.Windows.RegistryProperties? left, Shmuelie.Dsc.Resources.Windows.RegistryProperties? right) -> bool
+static Shmuelie.Dsc.Resources.Windows.RegistryQWordValueData.operator !=(Shmuelie.Dsc.Resources.Windows.RegistryQWordValueData? left, Shmuelie.Dsc.Resources.Windows.RegistryQWordValueData? right) -> bool
+static Shmuelie.Dsc.Resources.Windows.RegistryQWordValueData.operator ==(Shmuelie.Dsc.Resources.Windows.RegistryQWordValueData? left, Shmuelie.Dsc.Resources.Windows.RegistryQWordValueData? right) -> bool
+static Shmuelie.Dsc.Resources.Windows.RegistryResource.operator !=(Shmuelie.Dsc.Resources.Windows.RegistryResource? left, Shmuelie.Dsc.Resources.Windows.RegistryResource? right) -> bool
+static Shmuelie.Dsc.Resources.Windows.RegistryResource.operator ==(Shmuelie.Dsc.Resources.Windows.RegistryResource? left, Shmuelie.Dsc.Resources.Windows.RegistryResource? right) -> bool
+static Shmuelie.Dsc.Resources.Windows.RegistryStringValueData.operator !=(Shmuelie.Dsc.Resources.Windows.RegistryStringValueData? left, Shmuelie.Dsc.Resources.Windows.RegistryStringValueData? right) -> bool
+static Shmuelie.Dsc.Resources.Windows.RegistryStringValueData.operator ==(Shmuelie.Dsc.Resources.Windows.RegistryStringValueData? left, Shmuelie.Dsc.Resources.Windows.RegistryStringValueData? right) -> bool
+static Shmuelie.Dsc.Resources.Windows.RegistryValueData.operator !=(Shmuelie.Dsc.Resources.Windows.RegistryValueData? left, Shmuelie.Dsc.Resources.Windows.RegistryValueData? right) -> bool
+static Shmuelie.Dsc.Resources.Windows.RegistryValueData.operator ==(Shmuelie.Dsc.Resources.Windows.RegistryValueData? left, Shmuelie.Dsc.Resources.Windows.RegistryValueData? right) -> bool
+static Shmuelie.Dsc.Resources.Windows.RegistryWhatIfMetadata.operator !=(Shmuelie.Dsc.Resources.Windows.RegistryWhatIfMetadata? left, Shmuelie.Dsc.Resources.Windows.RegistryWhatIfMetadata? right) -> bool
+static Shmuelie.Dsc.Resources.Windows.RegistryWhatIfMetadata.operator ==(Shmuelie.Dsc.Resources.Windows.RegistryWhatIfMetadata? left, Shmuelie.Dsc.Resources.Windows.RegistryWhatIfMetadata? right) -> bool
+static Shmuelie.Dsc.Resources.Windows.ServiceProperties.operator !=(Shmuelie.Dsc.Resources.Windows.ServiceProperties? left, Shmuelie.Dsc.Resources.Windows.ServiceProperties? right) -> bool
+static Shmuelie.Dsc.Resources.Windows.ServiceProperties.operator ==(Shmuelie.Dsc.Resources.Windows.ServiceProperties? left, Shmuelie.Dsc.Resources.Windows.ServiceProperties? right) -> bool
+static Shmuelie.Dsc.Resources.Windows.ServiceResource.operator !=(Shmuelie.Dsc.Resources.Windows.ServiceResource? left, Shmuelie.Dsc.Resources.Windows.ServiceResource? right) -> bool
+static Shmuelie.Dsc.Resources.Windows.ServiceResource.operator ==(Shmuelie.Dsc.Resources.Windows.ServiceResource? left, Shmuelie.Dsc.Resources.Windows.ServiceResource? right) -> bool
+virtual Shmuelie.Dsc.Resources.Windows.RegistryValueData.EqualityContract.get -> System.Type!
+virtual Shmuelie.Dsc.Resources.Windows.RegistryValueData.Equals(Shmuelie.Dsc.Resources.Windows.RegistryValueData? other) -> bool
+virtual Shmuelie.Dsc.Resources.Windows.RegistryValueData.PrintMembers(System.Text.StringBuilder! builder) -> bool

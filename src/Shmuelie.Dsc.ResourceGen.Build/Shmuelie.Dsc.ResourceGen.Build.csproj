@@ -9,6 +9,8 @@
     <NoPackageAnalysis>true</NoPackageAnalysis>
     <IncludeSymbols>false</IncludeSymbols>
     <IsAotCompatible>false</IsAotCompatible>
+    <EnablePackageValidation>false</EnablePackageValidation>
+    <EnablePublicApiTracking>false</EnablePublicApiTracking>
     <Description>MSBuild task and build targets for Shmuelie.Dsc.ResourceGen that generate strongly-typed DSC v3 resource models before CoreCompile so System.Text.Json source generation can consume emitted types.</Description>
     <PackageTags>$(PackageTags);msbuild;codegen;json-schema</PackageTags>
   </PropertyGroup>

@@ -1,0 +1,188 @@
+#nullable enable
+~Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsDeveloperResourcesJsonSerializerContext.Boolean.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<bool>
+~Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsDeveloperResourcesJsonSerializerContext.DateTimeOffset.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.DateTimeOffset>
+~Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsDeveloperResourcesJsonSerializerContext.DeveloperModeProperties.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.WindowsDeveloper.DeveloperModeProperties>
+~Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsDeveloperResourcesJsonSerializerContext.DeveloperModeResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.WindowsDeveloper.DeveloperModeResource>
+~Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsDeveloperResourcesJsonSerializerContext.DictionaryStringJsonElement.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.Dictionary<string, System.Text.Json.JsonElement>>
+~Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsDeveloperResourcesJsonSerializerContext.DscConfigurationDirectives.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscConfigurationDirectives>
+~Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsDeveloperResourcesJsonSerializerContext.DscCopy.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscCopy>
+~Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsDeveloperResourcesJsonSerializerContext.DscCopyMode.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscCopyMode>
+~Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsDeveloperResourcesJsonSerializerContext.DscDataType.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscDataType>
+~Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsDeveloperResourcesJsonSerializerContext.DscExecutionInformation.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscExecutionInformation>
+~Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsDeveloperResourcesJsonSerializerContext.DscExecutionKind.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscExecutionKind>
+~Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsDeveloperResourcesJsonSerializerContext.DscMetadata.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscMetadata>
+~Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsDeveloperResourcesJsonSerializerContext.DscOperation.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscOperation>
+~Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsDeveloperResourcesJsonSerializerContext.DscOutput.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscOutput>
+~Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsDeveloperResourcesJsonSerializerContext.DscParameter.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscParameter>
+~Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsDeveloperResourcesJsonSerializerContext.DscResourceDirectives.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscResourceDirectives>
+~Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsDeveloperResourcesJsonSerializerContext.DscResourceDiscoveryMode.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscResourceDiscoveryMode>
+~Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsDeveloperResourcesJsonSerializerContext.DscRestartProcess.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscRestartProcess>
+~Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsDeveloperResourcesJsonSerializerContext.DscRestartRequired.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscRestartRequired>
+~Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsDeveloperResourcesJsonSerializerContext.DscSecurityContextKind.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscSecurityContextKind>
+~Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsDeveloperResourcesJsonSerializerContext.DscTypedConfigurationDocumentDeveloperModeResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscTypedConfigurationDocument<Shmuelie.Dsc.Resources.WindowsDeveloper.DeveloperModeResource>>
+~Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsDeveloperResourcesJsonSerializerContext.DscTypedConfigurationDocumentEnableDarkModeResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscTypedConfigurationDocument<Shmuelie.Dsc.Resources.WindowsDeveloper.EnableDarkModeResource>>
+~Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsDeveloperResourcesJsonSerializerContext.DscTypedConfigurationDocumentShowSecondsInClockResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscTypedConfigurationDocument<Shmuelie.Dsc.Resources.WindowsDeveloper.ShowSecondsInClockResource>>
+~Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsDeveloperResourcesJsonSerializerContext.DscTypedConfigurationDocumentWindowsExplorerResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscTypedConfigurationDocument<Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsExplorerResource>>
+~Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsDeveloperResourcesJsonSerializerContext.DscUserFunction.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscUserFunction>
+~Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsDeveloperResourcesJsonSerializerContext.DscUserFunctionDefinition.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscUserFunctionDefinition>
+~Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsDeveloperResourcesJsonSerializerContext.DscUserFunctionOutput.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscUserFunctionOutput>
+~Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsDeveloperResourcesJsonSerializerContext.DscUserFunctionParameter.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscUserFunctionParameter>
+~Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsDeveloperResourcesJsonSerializerContext.EnableDarkModeProperties.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.WindowsDeveloper.EnableDarkModeProperties>
+~Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsDeveloperResourcesJsonSerializerContext.EnableDarkModeResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.WindowsDeveloper.EnableDarkModeResource>
+~Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsDeveloperResourcesJsonSerializerContext.Int64.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<long>
+~Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsDeveloperResourcesJsonSerializerContext.IReadOnlyDictionaryStringDscOutput.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyDictionary<string, Shmuelie.Dsc.Json.DscOutput>>
+~Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsDeveloperResourcesJsonSerializerContext.IReadOnlyDictionaryStringDscParameter.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyDictionary<string, Shmuelie.Dsc.Json.DscParameter>>
+~Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsDeveloperResourcesJsonSerializerContext.IReadOnlyDictionaryStringDscUserFunctionDefinition.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyDictionary<string, Shmuelie.Dsc.Json.DscUserFunctionDefinition>>
+~Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsDeveloperResourcesJsonSerializerContext.IReadOnlyDictionaryStringJsonElement.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyDictionary<string, System.Text.Json.JsonElement>>
+~Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsDeveloperResourcesJsonSerializerContext.IReadOnlyListDeveloperModeResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.WindowsDeveloper.DeveloperModeResource>>
+~Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsDeveloperResourcesJsonSerializerContext.IReadOnlyListDscRestartRequired.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Json.DscRestartRequired>>
+~Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsDeveloperResourcesJsonSerializerContext.IReadOnlyListDscUserFunction.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Json.DscUserFunction>>
+~Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsDeveloperResourcesJsonSerializerContext.IReadOnlyListDscUserFunctionParameter.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Json.DscUserFunctionParameter>>
+~Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsDeveloperResourcesJsonSerializerContext.IReadOnlyListEnableDarkModeResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.WindowsDeveloper.EnableDarkModeResource>>
+~Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsDeveloperResourcesJsonSerializerContext.IReadOnlyListJsonElement.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<System.Text.Json.JsonElement>>
+~Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsDeveloperResourcesJsonSerializerContext.IReadOnlyListShowSecondsInClockResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.WindowsDeveloper.ShowSecondsInClockResource>>
+~Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsDeveloperResourcesJsonSerializerContext.IReadOnlyListString.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<string>>
+~Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsDeveloperResourcesJsonSerializerContext.IReadOnlyListWindowsExplorerResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsExplorerResource>>
+~Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsDeveloperResourcesJsonSerializerContext.JsonElement.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Text.Json.JsonElement>
+~Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsDeveloperResourcesJsonSerializerContext.NullableBoolean.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<bool?>
+~Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsDeveloperResourcesJsonSerializerContext.NullableDateTimeOffset.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.DateTimeOffset?>
+~Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsDeveloperResourcesJsonSerializerContext.NullableDscCopyMode.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscCopyMode?>
+~Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsDeveloperResourcesJsonSerializerContext.NullableDscExecutionKind.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscExecutionKind?>
+~Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsDeveloperResourcesJsonSerializerContext.NullableDscOperation.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscOperation?>
+~Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsDeveloperResourcesJsonSerializerContext.NullableDscResourceDiscoveryMode.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscResourceDiscoveryMode?>
+~Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsDeveloperResourcesJsonSerializerContext.NullableDscSecurityContextKind.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscSecurityContextKind?>
+~Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsDeveloperResourcesJsonSerializerContext.NullableInt64.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<long?>
+~Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsDeveloperResourcesJsonSerializerContext.NullableJsonElement.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Text.Json.JsonElement?>
+~Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsDeveloperResourcesJsonSerializerContext.NullableWindowsDeveloperEnsure.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsDeveloperEnsure?>
+~Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsDeveloperResourcesJsonSerializerContext.NullableWindowsExplorerVisibility.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsExplorerVisibility?>
+~Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsDeveloperResourcesJsonSerializerContext.ShowSecondsInClockProperties.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.WindowsDeveloper.ShowSecondsInClockProperties>
+~Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsDeveloperResourcesJsonSerializerContext.ShowSecondsInClockResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.WindowsDeveloper.ShowSecondsInClockResource>
+~Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsDeveloperResourcesJsonSerializerContext.String.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<string>
+~Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsDeveloperResourcesJsonSerializerContext.UInt32.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<uint>
+~Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsDeveloperResourcesJsonSerializerContext.WindowsDeveloperEnsure.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsDeveloperEnsure>
+~Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsDeveloperResourcesJsonSerializerContext.WindowsExplorerProperties.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsExplorerProperties>
+~Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsDeveloperResourcesJsonSerializerContext.WindowsExplorerResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsExplorerResource>
+~Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsDeveloperResourcesJsonSerializerContext.WindowsExplorerVisibility.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsExplorerVisibility>
+const Shmuelie.Dsc.Resources.WindowsDeveloper.DeveloperModeResource.ResourceType = "Microsoft.Windows.Developer/DeveloperMode" -> string!
+const Shmuelie.Dsc.Resources.WindowsDeveloper.EnableDarkModeResource.ResourceType = "Microsoft.Windows.Developer/EnableDarkMode" -> string!
+const Shmuelie.Dsc.Resources.WindowsDeveloper.ShowSecondsInClockResource.ResourceType = "Microsoft.Windows.Developer/ShowSecondsInClock" -> string!
+const Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsExplorerResource.ResourceType = "Microsoft.Windows.Developer/WindowsExplorer" -> string!
+override sealed Shmuelie.Dsc.Resources.WindowsDeveloper.DeveloperModeResource.Equals(Shmuelie.Dsc.Json.DscConfigurationResourceBase? other) -> bool
+override sealed Shmuelie.Dsc.Resources.WindowsDeveloper.EnableDarkModeResource.Equals(Shmuelie.Dsc.Json.DscConfigurationResourceBase? other) -> bool
+override sealed Shmuelie.Dsc.Resources.WindowsDeveloper.ShowSecondsInClockResource.Equals(Shmuelie.Dsc.Json.DscConfigurationResourceBase? other) -> bool
+override sealed Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsExplorerResource.Equals(Shmuelie.Dsc.Json.DscConfigurationResourceBase? other) -> bool
+override Shmuelie.Dsc.Resources.WindowsDeveloper.DeveloperModeProperties.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.WindowsDeveloper.DeveloperModeProperties.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.WindowsDeveloper.DeveloperModeProperties.ToString() -> string!
+override Shmuelie.Dsc.Resources.WindowsDeveloper.DeveloperModeResource.<Clone>$() -> Shmuelie.Dsc.Resources.WindowsDeveloper.DeveloperModeResource!
+override Shmuelie.Dsc.Resources.WindowsDeveloper.DeveloperModeResource.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.WindowsDeveloper.DeveloperModeResource.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.WindowsDeveloper.DeveloperModeResource.ToString() -> string!
+override Shmuelie.Dsc.Resources.WindowsDeveloper.EnableDarkModeProperties.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.WindowsDeveloper.EnableDarkModeProperties.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.WindowsDeveloper.EnableDarkModeProperties.ToString() -> string!
+override Shmuelie.Dsc.Resources.WindowsDeveloper.EnableDarkModeResource.<Clone>$() -> Shmuelie.Dsc.Resources.WindowsDeveloper.EnableDarkModeResource!
+override Shmuelie.Dsc.Resources.WindowsDeveloper.EnableDarkModeResource.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.WindowsDeveloper.EnableDarkModeResource.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.WindowsDeveloper.EnableDarkModeResource.ToString() -> string!
+override Shmuelie.Dsc.Resources.WindowsDeveloper.ShowSecondsInClockProperties.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.WindowsDeveloper.ShowSecondsInClockProperties.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.WindowsDeveloper.ShowSecondsInClockProperties.ToString() -> string!
+override Shmuelie.Dsc.Resources.WindowsDeveloper.ShowSecondsInClockResource.<Clone>$() -> Shmuelie.Dsc.Resources.WindowsDeveloper.ShowSecondsInClockResource!
+override Shmuelie.Dsc.Resources.WindowsDeveloper.ShowSecondsInClockResource.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.WindowsDeveloper.ShowSecondsInClockResource.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.WindowsDeveloper.ShowSecondsInClockResource.ToString() -> string!
+override Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsDeveloperResourcesJsonSerializerContext.GetTypeInfo(System.Type! type) -> System.Text.Json.Serialization.Metadata.JsonTypeInfo?
+override Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsExplorerProperties.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsExplorerProperties.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsExplorerProperties.ToString() -> string!
+override Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsExplorerResource.<Clone>$() -> Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsExplorerResource!
+override Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsExplorerResource.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsExplorerResource.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsExplorerResource.ToString() -> string!
+Shmuelie.Dsc.Resources.WindowsDeveloper.DeveloperModeProperties
+Shmuelie.Dsc.Resources.WindowsDeveloper.DeveloperModeProperties.<Clone>$() -> Shmuelie.Dsc.Resources.WindowsDeveloper.DeveloperModeProperties!
+Shmuelie.Dsc.Resources.WindowsDeveloper.DeveloperModeProperties.DeveloperModeProperties() -> void
+Shmuelie.Dsc.Resources.WindowsDeveloper.DeveloperModeProperties.Ensure.get -> Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsDeveloperEnsure?
+Shmuelie.Dsc.Resources.WindowsDeveloper.DeveloperModeProperties.Ensure.init -> void
+Shmuelie.Dsc.Resources.WindowsDeveloper.DeveloperModeProperties.Equals(Shmuelie.Dsc.Resources.WindowsDeveloper.DeveloperModeProperties? other) -> bool
+Shmuelie.Dsc.Resources.WindowsDeveloper.DeveloperModeResource
+Shmuelie.Dsc.Resources.WindowsDeveloper.DeveloperModeResource.DeveloperModeResource() -> void
+Shmuelie.Dsc.Resources.WindowsDeveloper.DeveloperModeResource.Equals(Shmuelie.Dsc.Resources.WindowsDeveloper.DeveloperModeResource? other) -> bool
+Shmuelie.Dsc.Resources.WindowsDeveloper.DeveloperModeResource.Metadata.get -> Shmuelie.Dsc.Json.DscMetadata?
+Shmuelie.Dsc.Resources.WindowsDeveloper.DeveloperModeResource.Metadata.init -> void
+Shmuelie.Dsc.Resources.WindowsDeveloper.DeveloperModeResource.Properties.get -> Shmuelie.Dsc.Resources.WindowsDeveloper.DeveloperModeProperties?
+Shmuelie.Dsc.Resources.WindowsDeveloper.DeveloperModeResource.Properties.init -> void
+Shmuelie.Dsc.Resources.WindowsDeveloper.EnableDarkModeProperties
+Shmuelie.Dsc.Resources.WindowsDeveloper.EnableDarkModeProperties.<Clone>$() -> Shmuelie.Dsc.Resources.WindowsDeveloper.EnableDarkModeProperties!
+Shmuelie.Dsc.Resources.WindowsDeveloper.EnableDarkModeProperties.EnableDarkModeProperties() -> void
+Shmuelie.Dsc.Resources.WindowsDeveloper.EnableDarkModeProperties.Ensure.get -> Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsDeveloperEnsure?
+Shmuelie.Dsc.Resources.WindowsDeveloper.EnableDarkModeProperties.Ensure.init -> void
+Shmuelie.Dsc.Resources.WindowsDeveloper.EnableDarkModeProperties.Equals(Shmuelie.Dsc.Resources.WindowsDeveloper.EnableDarkModeProperties? other) -> bool
+Shmuelie.Dsc.Resources.WindowsDeveloper.EnableDarkModeProperties.RestartExplorer.get -> bool?
+Shmuelie.Dsc.Resources.WindowsDeveloper.EnableDarkModeProperties.RestartExplorer.init -> void
+Shmuelie.Dsc.Resources.WindowsDeveloper.EnableDarkModeResource
+Shmuelie.Dsc.Resources.WindowsDeveloper.EnableDarkModeResource.EnableDarkModeResource() -> void
+Shmuelie.Dsc.Resources.WindowsDeveloper.EnableDarkModeResource.Equals(Shmuelie.Dsc.Resources.WindowsDeveloper.EnableDarkModeResource? other) -> bool
+Shmuelie.Dsc.Resources.WindowsDeveloper.EnableDarkModeResource.Metadata.get -> Shmuelie.Dsc.Json.DscMetadata?
+Shmuelie.Dsc.Resources.WindowsDeveloper.EnableDarkModeResource.Metadata.init -> void
+Shmuelie.Dsc.Resources.WindowsDeveloper.EnableDarkModeResource.Properties.get -> Shmuelie.Dsc.Resources.WindowsDeveloper.EnableDarkModeProperties?
+Shmuelie.Dsc.Resources.WindowsDeveloper.EnableDarkModeResource.Properties.init -> void
+Shmuelie.Dsc.Resources.WindowsDeveloper.ShowSecondsInClockProperties
+Shmuelie.Dsc.Resources.WindowsDeveloper.ShowSecondsInClockProperties.<Clone>$() -> Shmuelie.Dsc.Resources.WindowsDeveloper.ShowSecondsInClockProperties!
+Shmuelie.Dsc.Resources.WindowsDeveloper.ShowSecondsInClockProperties.Ensure.get -> Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsDeveloperEnsure?
+Shmuelie.Dsc.Resources.WindowsDeveloper.ShowSecondsInClockProperties.Ensure.init -> void
+Shmuelie.Dsc.Resources.WindowsDeveloper.ShowSecondsInClockProperties.Equals(Shmuelie.Dsc.Resources.WindowsDeveloper.ShowSecondsInClockProperties? other) -> bool
+Shmuelie.Dsc.Resources.WindowsDeveloper.ShowSecondsInClockProperties.ShowSecondsInClockProperties() -> void
+Shmuelie.Dsc.Resources.WindowsDeveloper.ShowSecondsInClockResource
+Shmuelie.Dsc.Resources.WindowsDeveloper.ShowSecondsInClockResource.Equals(Shmuelie.Dsc.Resources.WindowsDeveloper.ShowSecondsInClockResource? other) -> bool
+Shmuelie.Dsc.Resources.WindowsDeveloper.ShowSecondsInClockResource.Metadata.get -> Shmuelie.Dsc.Json.DscMetadata?
+Shmuelie.Dsc.Resources.WindowsDeveloper.ShowSecondsInClockResource.Metadata.init -> void
+Shmuelie.Dsc.Resources.WindowsDeveloper.ShowSecondsInClockResource.Properties.get -> Shmuelie.Dsc.Resources.WindowsDeveloper.ShowSecondsInClockProperties?
+Shmuelie.Dsc.Resources.WindowsDeveloper.ShowSecondsInClockResource.Properties.init -> void
+Shmuelie.Dsc.Resources.WindowsDeveloper.ShowSecondsInClockResource.ShowSecondsInClockResource() -> void
+Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsDeveloperEnsure
+Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsDeveloperEnsure.Absent = 1 -> Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsDeveloperEnsure
+Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsDeveloperEnsure.Present = 0 -> Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsDeveloperEnsure
+Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsDeveloperResourcesJsonSerializerContext
+Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsDeveloperResourcesJsonSerializerContext.WindowsDeveloperResourcesJsonSerializerContext() -> void
+Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsDeveloperResourcesJsonSerializerContext.WindowsDeveloperResourcesJsonSerializerContext(System.Text.Json.JsonSerializerOptions! options) -> void
+Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsExplorerProperties
+Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsExplorerProperties.<Clone>$() -> Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsExplorerProperties!
+Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsExplorerProperties.Equals(Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsExplorerProperties? other) -> bool
+Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsExplorerProperties.FileExtensions.get -> Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsExplorerVisibility?
+Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsExplorerProperties.FileExtensions.init -> void
+Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsExplorerProperties.HiddenFiles.get -> Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsExplorerVisibility?
+Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsExplorerProperties.HiddenFiles.init -> void
+Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsExplorerProperties.ItemCheckBoxes.get -> Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsExplorerVisibility?
+Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsExplorerProperties.ItemCheckBoxes.init -> void
+Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsExplorerProperties.RestartExplorer.get -> bool?
+Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsExplorerProperties.RestartExplorer.init -> void
+Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsExplorerProperties.WindowsExplorerProperties() -> void
+Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsExplorerResource
+Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsExplorerResource.Equals(Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsExplorerResource? other) -> bool
+Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsExplorerResource.Metadata.get -> Shmuelie.Dsc.Json.DscMetadata?
+Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsExplorerResource.Metadata.init -> void
+Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsExplorerResource.Properties.get -> Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsExplorerProperties?
+Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsExplorerResource.Properties.init -> void
+Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsExplorerResource.WindowsExplorerResource() -> void
+Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsExplorerVisibility
+Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsExplorerVisibility.Hide = 1 -> Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsExplorerVisibility
+Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsExplorerVisibility.Show = 0 -> Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsExplorerVisibility
+static Shmuelie.Dsc.Resources.WindowsDeveloper.DeveloperModeProperties.operator !=(Shmuelie.Dsc.Resources.WindowsDeveloper.DeveloperModeProperties? left, Shmuelie.Dsc.Resources.WindowsDeveloper.DeveloperModeProperties? right) -> bool
+static Shmuelie.Dsc.Resources.WindowsDeveloper.DeveloperModeProperties.operator ==(Shmuelie.Dsc.Resources.WindowsDeveloper.DeveloperModeProperties? left, Shmuelie.Dsc.Resources.WindowsDeveloper.DeveloperModeProperties? right) -> bool
+static Shmuelie.Dsc.Resources.WindowsDeveloper.DeveloperModeResource.operator !=(Shmuelie.Dsc.Resources.WindowsDeveloper.DeveloperModeResource? left, Shmuelie.Dsc.Resources.WindowsDeveloper.DeveloperModeResource? right) -> bool
+static Shmuelie.Dsc.Resources.WindowsDeveloper.DeveloperModeResource.operator ==(Shmuelie.Dsc.Resources.WindowsDeveloper.DeveloperModeResource? left, Shmuelie.Dsc.Resources.WindowsDeveloper.DeveloperModeResource? right) -> bool
+static Shmuelie.Dsc.Resources.WindowsDeveloper.EnableDarkModeProperties.operator !=(Shmuelie.Dsc.Resources.WindowsDeveloper.EnableDarkModeProperties? left, Shmuelie.Dsc.Resources.WindowsDeveloper.EnableDarkModeProperties? right) -> bool
+static Shmuelie.Dsc.Resources.WindowsDeveloper.EnableDarkModeProperties.operator ==(Shmuelie.Dsc.Resources.WindowsDeveloper.EnableDarkModeProperties? left, Shmuelie.Dsc.Resources.WindowsDeveloper.EnableDarkModeProperties? right) -> bool
+static Shmuelie.Dsc.Resources.WindowsDeveloper.EnableDarkModeResource.operator !=(Shmuelie.Dsc.Resources.WindowsDeveloper.EnableDarkModeResource? left, Shmuelie.Dsc.Resources.WindowsDeveloper.EnableDarkModeResource? right) -> bool
+static Shmuelie.Dsc.Resources.WindowsDeveloper.EnableDarkModeResource.operator ==(Shmuelie.Dsc.Resources.WindowsDeveloper.EnableDarkModeResource? left, Shmuelie.Dsc.Resources.WindowsDeveloper.EnableDarkModeResource? right) -> bool
+static Shmuelie.Dsc.Resources.WindowsDeveloper.ShowSecondsInClockProperties.operator !=(Shmuelie.Dsc.Resources.WindowsDeveloper.ShowSecondsInClockProperties? left, Shmuelie.Dsc.Resources.WindowsDeveloper.ShowSecondsInClockProperties? right) -> bool
+static Shmuelie.Dsc.Resources.WindowsDeveloper.ShowSecondsInClockProperties.operator ==(Shmuelie.Dsc.Resources.WindowsDeveloper.ShowSecondsInClockProperties? left, Shmuelie.Dsc.Resources.WindowsDeveloper.ShowSecondsInClockProperties? right) -> bool
+static Shmuelie.Dsc.Resources.WindowsDeveloper.ShowSecondsInClockResource.operator !=(Shmuelie.Dsc.Resources.WindowsDeveloper.ShowSecondsInClockResource? left, Shmuelie.Dsc.Resources.WindowsDeveloper.ShowSecondsInClockResource? right) -> bool
+static Shmuelie.Dsc.Resources.WindowsDeveloper.ShowSecondsInClockResource.operator ==(Shmuelie.Dsc.Resources.WindowsDeveloper.ShowSecondsInClockResource? left, Shmuelie.Dsc.Resources.WindowsDeveloper.ShowSecondsInClockResource? right) -> bool
+static Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsDeveloperResourcesJsonSerializerContext.Default.get -> Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsDeveloperResourcesJsonSerializerContext!
+static Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsExplorerProperties.operator !=(Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsExplorerProperties? left, Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsExplorerProperties? right) -> bool
+static Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsExplorerProperties.operator ==(Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsExplorerProperties? left, Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsExplorerProperties? right) -> bool
+static Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsExplorerResource.operator !=(Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsExplorerResource? left, Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsExplorerResource? right) -> bool
+static Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsExplorerResource.operator ==(Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsExplorerResource? left, Shmuelie.Dsc.Resources.WindowsDeveloper.WindowsExplorerResource? right) -> bool

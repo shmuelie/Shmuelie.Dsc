@@ -105,7 +105,15 @@ public static class DscYamlSerializer
     /// <summary>
     /// Serializes <paramref name="value"/> to clean, idiomatic YAML using <paramref name="jsonTypeInfo"/>.
     /// </summary>
-    public static string Serialize<T>(T value, JsonTypeInfo<T> jsonTypeInfo, DscYamlWriterOptions? options = null)
+    public static string Serialize<T>(T value, JsonTypeInfo<T> jsonTypeInfo)
+    {
+        return Serialize(value, jsonTypeInfo, options: null);
+    }
+
+    /// <summary>
+    /// Serializes <paramref name="value"/> to clean, idiomatic YAML using <paramref name="jsonTypeInfo"/> and optional writer <paramref name="options"/>.
+    /// </summary>
+    public static string Serialize<T>(T value, JsonTypeInfo<T> jsonTypeInfo, DscYamlWriterOptions? options)
     {
         ArgumentNullException.ThrowIfNull(jsonTypeInfo);
         using StringWriter writer = new();
@@ -116,7 +124,15 @@ public static class DscYamlSerializer
     /// <summary>
     /// Serializes <paramref name="value"/> as YAML into <paramref name="writer"/> using <paramref name="jsonTypeInfo"/>.
     /// </summary>
-    public static void Serialize<T>(TextWriter writer, T value, JsonTypeInfo<T> jsonTypeInfo, DscYamlWriterOptions? options = null)
+    public static void Serialize<T>(TextWriter writer, T value, JsonTypeInfo<T> jsonTypeInfo)
+    {
+        Serialize(writer, value, jsonTypeInfo, options: null);
+    }
+
+    /// <summary>
+    /// Serializes <paramref name="value"/> as YAML into <paramref name="writer"/> using <paramref name="jsonTypeInfo"/> and optional writer <paramref name="options"/>.
+    /// </summary>
+    public static void Serialize<T>(TextWriter writer, T value, JsonTypeInfo<T> jsonTypeInfo, DscYamlWriterOptions? options)
     {
         ArgumentNullException.ThrowIfNull(writer);
         ArgumentNullException.ThrowIfNull(jsonTypeInfo);

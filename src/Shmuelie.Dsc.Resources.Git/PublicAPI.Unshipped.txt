@@ -1,0 +1,94 @@
+#nullable enable
+~Shmuelie.Dsc.Resources.Git.GitResourcesJsonSerializerContext.Boolean.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<bool>
+~Shmuelie.Dsc.Resources.Git.GitResourcesJsonSerializerContext.DateTimeOffset.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.DateTimeOffset>
+~Shmuelie.Dsc.Resources.Git.GitResourcesJsonSerializerContext.DictionaryStringJsonElement.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.Dictionary<string, System.Text.Json.JsonElement>>
+~Shmuelie.Dsc.Resources.Git.GitResourcesJsonSerializerContext.DscConfigurationDirectives.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscConfigurationDirectives>
+~Shmuelie.Dsc.Resources.Git.GitResourcesJsonSerializerContext.DscCopy.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscCopy>
+~Shmuelie.Dsc.Resources.Git.GitResourcesJsonSerializerContext.DscCopyMode.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscCopyMode>
+~Shmuelie.Dsc.Resources.Git.GitResourcesJsonSerializerContext.DscDataType.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscDataType>
+~Shmuelie.Dsc.Resources.Git.GitResourcesJsonSerializerContext.DscExecutionInformation.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscExecutionInformation>
+~Shmuelie.Dsc.Resources.Git.GitResourcesJsonSerializerContext.DscExecutionKind.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscExecutionKind>
+~Shmuelie.Dsc.Resources.Git.GitResourcesJsonSerializerContext.DscMetadata.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscMetadata>
+~Shmuelie.Dsc.Resources.Git.GitResourcesJsonSerializerContext.DscOperation.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscOperation>
+~Shmuelie.Dsc.Resources.Git.GitResourcesJsonSerializerContext.DscOutput.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscOutput>
+~Shmuelie.Dsc.Resources.Git.GitResourcesJsonSerializerContext.DscParameter.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscParameter>
+~Shmuelie.Dsc.Resources.Git.GitResourcesJsonSerializerContext.DscResourceDirectives.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscResourceDirectives>
+~Shmuelie.Dsc.Resources.Git.GitResourcesJsonSerializerContext.DscResourceDiscoveryMode.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscResourceDiscoveryMode>
+~Shmuelie.Dsc.Resources.Git.GitResourcesJsonSerializerContext.DscRestartProcess.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscRestartProcess>
+~Shmuelie.Dsc.Resources.Git.GitResourcesJsonSerializerContext.DscRestartRequired.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscRestartRequired>
+~Shmuelie.Dsc.Resources.Git.GitResourcesJsonSerializerContext.DscSecurityContextKind.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscSecurityContextKind>
+~Shmuelie.Dsc.Resources.Git.GitResourcesJsonSerializerContext.DscTypedConfigurationDocumentGitCloneResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscTypedConfigurationDocument<Shmuelie.Dsc.Resources.Git.GitCloneResource>>
+~Shmuelie.Dsc.Resources.Git.GitResourcesJsonSerializerContext.DscUserFunction.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscUserFunction>
+~Shmuelie.Dsc.Resources.Git.GitResourcesJsonSerializerContext.DscUserFunctionDefinition.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscUserFunctionDefinition>
+~Shmuelie.Dsc.Resources.Git.GitResourcesJsonSerializerContext.DscUserFunctionOutput.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscUserFunctionOutput>
+~Shmuelie.Dsc.Resources.Git.GitResourcesJsonSerializerContext.DscUserFunctionParameter.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscUserFunctionParameter>
+~Shmuelie.Dsc.Resources.Git.GitResourcesJsonSerializerContext.GitCloneProperties.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Git.GitCloneProperties>
+~Shmuelie.Dsc.Resources.Git.GitResourcesJsonSerializerContext.GitCloneResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Git.GitCloneResource>
+~Shmuelie.Dsc.Resources.Git.GitResourcesJsonSerializerContext.Int32.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<int>
+~Shmuelie.Dsc.Resources.Git.GitResourcesJsonSerializerContext.Int64.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<long>
+~Shmuelie.Dsc.Resources.Git.GitResourcesJsonSerializerContext.IReadOnlyDictionaryStringDscOutput.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyDictionary<string, Shmuelie.Dsc.Json.DscOutput>>
+~Shmuelie.Dsc.Resources.Git.GitResourcesJsonSerializerContext.IReadOnlyDictionaryStringDscParameter.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyDictionary<string, Shmuelie.Dsc.Json.DscParameter>>
+~Shmuelie.Dsc.Resources.Git.GitResourcesJsonSerializerContext.IReadOnlyDictionaryStringDscUserFunctionDefinition.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyDictionary<string, Shmuelie.Dsc.Json.DscUserFunctionDefinition>>
+~Shmuelie.Dsc.Resources.Git.GitResourcesJsonSerializerContext.IReadOnlyDictionaryStringJsonElement.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyDictionary<string, System.Text.Json.JsonElement>>
+~Shmuelie.Dsc.Resources.Git.GitResourcesJsonSerializerContext.IReadOnlyListDscRestartRequired.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Json.DscRestartRequired>>
+~Shmuelie.Dsc.Resources.Git.GitResourcesJsonSerializerContext.IReadOnlyListDscUserFunction.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Json.DscUserFunction>>
+~Shmuelie.Dsc.Resources.Git.GitResourcesJsonSerializerContext.IReadOnlyListDscUserFunctionParameter.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Json.DscUserFunctionParameter>>
+~Shmuelie.Dsc.Resources.Git.GitResourcesJsonSerializerContext.IReadOnlyListGitCloneResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.Git.GitCloneResource>>
+~Shmuelie.Dsc.Resources.Git.GitResourcesJsonSerializerContext.IReadOnlyListJsonElement.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<System.Text.Json.JsonElement>>
+~Shmuelie.Dsc.Resources.Git.GitResourcesJsonSerializerContext.IReadOnlyListString.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<string>>
+~Shmuelie.Dsc.Resources.Git.GitResourcesJsonSerializerContext.JsonElement.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Text.Json.JsonElement>
+~Shmuelie.Dsc.Resources.Git.GitResourcesJsonSerializerContext.NullableBoolean.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<bool?>
+~Shmuelie.Dsc.Resources.Git.GitResourcesJsonSerializerContext.NullableDateTimeOffset.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.DateTimeOffset?>
+~Shmuelie.Dsc.Resources.Git.GitResourcesJsonSerializerContext.NullableDscCopyMode.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscCopyMode?>
+~Shmuelie.Dsc.Resources.Git.GitResourcesJsonSerializerContext.NullableDscExecutionKind.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscExecutionKind?>
+~Shmuelie.Dsc.Resources.Git.GitResourcesJsonSerializerContext.NullableDscOperation.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscOperation?>
+~Shmuelie.Dsc.Resources.Git.GitResourcesJsonSerializerContext.NullableDscResourceDiscoveryMode.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscResourceDiscoveryMode?>
+~Shmuelie.Dsc.Resources.Git.GitResourcesJsonSerializerContext.NullableDscSecurityContextKind.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscSecurityContextKind?>
+~Shmuelie.Dsc.Resources.Git.GitResourcesJsonSerializerContext.NullableInt32.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<int?>
+~Shmuelie.Dsc.Resources.Git.GitResourcesJsonSerializerContext.NullableInt64.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<long?>
+~Shmuelie.Dsc.Resources.Git.GitResourcesJsonSerializerContext.NullableJsonElement.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Text.Json.JsonElement?>
+~Shmuelie.Dsc.Resources.Git.GitResourcesJsonSerializerContext.String.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<string>
+~Shmuelie.Dsc.Resources.Git.GitResourcesJsonSerializerContext.UInt32.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<uint>
+const Shmuelie.Dsc.Resources.Git.GitCloneResource.ResourceType = "Microsoft.Git/Clone" -> string!
+override sealed Shmuelie.Dsc.Resources.Git.GitCloneResource.Equals(Shmuelie.Dsc.Json.DscConfigurationResourceBase? other) -> bool
+override Shmuelie.Dsc.Resources.Git.GitCloneProperties.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.Git.GitCloneProperties.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.Git.GitCloneProperties.ToString() -> string!
+override Shmuelie.Dsc.Resources.Git.GitCloneResource.<Clone>$() -> Shmuelie.Dsc.Resources.Git.GitCloneResource!
+override Shmuelie.Dsc.Resources.Git.GitCloneResource.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.Git.GitCloneResource.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.Git.GitCloneResource.ToString() -> string!
+override Shmuelie.Dsc.Resources.Git.GitResourcesJsonSerializerContext.GetTypeInfo(System.Type! type) -> System.Text.Json.Serialization.Metadata.JsonTypeInfo?
+Shmuelie.Dsc.Resources.Git.GitCloneProperties
+Shmuelie.Dsc.Resources.Git.GitCloneProperties.<Clone>$() -> Shmuelie.Dsc.Resources.Git.GitCloneProperties!
+Shmuelie.Dsc.Resources.Git.GitCloneProperties.Branch.get -> string?
+Shmuelie.Dsc.Resources.Git.GitCloneProperties.Branch.init -> void
+Shmuelie.Dsc.Resources.Git.GitCloneProperties.Depth.get -> int?
+Shmuelie.Dsc.Resources.Git.GitCloneProperties.Depth.init -> void
+Shmuelie.Dsc.Resources.Git.GitCloneProperties.Equals(Shmuelie.Dsc.Resources.Git.GitCloneProperties? other) -> bool
+Shmuelie.Dsc.Resources.Git.GitCloneProperties.Exist.get -> bool?
+Shmuelie.Dsc.Resources.Git.GitCloneProperties.Exist.init -> void
+Shmuelie.Dsc.Resources.Git.GitCloneProperties.GitCloneProperties() -> void
+Shmuelie.Dsc.Resources.Git.GitCloneProperties.InDesiredState.get -> bool?
+Shmuelie.Dsc.Resources.Git.GitCloneProperties.InDesiredState.init -> void
+Shmuelie.Dsc.Resources.Git.GitCloneProperties.Metadata.get -> System.Text.Json.JsonElement?
+Shmuelie.Dsc.Resources.Git.GitCloneProperties.Metadata.init -> void
+Shmuelie.Dsc.Resources.Git.GitCloneProperties.Path.get -> string?
+Shmuelie.Dsc.Resources.Git.GitCloneProperties.Path.init -> void
+Shmuelie.Dsc.Resources.Git.GitCloneProperties.Url.get -> string!
+Shmuelie.Dsc.Resources.Git.GitCloneProperties.Url.init -> void
+Shmuelie.Dsc.Resources.Git.GitCloneResource
+Shmuelie.Dsc.Resources.Git.GitCloneResource.Equals(Shmuelie.Dsc.Resources.Git.GitCloneResource? other) -> bool
+Shmuelie.Dsc.Resources.Git.GitCloneResource.GitCloneResource() -> void
+Shmuelie.Dsc.Resources.Git.GitCloneResource.Metadata.get -> Shmuelie.Dsc.Json.DscMetadata?
+Shmuelie.Dsc.Resources.Git.GitCloneResource.Metadata.init -> void
+Shmuelie.Dsc.Resources.Git.GitCloneResource.Properties.get -> Shmuelie.Dsc.Resources.Git.GitCloneProperties?
+Shmuelie.Dsc.Resources.Git.GitCloneResource.Properties.init -> void
+Shmuelie.Dsc.Resources.Git.GitResourcesJsonSerializerContext
+Shmuelie.Dsc.Resources.Git.GitResourcesJsonSerializerContext.GitResourcesJsonSerializerContext() -> void
+Shmuelie.Dsc.Resources.Git.GitResourcesJsonSerializerContext.GitResourcesJsonSerializerContext(System.Text.Json.JsonSerializerOptions! options) -> void
+static Shmuelie.Dsc.Resources.Git.GitCloneProperties.operator !=(Shmuelie.Dsc.Resources.Git.GitCloneProperties? left, Shmuelie.Dsc.Resources.Git.GitCloneProperties? right) -> bool
+static Shmuelie.Dsc.Resources.Git.GitCloneProperties.operator ==(Shmuelie.Dsc.Resources.Git.GitCloneProperties? left, Shmuelie.Dsc.Resources.Git.GitCloneProperties? right) -> bool
+static Shmuelie.Dsc.Resources.Git.GitCloneResource.operator !=(Shmuelie.Dsc.Resources.Git.GitCloneResource? left, Shmuelie.Dsc.Resources.Git.GitCloneResource? right) -> bool
+static Shmuelie.Dsc.Resources.Git.GitCloneResource.operator ==(Shmuelie.Dsc.Resources.Git.GitCloneResource? left, Shmuelie.Dsc.Resources.Git.GitCloneResource? right) -> bool
+static Shmuelie.Dsc.Resources.Git.GitResourcesJsonSerializerContext.Default.get -> Shmuelie.Dsc.Resources.Git.GitResourcesJsonSerializerContext!

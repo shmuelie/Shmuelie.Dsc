@@ -1,0 +1,94 @@
+#nullable enable
+~Shmuelie.Dsc.Resources.VisualStudio.VisualStudioResourcesJsonSerializerContext.Boolean.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<bool>
+~Shmuelie.Dsc.Resources.VisualStudio.VisualStudioResourcesJsonSerializerContext.DateTimeOffset.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.DateTimeOffset>
+~Shmuelie.Dsc.Resources.VisualStudio.VisualStudioResourcesJsonSerializerContext.DictionaryStringJsonElement.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.Dictionary<string, System.Text.Json.JsonElement>>
+~Shmuelie.Dsc.Resources.VisualStudio.VisualStudioResourcesJsonSerializerContext.DscConfigurationDirectives.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscConfigurationDirectives>
+~Shmuelie.Dsc.Resources.VisualStudio.VisualStudioResourcesJsonSerializerContext.DscCopy.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscCopy>
+~Shmuelie.Dsc.Resources.VisualStudio.VisualStudioResourcesJsonSerializerContext.DscCopyMode.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscCopyMode>
+~Shmuelie.Dsc.Resources.VisualStudio.VisualStudioResourcesJsonSerializerContext.DscDataType.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscDataType>
+~Shmuelie.Dsc.Resources.VisualStudio.VisualStudioResourcesJsonSerializerContext.DscExecutionInformation.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscExecutionInformation>
+~Shmuelie.Dsc.Resources.VisualStudio.VisualStudioResourcesJsonSerializerContext.DscExecutionKind.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscExecutionKind>
+~Shmuelie.Dsc.Resources.VisualStudio.VisualStudioResourcesJsonSerializerContext.DscMetadata.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscMetadata>
+~Shmuelie.Dsc.Resources.VisualStudio.VisualStudioResourcesJsonSerializerContext.DscOperation.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscOperation>
+~Shmuelie.Dsc.Resources.VisualStudio.VisualStudioResourcesJsonSerializerContext.DscOutput.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscOutput>
+~Shmuelie.Dsc.Resources.VisualStudio.VisualStudioResourcesJsonSerializerContext.DscParameter.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscParameter>
+~Shmuelie.Dsc.Resources.VisualStudio.VisualStudioResourcesJsonSerializerContext.DscResourceDirectives.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscResourceDirectives>
+~Shmuelie.Dsc.Resources.VisualStudio.VisualStudioResourcesJsonSerializerContext.DscResourceDiscoveryMode.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscResourceDiscoveryMode>
+~Shmuelie.Dsc.Resources.VisualStudio.VisualStudioResourcesJsonSerializerContext.DscRestartProcess.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscRestartProcess>
+~Shmuelie.Dsc.Resources.VisualStudio.VisualStudioResourcesJsonSerializerContext.DscRestartRequired.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscRestartRequired>
+~Shmuelie.Dsc.Resources.VisualStudio.VisualStudioResourcesJsonSerializerContext.DscSecurityContextKind.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscSecurityContextKind>
+~Shmuelie.Dsc.Resources.VisualStudio.VisualStudioResourcesJsonSerializerContext.DscTypedConfigurationDocumentVSComponentsResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscTypedConfigurationDocument<Shmuelie.Dsc.Resources.VisualStudio.VSComponentsResource>>
+~Shmuelie.Dsc.Resources.VisualStudio.VisualStudioResourcesJsonSerializerContext.DscUserFunction.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscUserFunction>
+~Shmuelie.Dsc.Resources.VisualStudio.VisualStudioResourcesJsonSerializerContext.DscUserFunctionDefinition.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscUserFunctionDefinition>
+~Shmuelie.Dsc.Resources.VisualStudio.VisualStudioResourcesJsonSerializerContext.DscUserFunctionOutput.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscUserFunctionOutput>
+~Shmuelie.Dsc.Resources.VisualStudio.VisualStudioResourcesJsonSerializerContext.DscUserFunctionParameter.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscUserFunctionParameter>
+~Shmuelie.Dsc.Resources.VisualStudio.VisualStudioResourcesJsonSerializerContext.Int64.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<long>
+~Shmuelie.Dsc.Resources.VisualStudio.VisualStudioResourcesJsonSerializerContext.IReadOnlyDictionaryStringDscOutput.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyDictionary<string, Shmuelie.Dsc.Json.DscOutput>>
+~Shmuelie.Dsc.Resources.VisualStudio.VisualStudioResourcesJsonSerializerContext.IReadOnlyDictionaryStringDscParameter.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyDictionary<string, Shmuelie.Dsc.Json.DscParameter>>
+~Shmuelie.Dsc.Resources.VisualStudio.VisualStudioResourcesJsonSerializerContext.IReadOnlyDictionaryStringDscUserFunctionDefinition.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyDictionary<string, Shmuelie.Dsc.Json.DscUserFunctionDefinition>>
+~Shmuelie.Dsc.Resources.VisualStudio.VisualStudioResourcesJsonSerializerContext.IReadOnlyDictionaryStringJsonElement.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyDictionary<string, System.Text.Json.JsonElement>>
+~Shmuelie.Dsc.Resources.VisualStudio.VisualStudioResourcesJsonSerializerContext.IReadOnlyListDscRestartRequired.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Json.DscRestartRequired>>
+~Shmuelie.Dsc.Resources.VisualStudio.VisualStudioResourcesJsonSerializerContext.IReadOnlyListDscUserFunction.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Json.DscUserFunction>>
+~Shmuelie.Dsc.Resources.VisualStudio.VisualStudioResourcesJsonSerializerContext.IReadOnlyListDscUserFunctionParameter.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Json.DscUserFunctionParameter>>
+~Shmuelie.Dsc.Resources.VisualStudio.VisualStudioResourcesJsonSerializerContext.IReadOnlyListJsonElement.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<System.Text.Json.JsonElement>>
+~Shmuelie.Dsc.Resources.VisualStudio.VisualStudioResourcesJsonSerializerContext.IReadOnlyListString.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<string>>
+~Shmuelie.Dsc.Resources.VisualStudio.VisualStudioResourcesJsonSerializerContext.IReadOnlyListVSComponentsResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.VisualStudio.VSComponentsResource>>
+~Shmuelie.Dsc.Resources.VisualStudio.VisualStudioResourcesJsonSerializerContext.JsonElement.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Text.Json.JsonElement>
+~Shmuelie.Dsc.Resources.VisualStudio.VisualStudioResourcesJsonSerializerContext.NullableBoolean.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<bool?>
+~Shmuelie.Dsc.Resources.VisualStudio.VisualStudioResourcesJsonSerializerContext.NullableDateTimeOffset.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.DateTimeOffset?>
+~Shmuelie.Dsc.Resources.VisualStudio.VisualStudioResourcesJsonSerializerContext.NullableDscCopyMode.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscCopyMode?>
+~Shmuelie.Dsc.Resources.VisualStudio.VisualStudioResourcesJsonSerializerContext.NullableDscExecutionKind.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscExecutionKind?>
+~Shmuelie.Dsc.Resources.VisualStudio.VisualStudioResourcesJsonSerializerContext.NullableDscOperation.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscOperation?>
+~Shmuelie.Dsc.Resources.VisualStudio.VisualStudioResourcesJsonSerializerContext.NullableDscResourceDiscoveryMode.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscResourceDiscoveryMode?>
+~Shmuelie.Dsc.Resources.VisualStudio.VisualStudioResourcesJsonSerializerContext.NullableDscSecurityContextKind.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscSecurityContextKind?>
+~Shmuelie.Dsc.Resources.VisualStudio.VisualStudioResourcesJsonSerializerContext.NullableInt64.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<long?>
+~Shmuelie.Dsc.Resources.VisualStudio.VisualStudioResourcesJsonSerializerContext.NullableJsonElement.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Text.Json.JsonElement?>
+~Shmuelie.Dsc.Resources.VisualStudio.VisualStudioResourcesJsonSerializerContext.String.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<string>
+~Shmuelie.Dsc.Resources.VisualStudio.VisualStudioResourcesJsonSerializerContext.UInt32.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<uint>
+~Shmuelie.Dsc.Resources.VisualStudio.VisualStudioResourcesJsonSerializerContext.VSComponentsProperties.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.VisualStudio.VSComponentsProperties>
+~Shmuelie.Dsc.Resources.VisualStudio.VisualStudioResourcesJsonSerializerContext.VSComponentsResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.VisualStudio.VSComponentsResource>
+const Shmuelie.Dsc.Resources.VisualStudio.VSComponentsResource.ResourceType = "Microsoft.VisualStudio.DSC/VSComponents" -> string!
+override sealed Shmuelie.Dsc.Resources.VisualStudio.VSComponentsResource.Equals(Shmuelie.Dsc.Json.DscConfigurationResourceBase? other) -> bool
+override Shmuelie.Dsc.Resources.VisualStudio.VisualStudioResourcesJsonSerializerContext.GetTypeInfo(System.Type! type) -> System.Text.Json.Serialization.Metadata.JsonTypeInfo?
+override Shmuelie.Dsc.Resources.VisualStudio.VSComponentsProperties.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.VisualStudio.VSComponentsProperties.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.VisualStudio.VSComponentsProperties.ToString() -> string!
+override Shmuelie.Dsc.Resources.VisualStudio.VSComponentsResource.<Clone>$() -> Shmuelie.Dsc.Resources.VisualStudio.VSComponentsResource!
+override Shmuelie.Dsc.Resources.VisualStudio.VSComponentsResource.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.VisualStudio.VSComponentsResource.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.VisualStudio.VSComponentsResource.ToString() -> string!
+Shmuelie.Dsc.Resources.VisualStudio.VisualStudioResourcesJsonSerializerContext
+Shmuelie.Dsc.Resources.VisualStudio.VisualStudioResourcesJsonSerializerContext.VisualStudioResourcesJsonSerializerContext() -> void
+Shmuelie.Dsc.Resources.VisualStudio.VisualStudioResourcesJsonSerializerContext.VisualStudioResourcesJsonSerializerContext(System.Text.Json.JsonSerializerOptions! options) -> void
+Shmuelie.Dsc.Resources.VisualStudio.VSComponentsProperties
+Shmuelie.Dsc.Resources.VisualStudio.VSComponentsProperties.<Clone>$() -> Shmuelie.Dsc.Resources.VisualStudio.VSComponentsProperties!
+Shmuelie.Dsc.Resources.VisualStudio.VSComponentsProperties.ChannelId.get -> string!
+Shmuelie.Dsc.Resources.VisualStudio.VSComponentsProperties.ChannelId.init -> void
+Shmuelie.Dsc.Resources.VisualStudio.VSComponentsProperties.Components.get -> System.Collections.Generic.IReadOnlyList<string!>?
+Shmuelie.Dsc.Resources.VisualStudio.VSComponentsProperties.Components.init -> void
+Shmuelie.Dsc.Resources.VisualStudio.VSComponentsProperties.Equals(Shmuelie.Dsc.Resources.VisualStudio.VSComponentsProperties? other) -> bool
+Shmuelie.Dsc.Resources.VisualStudio.VSComponentsProperties.Exist.get -> bool?
+Shmuelie.Dsc.Resources.VisualStudio.VSComponentsProperties.Exist.init -> void
+Shmuelie.Dsc.Resources.VisualStudio.VSComponentsProperties.IncludeRecommended.get -> bool?
+Shmuelie.Dsc.Resources.VisualStudio.VSComponentsProperties.IncludeRecommended.init -> void
+Shmuelie.Dsc.Resources.VisualStudio.VSComponentsProperties.InDesiredState.get -> bool?
+Shmuelie.Dsc.Resources.VisualStudio.VSComponentsProperties.InDesiredState.init -> void
+Shmuelie.Dsc.Resources.VisualStudio.VSComponentsProperties.InstallationPath.get -> string?
+Shmuelie.Dsc.Resources.VisualStudio.VSComponentsProperties.InstallationPath.init -> void
+Shmuelie.Dsc.Resources.VisualStudio.VSComponentsProperties.Metadata.get -> System.Text.Json.JsonElement?
+Shmuelie.Dsc.Resources.VisualStudio.VSComponentsProperties.Metadata.init -> void
+Shmuelie.Dsc.Resources.VisualStudio.VSComponentsProperties.ProductId.get -> string!
+Shmuelie.Dsc.Resources.VisualStudio.VSComponentsProperties.ProductId.init -> void
+Shmuelie.Dsc.Resources.VisualStudio.VSComponentsProperties.VSComponentsProperties() -> void
+Shmuelie.Dsc.Resources.VisualStudio.VSComponentsResource
+Shmuelie.Dsc.Resources.VisualStudio.VSComponentsResource.Equals(Shmuelie.Dsc.Resources.VisualStudio.VSComponentsResource? other) -> bool
+Shmuelie.Dsc.Resources.VisualStudio.VSComponentsResource.Metadata.get -> Shmuelie.Dsc.Json.DscMetadata?
+Shmuelie.Dsc.Resources.VisualStudio.VSComponentsResource.Metadata.init -> void
+Shmuelie.Dsc.Resources.VisualStudio.VSComponentsResource.Properties.get -> Shmuelie.Dsc.Resources.VisualStudio.VSComponentsProperties?
+Shmuelie.Dsc.Resources.VisualStudio.VSComponentsResource.Properties.init -> void
+Shmuelie.Dsc.Resources.VisualStudio.VSComponentsResource.VSComponentsResource() -> void
+static Shmuelie.Dsc.Resources.VisualStudio.VisualStudioResourcesJsonSerializerContext.Default.get -> Shmuelie.Dsc.Resources.VisualStudio.VisualStudioResourcesJsonSerializerContext!
+static Shmuelie.Dsc.Resources.VisualStudio.VSComponentsProperties.operator !=(Shmuelie.Dsc.Resources.VisualStudio.VSComponentsProperties? left, Shmuelie.Dsc.Resources.VisualStudio.VSComponentsProperties? right) -> bool
+static Shmuelie.Dsc.Resources.VisualStudio.VSComponentsProperties.operator ==(Shmuelie.Dsc.Resources.VisualStudio.VSComponentsProperties? left, Shmuelie.Dsc.Resources.VisualStudio.VSComponentsProperties? right) -> bool
+static Shmuelie.Dsc.Resources.VisualStudio.VSComponentsResource.operator !=(Shmuelie.Dsc.Resources.VisualStudio.VSComponentsResource? left, Shmuelie.Dsc.Resources.VisualStudio.VSComponentsResource? right) -> bool
+static Shmuelie.Dsc.Resources.VisualStudio.VSComponentsResource.operator ==(Shmuelie.Dsc.Resources.VisualStudio.VSComponentsResource? left, Shmuelie.Dsc.Resources.VisualStudio.VSComponentsResource? right) -> bool

@@ -4,6 +4,9 @@
   <PropertyGroup>
     <IsPackable>true</IsPackable>
     <IsAotCompatible>true</IsAotCompatible>
+    <EnablePackageValidation>true</EnablePackageValidation>
+    <EnablePublicApiTracking>true</EnablePublicApiTracking>
+    <!-- Set PackageValidationBaselineVersion once the first stable 1.0.0 package ships to NuGet.org. -->
     <PackageId>$(MSBuildProjectName)</PackageId>
     <Authors>Shmueli Englard</Authors>
     <PackageProjectUrl>https://github.com/shmuelie/Shmuelie.Dsc</PackageProjectUrl>
