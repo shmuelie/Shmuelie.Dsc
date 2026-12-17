@@ -112,12 +112,12 @@ public sealed class ProviderSchemaConformanceTests
 
         using JsonDocument doc = JsonDocument.Parse(File.ReadAllText(manifestPath));
         string manifestDir = Path.GetDirectoryName(manifestPath)!;
-        JsonElement resources = doc.RootElement.GetProperty("resources");
+        JsonElement resources = doc.RootElement.GetProperty("resources"u8);
         Assert.True(resources.GetArrayLength() > 0);
 
         foreach (JsonElement resource in resources.EnumerateArray())
         {
-            string schemaPath = resource.GetProperty("schemaPath").GetString()!;
+            string schemaPath = resource.GetProperty("schemaPath"u8).GetString()!;
             string fullSchemaPath = Path.Combine(manifestDir, schemaPath);
             Assert.True(File.Exists(fullSchemaPath), $"Manifest '{manifestRelativePath}' references missing schema '{schemaPath}'.");
         }
