@@ -1,4 +1,9 @@
 <Project>
+  <PropertyGroup Condition="'$(EnablePublicApiTracking)' == 'true'">
+    <!-- System.Text.Json.SourceGeneration emits generated JsonSerializerContext members under #nullable disable. -->
+    <NoWarn>$(NoWarn);RS0041</NoWarn>
+  </PropertyGroup>
+
   <ItemGroup Condition="'$(EnablePublicApiTracking)' == 'true'">
     <PackageReference Include="Microsoft.CodeAnalysis.PublicApiAnalyzers" PrivateAssets="all" />
     <AdditionalFiles Include="PublicAPI.Shipped.txt" />
