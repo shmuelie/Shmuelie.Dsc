@@ -216,12 +216,36 @@ public sealed class DscCliClient
     }
 
     /// <summary>
+    /// Executes <c>dsc resource get</c> for <paramref name="resourceType"/>.
+    /// </summary>
+    public Task<DscCliResult<DscGetResponse>> ResourceGetAsync(string resourceType)
+    {
+        return ResourceGetAsync(resourceType, input: null, CancellationToken.None);
+    }
+
+    /// <summary>
+    /// Executes <c>dsc resource get</c> for <paramref name="resourceType"/>.
+    /// </summary>
+    public Task<DscCliResult<DscGetResponse>> ResourceGetAsync(string resourceType, CancellationToken cancellationToken)
+    {
+        return ResourceGetAsync(resourceType, input: null, cancellationToken);
+    }
+
+    /// <summary>
+    /// Executes <c>dsc resource get</c> for <paramref name="resourceType"/> with optional JSON input piped via stdin.
+    /// </summary>
+    public Task<DscCliResult<DscGetResponse>> ResourceGetAsync(string resourceType, JsonElement? input)
+    {
+        return ResourceGetAsync(resourceType, input, CancellationToken.None);
+    }
+
+    /// <summary>
     /// Executes <c>dsc resource get</c> for <paramref name="resourceType"/> with optional JSON input piped via stdin.
     /// </summary>
     public Task<DscCliResult<DscGetResponse>> ResourceGetAsync(
         string resourceType,
-        JsonElement? input = null,
-        CancellationToken cancellationToken = default)
+        JsonElement? input,
+        CancellationToken cancellationToken)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(resourceType);
         string? stdin = input is { } element ? element.GetRawText() : null;
@@ -238,8 +262,19 @@ public sealed class DscCliClient
     public Task<DscCliResult<DscGetResponse>> ResourceGetAsync<TInput>(
         string resourceType,
         TInput input,
+        JsonTypeInfo<TInput> inputTypeInfo)
+    {
+        return ResourceGetAsync(resourceType, input, inputTypeInfo, CancellationToken.None);
+    }
+
+    /// <summary>
+    /// Executes <c>dsc resource get</c> with strongly-typed <paramref name="input"/> serialized via <paramref name="inputTypeInfo"/>.
+    /// </summary>
+    public Task<DscCliResult<DscGetResponse>> ResourceGetAsync<TInput>(
+        string resourceType,
+        TInput input,
         JsonTypeInfo<TInput> inputTypeInfo,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(resourceType);
         ArgumentNullException.ThrowIfNull(inputTypeInfo);
@@ -252,12 +287,36 @@ public sealed class DscCliClient
     }
 
     /// <summary>
+    /// Executes <c>dsc resource test</c> for <paramref name="resourceType"/>.
+    /// </summary>
+    public Task<DscCliResult<DscTestResponse>> ResourceTestAsync(string resourceType)
+    {
+        return ResourceTestAsync(resourceType, input: null, CancellationToken.None);
+    }
+
+    /// <summary>
+    /// Executes <c>dsc resource test</c> for <paramref name="resourceType"/>.
+    /// </summary>
+    public Task<DscCliResult<DscTestResponse>> ResourceTestAsync(string resourceType, CancellationToken cancellationToken)
+    {
+        return ResourceTestAsync(resourceType, input: null, cancellationToken);
+    }
+
+    /// <summary>
+    /// Executes <c>dsc resource test</c> for <paramref name="resourceType"/> with optional JSON input piped via stdin.
+    /// </summary>
+    public Task<DscCliResult<DscTestResponse>> ResourceTestAsync(string resourceType, JsonElement? input)
+    {
+        return ResourceTestAsync(resourceType, input, CancellationToken.None);
+    }
+
+    /// <summary>
     /// Executes <c>dsc resource test</c> for <paramref name="resourceType"/> with optional JSON input piped via stdin.
     /// </summary>
     public Task<DscCliResult<DscTestResponse>> ResourceTestAsync(
         string resourceType,
-        JsonElement? input = null,
-        CancellationToken cancellationToken = default)
+        JsonElement? input,
+        CancellationToken cancellationToken)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(resourceType);
         string? stdin = input is { } element ? element.GetRawText() : null;
@@ -274,8 +333,19 @@ public sealed class DscCliClient
     public Task<DscCliResult<DscTestResponse>> ResourceTestAsync<TInput>(
         string resourceType,
         TInput input,
+        JsonTypeInfo<TInput> inputTypeInfo)
+    {
+        return ResourceTestAsync(resourceType, input, inputTypeInfo, CancellationToken.None);
+    }
+
+    /// <summary>
+    /// Executes <c>dsc resource test</c> with strongly-typed <paramref name="input"/> serialized via <paramref name="inputTypeInfo"/>.
+    /// </summary>
+    public Task<DscCliResult<DscTestResponse>> ResourceTestAsync<TInput>(
+        string resourceType,
+        TInput input,
         JsonTypeInfo<TInput> inputTypeInfo,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(resourceType);
         ArgumentNullException.ThrowIfNull(inputTypeInfo);
@@ -288,13 +358,29 @@ public sealed class DscCliClient
     }
 
     /// <summary>
+    /// Executes <c>dsc resource set</c> for <paramref name="resourceType"/>.
+    /// </summary>
+    public Task<DscCliResult<DscSetResponse>> ResourceSetAsync(string resourceType, JsonElement? input)
+    {
+        return ResourceSetAsync(resourceType, input, whatIf: false, CancellationToken.None);
+    }
+
+    /// <summary>
+    /// Executes <c>dsc resource set</c> (optionally with <c>--what-if</c>) for <paramref name="resourceType"/>.
+    /// </summary>
+    public Task<DscCliResult<DscSetResponse>> ResourceSetAsync(string resourceType, JsonElement? input, bool whatIf)
+    {
+        return ResourceSetAsync(resourceType, input, whatIf, CancellationToken.None);
+    }
+
+    /// <summary>
     /// Executes <c>dsc resource set</c> (optionally with <c>--what-if</c>) for <paramref name="resourceType"/>.
     /// </summary>
     public Task<DscCliResult<DscSetResponse>> ResourceSetAsync(
         string resourceType,
-        JsonElement? input = null,
-        bool whatIf = false,
-        CancellationToken cancellationToken = default)
+        JsonElement? input,
+        bool whatIf,
+        CancellationToken cancellationToken)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(resourceType);
         string? stdin = input is { } element ? element.GetRawText() : null;
@@ -315,9 +401,32 @@ public sealed class DscCliClient
     public Task<DscCliResult<DscSetResponse>> ResourceSetAsync<TInput>(
         string resourceType,
         TInput input,
+        JsonTypeInfo<TInput> inputTypeInfo)
+    {
+        return ResourceSetAsync(resourceType, input, inputTypeInfo, whatIf: false, CancellationToken.None);
+    }
+
+    /// <summary>
+    /// Executes <c>dsc resource set</c> (optionally with <c>--what-if</c>) with strongly-typed <paramref name="input"/> serialized via <paramref name="inputTypeInfo"/>.
+    /// </summary>
+    public Task<DscCliResult<DscSetResponse>> ResourceSetAsync<TInput>(
+        string resourceType,
+        TInput input,
         JsonTypeInfo<TInput> inputTypeInfo,
-        bool whatIf = false,
-        CancellationToken cancellationToken = default)
+        bool whatIf)
+    {
+        return ResourceSetAsync(resourceType, input, inputTypeInfo, whatIf, CancellationToken.None);
+    }
+
+    /// <summary>
+    /// Executes <c>dsc resource set</c> with strongly-typed <paramref name="input"/> serialized via <paramref name="inputTypeInfo"/>.
+    /// </summary>
+    public Task<DscCliResult<DscSetResponse>> ResourceSetAsync<TInput>(
+        string resourceType,
+        TInput input,
+        JsonTypeInfo<TInput> inputTypeInfo,
+        bool whatIf,
+        CancellationToken cancellationToken)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(resourceType);
         ArgumentNullException.ThrowIfNull(inputTypeInfo);
@@ -334,12 +443,36 @@ public sealed class DscCliClient
     }
 
     /// <summary>
+    /// Executes <c>dsc resource delete</c> for <paramref name="resourceType"/>.
+    /// </summary>
+    public Task<DscCliResult> ResourceDeleteAsync(string resourceType)
+    {
+        return ResourceDeleteAsync(resourceType, input: null, CancellationToken.None);
+    }
+
+    /// <summary>
+    /// Executes <c>dsc resource delete</c> for <paramref name="resourceType"/>.
+    /// </summary>
+    public Task<DscCliResult> ResourceDeleteAsync(string resourceType, CancellationToken cancellationToken)
+    {
+        return ResourceDeleteAsync(resourceType, input: null, cancellationToken);
+    }
+
+    /// <summary>
+    /// Executes <c>dsc resource delete</c> for <paramref name="resourceType"/> with optional JSON input piped via stdin.
+    /// </summary>
+    public Task<DscCliResult> ResourceDeleteAsync(string resourceType, JsonElement? input)
+    {
+        return ResourceDeleteAsync(resourceType, input, CancellationToken.None);
+    }
+
+    /// <summary>
     /// Executes <c>dsc resource delete</c> for <paramref name="resourceType"/> with optional JSON input piped via stdin.
     /// </summary>
     public async Task<DscCliResult> ResourceDeleteAsync(
         string resourceType,
-        JsonElement? input = null,
-        CancellationToken cancellationToken = default)
+        JsonElement? input,
+        CancellationToken cancellationToken)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(resourceType);
         string? stdin = input is { } element ? element.GetRawText() : null;
@@ -351,11 +484,22 @@ public sealed class DscCliClient
     /// <summary>
     /// Executes <c>dsc resource delete</c> with strongly-typed <paramref name="input"/> serialized via <paramref name="inputTypeInfo"/>.
     /// </summary>
+    public Task<DscCliResult> ResourceDeleteAsync<TInput>(
+        string resourceType,
+        TInput input,
+        JsonTypeInfo<TInput> inputTypeInfo)
+    {
+        return ResourceDeleteAsync(resourceType, input, inputTypeInfo, CancellationToken.None);
+    }
+
+    /// <summary>
+    /// Executes <c>dsc resource delete</c> with strongly-typed <paramref name="input"/> serialized via <paramref name="inputTypeInfo"/>.
+    /// </summary>
     public async Task<DscCliResult> ResourceDeleteAsync<TInput>(
         string resourceType,
         TInput input,
         JsonTypeInfo<TInput> inputTypeInfo,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(resourceType);
         ArgumentNullException.ThrowIfNull(inputTypeInfo);
@@ -368,10 +512,34 @@ public sealed class DscCliClient
     /// <summary>
     /// Executes <c>dsc resource export</c> for <paramref name="resourceType"/> and returns the exported configuration document.
     /// </summary>
+    public Task<DscCliResult<DscConfigurationDocument>> ResourceExportAsync(string resourceType)
+    {
+        return ResourceExportAsync(resourceType, input: null, CancellationToken.None);
+    }
+
+    /// <summary>
+    /// Executes <c>dsc resource export</c> for <paramref name="resourceType"/> and returns the exported configuration document.
+    /// </summary>
+    public Task<DscCliResult<DscConfigurationDocument>> ResourceExportAsync(string resourceType, CancellationToken cancellationToken)
+    {
+        return ResourceExportAsync(resourceType, input: null, cancellationToken);
+    }
+
+    /// <summary>
+    /// Executes <c>dsc resource export</c> for <paramref name="resourceType"/> and returns the exported configuration document.
+    /// </summary>
+    public Task<DscCliResult<DscConfigurationDocument>> ResourceExportAsync(string resourceType, JsonElement? input)
+    {
+        return ResourceExportAsync(resourceType, input, CancellationToken.None);
+    }
+
+    /// <summary>
+    /// Executes <c>dsc resource export</c> for <paramref name="resourceType"/> and returns the exported configuration document.
+    /// </summary>
     public Task<DscCliResult<DscConfigurationDocument>> ResourceExportAsync(
         string resourceType,
-        JsonElement? input = null,
-        CancellationToken cancellationToken = default)
+        JsonElement? input,
+        CancellationToken cancellationToken)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(resourceType);
         string? stdin = input is { } element ? element.GetRawText() : null;
@@ -388,8 +556,19 @@ public sealed class DscCliClient
     public Task<DscCliResult<DscConfigurationDocument>> ResourceExportAsync<TInput>(
         string resourceType,
         TInput input,
+        JsonTypeInfo<TInput> inputTypeInfo)
+    {
+        return ResourceExportAsync(resourceType, input, inputTypeInfo, CancellationToken.None);
+    }
+
+    /// <summary>
+    /// Executes <c>dsc resource export</c> with strongly-typed filter <paramref name="input"/> serialized via <paramref name="inputTypeInfo"/>.
+    /// </summary>
+    public Task<DscCliResult<DscConfigurationDocument>> ResourceExportAsync<TInput>(
+        string resourceType,
+        TInput input,
         JsonTypeInfo<TInput> inputTypeInfo,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(resourceType);
         ArgumentNullException.ThrowIfNull(inputTypeInfo);

@@ -51,7 +51,15 @@ public sealed class DscJsonRpcServer
     /// <summary>
     /// Runs the JSON-RPC server loop reading UTF-8 lines from <paramref name="input"/> and writing responses/notifications to <paramref name="output"/>.
     /// </summary>
-    public async Task ServeAsync(Stream input, Stream output, CancellationToken cancellationToken = default)
+    public Task ServeAsync(Stream input, Stream output)
+    {
+        return ServeAsync(input, output, CancellationToken.None);
+    }
+
+    /// <summary>
+    /// Runs the JSON-RPC server loop reading UTF-8 lines from <paramref name="input"/> and writing responses/notifications to <paramref name="output"/>.
+    /// </summary>
+    public async Task ServeAsync(Stream input, Stream output, CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(input);
         ArgumentNullException.ThrowIfNull(output);
@@ -64,7 +72,15 @@ public sealed class DscJsonRpcServer
     /// <summary>
     /// Runs the JSON-RPC server loop reading lines from <paramref name="reader"/> and writing responses/notifications to <paramref name="writer"/>.
     /// </summary>
-    public async Task ServeAsync(TextReader reader, TextWriter writer, CancellationToken cancellationToken = default)
+    public Task ServeAsync(TextReader reader, TextWriter writer)
+    {
+        return ServeAsync(reader, writer, CancellationToken.None);
+    }
+
+    /// <summary>
+    /// Runs the JSON-RPC server loop reading lines from <paramref name="reader"/> and writing responses/notifications to <paramref name="writer"/>.
+    /// </summary>
+    public async Task ServeAsync(TextReader reader, TextWriter writer, CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(reader);
         ArgumentNullException.ThrowIfNull(writer);
