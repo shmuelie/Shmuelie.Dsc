@@ -186,6 +186,39 @@ if ($policy.kind -ceq 'dotnetTool') {
     return
 }
 
+if ($policy.kind -ceq 'msbuildTask') {
+    $symbols = @(Get-ChildItem -LiteralPath $ArtifactDirectory -File | Where-Object Name -CEQ "$PackageId.$ExpectedVersion.snupkg")
+    if ($symbols.Count -ne 0) {
+        throw "MSBuild task package '$PackageId' must not emit a .snupkg archive."
+    }
+
+    $package = [IO.Compression.ZipFile]::OpenRead($packages[0].FullName)
+    try {
+        $metadata = Assert-CommonMetadata $package $policy $ExpectedVersion $Commit
+        $devDep = Get-RequiredMetadata $metadata 'developmentDependency'
+        if ($devDep -cne 'true') {
+            throw "Expected developmentDependency=true for '$PackageId'."
+        }
+
+        foreach ($requiredEntry in @(
+            "build/$PackageId.props",
+            "build/$PackageId.targets",
+            "buildTransitive/$PackageId.props",
+            "buildTransitive/$PackageId.targets",
+            "tasks/$($policy.tfm)/$PackageId.dll"
+        )) {
+            if ($null -eq $package.GetEntry($requiredEntry) -or $package.GetEntry($requiredEntry).Length -eq 0) {
+                throw "Expected MSBuild task asset '$requiredEntry' in '$PackageId'."
+            }
+        }
+
+        Write-Host "MSBuild task package inspection passed: $PackageId $ExpectedVersion."
+    } finally {
+        $package.Dispose()
+    }
+    return
+}
+
 if ($policy.kind -cne 'library') {
     throw "Unsupported package kind '$($policy.kind)'."
 }

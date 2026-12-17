@@ -16,6 +16,7 @@ Portable, trim-safe, NativeAOT-compatible .NET 10 libraries and tooling for Micr
 | [`Shmuelie.Dsc.ExportMatcher`](src/Shmuelie.Dsc.ExportMatcher/README.md) | In-memory matcher (`DscExportMatcher.SelectBestMatch`) that ranks candidate exported DSC configurations against a target resolved configuration using resource alignment and property similarity. |
 | [`Shmuelie.Dsc.Resources`](src/Shmuelie.Dsc.Resources/README.md) | Strongly-typed models and `DscBuiltinResourcesJsonSerializerContext` for the 14 concrete-schema DSC 3.0 built-in resources. |
 | [`Shmuelie.Dsc.ResourceGen`](src/Shmuelie.Dsc.ResourceGen/README.md) | Schema-to-C# generator CLI and `.NET` tool (`dsc-resourcegen`) emitting NativeAOT-compatible resource models and optional `JsonSerializerContext` classes from DSC v3 JSON Schemas or local `dsc` discovery. |
+| [`Shmuelie.Dsc.ResourceGen.Build`](src/Shmuelie.Dsc.ResourceGen.Build/README.md) | Build-only MSBuild task and targets package (`DevelopmentDependency=true`) running `ResourceGen` before `CoreCompile` with incremental builds so `System.Text.Json` source generation can consume emitted types. |
 
 ### Resource Provider Packages
 

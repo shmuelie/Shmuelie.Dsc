@@ -1,0 +1,12 @@
+<Project>
+  <PropertyGroup>
+    <DscResourceGenMetadataType Condition="'$(DscResourceGenMetadataType)' == ''">DscMetadata</DscResourceGenMetadataType>
+    <DscResourceGenLayout Condition="'$(DscResourceGenLayout)' == ''">per-type</DscResourceGenLayout>
+    <DscResourceGenFriendAssembly Condition="'$(DscResourceGenFriendAssembly)' == ''">false</DscResourceGenFriendAssembly>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <AvailableItemName Include="DscResourceSchema" />
+    <AvailableItemName Include="DscResourceManifest" />
+  </ItemGroup>
+</Project>
