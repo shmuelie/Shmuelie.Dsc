@@ -45,6 +45,6 @@ When a new stable `PowerShell/DSC` release ships:
 
 6. **Validate conformance:**
    ```powershell
-   dotnet test tests/Shmuelie.Dsc.SchemaConformance.Tests/Shmuelie.Dsc.SchemaConformance.Tests.csproj -c Release
+   dotnet test --project tests/Shmuelie.Dsc.SchemaConformance.Tests/Shmuelie.Dsc.SchemaConformance.Tests.csproj -c Release
    ```
    Review any schema diff or validation failure carefully — schema changes may indicate new or changed DSC v3 model fields in `Shmuelie.Dsc.Json` or `Shmuelie.Dsc.Resources`.
