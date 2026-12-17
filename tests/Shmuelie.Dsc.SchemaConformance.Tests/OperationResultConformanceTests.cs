@@ -1,5 +1,5 @@
 using System.Text.Json;
-using Json.Schema;
+using Corvus.Text.Json.Validator;
 using Shmuelie.Dsc.Json;
 
 namespace Shmuelie.Dsc.SchemaConformance.Tests;

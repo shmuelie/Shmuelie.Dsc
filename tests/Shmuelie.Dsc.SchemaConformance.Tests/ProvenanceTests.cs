@@ -13,21 +13,21 @@ public sealed class ProvenanceTests
         using JsonDocument doc = JsonDocument.Parse(File.ReadAllText(provenancePath));
         JsonElement root = doc.RootElement;
 
-        Assert.Equal("PowerShell/DSC", root.GetProperty("repository").GetString());
-        Assert.False(string.IsNullOrWhiteSpace(root.GetProperty("version").GetString()));
-        Assert.Equal(40, root.GetProperty("commit").GetString()?.Length);
+        Assert.Equal("PowerShell/DSC", root.GetProperty("repository"u8).GetString());
+        Assert.False(string.IsNullOrWhiteSpace(root.GetProperty("version"u8).GetString()));
+        Assert.Equal(40, root.GetProperty("commit"u8).GetString()?.Length);
 
         HashSet<string> declaredPaths = new(StringComparer.Ordinal);
-        foreach (JsonElement entry in root.GetProperty("schemas").EnumerateArray())
+        foreach (JsonElement entry in root.GetProperty("schemas"u8).EnumerateArray())
         {
-            string localPath = entry.GetProperty("localPath").GetString()!;
+            string localPath = entry.GetProperty("localPath"u8).GetString()!;
             Assert.True(declaredPaths.Add(localPath), $"Duplicate provenance entry '{localPath}'.");
 
             string fullPath = Path.Combine(SchemaValidator.SchemasRoot, localPath.Replace('/', Path.DirectorySeparatorChar));
             Assert.True(File.Exists(fullPath), $"Declared schema '{localPath}' is missing from disk.");
 
-            // Verify every pinned schema parses as valid JSON Schema.
-            Assert.NotNull(SchemaValidator.LoadSchema(localPath));
+            // Verify every pinned schema parses and compiles as valid JSON Schema.
+            _ = SchemaValidator.LoadSchema(localPath);
         }
 
         HashSet<string> actualPaths = Directory

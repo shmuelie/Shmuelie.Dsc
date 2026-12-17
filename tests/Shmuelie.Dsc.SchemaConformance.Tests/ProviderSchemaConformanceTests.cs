@@ -1,5 +1,5 @@
 using System.Text.Json;
-using Json.Schema;
+using Corvus.Text.Json.Validator;
 using Shmuelie.Dsc.Resources.FileSystem;
 using Shmuelie.Dsc.Resources.WindowsDeveloper;
 using Shmuelie.Dsc.Resources.WindowsUpdate;
@@ -13,7 +13,7 @@ public sealed class ProviderSchemaConformanceTests
     private static JsonSchema LoadProviderSchema(string relativePath)
     {
         string fullPath = Path.Combine(ProviderSchemasRoot, relativePath.Replace('/', Path.DirectorySeparatorChar));
-        return JsonSchema.FromText(File.ReadAllText(fullPath));
+        return SchemaValidator.LoadSchemaFromFile(fullPath);
     }
 
     [Fact]
@@ -112,12 +112,12 @@ public sealed class ProviderSchemaConformanceTests
 
         using JsonDocument doc = JsonDocument.Parse(File.ReadAllText(manifestPath));
         string manifestDir = Path.GetDirectoryName(manifestPath)!;
-        JsonElement resources = doc.RootElement.GetProperty("resources");
+        JsonElement resources = doc.RootElement.GetProperty("resources"u8);
         Assert.True(resources.GetArrayLength() > 0);
 
         foreach (JsonElement resource in resources.EnumerateArray())
         {
-            string schemaPath = resource.GetProperty("schemaPath").GetString()!;
+            string schemaPath = resource.GetProperty("schemaPath"u8).GetString()!;
             string fullSchemaPath = Path.Combine(manifestDir, schemaPath);
             Assert.True(File.Exists(fullSchemaPath), $"Manifest '{manifestRelativePath}' references missing schema '{schemaPath}'.");
         }
