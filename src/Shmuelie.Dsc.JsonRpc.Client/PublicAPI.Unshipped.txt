@@ -1,0 +1,79 @@
+#nullable enable
+Shmuelie.Dsc.JsonRpc.Client.DscClientInitializeResult
+Shmuelie.Dsc.JsonRpc.Client.DscClientInitializeResult.<Clone>$() -> Shmuelie.Dsc.JsonRpc.Client.DscClientInitializeResult!
+Shmuelie.Dsc.JsonRpc.Client.DscClientInitializeResult.DscClientInitializeResult() -> void
+Shmuelie.Dsc.JsonRpc.Client.DscClientInitializeResult.Equals(Shmuelie.Dsc.JsonRpc.Client.DscClientInitializeResult? other) -> bool
+Shmuelie.Dsc.JsonRpc.Client.DscClientInitializeResult.ProtocolVersion.get -> int
+Shmuelie.Dsc.JsonRpc.Client.DscClientInitializeResult.ProtocolVersion.init -> void
+Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcClient
+Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcClient.DisposeAsync() -> System.Threading.Tasks.ValueTask
+Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcClient.DscJsonRpcClient(System.IO.Stream! input, System.IO.Stream! output, bool leaveOpen = true) -> void
+Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcClient.ExitAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcClient.InitializeAsync(System.Collections.Generic.IReadOnlyList<int>? protocolVersions = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Shmuelie.Dsc.JsonRpc.Client.DscClientInitializeResult!>!
+Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcClient.NotificationReceived -> System.Action<Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcNotification!>?
+Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcClient.ResourceDeleteAsync(string! resourceType, System.Text.Json.JsonElement? properties = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcClient.ResourceExportAsync(string! resourceType, System.Text.Json.JsonElement? properties = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Shmuelie.Dsc.Json.DscConfigurationDocument!>!
+Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcClient.ResourceGetAsync(string! resourceType, System.Text.Json.JsonElement? properties = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Shmuelie.Dsc.Json.DscGetResponse!>!
+Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcClient.ResourceGetAsync<TProperties>(string! resourceType, TProperties properties, System.Text.Json.Serialization.Metadata.JsonTypeInfo<TProperties>! propertiesTypeInfo, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Shmuelie.Dsc.Json.DscGetResponse!>!
+Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcClient.ResourceResolveAsync(string! resourceType, System.Text.Json.JsonElement? properties = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Shmuelie.Dsc.Json.DscConfigurationDocument!>!
+Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcClient.ResourceSchemaAsync(string! resourceType, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Text.Json.JsonElement>!
+Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcClient.ResourceSetAsync(string! resourceType, System.Text.Json.JsonElement? properties = null, bool whatIf = false, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Shmuelie.Dsc.Json.DscSetResponse!>!
+Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcClient.ResourceSetAsync<TProperties>(string! resourceType, TProperties properties, System.Text.Json.Serialization.Metadata.JsonTypeInfo<TProperties>! propertiesTypeInfo, bool whatIf = false, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Shmuelie.Dsc.Json.DscSetResponse!>!
+Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcClient.ResourceTestAsync(string! resourceType, System.Text.Json.JsonElement? properties = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Shmuelie.Dsc.Json.DscTestResponse!>!
+Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcClient.ResourceTestAsync<TProperties>(string! resourceType, TProperties properties, System.Text.Json.Serialization.Metadata.JsonTypeInfo<TProperties>! propertiesTypeInfo, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Shmuelie.Dsc.Json.DscTestResponse!>!
+Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcClient.ResourceValidateAsync(string! resourceType, System.Text.Json.JsonElement? properties = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Text.Json.JsonElement>!
+Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcClient.SendNotificationAsync(string! method, System.Text.Json.JsonElement? parameters = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcClient.SendRawRequestAsync(string! method, System.Text.Json.JsonElement? parameters = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Text.Json.JsonElement>!
+Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcClient.SendRequestAsync<TParams, TResult>(string! method, TParams parameters, System.Text.Json.Serialization.Metadata.JsonTypeInfo<TParams>! paramsTypeInfo, System.Text.Json.Serialization.Metadata.JsonTypeInfo<TResult>! resultTypeInfo, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<TResult>!
+Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcClient.ShutdownAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcClientError
+Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcClientError.<Clone>$() -> Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcClientError!
+Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcClientError.Code.get -> int
+Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcClientError.Code.init -> void
+Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcClientError.Data.get -> System.Text.Json.JsonElement?
+Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcClientError.Data.init -> void
+Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcClientError.DscJsonRpcClientError() -> void
+Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcClientError.Equals(Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcClientError? other) -> bool
+Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcClientError.Message.get -> string!
+Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcClientError.Message.init -> void
+Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcClientException
+Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcClientException.Code.get -> int
+Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcClientException.DscJsonRpcClientException(int code, string! message, System.Text.Json.JsonElement? data = null, System.Exception? innerException = null) -> void
+Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcClientException.ErrorData.get -> System.Text.Json.JsonElement?
+Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcClientException.ErrorMessage.get -> string!
+Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcClientJsonContext
+Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcClientJsonContext.DscClientInitializeResult.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.JsonRpc.Client.DscClientInitializeResult>
+Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcClientJsonContext.DscJsonRpcClientError.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcClientError>
+Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcClientJsonContext.DscJsonRpcClientJsonContext() -> void
+Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcClientJsonContext.DscJsonRpcClientJsonContext(System.Text.Json.JsonSerializerOptions! options) -> void
+Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcClientJsonContext.Int32.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<int>
+Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcClientJsonContext.JsonElement.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Text.Json.JsonElement>
+Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcClientJsonContext.NullableJsonElement.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Text.Json.JsonElement?>
+Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcClientJsonContext.String.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<string>
+Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcNotification
+Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcNotification.<Clone>$() -> Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcNotification!
+Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcNotification.Deconstruct(out string! Method, out System.Text.Json.JsonElement? Params) -> void
+Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcNotification.DscJsonRpcNotification(string! Method, System.Text.Json.JsonElement? Params) -> void
+Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcNotification.Equals(Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcNotification? other) -> bool
+Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcNotification.Method.get -> string!
+Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcNotification.Method.init -> void
+Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcNotification.Params.get -> System.Text.Json.JsonElement?
+Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcNotification.Params.init -> void
+override Shmuelie.Dsc.JsonRpc.Client.DscClientInitializeResult.Equals(object? obj) -> bool
+override Shmuelie.Dsc.JsonRpc.Client.DscClientInitializeResult.GetHashCode() -> int
+override Shmuelie.Dsc.JsonRpc.Client.DscClientInitializeResult.ToString() -> string!
+override Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcClientError.Equals(object? obj) -> bool
+override Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcClientError.GetHashCode() -> int
+override Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcClientError.ToString() -> string!
+override Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcClientJsonContext.GetTypeInfo(System.Type! type) -> System.Text.Json.Serialization.Metadata.JsonTypeInfo?
+override Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcNotification.Equals(object? obj) -> bool
+override Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcNotification.GetHashCode() -> int
+override Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcNotification.ToString() -> string!
+static Shmuelie.Dsc.JsonRpc.Client.DscClientInitializeResult.operator !=(Shmuelie.Dsc.JsonRpc.Client.DscClientInitializeResult? left, Shmuelie.Dsc.JsonRpc.Client.DscClientInitializeResult? right) -> bool
+static Shmuelie.Dsc.JsonRpc.Client.DscClientInitializeResult.operator ==(Shmuelie.Dsc.JsonRpc.Client.DscClientInitializeResult? left, Shmuelie.Dsc.JsonRpc.Client.DscClientInitializeResult? right) -> bool
+static Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcClient.StartProcess(string! executablePath, System.Collections.Generic.IReadOnlyList<string!>? arguments = null, string? workingDirectory = null) -> Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcClient!
+static Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcClientError.operator !=(Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcClientError? left, Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcClientError? right) -> bool
+static Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcClientError.operator ==(Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcClientError? left, Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcClientError? right) -> bool
+static Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcClientJsonContext.Default.get -> Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcClientJsonContext!
+static Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcNotification.operator !=(Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcNotification? left, Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcNotification? right) -> bool
+static Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcNotification.operator ==(Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcNotification? left, Shmuelie.Dsc.JsonRpc.Client.DscJsonRpcNotification? right) -> bool

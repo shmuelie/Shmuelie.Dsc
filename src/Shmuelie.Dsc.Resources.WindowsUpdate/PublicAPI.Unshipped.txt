@@ -1,0 +1,145 @@
+#nullable enable
+Shmuelie.Dsc.Resources.WindowsUpdate.UpdateListProperties
+Shmuelie.Dsc.Resources.WindowsUpdate.UpdateListProperties.<Clone>$() -> Shmuelie.Dsc.Resources.WindowsUpdate.UpdateListProperties!
+Shmuelie.Dsc.Resources.WindowsUpdate.UpdateListProperties.Equals(Shmuelie.Dsc.Resources.WindowsUpdate.UpdateListProperties? other) -> bool
+Shmuelie.Dsc.Resources.WindowsUpdate.UpdateListProperties.UpdateListProperties() -> void
+Shmuelie.Dsc.Resources.WindowsUpdate.UpdateListProperties.Updates.get -> System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateEntry!>!
+Shmuelie.Dsc.Resources.WindowsUpdate.UpdateListProperties.Updates.init -> void
+Shmuelie.Dsc.Resources.WindowsUpdate.UpdateListResource
+Shmuelie.Dsc.Resources.WindowsUpdate.UpdateListResource.Equals(Shmuelie.Dsc.Resources.WindowsUpdate.UpdateListResource? other) -> bool
+Shmuelie.Dsc.Resources.WindowsUpdate.UpdateListResource.Metadata.get -> Shmuelie.Dsc.Json.DscMetadata?
+Shmuelie.Dsc.Resources.WindowsUpdate.UpdateListResource.Metadata.init -> void
+Shmuelie.Dsc.Resources.WindowsUpdate.UpdateListResource.Properties.get -> Shmuelie.Dsc.Resources.WindowsUpdate.UpdateListProperties?
+Shmuelie.Dsc.Resources.WindowsUpdate.UpdateListResource.Properties.init -> void
+Shmuelie.Dsc.Resources.WindowsUpdate.UpdateListResource.UpdateListResource() -> void
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateEntry
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateEntry.<Clone>$() -> Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateEntry!
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateEntry.Description.get -> string?
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateEntry.Description.init -> void
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateEntry.Equals(Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateEntry? other) -> bool
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateEntry.Id.get -> string?
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateEntry.Id.init -> void
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateEntry.InstallationBehavior.get -> Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateInstallationBehavior?
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateEntry.InstallationBehavior.init -> void
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateEntry.IsInstalled.get -> bool?
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateEntry.IsInstalled.init -> void
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateEntry.IsUninstallable.get -> bool?
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateEntry.IsUninstallable.init -> void
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateEntry.KbArticleIds.get -> System.Collections.Generic.IReadOnlyList<string!>?
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateEntry.KbArticleIds.init -> void
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateEntry.Metadata.get -> Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateEntryMetadata?
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateEntry.Metadata.init -> void
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateEntry.MsrcSeverity.get -> Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateSeverity?
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateEntry.MsrcSeverity.init -> void
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateEntry.RecommendedHardDiskSpace.get -> long?
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateEntry.RecommendedHardDiskSpace.init -> void
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateEntry.SecurityBulletinIds.get -> System.Collections.Generic.IReadOnlyList<string!>?
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateEntry.SecurityBulletinIds.init -> void
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateEntry.Title.get -> string?
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateEntry.Title.init -> void
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateEntry.UpdateType.get -> Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateType?
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateEntry.UpdateType.init -> void
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateEntry.WindowsUpdateEntry() -> void
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateEntryMetadata
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateEntryMetadata.<Clone>$() -> Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateEntryMetadata!
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateEntryMetadata.Equals(Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateEntryMetadata? other) -> bool
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateEntryMetadata.WhatIf.get -> System.Collections.Generic.IReadOnlyList<string!>?
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateEntryMetadata.WhatIf.init -> void
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateEntryMetadata.WindowsUpdateEntryMetadata() -> void
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateInstallationBehavior
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateInstallationBehavior.AlwaysRequiresReboot = 1 -> Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateInstallationBehavior
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateInstallationBehavior.CanRequestReboot = 2 -> Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateInstallationBehavior
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateInstallationBehavior.NeverReboots = 0 -> Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateInstallationBehavior
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateResourcesJsonSerializerContext
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateResourcesJsonSerializerContext.Boolean.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<bool>
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateResourcesJsonSerializerContext.DateTimeOffset.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.DateTimeOffset>
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateResourcesJsonSerializerContext.DictionaryStringJsonElement.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.Dictionary<string, System.Text.Json.JsonElement>>
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateResourcesJsonSerializerContext.DscConfigurationDirectives.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscConfigurationDirectives>
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateResourcesJsonSerializerContext.DscCopy.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscCopy>
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateResourcesJsonSerializerContext.DscCopyMode.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscCopyMode>
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateResourcesJsonSerializerContext.DscDataType.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscDataType>
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateResourcesJsonSerializerContext.DscExecutionInformation.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscExecutionInformation>
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateResourcesJsonSerializerContext.DscExecutionKind.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscExecutionKind>
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateResourcesJsonSerializerContext.DscMetadata.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscMetadata>
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateResourcesJsonSerializerContext.DscOperation.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscOperation>
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateResourcesJsonSerializerContext.DscOutput.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscOutput>
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateResourcesJsonSerializerContext.DscParameter.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscParameter>
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateResourcesJsonSerializerContext.DscResourceDirectives.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscResourceDirectives>
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateResourcesJsonSerializerContext.DscResourceDiscoveryMode.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscResourceDiscoveryMode>
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateResourcesJsonSerializerContext.DscRestartProcess.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscRestartProcess>
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateResourcesJsonSerializerContext.DscRestartRequired.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscRestartRequired>
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateResourcesJsonSerializerContext.DscSecurityContextKind.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscSecurityContextKind>
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateResourcesJsonSerializerContext.DscTypedConfigurationDocumentUpdateListResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscTypedConfigurationDocument<Shmuelie.Dsc.Resources.WindowsUpdate.UpdateListResource>>
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateResourcesJsonSerializerContext.DscUserFunction.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscUserFunction>
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateResourcesJsonSerializerContext.DscUserFunctionDefinition.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscUserFunctionDefinition>
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateResourcesJsonSerializerContext.DscUserFunctionOutput.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscUserFunctionOutput>
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateResourcesJsonSerializerContext.DscUserFunctionParameter.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscUserFunctionParameter>
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateResourcesJsonSerializerContext.IReadOnlyDictionaryStringDscOutput.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyDictionary<string, Shmuelie.Dsc.Json.DscOutput>>
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateResourcesJsonSerializerContext.IReadOnlyDictionaryStringDscParameter.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyDictionary<string, Shmuelie.Dsc.Json.DscParameter>>
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateResourcesJsonSerializerContext.IReadOnlyDictionaryStringDscUserFunctionDefinition.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyDictionary<string, Shmuelie.Dsc.Json.DscUserFunctionDefinition>>
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateResourcesJsonSerializerContext.IReadOnlyDictionaryStringJsonElement.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyDictionary<string, System.Text.Json.JsonElement>>
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateResourcesJsonSerializerContext.IReadOnlyListDscRestartRequired.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Json.DscRestartRequired>>
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateResourcesJsonSerializerContext.IReadOnlyListDscUserFunction.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Json.DscUserFunction>>
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateResourcesJsonSerializerContext.IReadOnlyListDscUserFunctionParameter.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Json.DscUserFunctionParameter>>
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateResourcesJsonSerializerContext.IReadOnlyListJsonElement.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<System.Text.Json.JsonElement>>
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateResourcesJsonSerializerContext.IReadOnlyListString.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<string>>
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateResourcesJsonSerializerContext.IReadOnlyListUpdateListResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.WindowsUpdate.UpdateListResource>>
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateResourcesJsonSerializerContext.IReadOnlyListWindowsUpdateEntry.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateEntry>>
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateResourcesJsonSerializerContext.Int64.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<long>
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateResourcesJsonSerializerContext.JsonElement.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Text.Json.JsonElement>
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateResourcesJsonSerializerContext.NullableBoolean.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<bool?>
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateResourcesJsonSerializerContext.NullableDateTimeOffset.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.DateTimeOffset?>
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateResourcesJsonSerializerContext.NullableDscCopyMode.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscCopyMode?>
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateResourcesJsonSerializerContext.NullableDscExecutionKind.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscExecutionKind?>
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateResourcesJsonSerializerContext.NullableDscOperation.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscOperation?>
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateResourcesJsonSerializerContext.NullableDscResourceDiscoveryMode.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscResourceDiscoveryMode?>
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateResourcesJsonSerializerContext.NullableDscSecurityContextKind.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscSecurityContextKind?>
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateResourcesJsonSerializerContext.NullableInt64.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<long?>
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateResourcesJsonSerializerContext.NullableJsonElement.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Text.Json.JsonElement?>
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateResourcesJsonSerializerContext.NullableWindowsUpdateInstallationBehavior.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateInstallationBehavior?>
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateResourcesJsonSerializerContext.NullableWindowsUpdateSeverity.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateSeverity?>
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateResourcesJsonSerializerContext.NullableWindowsUpdateType.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateType?>
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateResourcesJsonSerializerContext.String.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<string>
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateResourcesJsonSerializerContext.UInt32.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<uint>
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateResourcesJsonSerializerContext.UpdateListProperties.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.WindowsUpdate.UpdateListProperties>
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateResourcesJsonSerializerContext.UpdateListResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.WindowsUpdate.UpdateListResource>
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateResourcesJsonSerializerContext.WindowsUpdateEntry.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateEntry>
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateResourcesJsonSerializerContext.WindowsUpdateEntryMetadata.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateEntryMetadata>
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateResourcesJsonSerializerContext.WindowsUpdateInstallationBehavior.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateInstallationBehavior>
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateResourcesJsonSerializerContext.WindowsUpdateResourcesJsonSerializerContext() -> void
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateResourcesJsonSerializerContext.WindowsUpdateResourcesJsonSerializerContext(System.Text.Json.JsonSerializerOptions! options) -> void
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateResourcesJsonSerializerContext.WindowsUpdateSeverity.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateSeverity>
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateResourcesJsonSerializerContext.WindowsUpdateType.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateType>
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateSeverity
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateSeverity.Critical = 0 -> Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateSeverity
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateSeverity.Important = 1 -> Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateSeverity
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateSeverity.Low = 3 -> Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateSeverity
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateSeverity.Moderate = 2 -> Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateSeverity
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateType
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateType.Driver = 1 -> Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateType
+Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateType.Software = 0 -> Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateType
+const Shmuelie.Dsc.Resources.WindowsUpdate.UpdateListResource.ResourceType = "Microsoft.Windows/UpdateList" -> string!
+override Shmuelie.Dsc.Resources.WindowsUpdate.UpdateListProperties.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.WindowsUpdate.UpdateListProperties.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.WindowsUpdate.UpdateListProperties.ToString() -> string!
+override Shmuelie.Dsc.Resources.WindowsUpdate.UpdateListResource.<Clone>$() -> Shmuelie.Dsc.Resources.WindowsUpdate.UpdateListResource!
+override Shmuelie.Dsc.Resources.WindowsUpdate.UpdateListResource.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.WindowsUpdate.UpdateListResource.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.WindowsUpdate.UpdateListResource.ToString() -> string!
+override Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateEntry.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateEntry.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateEntry.ToString() -> string!
+override Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateEntryMetadata.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateEntryMetadata.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateEntryMetadata.ToString() -> string!
+override Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateResourcesJsonSerializerContext.GetTypeInfo(System.Type! type) -> System.Text.Json.Serialization.Metadata.JsonTypeInfo?
+override sealed Shmuelie.Dsc.Resources.WindowsUpdate.UpdateListResource.Equals(Shmuelie.Dsc.Json.DscConfigurationResourceBase? other) -> bool
+static Shmuelie.Dsc.Resources.WindowsUpdate.UpdateListProperties.operator !=(Shmuelie.Dsc.Resources.WindowsUpdate.UpdateListProperties? left, Shmuelie.Dsc.Resources.WindowsUpdate.UpdateListProperties? right) -> bool
+static Shmuelie.Dsc.Resources.WindowsUpdate.UpdateListProperties.operator ==(Shmuelie.Dsc.Resources.WindowsUpdate.UpdateListProperties? left, Shmuelie.Dsc.Resources.WindowsUpdate.UpdateListProperties? right) -> bool
+static Shmuelie.Dsc.Resources.WindowsUpdate.UpdateListResource.operator !=(Shmuelie.Dsc.Resources.WindowsUpdate.UpdateListResource? left, Shmuelie.Dsc.Resources.WindowsUpdate.UpdateListResource? right) -> bool
+static Shmuelie.Dsc.Resources.WindowsUpdate.UpdateListResource.operator ==(Shmuelie.Dsc.Resources.WindowsUpdate.UpdateListResource? left, Shmuelie.Dsc.Resources.WindowsUpdate.UpdateListResource? right) -> bool
+static Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateEntry.operator !=(Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateEntry? left, Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateEntry? right) -> bool
+static Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateEntry.operator ==(Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateEntry? left, Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateEntry? right) -> bool
+static Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateEntryMetadata.operator !=(Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateEntryMetadata? left, Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateEntryMetadata? right) -> bool
+static Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateEntryMetadata.operator ==(Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateEntryMetadata? left, Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateEntryMetadata? right) -> bool
+static Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateResourcesJsonSerializerContext.Default.get -> Shmuelie.Dsc.Resources.WindowsUpdate.WindowsUpdateResourcesJsonSerializerContext!
