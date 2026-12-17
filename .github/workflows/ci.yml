@@ -39,7 +39,7 @@ jobs:
         run: dotnet build Shmuelie.Dsc.slnx --configuration Release --no-restore
 
       - name: Test
-        run: dotnet test Shmuelie.Dsc.slnx --configuration Release --no-build
+        run: dotnet test --solution Shmuelie.Dsc.slnx --configuration Release --no-build
 
       - name: Check formatting
         run: dotnet format Shmuelie.Dsc.slnx --verify-no-changes --no-restore

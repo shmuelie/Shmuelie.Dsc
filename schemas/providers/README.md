@@ -25,4 +25,4 @@ This directory stores versioned JSON Schema snapshots and `dsc-resourcegen`-comp
    ```powershell
    dsc-resourcegen generate --manifest schemas/providers/FileSystem/manifest.json --stdout
    ```
-3. Diff the updated schema snapshot and generated models in a pull request, then run `dotnet test Shmuelie.Dsc.slnx -c Release`.
+3. Diff the updated schema snapshot and generated models in a pull request, then run `dotnet test --solution Shmuelie.Dsc.slnx -c Release`.

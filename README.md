@@ -37,7 +37,7 @@ Provider schema snapshots and provenance documentation live under [`schemas/prov
 
 ```powershell
 dotnet build Shmuelie.Dsc.slnx -c Release
-dotnet test Shmuelie.Dsc.slnx -c Release --no-build
+dotnet test --solution Shmuelie.Dsc.slnx -c Release --no-build
 dotnet pack Shmuelie.Dsc.slnx -c Release --no-build
 .\eng\package\Test-Packages.ps1
 ```
