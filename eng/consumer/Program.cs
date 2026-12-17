@@ -7,10 +7,13 @@ using Shmuelie.Dsc.JsonRpc.Client;
 using Shmuelie.Dsc.JsonRpc.Server;
 using Shmuelie.Dsc.Resources;
 using Shmuelie.Dsc.Resources.Appx;
+using Shmuelie.Dsc.Resources.FileSystem;
 using Shmuelie.Dsc.Resources.Git;
 using Shmuelie.Dsc.Resources.PSResourceGet;
 using Shmuelie.Dsc.Resources.VisualStudio;
 using Shmuelie.Dsc.Resources.Windows;
+using Shmuelie.Dsc.Resources.WindowsDeveloper;
+using Shmuelie.Dsc.Resources.WindowsUpdate;
 using Shmuelie.Dsc.Resources.WinGet;
 using Shmuelie.Dsc.Yaml;
 
@@ -61,6 +64,27 @@ GitCloneResource git = new()
     Properties = new GitCloneProperties { Url = "https://github.com/example/repo.git" }
 };
 
+FileContentResource file = new()
+{
+    Name = "ConfigFile",
+    Properties = new FileContentProperties { Path = @"C:\Temp\app.conf", Content = "ok=true" }
+};
+
+UpdateListResource updates = new()
+{
+    Name = "CriticalUpdates",
+    Properties = new UpdateListProperties
+    {
+        Updates = [new WindowsUpdateEntry { MsrcSeverity = WindowsUpdateSeverity.Critical, IsInstalled = false }]
+    }
+};
+
+WindowsExplorerResource explorer = new()
+{
+    Name = "Explorer",
+    Properties = new WindowsExplorerProperties { FileExtensions = WindowsExplorerVisibility.Show }
+};
+
 DscConfigurationDocument doc = new()
 {
     Schema = schema,
@@ -71,7 +95,10 @@ DscConfigurationDocument doc = new()
         DscConfigurationResource.FromResource(psRes, PSResourceGetResourcesJsonSerializerContext.Default.PSResourceListResource),
         DscConfigurationResource.FromResource(vs, VisualStudioResourcesJsonSerializerContext.Default.VSComponentsResource),
         DscConfigurationResource.FromResource(appx, AppxResourcesJsonSerializerContext.Default.AppxPackageResource),
-        DscConfigurationResource.FromResource(git, GitResourcesJsonSerializerContext.Default.GitCloneResource)
+        DscConfigurationResource.FromResource(git, GitResourcesJsonSerializerContext.Default.GitCloneResource),
+        DscConfigurationResource.FromResource(file, FileSystemResourcesJsonSerializerContext.Default.FileContentResource),
+        DscConfigurationResource.FromResource(updates, WindowsUpdateResourcesJsonSerializerContext.Default.UpdateListResource),
+        DscConfigurationResource.FromResource(explorer, WindowsDeveloperResourcesJsonSerializerContext.Default.WindowsExplorerResource)
     ]
 };
 
@@ -82,12 +109,12 @@ DscExportSelectionResult match = DscExportMatcher.SelectBestMatch(
     doc,
     [new DscExportCandidate("self", reparsed)]);
 
-if (match.BestMatch.Score < 0.999 || match.BestMatch.MatchedResourceCount != 6)
+if (match.BestMatch.Score < 0.999 || match.BestMatch.MatchedResourceCount != 9)
 {
-    throw new InvalidOperationException($"Expected perfect 6-resource match, got score={match.BestMatch.Score}, matched={match.BestMatch.MatchedResourceCount}.");
+    throw new InvalidOperationException($"Expected perfect 9-resource match, got score={match.BestMatch.Score}, matched={match.BestMatch.MatchedResourceCount}.");
 }
 
-Console.WriteLine($"Package smoke passed: {match.BestMatch.MatchedResourceCount}/6 resources matched (score {match.BestMatch.Score:F4}).");
+Console.WriteLine($"Package smoke passed: {match.BestMatch.MatchedResourceCount}/9 resources matched (score {match.BestMatch.Score:F4}).");
 
 DscCliClient cli = new(
     new DscCliOptions { ExecutablePath = "dsc", TraceLevel = DscTraceLevel.Warn },

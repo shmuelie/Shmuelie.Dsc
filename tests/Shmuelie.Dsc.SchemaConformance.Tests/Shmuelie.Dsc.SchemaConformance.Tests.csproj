@@ -16,10 +16,14 @@
     <ProjectReference Include="..\..\src\Shmuelie.Dsc.Resources.VisualStudio\Shmuelie.Dsc.Resources.VisualStudio.csproj" />
     <ProjectReference Include="..\..\src\Shmuelie.Dsc.Resources.Appx\Shmuelie.Dsc.Resources.Appx.csproj" />
     <ProjectReference Include="..\..\src\Shmuelie.Dsc.Resources.Git\Shmuelie.Dsc.Resources.Git.csproj" />
+    <ProjectReference Include="..\..\src\Shmuelie.Dsc.Resources.FileSystem\Shmuelie.Dsc.Resources.FileSystem.csproj" />
+    <ProjectReference Include="..\..\src\Shmuelie.Dsc.Resources.WindowsUpdate\Shmuelie.Dsc.Resources.WindowsUpdate.csproj" />
+    <ProjectReference Include="..\..\src\Shmuelie.Dsc.Resources.WindowsDeveloper\Shmuelie.Dsc.Resources.WindowsDeveloper.csproj" />
   </ItemGroup>
 
   <ItemGroup>
     <None Update="Schemas\**\*.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\schemas\providers\**\*.json" Link="ProviderSchemas\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

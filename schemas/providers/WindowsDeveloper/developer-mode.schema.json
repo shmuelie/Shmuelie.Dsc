@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DeveloperMode",
+  "description": "Enables or disables Windows Developer Mode.",
+  "type": "object",
+  "properties": {
+    "Ensure": {
+      "type": "string",
+      "enum": ["Present", "Absent"],
+      "description": "Whether Windows Developer Mode should be Present or Absent."
+    }
+  },
+  "additionalProperties": false
+}

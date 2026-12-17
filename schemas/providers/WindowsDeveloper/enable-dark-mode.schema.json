@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EnableDarkMode",
+  "description": "Configures Windows Dark Mode for apps and system UI.",
+  "type": "object",
+  "properties": {
+    "Ensure": {
+      "type": "string",
+      "enum": ["Present", "Absent"],
+      "description": "Whether Dark Mode should be Present or Absent."
+    },
+    "RestartExplorer": {
+      "type": "boolean",
+      "description": "Whether to restart Windows Explorer after changing the theme."
+    }
+  },
+  "additionalProperties": false
+}

@@ -34,6 +34,9 @@ All icons in `Shmuelie.Dsc` use **SVG as the master source format** and follow a
 | `Shmuelie.Dsc.Resources.VisualStudio` | Provider | Violet (`#7C3AED`) | Folded prism ribbon |
 | `Shmuelie.Dsc.Resources.Appx` | Provider | Azure (`#0369A1`) | Isometric package cube |
 | `Shmuelie.Dsc.Resources.Git` | Provider | Coral (`#E5482B`) | 3-node branch graph |
+| `Shmuelie.Dsc.Resources.FileSystem` | Provider | Gold (`#D97706`) | Local folder silhouette |
+| `Shmuelie.Dsc.Resources.WindowsUpdate` | Provider | Green (`#15803D`) | Circular refresh arrow |
+| `Shmuelie.Dsc.Resources.WindowsDeveloper` | Provider | Purple (`#6D28D9`) | Developer code chevrons (`</>`) |
 
 ## Regenerating Icons or Adding a New Package Icon
 

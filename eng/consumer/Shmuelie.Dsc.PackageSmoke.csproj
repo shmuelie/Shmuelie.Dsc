@@ -24,6 +24,9 @@
     <PackageReference Include="Shmuelie.Dsc.Resources.VisualStudio" Version="$(DscPackageVersion)" />
     <PackageReference Include="Shmuelie.Dsc.Resources.Appx" Version="$(DscPackageVersion)" />
     <PackageReference Include="Shmuelie.Dsc.Resources.Git" Version="$(DscPackageVersion)" />
+    <PackageReference Include="Shmuelie.Dsc.Resources.FileSystem" Version="$(DscPackageVersion)" />
+    <PackageReference Include="Shmuelie.Dsc.Resources.WindowsUpdate" Version="$(DscPackageVersion)" />
+    <PackageReference Include="Shmuelie.Dsc.Resources.WindowsDeveloper" Version="$(DscPackageVersion)" />
   </ItemGroup>
 
 </Project>

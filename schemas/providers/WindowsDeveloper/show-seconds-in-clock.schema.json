@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ShowSecondsInClock",
+  "description": "Shows or hides seconds in the Windows taskbar system clock.",
+  "type": "object",
+  "properties": {
+    "Ensure": {
+      "type": "string",
+      "enum": ["Present", "Absent"],
+      "description": "Whether seconds should be Present or Absent in the taskbar clock."
+    }
+  },
+  "additionalProperties": false
+}

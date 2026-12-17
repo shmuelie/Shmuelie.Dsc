@@ -1,0 +1,26 @@
+{
+  "rootNamespace": "Shmuelie.Dsc.Resources.WindowsDeveloper",
+  "contextName": "WindowsDeveloperResourcesJsonSerializerContext",
+  "resources": [
+    {
+      "resourceType": "Microsoft.Windows.Developer/DeveloperMode",
+      "schemaPath": "developer-mode.schema.json",
+      "className": "DeveloperMode"
+    },
+    {
+      "resourceType": "Microsoft.Windows.Developer/EnableDarkMode",
+      "schemaPath": "enable-dark-mode.schema.json",
+      "className": "EnableDarkMode"
+    },
+    {
+      "resourceType": "Microsoft.Windows.Developer/ShowSecondsInClock",
+      "schemaPath": "show-seconds-in-clock.schema.json",
+      "className": "ShowSecondsInClock"
+    },
+    {
+      "resourceType": "Microsoft.Windows.Developer/WindowsExplorer",
+      "schemaPath": "windows-explorer.schema.json",
+      "className": "WindowsExplorer"
+    }
+  ]
+}
