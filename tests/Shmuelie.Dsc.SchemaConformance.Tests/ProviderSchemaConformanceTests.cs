@@ -1,5 +1,5 @@
 using System.Text.Json;
-using Json.Schema;
+using Corvus.Text.Json.Validator;
 using Shmuelie.Dsc.Resources.FileSystem;
 using Shmuelie.Dsc.Resources.WindowsDeveloper;
 using Shmuelie.Dsc.Resources.WindowsUpdate;
@@ -13,7 +13,7 @@ public sealed class ProviderSchemaConformanceTests
     private static JsonSchema LoadProviderSchema(string relativePath)
     {
         string fullPath = Path.Combine(ProviderSchemasRoot, relativePath.Replace('/', Path.DirectorySeparatorChar));
-        return JsonSchema.FromText(File.ReadAllText(fullPath));
+        return SchemaValidator.LoadSchemaFromFile(fullPath);
     }
 
     [Fact]

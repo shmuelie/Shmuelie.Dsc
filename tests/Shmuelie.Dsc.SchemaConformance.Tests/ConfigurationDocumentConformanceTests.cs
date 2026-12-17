@@ -1,6 +1,6 @@
 using System.Text.Json;
 using System.Text.Json.Serialization.Metadata;
-using Json.Schema;
+using Corvus.Text.Json.Validator;
 using Shmuelie.Dsc.Json;
 using Shmuelie.Dsc.Resources;
 using Shmuelie.Dsc.Resources.Appx;

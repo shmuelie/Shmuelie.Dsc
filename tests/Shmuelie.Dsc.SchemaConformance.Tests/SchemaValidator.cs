@@ -1,87 +1,61 @@
 using System.Text;
-using System.Text.Json.Nodes;
-using Json.Schema;
+using Corvus.Text.Json;
+using Corvus.Text.Json.Validator;
 
 namespace Shmuelie.Dsc.SchemaConformance.Tests;
 
 internal static class SchemaValidator
 {
+    private static readonly JsonSchema.Options StrictOfflineOptions = new(
+        allowFileSystemAndHttpResolution: false,
+        alwaysAssertFormat: true);
+
     public static string SchemasRoot { get; } = Path.Combine(AppContext.BaseDirectory, "Schemas");
 
     public static JsonSchema LoadSchema(string relativePath)
     {
         string fullPath = Path.Combine(SchemasRoot, relativePath.Replace('/', Path.DirectorySeparatorChar));
-        string text = File.ReadAllText(fullPath);
-        return JsonSchema.FromText(text);
+        return LoadSchemaFromFile(fullPath);
     }
 
-    public static EvaluationResults Evaluate(JsonSchema schema, string json)
+    public static JsonSchema LoadSchemaFromFile(string fullPath)
     {
-        JsonNode? node = JsonNode.Parse(json);
-        Assert.NotNull(node);
-
-        EvaluationOptions options = new()
-        {
-            OutputFormat = OutputFormat.List,
-            RequireFormatValidation = true
-        };
-        options.SchemaRegistry.Fetch = uri => throw new InvalidOperationException(
-            $"Schema evaluation attempted an external fetch for '{uri}'. All conformance tests must run strictly offline.");
-
-        return schema.Evaluate(node, options);
+        return JsonSchema.FromFile(fullPath, StrictOfflineOptions);
     }
 
     public static void AssertValid(JsonSchema schema, string json, string context)
     {
-        EvaluationResults results = Evaluate(schema, json);
-        if (!results.IsValid)
+        using JsonSchemaResultsCollector collector = JsonSchemaResultsCollector.Create(JsonSchemaResultsLevel.Detailed);
+        if (!schema.Validate(json, collector))
         {
-            Assert.Fail($"{context} failed schema validation:{Environment.NewLine}{FormatErrors(results)}{Environment.NewLine}Payload:{Environment.NewLine}{json}");
+            Assert.Fail($"{context} failed schema validation:{Environment.NewLine}{FormatErrors(collector)}{Environment.NewLine}Payload:{Environment.NewLine}{json}");
         }
     }
 
     public static void AssertInvalid(JsonSchema schema, string json, string context)
     {
-        EvaluationResults results = Evaluate(schema, json);
-        if (results.IsValid)
+        if (schema.Validate(json))
         {
             Assert.Fail($"{context} unexpectedly passed schema validation.{Environment.NewLine}Payload:{Environment.NewLine}{json}");
         }
     }
 
-    private static string FormatErrors(EvaluationResults results)
+    private static string FormatErrors(JsonSchemaResultsCollector collector)
     {
         StringBuilder sb = new();
-        AppendErrors(results, sb);
-        return sb.Length > 0 ? sb.ToString() : "Schema evaluation returned IsValid=false with no detailed errors.";
-    }
-
-    private static void AppendErrors(EvaluationResults results, StringBuilder sb)
-    {
-        if (results.Errors is { Count: > 0 })
+        foreach (JsonSchemaResultsCollector.Result result in collector.EnumerateResults())
         {
-            foreach (KeyValuePair<string, string> error in results.Errors)
+            if (!result.IsMatch)
             {
                 sb.Append("  - [")
-                    .Append(results.InstanceLocation)
+                    .Append(result.GetDocumentEvaluationLocationText())
                     .Append("] (")
-                    .Append(results.EvaluationPath)
+                    .Append(result.GetEvaluationLocationText())
                     .Append(") ")
-                    .Append(error.Key)
-                    .Append(": ")
-                    .AppendLine(error.Value);
+                    .AppendLine(result.GetMessageText());
             }
         }
 
-        if (results.Details is not null)
-        {
-            foreach (EvaluationResults detail in results.Details)
-            {
-                if (!detail.IsValid)
-                {
-                    AppendErrors(detail, sb);
-                }
-            }
-        }
+        return sb.Length > 0 ? sb.ToString() : "Schema evaluation returned IsValid=false with no detailed errors.";
     }
 }
