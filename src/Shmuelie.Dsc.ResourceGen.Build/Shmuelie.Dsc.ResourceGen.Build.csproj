@@ -32,11 +32,9 @@
   </ItemGroup>
 
   <ItemGroup>
-    <None Include="build\Shmuelie.Dsc.ResourceGen.Build.props" Pack="true" PackagePath="build\" />
-    <None Include="build\Shmuelie.Dsc.ResourceGen.Build.targets" Pack="true" PackagePath="build\" />
-    <None Include="build\Shmuelie.Dsc.ResourceGen.Build.props" Pack="true" PackagePath="buildTransitive\" />
-    <None Include="build\Shmuelie.Dsc.ResourceGen.Build.targets" Pack="true" PackagePath="buildTransitive\" />
-    <None Include="$(OutputPath)$(AssemblyName).dll" Pack="true" PackagePath="tasks\net10.0\" Visible="false" />
+    <None Include="build/Shmuelie.Dsc.ResourceGen.Build.props" Pack="true" PackagePath="build;buildTransitive" />
+    <None Include="build/Shmuelie.Dsc.ResourceGen.Build.targets" Pack="true" PackagePath="build;buildTransitive" />
+    <None Include="$(OutputPath)$(AssemblyName).dll" Pack="true" PackagePath="tasks/net10.0" Visible="false" />
   </ItemGroup>
 
 </Project>
