@@ -91,7 +91,7 @@ public sealed class DscResourceHostTests
 
         await using (DscJsonRpcClient client = new(serverToClientIn, clientToServerOut))
         {
-            DscClientInitializeResult init = await client.InitializeAsync(TestContext.Current.CancellationToken);
+            DscClientInitializeResult init = await client.InitializeAsync(cancellationToken: TestContext.Current.CancellationToken);
             Assert.Equal(1, init.ProtocolVersion);
 
             DscTestResponse testBefore = await client.ResourceTestAsync(
