@@ -1,0 +1,86 @@
+{
+  "$schema": "https://raw.githubusercontent.com/dotnet/docfx/main/schemas/docfx.schema.json",
+  "metadata": [
+    {
+      "src": [
+        {
+          "src": "../src",
+          "files": [
+            "Shmuelie.Dsc.Json/Shmuelie.Dsc.Json.csproj",
+            "Shmuelie.Dsc.Cli/Shmuelie.Dsc.Cli.csproj",
+            "Shmuelie.Dsc.Yaml/Shmuelie.Dsc.Yaml.csproj",
+            "Shmuelie.Dsc.JsonRpc.Server/Shmuelie.Dsc.JsonRpc.Server.csproj",
+            "Shmuelie.Dsc.JsonRpc.Client/Shmuelie.Dsc.JsonRpc.Client.csproj",
+            "Shmuelie.Dsc.ExportMatcher/Shmuelie.Dsc.ExportMatcher.csproj",
+            "Shmuelie.Dsc.Resources/Shmuelie.Dsc.Resources.csproj",
+            "Shmuelie.Dsc.Resources.WinGet/Shmuelie.Dsc.Resources.WinGet.csproj",
+            "Shmuelie.Dsc.Resources.PSResourceGet/Shmuelie.Dsc.Resources.PSResourceGet.csproj",
+            "Shmuelie.Dsc.Resources.VisualStudio/Shmuelie.Dsc.Resources.VisualStudio.csproj",
+            "Shmuelie.Dsc.Resources.Appx/Shmuelie.Dsc.Resources.Appx.csproj",
+            "Shmuelie.Dsc.Resources.Git/Shmuelie.Dsc.Resources.Git.csproj",
+            "Shmuelie.Dsc.Resources.FileSystem/Shmuelie.Dsc.Resources.FileSystem.csproj",
+            "Shmuelie.Dsc.Resources.WindowsUpdate/Shmuelie.Dsc.Resources.WindowsUpdate.csproj",
+            "Shmuelie.Dsc.Resources.WindowsDeveloper/Shmuelie.Dsc.Resources.WindowsDeveloper.csproj"
+          ]
+        }
+      ],
+      "dest": "api",
+      "properties": {
+        "Configuration": "Release",
+        "EnablePublicApiTracking": "false"
+      },
+      "namespaceLayout": "nested",
+      "memberLayout": "samePage",
+      "categoryLayout": "flattened",
+      "allowCompilationErrors": false
+    }
+  ],
+  "build": {
+    "content": [
+      {
+        "files": [
+          "api/**.yml",
+          "api/index.md"
+        ]
+      },
+      {
+        "files": [
+          "articles/**.md",
+          "articles/**/toc.yml",
+          "toc.yml",
+          "index.md"
+        ]
+      }
+    ],
+    "resource": [
+      {
+        "src": "../assets",
+        "files": [
+          "logo.svg",
+          "favicon.ico",
+          "favicon.svg"
+        ],
+        "dest": "images"
+      }
+    ],
+    "output": "_site",
+    "template": [
+      "default",
+      "modern"
+    ],
+    "globalMetadata": {
+      "_appName": "Shmuelie.Dsc",
+      "_appTitle": "Shmuelie.Dsc",
+      "_appLogoPath": "images/logo.svg",
+      "_appFaviconPath": "images/favicon.ico",
+      "_appFooter": "MIT License · Shmueli Englard",
+      "_enableSearch": true,
+      "_enableNewTab": true,
+      "_disableContribution": false,
+      "_gitContribute": {
+        "repo": "https://github.com/shmuelie/Shmuelie.Dsc",
+        "branch": "main"
+      }
+    }
+  }
+}
