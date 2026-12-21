@@ -1,1 +1,1598 @@
 #nullable enable
+~abstract Shmuelie.Dsc.Json.DscResult<TResponse, TResourceMetadata>.<Clone>$() -> Shmuelie.Dsc.Json.DscResult<TResponse, TResourceMetadata>!
+~abstract Shmuelie.Dsc.Json.DscResult<TResponse>.<Clone>$() -> Shmuelie.Dsc.Json.DscResult<TResponse>!
+~override Shmuelie.Dsc.Json.DscChildResults<TResponse, TResourceMetadata>.<Clone>$() -> Shmuelie.Dsc.Json.DscChildResults<TResponse, TResourceMetadata>!
+~override Shmuelie.Dsc.Json.DscChildResults<TResponse>.<Clone>$() -> Shmuelie.Dsc.Json.DscChildResults<TResponse>!
+~override Shmuelie.Dsc.Json.DscConfigurationDocument<TDocumentMetadata, TResourceMetadata>.<Clone>$() -> Shmuelie.Dsc.Json.DscConfigurationDocument<TDocumentMetadata, TResourceMetadata>!
+~override Shmuelie.Dsc.Json.DscConfigurationDocument<TDocumentMetadata>.<Clone>$() -> Shmuelie.Dsc.Json.DscConfigurationDocument<TDocumentMetadata>!
+~override Shmuelie.Dsc.Json.DscConfigurationGetResult<TDocumentMetadata, TResourceMetadata>.<Clone>$() -> Shmuelie.Dsc.Json.DscConfigurationGetResult<TDocumentMetadata, TResourceMetadata>!
+~override Shmuelie.Dsc.Json.DscConfigurationGetResult<TDocumentMetadata>.<Clone>$() -> Shmuelie.Dsc.Json.DscConfigurationGetResult<TDocumentMetadata>!
+~override Shmuelie.Dsc.Json.DscConfigurationResource<TResourceMetadata>.<Clone>$() -> Shmuelie.Dsc.Json.DscConfigurationResource<TResourceMetadata>!
+~override Shmuelie.Dsc.Json.DscConfigurationResult<TResponse, TDocumentMetadata, TResourceMetadata>.<Clone>$() -> Shmuelie.Dsc.Json.DscConfigurationResult<TResponse, TDocumentMetadata, TResourceMetadata>!
+~override Shmuelie.Dsc.Json.DscConfigurationResult<TResponse, TDocumentMetadata>.<Clone>$() -> Shmuelie.Dsc.Json.DscConfigurationResult<TResponse, TDocumentMetadata>!
+~override Shmuelie.Dsc.Json.DscConfigurationResult<TResponse>.<Clone>$() -> Shmuelie.Dsc.Json.DscConfigurationResult<TResponse>!
+~override Shmuelie.Dsc.Json.DscConfigurationSetResult<TDocumentMetadata, TResourceMetadata>.<Clone>$() -> Shmuelie.Dsc.Json.DscConfigurationSetResult<TDocumentMetadata, TResourceMetadata>!
+~override Shmuelie.Dsc.Json.DscConfigurationSetResult<TDocumentMetadata>.<Clone>$() -> Shmuelie.Dsc.Json.DscConfigurationSetResult<TDocumentMetadata>!
+~override Shmuelie.Dsc.Json.DscConfigurationTestResult<TDocumentMetadata, TResourceMetadata>.<Clone>$() -> Shmuelie.Dsc.Json.DscConfigurationTestResult<TDocumentMetadata, TResourceMetadata>!
+~override Shmuelie.Dsc.Json.DscConfigurationTestResult<TDocumentMetadata>.<Clone>$() -> Shmuelie.Dsc.Json.DscConfigurationTestResult<TDocumentMetadata>!
+~override Shmuelie.Dsc.Json.DscLeafResult<TResponse, TResourceMetadata>.<Clone>$() -> Shmuelie.Dsc.Json.DscLeafResult<TResponse, TResourceMetadata>!
+~override Shmuelie.Dsc.Json.DscLeafResult<TResponse>.<Clone>$() -> Shmuelie.Dsc.Json.DscLeafResult<TResponse>!
+~override Shmuelie.Dsc.Json.DscResource<TProperties, TResourceMetadata>.<Clone>$() -> Shmuelie.Dsc.Json.DscResource<TProperties, TResourceMetadata>!
+~override Shmuelie.Dsc.Json.DscResourceReference.Equals(object obj) -> bool
+~override Shmuelie.Dsc.Json.DscTypedConfigurationDocument<TResource, TDocumentMetadata>.<Clone>$() -> Shmuelie.Dsc.Json.DscTypedConfigurationDocument<TResource, TDocumentMetadata>!
+~override Shmuelie.Dsc.Json.DscTypedConfigurationDocument<TResource>.<Clone>$() -> Shmuelie.Dsc.Json.DscTypedConfigurationDocument<TResource>!
+~Shmuelie.Dsc.Json.DscConfigurationGetResult<TDocumentMetadata, TResourceMetadata>.Equals(Shmuelie.Dsc.Json.DscConfigurationGetResult<TDocumentMetadata, TResourceMetadata>? other) -> bool
+~Shmuelie.Dsc.Json.DscConfigurationGetResult<TDocumentMetadata>.Equals(Shmuelie.Dsc.Json.DscConfigurationGetResult<TDocumentMetadata>? other) -> bool
+~Shmuelie.Dsc.Json.DscConfigurationResult<TResponse, TDocumentMetadata, TResourceMetadata>.DscConfigurationResult(Shmuelie.Dsc.Json.DscConfigurationResult<TResponse, TDocumentMetadata, TResourceMetadata>! original) -> void
+~Shmuelie.Dsc.Json.DscConfigurationResult<TResponse, TDocumentMetadata>.DscConfigurationResult(Shmuelie.Dsc.Json.DscConfigurationResult<TResponse, TDocumentMetadata>! original) -> void
+~Shmuelie.Dsc.Json.DscConfigurationResult<TResponse>.DscConfigurationResult(Shmuelie.Dsc.Json.DscConfigurationResult<TResponse>! original) -> void
+~Shmuelie.Dsc.Json.DscConfigurationSetResult<TDocumentMetadata, TResourceMetadata>.Equals(Shmuelie.Dsc.Json.DscConfigurationSetResult<TDocumentMetadata, TResourceMetadata>? other) -> bool
+~Shmuelie.Dsc.Json.DscConfigurationSetResult<TDocumentMetadata>.Equals(Shmuelie.Dsc.Json.DscConfigurationSetResult<TDocumentMetadata>? other) -> bool
+~Shmuelie.Dsc.Json.DscConfigurationTestResult<TDocumentMetadata, TResourceMetadata>.Equals(Shmuelie.Dsc.Json.DscConfigurationTestResult<TDocumentMetadata, TResourceMetadata>? other) -> bool
+~Shmuelie.Dsc.Json.DscConfigurationTestResult<TDocumentMetadata>.Equals(Shmuelie.Dsc.Json.DscConfigurationTestResult<TDocumentMetadata>? other) -> bool
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.Boolean.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<bool>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.DateTimeOffset.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.DateTimeOffset>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.DictionaryStringJsonElement.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.Dictionary<string, System.Text.Json.JsonElement>>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.DscAdapterInputKind.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscAdapterInputKind>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.DscChildResultsDscGetResponse.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscChildResults<Shmuelie.Dsc.Json.DscGetResponse>>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.DscChildResultsDscSetResponse.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscChildResults<Shmuelie.Dsc.Json.DscSetResponse>>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.DscChildResultsDscTestResponse.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscChildResults<Shmuelie.Dsc.Json.DscTestResponse>>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.DscCommandArgument.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscCommandArgument>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.DscConfigurationDirectives.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscConfigurationDirectives>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.DscConfigurationDocument.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscConfigurationDocument>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.DscConfigurationGetResult.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscConfigurationGetResult>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.DscConfigurationResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscConfigurationResource>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.DscConfigurationSetResult.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscConfigurationSetResult>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.DscConfigurationTestResult.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscConfigurationTestResult>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.DscCopy.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscCopy>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.DscCopyMode.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscCopyMode>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.DscDataType.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscDataType>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.DscExecutionInformation.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscExecutionInformation>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.DscExecutionKind.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscExecutionKind>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.DscGetResponse.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscGetResponse>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.DscGroupResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscGroupResource>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.DscIncludeProperties.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscIncludeProperties>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.DscIncludeResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscIncludeResource>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.DscInputKind.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscInputKind>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.DscLeafResultDscGetResponse.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscLeafResult<Shmuelie.Dsc.Json.DscGetResponse>>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.DscLeafResultDscSetResponse.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscLeafResult<Shmuelie.Dsc.Json.DscSetResponse>>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.DscLeafResultDscTestResponse.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscLeafResult<Shmuelie.Dsc.Json.DscTestResponse>>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.DscMessageLevel.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscMessageLevel>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.DscMetadata.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscMetadata>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.DscOperation.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscOperation>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.DscOutput.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscOutput>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.DscParameter.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscParameter>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.DscResourceAdapter.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscResourceAdapter>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.DscResourceDeleteMethod.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscResourceDeleteMethod>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.DscResourceDirectives.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscResourceDirectives>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.DscResourceDiscoveryMode.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscResourceDiscoveryMode>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.DscResourceExportMethod.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscResourceExportMethod>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.DscResourceGetMethod.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscResourceGetMethod>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.DscResourceJsonRpc.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscResourceJsonRpc>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.DscResourceKind.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscResourceKind>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.DscResourceListMethod.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscResourceListMethod>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.DscResourceManifest.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscResourceManifest>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.DscResourceManifestList.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscResourceManifestList>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.DscResourceMessage.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscResourceMessage>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.DscResourceResolveMethod.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscResourceResolveMethod>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.DscResourceResultDscGetResponse.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscResourceResult<Shmuelie.Dsc.Json.DscGetResponse>>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.DscResourceResultDscSetResponse.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscResourceResult<Shmuelie.Dsc.Json.DscSetResponse>>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.DscResourceResultDscTestResponse.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscResourceResult<Shmuelie.Dsc.Json.DscTestResponse>>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.DscResourceSchema.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscResourceSchema>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.DscResourceSchemaCommand.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscResourceSchemaCommand>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.DscResourceSetMethod.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscResourceSetMethod>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.DscResourceTestMethod.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscResourceTestMethod>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.DscResourceValidateMethod.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscResourceValidateMethod>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.DscRestartProcess.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscRestartProcess>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.DscRestartRequired.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscRestartRequired>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.DscResultDscGetResponse.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscResult<Shmuelie.Dsc.Json.DscGetResponse>>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.DscResultDscSetResponse.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscResult<Shmuelie.Dsc.Json.DscSetResponse>>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.DscResultDscTestResponse.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscResult<Shmuelie.Dsc.Json.DscTestResponse>>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.DscReturnKind.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscReturnKind>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.DscSecurityContextKind.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscSecurityContextKind>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.DscSetResponse.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscSetResponse>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.DscTestResponse.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscTestResponse>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.DscUserFunction.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscUserFunction>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.DscUserFunctionDefinition.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscUserFunctionDefinition>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.DscUserFunctionOutput.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscUserFunctionOutput>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.DscUserFunctionParameter.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscUserFunctionParameter>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.Int64.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<long>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.IReadOnlyDictionaryStringDscOutput.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyDictionary<string, Shmuelie.Dsc.Json.DscOutput>>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.IReadOnlyDictionaryStringDscParameter.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyDictionary<string, Shmuelie.Dsc.Json.DscParameter>>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.IReadOnlyDictionaryStringDscUserFunctionDefinition.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyDictionary<string, Shmuelie.Dsc.Json.DscUserFunctionDefinition>>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.IReadOnlyDictionaryStringJsonElement.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyDictionary<string, System.Text.Json.JsonElement>>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.IReadOnlyDictionaryStringString.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyDictionary<string, string>>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.IReadOnlyListDscCommandArgument.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Json.DscCommandArgument>>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.IReadOnlyListDscConfigurationResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Json.DscConfigurationResource>>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.IReadOnlyListDscResourceManifest.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Json.DscResourceManifest>>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.IReadOnlyListDscResourceMessage.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Json.DscResourceMessage>>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.IReadOnlyListDscResourceResultDscGetResponse.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Json.DscResourceResult<Shmuelie.Dsc.Json.DscGetResponse>>>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.IReadOnlyListDscResourceResultDscSetResponse.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Json.DscResourceResult<Shmuelie.Dsc.Json.DscSetResponse>>>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.IReadOnlyListDscResourceResultDscTestResponse.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Json.DscResourceResult<Shmuelie.Dsc.Json.DscTestResponse>>>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.IReadOnlyListDscRestartRequired.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Json.DscRestartRequired>>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.IReadOnlyListDscUserFunction.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Json.DscUserFunction>>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.IReadOnlyListDscUserFunctionParameter.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Json.DscUserFunctionParameter>>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.IReadOnlyListJsonElement.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<System.Text.Json.JsonElement>>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.IReadOnlyListString.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<string>>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.JsonElement.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Text.Json.JsonElement>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.NullableBoolean.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<bool?>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.NullableDateTimeOffset.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.DateTimeOffset?>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.NullableDscCopyMode.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscCopyMode?>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.NullableDscExecutionKind.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscExecutionKind?>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.NullableDscInputKind.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscInputKind?>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.NullableDscOperation.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscOperation?>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.NullableDscResourceDiscoveryMode.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscResourceDiscoveryMode?>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.NullableDscResourceKind.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscResourceKind?>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.NullableDscReturnKind.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscReturnKind?>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.NullableDscSecurityContextKind.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscSecurityContextKind?>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.NullableInt64.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<long?>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.NullableJsonElement.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Text.Json.JsonElement?>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.NullableUInt64.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<ulong?>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.String.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<string>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.UInt32.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<uint>
+~Shmuelie.Dsc.Json.DscJsonSerializerContext.UInt64.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<ulong>
+~Shmuelie.Dsc.Json.DscResource<TProperties, TResourceMetadata>.DscResource(Shmuelie.Dsc.Json.DscResource<TProperties, TResourceMetadata>! original) -> void
+~Shmuelie.Dsc.Json.DscResourceResult<TResponse, TResourceMetadata>.<Clone>$() -> Shmuelie.Dsc.Json.DscResourceResult<TResponse, TResourceMetadata>!
+~Shmuelie.Dsc.Json.DscResourceResult<TResponse, TResourceMetadata>.Equals(Shmuelie.Dsc.Json.DscResourceResult<TResponse, TResourceMetadata>? other) -> bool
+~Shmuelie.Dsc.Json.DscResourceResult<TResponse>.<Clone>$() -> Shmuelie.Dsc.Json.DscResourceResult<TResponse>!
+~Shmuelie.Dsc.Json.DscResourceResult<TResponse>.Equals(Shmuelie.Dsc.Json.DscResourceResult<TResponse>? other) -> bool
+~Shmuelie.Dsc.Json.DscResult<TResponse, TResourceMetadata>.DscResult(Shmuelie.Dsc.Json.DscResult<TResponse, TResourceMetadata>! original) -> void
+~Shmuelie.Dsc.Json.DscResult<TResponse>.DscResult(Shmuelie.Dsc.Json.DscResult<TResponse>! original) -> void
+~static Shmuelie.Dsc.Json.DscChildResults<TResponse, TResourceMetadata>.operator !=(Shmuelie.Dsc.Json.DscChildResults<TResponse, TResourceMetadata>? left, Shmuelie.Dsc.Json.DscChildResults<TResponse, TResourceMetadata>? right) -> bool
+~static Shmuelie.Dsc.Json.DscChildResults<TResponse, TResourceMetadata>.operator ==(Shmuelie.Dsc.Json.DscChildResults<TResponse, TResourceMetadata>? left, Shmuelie.Dsc.Json.DscChildResults<TResponse, TResourceMetadata>? right) -> bool
+~static Shmuelie.Dsc.Json.DscChildResults<TResponse>.operator !=(Shmuelie.Dsc.Json.DscChildResults<TResponse>? left, Shmuelie.Dsc.Json.DscChildResults<TResponse>? right) -> bool
+~static Shmuelie.Dsc.Json.DscChildResults<TResponse>.operator ==(Shmuelie.Dsc.Json.DscChildResults<TResponse>? left, Shmuelie.Dsc.Json.DscChildResults<TResponse>? right) -> bool
+~static Shmuelie.Dsc.Json.DscConfigurationDocument<TDocumentMetadata, TResourceMetadata>.operator !=(Shmuelie.Dsc.Json.DscConfigurationDocument<TDocumentMetadata, TResourceMetadata>? left, Shmuelie.Dsc.Json.DscConfigurationDocument<TDocumentMetadata, TResourceMetadata>? right) -> bool
+~static Shmuelie.Dsc.Json.DscConfigurationDocument<TDocumentMetadata, TResourceMetadata>.operator ==(Shmuelie.Dsc.Json.DscConfigurationDocument<TDocumentMetadata, TResourceMetadata>? left, Shmuelie.Dsc.Json.DscConfigurationDocument<TDocumentMetadata, TResourceMetadata>? right) -> bool
+~static Shmuelie.Dsc.Json.DscConfigurationDocument<TDocumentMetadata>.operator !=(Shmuelie.Dsc.Json.DscConfigurationDocument<TDocumentMetadata>? left, Shmuelie.Dsc.Json.DscConfigurationDocument<TDocumentMetadata>? right) -> bool
+~static Shmuelie.Dsc.Json.DscConfigurationDocument<TDocumentMetadata>.operator ==(Shmuelie.Dsc.Json.DscConfigurationDocument<TDocumentMetadata>? left, Shmuelie.Dsc.Json.DscConfigurationDocument<TDocumentMetadata>? right) -> bool
+~static Shmuelie.Dsc.Json.DscConfigurationGetResult<TDocumentMetadata, TResourceMetadata>.operator !=(Shmuelie.Dsc.Json.DscConfigurationGetResult<TDocumentMetadata, TResourceMetadata>? left, Shmuelie.Dsc.Json.DscConfigurationGetResult<TDocumentMetadata, TResourceMetadata>? right) -> bool
+~static Shmuelie.Dsc.Json.DscConfigurationGetResult<TDocumentMetadata, TResourceMetadata>.operator ==(Shmuelie.Dsc.Json.DscConfigurationGetResult<TDocumentMetadata, TResourceMetadata>? left, Shmuelie.Dsc.Json.DscConfigurationGetResult<TDocumentMetadata, TResourceMetadata>? right) -> bool
+~static Shmuelie.Dsc.Json.DscConfigurationGetResult<TDocumentMetadata>.operator !=(Shmuelie.Dsc.Json.DscConfigurationGetResult<TDocumentMetadata>? left, Shmuelie.Dsc.Json.DscConfigurationGetResult<TDocumentMetadata>? right) -> bool
+~static Shmuelie.Dsc.Json.DscConfigurationGetResult<TDocumentMetadata>.operator ==(Shmuelie.Dsc.Json.DscConfigurationGetResult<TDocumentMetadata>? left, Shmuelie.Dsc.Json.DscConfigurationGetResult<TDocumentMetadata>? right) -> bool
+~static Shmuelie.Dsc.Json.DscConfigurationResource<TResourceMetadata>.operator !=(Shmuelie.Dsc.Json.DscConfigurationResource<TResourceMetadata>? left, Shmuelie.Dsc.Json.DscConfigurationResource<TResourceMetadata>? right) -> bool
+~static Shmuelie.Dsc.Json.DscConfigurationResource<TResourceMetadata>.operator ==(Shmuelie.Dsc.Json.DscConfigurationResource<TResourceMetadata>? left, Shmuelie.Dsc.Json.DscConfigurationResource<TResourceMetadata>? right) -> bool
+~static Shmuelie.Dsc.Json.DscConfigurationResult<TResponse, TDocumentMetadata, TResourceMetadata>.operator !=(Shmuelie.Dsc.Json.DscConfigurationResult<TResponse, TDocumentMetadata, TResourceMetadata>? left, Shmuelie.Dsc.Json.DscConfigurationResult<TResponse, TDocumentMetadata, TResourceMetadata>? right) -> bool
+~static Shmuelie.Dsc.Json.DscConfigurationResult<TResponse, TDocumentMetadata, TResourceMetadata>.operator ==(Shmuelie.Dsc.Json.DscConfigurationResult<TResponse, TDocumentMetadata, TResourceMetadata>? left, Shmuelie.Dsc.Json.DscConfigurationResult<TResponse, TDocumentMetadata, TResourceMetadata>? right) -> bool
+~static Shmuelie.Dsc.Json.DscConfigurationResult<TResponse, TDocumentMetadata>.operator !=(Shmuelie.Dsc.Json.DscConfigurationResult<TResponse, TDocumentMetadata>? left, Shmuelie.Dsc.Json.DscConfigurationResult<TResponse, TDocumentMetadata>? right) -> bool
+~static Shmuelie.Dsc.Json.DscConfigurationResult<TResponse, TDocumentMetadata>.operator ==(Shmuelie.Dsc.Json.DscConfigurationResult<TResponse, TDocumentMetadata>? left, Shmuelie.Dsc.Json.DscConfigurationResult<TResponse, TDocumentMetadata>? right) -> bool
+~static Shmuelie.Dsc.Json.DscConfigurationResult<TResponse>.operator !=(Shmuelie.Dsc.Json.DscConfigurationResult<TResponse>? left, Shmuelie.Dsc.Json.DscConfigurationResult<TResponse>? right) -> bool
+~static Shmuelie.Dsc.Json.DscConfigurationResult<TResponse>.operator ==(Shmuelie.Dsc.Json.DscConfigurationResult<TResponse>? left, Shmuelie.Dsc.Json.DscConfigurationResult<TResponse>? right) -> bool
+~static Shmuelie.Dsc.Json.DscConfigurationSetResult<TDocumentMetadata, TResourceMetadata>.operator !=(Shmuelie.Dsc.Json.DscConfigurationSetResult<TDocumentMetadata, TResourceMetadata>? left, Shmuelie.Dsc.Json.DscConfigurationSetResult<TDocumentMetadata, TResourceMetadata>? right) -> bool
+~static Shmuelie.Dsc.Json.DscConfigurationSetResult<TDocumentMetadata, TResourceMetadata>.operator ==(Shmuelie.Dsc.Json.DscConfigurationSetResult<TDocumentMetadata, TResourceMetadata>? left, Shmuelie.Dsc.Json.DscConfigurationSetResult<TDocumentMetadata, TResourceMetadata>? right) -> bool
+~static Shmuelie.Dsc.Json.DscConfigurationSetResult<TDocumentMetadata>.operator !=(Shmuelie.Dsc.Json.DscConfigurationSetResult<TDocumentMetadata>? left, Shmuelie.Dsc.Json.DscConfigurationSetResult<TDocumentMetadata>? right) -> bool
+~static Shmuelie.Dsc.Json.DscConfigurationSetResult<TDocumentMetadata>.operator ==(Shmuelie.Dsc.Json.DscConfigurationSetResult<TDocumentMetadata>? left, Shmuelie.Dsc.Json.DscConfigurationSetResult<TDocumentMetadata>? right) -> bool
+~static Shmuelie.Dsc.Json.DscConfigurationTestResult<TDocumentMetadata, TResourceMetadata>.operator !=(Shmuelie.Dsc.Json.DscConfigurationTestResult<TDocumentMetadata, TResourceMetadata>? left, Shmuelie.Dsc.Json.DscConfigurationTestResult<TDocumentMetadata, TResourceMetadata>? right) -> bool
+~static Shmuelie.Dsc.Json.DscConfigurationTestResult<TDocumentMetadata, TResourceMetadata>.operator ==(Shmuelie.Dsc.Json.DscConfigurationTestResult<TDocumentMetadata, TResourceMetadata>? left, Shmuelie.Dsc.Json.DscConfigurationTestResult<TDocumentMetadata, TResourceMetadata>? right) -> bool
+~static Shmuelie.Dsc.Json.DscConfigurationTestResult<TDocumentMetadata>.operator !=(Shmuelie.Dsc.Json.DscConfigurationTestResult<TDocumentMetadata>? left, Shmuelie.Dsc.Json.DscConfigurationTestResult<TDocumentMetadata>? right) -> bool
+~static Shmuelie.Dsc.Json.DscConfigurationTestResult<TDocumentMetadata>.operator ==(Shmuelie.Dsc.Json.DscConfigurationTestResult<TDocumentMetadata>? left, Shmuelie.Dsc.Json.DscConfigurationTestResult<TDocumentMetadata>? right) -> bool
+~static Shmuelie.Dsc.Json.DscLeafResult<TResponse, TResourceMetadata>.operator !=(Shmuelie.Dsc.Json.DscLeafResult<TResponse, TResourceMetadata>? left, Shmuelie.Dsc.Json.DscLeafResult<TResponse, TResourceMetadata>? right) -> bool
+~static Shmuelie.Dsc.Json.DscLeafResult<TResponse, TResourceMetadata>.operator ==(Shmuelie.Dsc.Json.DscLeafResult<TResponse, TResourceMetadata>? left, Shmuelie.Dsc.Json.DscLeafResult<TResponse, TResourceMetadata>? right) -> bool
+~static Shmuelie.Dsc.Json.DscLeafResult<TResponse>.operator !=(Shmuelie.Dsc.Json.DscLeafResult<TResponse>? left, Shmuelie.Dsc.Json.DscLeafResult<TResponse>? right) -> bool
+~static Shmuelie.Dsc.Json.DscLeafResult<TResponse>.operator ==(Shmuelie.Dsc.Json.DscLeafResult<TResponse>? left, Shmuelie.Dsc.Json.DscLeafResult<TResponse>? right) -> bool
+~static Shmuelie.Dsc.Json.DscResource<TProperties, TResourceMetadata>.operator !=(Shmuelie.Dsc.Json.DscResource<TProperties, TResourceMetadata>? left, Shmuelie.Dsc.Json.DscResource<TProperties, TResourceMetadata>? right) -> bool
+~static Shmuelie.Dsc.Json.DscResource<TProperties, TResourceMetadata>.operator ==(Shmuelie.Dsc.Json.DscResource<TProperties, TResourceMetadata>? left, Shmuelie.Dsc.Json.DscResource<TProperties, TResourceMetadata>? right) -> bool
+~static Shmuelie.Dsc.Json.DscResourceResult<TResponse, TResourceMetadata>.operator !=(Shmuelie.Dsc.Json.DscResourceResult<TResponse, TResourceMetadata>? left, Shmuelie.Dsc.Json.DscResourceResult<TResponse, TResourceMetadata>? right) -> bool
+~static Shmuelie.Dsc.Json.DscResourceResult<TResponse, TResourceMetadata>.operator ==(Shmuelie.Dsc.Json.DscResourceResult<TResponse, TResourceMetadata>? left, Shmuelie.Dsc.Json.DscResourceResult<TResponse, TResourceMetadata>? right) -> bool
+~static Shmuelie.Dsc.Json.DscResourceResult<TResponse>.operator !=(Shmuelie.Dsc.Json.DscResourceResult<TResponse>? left, Shmuelie.Dsc.Json.DscResourceResult<TResponse>? right) -> bool
+~static Shmuelie.Dsc.Json.DscResourceResult<TResponse>.operator ==(Shmuelie.Dsc.Json.DscResourceResult<TResponse>? left, Shmuelie.Dsc.Json.DscResourceResult<TResponse>? right) -> bool
+~static Shmuelie.Dsc.Json.DscResult<TResponse, TResourceMetadata>.operator !=(Shmuelie.Dsc.Json.DscResult<TResponse, TResourceMetadata>? left, Shmuelie.Dsc.Json.DscResult<TResponse, TResourceMetadata>? right) -> bool
+~static Shmuelie.Dsc.Json.DscResult<TResponse, TResourceMetadata>.operator ==(Shmuelie.Dsc.Json.DscResult<TResponse, TResourceMetadata>? left, Shmuelie.Dsc.Json.DscResult<TResponse, TResourceMetadata>? right) -> bool
+~static Shmuelie.Dsc.Json.DscResult<TResponse>.operator !=(Shmuelie.Dsc.Json.DscResult<TResponse>? left, Shmuelie.Dsc.Json.DscResult<TResponse>? right) -> bool
+~static Shmuelie.Dsc.Json.DscResult<TResponse>.operator ==(Shmuelie.Dsc.Json.DscResult<TResponse>? left, Shmuelie.Dsc.Json.DscResult<TResponse>? right) -> bool
+~static Shmuelie.Dsc.Json.DscTypedConfigurationDocument<TResource, TDocumentMetadata>.operator !=(Shmuelie.Dsc.Json.DscTypedConfigurationDocument<TResource, TDocumentMetadata>? left, Shmuelie.Dsc.Json.DscTypedConfigurationDocument<TResource, TDocumentMetadata>? right) -> bool
+~static Shmuelie.Dsc.Json.DscTypedConfigurationDocument<TResource, TDocumentMetadata>.operator ==(Shmuelie.Dsc.Json.DscTypedConfigurationDocument<TResource, TDocumentMetadata>? left, Shmuelie.Dsc.Json.DscTypedConfigurationDocument<TResource, TDocumentMetadata>? right) -> bool
+~static Shmuelie.Dsc.Json.DscTypedConfigurationDocument<TResource>.operator !=(Shmuelie.Dsc.Json.DscTypedConfigurationDocument<TResource>? left, Shmuelie.Dsc.Json.DscTypedConfigurationDocument<TResource>? right) -> bool
+~static Shmuelie.Dsc.Json.DscTypedConfigurationDocument<TResource>.operator ==(Shmuelie.Dsc.Json.DscTypedConfigurationDocument<TResource>? left, Shmuelie.Dsc.Json.DscTypedConfigurationDocument<TResource>? right) -> bool
+~virtual Shmuelie.Dsc.Json.DscResult<TResponse, TResourceMetadata>.Equals(Shmuelie.Dsc.Json.DscResult<TResponse, TResourceMetadata>? other) -> bool
+~virtual Shmuelie.Dsc.Json.DscResult<TResponse>.Equals(Shmuelie.Dsc.Json.DscResult<TResponse>? other) -> bool
+abstract Shmuelie.Dsc.Json.DscCommandArgument.<Clone>$() -> Shmuelie.Dsc.Json.DscCommandArgument!
+abstract Shmuelie.Dsc.Json.DscConfigurationDocumentBase.<Clone>$() -> Shmuelie.Dsc.Json.DscConfigurationDocumentBase!
+abstract Shmuelie.Dsc.Json.DscConfigurationResourceBase.<Clone>$() -> Shmuelie.Dsc.Json.DscConfigurationResourceBase!
+abstract Shmuelie.Dsc.Json.DscConfigurationResultBase.<Clone>$() -> Shmuelie.Dsc.Json.DscConfigurationResultBase!
+abstract Shmuelie.Dsc.Json.DscResponse.<Clone>$() -> Shmuelie.Dsc.Json.DscResponse!
+const Shmuelie.Dsc.Json.DscConfigurationDocumentBuilder.DefaultSchemaUri = "https://aka.ms/dsc/schemas/v3/bundled/config/document.json" -> string!
+const Shmuelie.Dsc.Json.DscGroupResource.ResourceType = "Microsoft.DSC/Group" -> string!
+const Shmuelie.Dsc.Json.DscIncludeResource.ResourceType = "Microsoft.DSC/Include" -> string!
+override sealed Shmuelie.Dsc.Json.DscAdaptedContentCommandArgument.Equals(Shmuelie.Dsc.Json.DscCommandArgument? other) -> bool
+override sealed Shmuelie.Dsc.Json.DscChildResults<TResponse, TResourceMetadata>.Equals(Shmuelie.Dsc.Json.DscResult<TResponse!, TResourceMetadata!>? other) -> bool
+override sealed Shmuelie.Dsc.Json.DscChildResults<TResponse>.Equals(Shmuelie.Dsc.Json.DscResult<TResponse!>? other) -> bool
+override sealed Shmuelie.Dsc.Json.DscConfigurationDocument.Equals(Shmuelie.Dsc.Json.DscConfigurationDocumentBase? other) -> bool
+override sealed Shmuelie.Dsc.Json.DscConfigurationDocument<TDocumentMetadata, TResourceMetadata>.Equals(Shmuelie.Dsc.Json.DscConfigurationDocumentBase? other) -> bool
+override sealed Shmuelie.Dsc.Json.DscConfigurationDocument<TDocumentMetadata>.Equals(Shmuelie.Dsc.Json.DscConfigurationDocumentBase? other) -> bool
+override sealed Shmuelie.Dsc.Json.DscConfigurationGetResult.Equals(Shmuelie.Dsc.Json.DscConfigurationResult<Shmuelie.Dsc.Json.DscGetResponse!>? other) -> bool
+override sealed Shmuelie.Dsc.Json.DscConfigurationGetResult<TDocumentMetadata, TResourceMetadata>.Equals(Shmuelie.Dsc.Json.DscConfigurationResult<Shmuelie.Dsc.Json.DscGetResponse!, TDocumentMetadata!, TResourceMetadata!>? other) -> bool
+override sealed Shmuelie.Dsc.Json.DscConfigurationGetResult<TDocumentMetadata>.Equals(Shmuelie.Dsc.Json.DscConfigurationResult<Shmuelie.Dsc.Json.DscGetResponse!, TDocumentMetadata!>? other) -> bool
+override sealed Shmuelie.Dsc.Json.DscConfigurationResource.Equals(Shmuelie.Dsc.Json.DscConfigurationResourceBase? other) -> bool
+override sealed Shmuelie.Dsc.Json.DscConfigurationResource<TResourceMetadata>.Equals(Shmuelie.Dsc.Json.DscConfigurationResourceBase? other) -> bool
+override sealed Shmuelie.Dsc.Json.DscConfigurationResult<TResponse, TDocumentMetadata, TResourceMetadata>.Equals(Shmuelie.Dsc.Json.DscConfigurationResultBase? other) -> bool
+override sealed Shmuelie.Dsc.Json.DscConfigurationResult<TResponse, TDocumentMetadata>.Equals(Shmuelie.Dsc.Json.DscConfigurationResultBase? other) -> bool
+override sealed Shmuelie.Dsc.Json.DscConfigurationResult<TResponse>.Equals(Shmuelie.Dsc.Json.DscConfigurationResultBase? other) -> bool
+override sealed Shmuelie.Dsc.Json.DscConfigurationSetResult.Equals(Shmuelie.Dsc.Json.DscConfigurationResult<Shmuelie.Dsc.Json.DscSetResponse!>? other) -> bool
+override sealed Shmuelie.Dsc.Json.DscConfigurationSetResult<TDocumentMetadata, TResourceMetadata>.Equals(Shmuelie.Dsc.Json.DscConfigurationResult<Shmuelie.Dsc.Json.DscSetResponse!, TDocumentMetadata!, TResourceMetadata!>? other) -> bool
+override sealed Shmuelie.Dsc.Json.DscConfigurationSetResult<TDocumentMetadata>.Equals(Shmuelie.Dsc.Json.DscConfigurationResult<Shmuelie.Dsc.Json.DscSetResponse!, TDocumentMetadata!>? other) -> bool
+override sealed Shmuelie.Dsc.Json.DscConfigurationTestResult.Equals(Shmuelie.Dsc.Json.DscConfigurationResult<Shmuelie.Dsc.Json.DscTestResponse!>? other) -> bool
+override sealed Shmuelie.Dsc.Json.DscConfigurationTestResult<TDocumentMetadata, TResourceMetadata>.Equals(Shmuelie.Dsc.Json.DscConfigurationResult<Shmuelie.Dsc.Json.DscTestResponse!, TDocumentMetadata!, TResourceMetadata!>? other) -> bool
+override sealed Shmuelie.Dsc.Json.DscConfigurationTestResult<TDocumentMetadata>.Equals(Shmuelie.Dsc.Json.DscConfigurationResult<Shmuelie.Dsc.Json.DscTestResponse!, TDocumentMetadata!>? other) -> bool
+override sealed Shmuelie.Dsc.Json.DscCustomCommandArgument.Equals(Shmuelie.Dsc.Json.DscCommandArgument? other) -> bool
+override sealed Shmuelie.Dsc.Json.DscGetResponse.Equals(Shmuelie.Dsc.Json.DscResponse? other) -> bool
+override sealed Shmuelie.Dsc.Json.DscGetResponse<TState>.Equals(Shmuelie.Dsc.Json.DscResponse? other) -> bool
+override sealed Shmuelie.Dsc.Json.DscGroupResource.Equals(Shmuelie.Dsc.Json.DscConfigurationResourceBase? other) -> bool
+override sealed Shmuelie.Dsc.Json.DscIncludeResource.Equals(Shmuelie.Dsc.Json.DscConfigurationResourceBase? other) -> bool
+override sealed Shmuelie.Dsc.Json.DscJsonInputCommandArgument.Equals(Shmuelie.Dsc.Json.DscCommandArgument? other) -> bool
+override sealed Shmuelie.Dsc.Json.DscLeafResult<TResponse, TResourceMetadata>.Equals(Shmuelie.Dsc.Json.DscResult<TResponse!, TResourceMetadata!>? other) -> bool
+override sealed Shmuelie.Dsc.Json.DscLeafResult<TResponse>.Equals(Shmuelie.Dsc.Json.DscResult<TResponse!>? other) -> bool
+override sealed Shmuelie.Dsc.Json.DscResource<TProperties, TResourceMetadata>.Equals(Shmuelie.Dsc.Json.DscConfigurationResourceBase? other) -> bool
+override sealed Shmuelie.Dsc.Json.DscResource<TProperties>.Equals(Shmuelie.Dsc.Json.DscConfigurationResourceBase? other) -> bool
+override sealed Shmuelie.Dsc.Json.DscResourcePathCommandArgument.Equals(Shmuelie.Dsc.Json.DscCommandArgument? other) -> bool
+override sealed Shmuelie.Dsc.Json.DscResourceTypeCommandArgument.Equals(Shmuelie.Dsc.Json.DscCommandArgument? other) -> bool
+override sealed Shmuelie.Dsc.Json.DscResourceVersionCommandArgument.Equals(Shmuelie.Dsc.Json.DscCommandArgument? other) -> bool
+override sealed Shmuelie.Dsc.Json.DscSetResponse.Equals(Shmuelie.Dsc.Json.DscResponse? other) -> bool
+override sealed Shmuelie.Dsc.Json.DscSetResponse<TState>.Equals(Shmuelie.Dsc.Json.DscResponse? other) -> bool
+override sealed Shmuelie.Dsc.Json.DscStringCommandArgument.Equals(Shmuelie.Dsc.Json.DscCommandArgument? other) -> bool
+override sealed Shmuelie.Dsc.Json.DscTestResponse.Equals(Shmuelie.Dsc.Json.DscResponse? other) -> bool
+override sealed Shmuelie.Dsc.Json.DscTestResponse<TState>.Equals(Shmuelie.Dsc.Json.DscResponse? other) -> bool
+override sealed Shmuelie.Dsc.Json.DscTypedConfigurationDocument<TResource, TDocumentMetadata>.Equals(Shmuelie.Dsc.Json.DscConfigurationDocumentBase? other) -> bool
+override sealed Shmuelie.Dsc.Json.DscTypedConfigurationDocument<TResource>.Equals(Shmuelie.Dsc.Json.DscConfigurationDocumentBase? other) -> bool
+override sealed Shmuelie.Dsc.Json.DscWhatIfCommandArgument.Equals(Shmuelie.Dsc.Json.DscCommandArgument? other) -> bool
+override Shmuelie.Dsc.Json.DscAdaptedContentCommandArgument.<Clone>$() -> Shmuelie.Dsc.Json.DscAdaptedContentCommandArgument!
+override Shmuelie.Dsc.Json.DscAdaptedContentCommandArgument.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Json.DscAdaptedContentCommandArgument.GetHashCode() -> int
+override Shmuelie.Dsc.Json.DscAdaptedContentCommandArgument.ToString() -> string!
+override Shmuelie.Dsc.Json.DscChildResults<TResponse, TResourceMetadata>.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Json.DscChildResults<TResponse, TResourceMetadata>.GetHashCode() -> int
+override Shmuelie.Dsc.Json.DscChildResults<TResponse, TResourceMetadata>.ToString() -> string!
+override Shmuelie.Dsc.Json.DscChildResults<TResponse>.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Json.DscChildResults<TResponse>.GetHashCode() -> int
+override Shmuelie.Dsc.Json.DscChildResults<TResponse>.ToString() -> string!
+override Shmuelie.Dsc.Json.DscCommandArgument.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Json.DscCommandArgument.GetHashCode() -> int
+override Shmuelie.Dsc.Json.DscCommandArgument.ToString() -> string!
+override Shmuelie.Dsc.Json.DscConfigurationDirectives.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Json.DscConfigurationDirectives.GetHashCode() -> int
+override Shmuelie.Dsc.Json.DscConfigurationDirectives.ToString() -> string!
+override Shmuelie.Dsc.Json.DscConfigurationDocument.<Clone>$() -> Shmuelie.Dsc.Json.DscConfigurationDocument!
+override Shmuelie.Dsc.Json.DscConfigurationDocument.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Json.DscConfigurationDocument.GetHashCode() -> int
+override Shmuelie.Dsc.Json.DscConfigurationDocument.ToString() -> string!
+override Shmuelie.Dsc.Json.DscConfigurationDocument<TDocumentMetadata, TResourceMetadata>.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Json.DscConfigurationDocument<TDocumentMetadata, TResourceMetadata>.GetHashCode() -> int
+override Shmuelie.Dsc.Json.DscConfigurationDocument<TDocumentMetadata, TResourceMetadata>.ToString() -> string!
+override Shmuelie.Dsc.Json.DscConfigurationDocument<TDocumentMetadata>.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Json.DscConfigurationDocument<TDocumentMetadata>.GetHashCode() -> int
+override Shmuelie.Dsc.Json.DscConfigurationDocument<TDocumentMetadata>.ToString() -> string!
+override Shmuelie.Dsc.Json.DscConfigurationDocumentBase.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Json.DscConfigurationDocumentBase.GetHashCode() -> int
+override Shmuelie.Dsc.Json.DscConfigurationDocumentBase.ToString() -> string!
+override Shmuelie.Dsc.Json.DscConfigurationGetResult.<Clone>$() -> Shmuelie.Dsc.Json.DscConfigurationGetResult!
+override Shmuelie.Dsc.Json.DscConfigurationGetResult.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Json.DscConfigurationGetResult.GetHashCode() -> int
+override Shmuelie.Dsc.Json.DscConfigurationGetResult.ToString() -> string!
+override Shmuelie.Dsc.Json.DscConfigurationGetResult<TDocumentMetadata, TResourceMetadata>.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Json.DscConfigurationGetResult<TDocumentMetadata, TResourceMetadata>.GetHashCode() -> int
+override Shmuelie.Dsc.Json.DscConfigurationGetResult<TDocumentMetadata, TResourceMetadata>.ToString() -> string!
+override Shmuelie.Dsc.Json.DscConfigurationGetResult<TDocumentMetadata>.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Json.DscConfigurationGetResult<TDocumentMetadata>.GetHashCode() -> int
+override Shmuelie.Dsc.Json.DscConfigurationGetResult<TDocumentMetadata>.ToString() -> string!
+override Shmuelie.Dsc.Json.DscConfigurationResource.<Clone>$() -> Shmuelie.Dsc.Json.DscConfigurationResource!
+override Shmuelie.Dsc.Json.DscConfigurationResource.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Json.DscConfigurationResource.GetHashCode() -> int
+override Shmuelie.Dsc.Json.DscConfigurationResource.ToString() -> string!
+override Shmuelie.Dsc.Json.DscConfigurationResource<TResourceMetadata>.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Json.DscConfigurationResource<TResourceMetadata>.GetHashCode() -> int
+override Shmuelie.Dsc.Json.DscConfigurationResource<TResourceMetadata>.ToString() -> string!
+override Shmuelie.Dsc.Json.DscConfigurationResourceBase.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Json.DscConfigurationResourceBase.GetHashCode() -> int
+override Shmuelie.Dsc.Json.DscConfigurationResourceBase.ToString() -> string!
+override Shmuelie.Dsc.Json.DscConfigurationResult<TResponse, TDocumentMetadata, TResourceMetadata>.EqualityContract.get -> System.Type!
+override Shmuelie.Dsc.Json.DscConfigurationResult<TResponse, TDocumentMetadata, TResourceMetadata>.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Json.DscConfigurationResult<TResponse, TDocumentMetadata, TResourceMetadata>.GetHashCode() -> int
+override Shmuelie.Dsc.Json.DscConfigurationResult<TResponse, TDocumentMetadata, TResourceMetadata>.PrintMembers(System.Text.StringBuilder! builder) -> bool
+override Shmuelie.Dsc.Json.DscConfigurationResult<TResponse, TDocumentMetadata, TResourceMetadata>.ToString() -> string!
+override Shmuelie.Dsc.Json.DscConfigurationResult<TResponse, TDocumentMetadata>.EqualityContract.get -> System.Type!
+override Shmuelie.Dsc.Json.DscConfigurationResult<TResponse, TDocumentMetadata>.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Json.DscConfigurationResult<TResponse, TDocumentMetadata>.GetHashCode() -> int
+override Shmuelie.Dsc.Json.DscConfigurationResult<TResponse, TDocumentMetadata>.PrintMembers(System.Text.StringBuilder! builder) -> bool
+override Shmuelie.Dsc.Json.DscConfigurationResult<TResponse, TDocumentMetadata>.ToString() -> string!
+override Shmuelie.Dsc.Json.DscConfigurationResult<TResponse>.EqualityContract.get -> System.Type!
+override Shmuelie.Dsc.Json.DscConfigurationResult<TResponse>.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Json.DscConfigurationResult<TResponse>.GetHashCode() -> int
+override Shmuelie.Dsc.Json.DscConfigurationResult<TResponse>.PrintMembers(System.Text.StringBuilder! builder) -> bool
+override Shmuelie.Dsc.Json.DscConfigurationResult<TResponse>.ToString() -> string!
+override Shmuelie.Dsc.Json.DscConfigurationResultBase.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Json.DscConfigurationResultBase.GetHashCode() -> int
+override Shmuelie.Dsc.Json.DscConfigurationResultBase.ToString() -> string!
+override Shmuelie.Dsc.Json.DscConfigurationSetResult.<Clone>$() -> Shmuelie.Dsc.Json.DscConfigurationSetResult!
+override Shmuelie.Dsc.Json.DscConfigurationSetResult.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Json.DscConfigurationSetResult.GetHashCode() -> int
+override Shmuelie.Dsc.Json.DscConfigurationSetResult.ToString() -> string!
+override Shmuelie.Dsc.Json.DscConfigurationSetResult<TDocumentMetadata, TResourceMetadata>.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Json.DscConfigurationSetResult<TDocumentMetadata, TResourceMetadata>.GetHashCode() -> int
+override Shmuelie.Dsc.Json.DscConfigurationSetResult<TDocumentMetadata, TResourceMetadata>.ToString() -> string!
+override Shmuelie.Dsc.Json.DscConfigurationSetResult<TDocumentMetadata>.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Json.DscConfigurationSetResult<TDocumentMetadata>.GetHashCode() -> int
+override Shmuelie.Dsc.Json.DscConfigurationSetResult<TDocumentMetadata>.ToString() -> string!
+override Shmuelie.Dsc.Json.DscConfigurationTestResult.<Clone>$() -> Shmuelie.Dsc.Json.DscConfigurationTestResult!
+override Shmuelie.Dsc.Json.DscConfigurationTestResult.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Json.DscConfigurationTestResult.GetHashCode() -> int
+override Shmuelie.Dsc.Json.DscConfigurationTestResult.ToString() -> string!
+override Shmuelie.Dsc.Json.DscConfigurationTestResult<TDocumentMetadata, TResourceMetadata>.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Json.DscConfigurationTestResult<TDocumentMetadata, TResourceMetadata>.GetHashCode() -> int
+override Shmuelie.Dsc.Json.DscConfigurationTestResult<TDocumentMetadata, TResourceMetadata>.ToString() -> string!
+override Shmuelie.Dsc.Json.DscConfigurationTestResult<TDocumentMetadata>.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Json.DscConfigurationTestResult<TDocumentMetadata>.GetHashCode() -> int
+override Shmuelie.Dsc.Json.DscConfigurationTestResult<TDocumentMetadata>.ToString() -> string!
+override Shmuelie.Dsc.Json.DscCopy.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Json.DscCopy.GetHashCode() -> int
+override Shmuelie.Dsc.Json.DscCopy.ToString() -> string!
+override Shmuelie.Dsc.Json.DscCustomCommandArgument.<Clone>$() -> Shmuelie.Dsc.Json.DscCustomCommandArgument!
+override Shmuelie.Dsc.Json.DscCustomCommandArgument.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Json.DscCustomCommandArgument.GetHashCode() -> int
+override Shmuelie.Dsc.Json.DscCustomCommandArgument.ToString() -> string!
+override Shmuelie.Dsc.Json.DscExecutionInformation.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Json.DscExecutionInformation.GetHashCode() -> int
+override Shmuelie.Dsc.Json.DscExecutionInformation.ToString() -> string!
+override Shmuelie.Dsc.Json.DscGetResponse.<Clone>$() -> Shmuelie.Dsc.Json.DscGetResponse!
+override Shmuelie.Dsc.Json.DscGetResponse.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Json.DscGetResponse.GetHashCode() -> int
+override Shmuelie.Dsc.Json.DscGetResponse.ToString() -> string!
+override Shmuelie.Dsc.Json.DscGetResponse<TState>.<Clone>$() -> Shmuelie.Dsc.Json.DscGetResponse<TState>!
+override Shmuelie.Dsc.Json.DscGetResponse<TState>.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Json.DscGetResponse<TState>.GetHashCode() -> int
+override Shmuelie.Dsc.Json.DscGetResponse<TState>.ToString() -> string!
+override Shmuelie.Dsc.Json.DscGroupResource.<Clone>$() -> Shmuelie.Dsc.Json.DscGroupResource!
+override Shmuelie.Dsc.Json.DscGroupResource.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Json.DscGroupResource.GetHashCode() -> int
+override Shmuelie.Dsc.Json.DscGroupResource.ToString() -> string!
+override Shmuelie.Dsc.Json.DscIncludeProperties.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Json.DscIncludeProperties.GetHashCode() -> int
+override Shmuelie.Dsc.Json.DscIncludeProperties.ToString() -> string!
+override Shmuelie.Dsc.Json.DscIncludeResource.<Clone>$() -> Shmuelie.Dsc.Json.DscIncludeResource!
+override Shmuelie.Dsc.Json.DscIncludeResource.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Json.DscIncludeResource.GetHashCode() -> int
+override Shmuelie.Dsc.Json.DscIncludeResource.ToString() -> string!
+override Shmuelie.Dsc.Json.DscJsonInputCommandArgument.<Clone>$() -> Shmuelie.Dsc.Json.DscJsonInputCommandArgument!
+override Shmuelie.Dsc.Json.DscJsonInputCommandArgument.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Json.DscJsonInputCommandArgument.GetHashCode() -> int
+override Shmuelie.Dsc.Json.DscJsonInputCommandArgument.ToString() -> string!
+override Shmuelie.Dsc.Json.DscJsonSerializerContext.GetTypeInfo(System.Type! type) -> System.Text.Json.Serialization.Metadata.JsonTypeInfo?
+override Shmuelie.Dsc.Json.DscLeafResult<TResponse, TResourceMetadata>.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Json.DscLeafResult<TResponse, TResourceMetadata>.GetHashCode() -> int
+override Shmuelie.Dsc.Json.DscLeafResult<TResponse, TResourceMetadata>.ToString() -> string!
+override Shmuelie.Dsc.Json.DscLeafResult<TResponse>.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Json.DscLeafResult<TResponse>.GetHashCode() -> int
+override Shmuelie.Dsc.Json.DscLeafResult<TResponse>.ToString() -> string!
+override Shmuelie.Dsc.Json.DscMetadata.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Json.DscMetadata.GetHashCode() -> int
+override Shmuelie.Dsc.Json.DscMetadata.ToString() -> string!
+override Shmuelie.Dsc.Json.DscOutput.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Json.DscOutput.GetHashCode() -> int
+override Shmuelie.Dsc.Json.DscOutput.ToString() -> string!
+override Shmuelie.Dsc.Json.DscParameter.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Json.DscParameter.GetHashCode() -> int
+override Shmuelie.Dsc.Json.DscParameter.ToString() -> string!
+override Shmuelie.Dsc.Json.DscResource<TProperties, TResourceMetadata>.EqualityContract.get -> System.Type!
+override Shmuelie.Dsc.Json.DscResource<TProperties, TResourceMetadata>.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Json.DscResource<TProperties, TResourceMetadata>.GetHashCode() -> int
+override Shmuelie.Dsc.Json.DscResource<TProperties, TResourceMetadata>.GetResources() -> System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Json.DscConfigurationResourceBase!>?
+override Shmuelie.Dsc.Json.DscResource<TProperties, TResourceMetadata>.PrintMembers(System.Text.StringBuilder! builder) -> bool
+override Shmuelie.Dsc.Json.DscResource<TProperties, TResourceMetadata>.ToString() -> string!
+override Shmuelie.Dsc.Json.DscResource<TProperties>.<Clone>$() -> Shmuelie.Dsc.Json.DscResource<TProperties>!
+override Shmuelie.Dsc.Json.DscResource<TProperties>.EqualityContract.get -> System.Type!
+override Shmuelie.Dsc.Json.DscResource<TProperties>.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Json.DscResource<TProperties>.GetHashCode() -> int
+override Shmuelie.Dsc.Json.DscResource<TProperties>.GetResources() -> System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Json.DscConfigurationResourceBase!>?
+override Shmuelie.Dsc.Json.DscResource<TProperties>.PrintMembers(System.Text.StringBuilder! builder) -> bool
+override Shmuelie.Dsc.Json.DscResource<TProperties>.ToString() -> string!
+override Shmuelie.Dsc.Json.DscResourceAdapter.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Json.DscResourceAdapter.GetHashCode() -> int
+override Shmuelie.Dsc.Json.DscResourceAdapter.ToString() -> string!
+override Shmuelie.Dsc.Json.DscResourceDeleteMethod.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Json.DscResourceDeleteMethod.GetHashCode() -> int
+override Shmuelie.Dsc.Json.DscResourceDeleteMethod.ToString() -> string!
+override Shmuelie.Dsc.Json.DscResourceDirectives.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Json.DscResourceDirectives.GetHashCode() -> int
+override Shmuelie.Dsc.Json.DscResourceDirectives.ToString() -> string!
+override Shmuelie.Dsc.Json.DscResourceExportMethod.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Json.DscResourceExportMethod.GetHashCode() -> int
+override Shmuelie.Dsc.Json.DscResourceExportMethod.ToString() -> string!
+override Shmuelie.Dsc.Json.DscResourceGetMethod.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Json.DscResourceGetMethod.GetHashCode() -> int
+override Shmuelie.Dsc.Json.DscResourceGetMethod.ToString() -> string!
+override Shmuelie.Dsc.Json.DscResourceJsonRpc.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Json.DscResourceJsonRpc.GetHashCode() -> int
+override Shmuelie.Dsc.Json.DscResourceJsonRpc.ToString() -> string!
+override Shmuelie.Dsc.Json.DscResourceListMethod.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Json.DscResourceListMethod.GetHashCode() -> int
+override Shmuelie.Dsc.Json.DscResourceListMethod.ToString() -> string!
+override Shmuelie.Dsc.Json.DscResourceManifest.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Json.DscResourceManifest.GetHashCode() -> int
+override Shmuelie.Dsc.Json.DscResourceManifest.ToString() -> string!
+override Shmuelie.Dsc.Json.DscResourceManifestList.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Json.DscResourceManifestList.GetHashCode() -> int
+override Shmuelie.Dsc.Json.DscResourceManifestList.ToString() -> string!
+override Shmuelie.Dsc.Json.DscResourceMessage.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Json.DscResourceMessage.GetHashCode() -> int
+override Shmuelie.Dsc.Json.DscResourceMessage.ToString() -> string!
+override Shmuelie.Dsc.Json.DscResourcePathCommandArgument.<Clone>$() -> Shmuelie.Dsc.Json.DscResourcePathCommandArgument!
+override Shmuelie.Dsc.Json.DscResourcePathCommandArgument.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Json.DscResourcePathCommandArgument.GetHashCode() -> int
+override Shmuelie.Dsc.Json.DscResourcePathCommandArgument.ToString() -> string!
+override Shmuelie.Dsc.Json.DscResourceReference.GetHashCode() -> int
+override Shmuelie.Dsc.Json.DscResourceReference.ToString() -> string!
+override Shmuelie.Dsc.Json.DscResourceResolveMethod.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Json.DscResourceResolveMethod.GetHashCode() -> int
+override Shmuelie.Dsc.Json.DscResourceResolveMethod.ToString() -> string!
+override Shmuelie.Dsc.Json.DscResourceResult<TResponse, TResourceMetadata>.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Json.DscResourceResult<TResponse, TResourceMetadata>.GetHashCode() -> int
+override Shmuelie.Dsc.Json.DscResourceResult<TResponse, TResourceMetadata>.ToString() -> string!
+override Shmuelie.Dsc.Json.DscResourceResult<TResponse>.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Json.DscResourceResult<TResponse>.GetHashCode() -> int
+override Shmuelie.Dsc.Json.DscResourceResult<TResponse>.ToString() -> string!
+override Shmuelie.Dsc.Json.DscResourceSchema.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Json.DscResourceSchema.GetHashCode() -> int
+override Shmuelie.Dsc.Json.DscResourceSchema.ToString() -> string!
+override Shmuelie.Dsc.Json.DscResourceSchemaCommand.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Json.DscResourceSchemaCommand.GetHashCode() -> int
+override Shmuelie.Dsc.Json.DscResourceSchemaCommand.ToString() -> string!
+override Shmuelie.Dsc.Json.DscResourceSetMethod.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Json.DscResourceSetMethod.GetHashCode() -> int
+override Shmuelie.Dsc.Json.DscResourceSetMethod.ToString() -> string!
+override Shmuelie.Dsc.Json.DscResourceTestMethod.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Json.DscResourceTestMethod.GetHashCode() -> int
+override Shmuelie.Dsc.Json.DscResourceTestMethod.ToString() -> string!
+override Shmuelie.Dsc.Json.DscResourceTypeCommandArgument.<Clone>$() -> Shmuelie.Dsc.Json.DscResourceTypeCommandArgument!
+override Shmuelie.Dsc.Json.DscResourceTypeCommandArgument.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Json.DscResourceTypeCommandArgument.GetHashCode() -> int
+override Shmuelie.Dsc.Json.DscResourceTypeCommandArgument.ToString() -> string!
+override Shmuelie.Dsc.Json.DscResourceValidateMethod.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Json.DscResourceValidateMethod.GetHashCode() -> int
+override Shmuelie.Dsc.Json.DscResourceValidateMethod.ToString() -> string!
+override Shmuelie.Dsc.Json.DscResourceVersionCommandArgument.<Clone>$() -> Shmuelie.Dsc.Json.DscResourceVersionCommandArgument!
+override Shmuelie.Dsc.Json.DscResourceVersionCommandArgument.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Json.DscResourceVersionCommandArgument.GetHashCode() -> int
+override Shmuelie.Dsc.Json.DscResourceVersionCommandArgument.ToString() -> string!
+override Shmuelie.Dsc.Json.DscResponse.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Json.DscResponse.GetHashCode() -> int
+override Shmuelie.Dsc.Json.DscResponse.ToString() -> string!
+override Shmuelie.Dsc.Json.DscRestartProcess.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Json.DscRestartProcess.GetHashCode() -> int
+override Shmuelie.Dsc.Json.DscRestartProcess.ToString() -> string!
+override Shmuelie.Dsc.Json.DscRestartRequired.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Json.DscRestartRequired.GetHashCode() -> int
+override Shmuelie.Dsc.Json.DscRestartRequired.ToString() -> string!
+override Shmuelie.Dsc.Json.DscResult<TResponse, TResourceMetadata>.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Json.DscResult<TResponse, TResourceMetadata>.GetHashCode() -> int
+override Shmuelie.Dsc.Json.DscResult<TResponse, TResourceMetadata>.ToString() -> string!
+override Shmuelie.Dsc.Json.DscResult<TResponse>.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Json.DscResult<TResponse>.GetHashCode() -> int
+override Shmuelie.Dsc.Json.DscResult<TResponse>.ToString() -> string!
+override Shmuelie.Dsc.Json.DscSetResponse.<Clone>$() -> Shmuelie.Dsc.Json.DscSetResponse!
+override Shmuelie.Dsc.Json.DscSetResponse.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Json.DscSetResponse.GetHashCode() -> int
+override Shmuelie.Dsc.Json.DscSetResponse.ToString() -> string!
+override Shmuelie.Dsc.Json.DscSetResponse<TState>.<Clone>$() -> Shmuelie.Dsc.Json.DscSetResponse<TState>!
+override Shmuelie.Dsc.Json.DscSetResponse<TState>.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Json.DscSetResponse<TState>.GetHashCode() -> int
+override Shmuelie.Dsc.Json.DscSetResponse<TState>.ToString() -> string!
+override Shmuelie.Dsc.Json.DscStringCommandArgument.<Clone>$() -> Shmuelie.Dsc.Json.DscStringCommandArgument!
+override Shmuelie.Dsc.Json.DscStringCommandArgument.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Json.DscStringCommandArgument.GetHashCode() -> int
+override Shmuelie.Dsc.Json.DscStringCommandArgument.ToString() -> string!
+override Shmuelie.Dsc.Json.DscTestResponse.<Clone>$() -> Shmuelie.Dsc.Json.DscTestResponse!
+override Shmuelie.Dsc.Json.DscTestResponse.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Json.DscTestResponse.GetHashCode() -> int
+override Shmuelie.Dsc.Json.DscTestResponse.ToString() -> string!
+override Shmuelie.Dsc.Json.DscTestResponse<TState>.<Clone>$() -> Shmuelie.Dsc.Json.DscTestResponse<TState>!
+override Shmuelie.Dsc.Json.DscTestResponse<TState>.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Json.DscTestResponse<TState>.GetHashCode() -> int
+override Shmuelie.Dsc.Json.DscTestResponse<TState>.ToString() -> string!
+override Shmuelie.Dsc.Json.DscTypedConfigurationDocument<TResource, TDocumentMetadata>.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Json.DscTypedConfigurationDocument<TResource, TDocumentMetadata>.GetHashCode() -> int
+override Shmuelie.Dsc.Json.DscTypedConfigurationDocument<TResource, TDocumentMetadata>.ToString() -> string!
+override Shmuelie.Dsc.Json.DscTypedConfigurationDocument<TResource>.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Json.DscTypedConfigurationDocument<TResource>.GetHashCode() -> int
+override Shmuelie.Dsc.Json.DscTypedConfigurationDocument<TResource>.ToString() -> string!
+override Shmuelie.Dsc.Json.DscUserFunction.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Json.DscUserFunction.GetHashCode() -> int
+override Shmuelie.Dsc.Json.DscUserFunction.ToString() -> string!
+override Shmuelie.Dsc.Json.DscUserFunctionDefinition.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Json.DscUserFunctionDefinition.GetHashCode() -> int
+override Shmuelie.Dsc.Json.DscUserFunctionDefinition.ToString() -> string!
+override Shmuelie.Dsc.Json.DscUserFunctionOutput.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Json.DscUserFunctionOutput.GetHashCode() -> int
+override Shmuelie.Dsc.Json.DscUserFunctionOutput.ToString() -> string!
+override Shmuelie.Dsc.Json.DscUserFunctionParameter.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Json.DscUserFunctionParameter.GetHashCode() -> int
+override Shmuelie.Dsc.Json.DscUserFunctionParameter.ToString() -> string!
+override Shmuelie.Dsc.Json.DscWhatIfCommandArgument.<Clone>$() -> Shmuelie.Dsc.Json.DscWhatIfCommandArgument!
+override Shmuelie.Dsc.Json.DscWhatIfCommandArgument.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Json.DscWhatIfCommandArgument.GetHashCode() -> int
+override Shmuelie.Dsc.Json.DscWhatIfCommandArgument.ToString() -> string!
+override Shmuelie.Dsc.Json.Serialization.DscCommandArgumentJsonConverter.Read(ref System.Text.Json.Utf8JsonReader reader, System.Type! typeToConvert, System.Text.Json.JsonSerializerOptions! options) -> Shmuelie.Dsc.Json.DscCommandArgument!
+override Shmuelie.Dsc.Json.Serialization.DscCommandArgumentJsonConverter.Write(System.Text.Json.Utf8JsonWriter! writer, Shmuelie.Dsc.Json.DscCommandArgument! value, System.Text.Json.JsonSerializerOptions! options) -> void
+override Shmuelie.Dsc.Json.Serialization.DscResultJsonConverter<TResponse, TResourceMetadata>.Read(ref System.Text.Json.Utf8JsonReader reader, System.Type! typeToConvert, System.Text.Json.JsonSerializerOptions! options) -> Shmuelie.Dsc.Json.DscResult<TResponse!, TResourceMetadata!>?
+override Shmuelie.Dsc.Json.Serialization.DscResultJsonConverter<TResponse, TResourceMetadata>.Write(System.Text.Json.Utf8JsonWriter! writer, Shmuelie.Dsc.Json.DscResult<TResponse!, TResourceMetadata!>! value, System.Text.Json.JsonSerializerOptions! options) -> void
+override Shmuelie.Dsc.Json.Serialization.DscResultJsonConverter<TResponse>.Read(ref System.Text.Json.Utf8JsonReader reader, System.Type! typeToConvert, System.Text.Json.JsonSerializerOptions! options) -> Shmuelie.Dsc.Json.DscResult<TResponse!>?
+override Shmuelie.Dsc.Json.Serialization.DscResultJsonConverter<TResponse>.Write(System.Text.Json.Utf8JsonWriter! writer, Shmuelie.Dsc.Json.DscResult<TResponse!>! value, System.Text.Json.JsonSerializerOptions! options) -> void
+override Shmuelie.Dsc.Json.Serialization.DscResultJsonConverterFactory.CanConvert(System.Type! typeToConvert) -> bool
+override Shmuelie.Dsc.Json.Serialization.DscResultJsonConverterFactory.CreateConverter(System.Type! typeToConvert, System.Text.Json.JsonSerializerOptions! options) -> System.Text.Json.Serialization.JsonConverter?
+Shmuelie.Dsc.Json.DscAdaptedContentCommandArgument
+Shmuelie.Dsc.Json.DscAdaptedContentCommandArgument.AdaptedContentArg.get -> string!
+Shmuelie.Dsc.Json.DscAdaptedContentCommandArgument.AdaptedContentArg.init -> void
+Shmuelie.Dsc.Json.DscAdaptedContentCommandArgument.Deconstruct(out string! AdaptedContentArg) -> void
+Shmuelie.Dsc.Json.DscAdaptedContentCommandArgument.DscAdaptedContentCommandArgument(string! AdaptedContentArg) -> void
+Shmuelie.Dsc.Json.DscAdaptedContentCommandArgument.Equals(Shmuelie.Dsc.Json.DscAdaptedContentCommandArgument? other) -> bool
+Shmuelie.Dsc.Json.DscAdapterInputKind
+Shmuelie.Dsc.Json.DscAdapterInputKind.Full = 0 -> Shmuelie.Dsc.Json.DscAdapterInputKind
+Shmuelie.Dsc.Json.DscAdapterInputKind.Sequence = 1 -> Shmuelie.Dsc.Json.DscAdapterInputKind
+Shmuelie.Dsc.Json.DscAdapterInputKind.Single = 2 -> Shmuelie.Dsc.Json.DscAdapterInputKind
+Shmuelie.Dsc.Json.DscChildResults<TResponse, TResourceMetadata>
+Shmuelie.Dsc.Json.DscChildResults<TResponse, TResourceMetadata>.DscChildResults(System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Json.DscResourceResult<TResponse!, TResourceMetadata!>!>! results) -> void
+Shmuelie.Dsc.Json.DscChildResults<TResponse, TResourceMetadata>.Equals(Shmuelie.Dsc.Json.DscChildResults<TResponse!, TResourceMetadata!>? other) -> bool
+Shmuelie.Dsc.Json.DscChildResults<TResponse, TResourceMetadata>.Results.get -> System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Json.DscResourceResult<TResponse!, TResourceMetadata!>!>!
+Shmuelie.Dsc.Json.DscChildResults<TResponse>
+Shmuelie.Dsc.Json.DscChildResults<TResponse>.DscChildResults(System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Json.DscResourceResult<TResponse!>!>! results) -> void
+Shmuelie.Dsc.Json.DscChildResults<TResponse>.Equals(Shmuelie.Dsc.Json.DscChildResults<TResponse!>? other) -> bool
+Shmuelie.Dsc.Json.DscChildResults<TResponse>.Results.get -> System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Json.DscResourceResult<TResponse!>!>!
+Shmuelie.Dsc.Json.DscCommandArgument
+Shmuelie.Dsc.Json.DscCommandArgument.DscCommandArgument(Shmuelie.Dsc.Json.DscCommandArgument! original) -> void
+Shmuelie.Dsc.Json.DscConfigurationDirectives
+Shmuelie.Dsc.Json.DscConfigurationDirectives.<Clone>$() -> Shmuelie.Dsc.Json.DscConfigurationDirectives!
+Shmuelie.Dsc.Json.DscConfigurationDirectives.DscConfigurationDirectives() -> void
+Shmuelie.Dsc.Json.DscConfigurationDirectives.Equals(Shmuelie.Dsc.Json.DscConfigurationDirectives? other) -> bool
+Shmuelie.Dsc.Json.DscConfigurationDirectives.ResourceDiscovery.get -> Shmuelie.Dsc.Json.DscResourceDiscoveryMode?
+Shmuelie.Dsc.Json.DscConfigurationDirectives.ResourceDiscovery.init -> void
+Shmuelie.Dsc.Json.DscConfigurationDirectives.SecurityContext.get -> Shmuelie.Dsc.Json.DscSecurityContextKind?
+Shmuelie.Dsc.Json.DscConfigurationDirectives.SecurityContext.init -> void
+Shmuelie.Dsc.Json.DscConfigurationDirectives.Version.get -> string?
+Shmuelie.Dsc.Json.DscConfigurationDirectives.Version.init -> void
+Shmuelie.Dsc.Json.DscConfigurationDocument
+Shmuelie.Dsc.Json.DscConfigurationDocument.DscConfigurationDocument() -> void
+Shmuelie.Dsc.Json.DscConfigurationDocument.Equals(Shmuelie.Dsc.Json.DscConfigurationDocument? other) -> bool
+Shmuelie.Dsc.Json.DscConfigurationDocument.Metadata.get -> Shmuelie.Dsc.Json.DscMetadata?
+Shmuelie.Dsc.Json.DscConfigurationDocument.Metadata.init -> void
+Shmuelie.Dsc.Json.DscConfigurationDocument.Resources.get -> System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Json.DscConfigurationResource!>!
+Shmuelie.Dsc.Json.DscConfigurationDocument.Resources.init -> void
+Shmuelie.Dsc.Json.DscConfigurationDocument<TDocumentMetadata, TResourceMetadata>
+Shmuelie.Dsc.Json.DscConfigurationDocument<TDocumentMetadata, TResourceMetadata>.DscConfigurationDocument() -> void
+Shmuelie.Dsc.Json.DscConfigurationDocument<TDocumentMetadata, TResourceMetadata>.Equals(Shmuelie.Dsc.Json.DscConfigurationDocument<TDocumentMetadata!, TResourceMetadata!>? other) -> bool
+Shmuelie.Dsc.Json.DscConfigurationDocument<TDocumentMetadata, TResourceMetadata>.Metadata.get -> TDocumentMetadata?
+Shmuelie.Dsc.Json.DscConfigurationDocument<TDocumentMetadata, TResourceMetadata>.Metadata.init -> void
+Shmuelie.Dsc.Json.DscConfigurationDocument<TDocumentMetadata, TResourceMetadata>.Resources.get -> System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Json.DscConfigurationResource<TResourceMetadata!>!>!
+Shmuelie.Dsc.Json.DscConfigurationDocument<TDocumentMetadata, TResourceMetadata>.Resources.init -> void
+Shmuelie.Dsc.Json.DscConfigurationDocument<TDocumentMetadata>
+Shmuelie.Dsc.Json.DscConfigurationDocument<TDocumentMetadata>.DscConfigurationDocument() -> void
+Shmuelie.Dsc.Json.DscConfigurationDocument<TDocumentMetadata>.Equals(Shmuelie.Dsc.Json.DscConfigurationDocument<TDocumentMetadata!>? other) -> bool
+Shmuelie.Dsc.Json.DscConfigurationDocument<TDocumentMetadata>.Metadata.get -> TDocumentMetadata?
+Shmuelie.Dsc.Json.DscConfigurationDocument<TDocumentMetadata>.Metadata.init -> void
+Shmuelie.Dsc.Json.DscConfigurationDocument<TDocumentMetadata>.Resources.get -> System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Json.DscConfigurationResource!>!
+Shmuelie.Dsc.Json.DscConfigurationDocument<TDocumentMetadata>.Resources.init -> void
+Shmuelie.Dsc.Json.DscConfigurationDocumentBase
+Shmuelie.Dsc.Json.DscConfigurationDocumentBase.ContentVersion.get -> string?
+Shmuelie.Dsc.Json.DscConfigurationDocumentBase.ContentVersion.init -> void
+Shmuelie.Dsc.Json.DscConfigurationDocumentBase.Directives.get -> Shmuelie.Dsc.Json.DscConfigurationDirectives?
+Shmuelie.Dsc.Json.DscConfigurationDocumentBase.Directives.init -> void
+Shmuelie.Dsc.Json.DscConfigurationDocumentBase.DscConfigurationDocumentBase(Shmuelie.Dsc.Json.DscConfigurationDocumentBase! original) -> void
+Shmuelie.Dsc.Json.DscConfigurationDocumentBase.ExecutionInformation.get -> Shmuelie.Dsc.Json.DscExecutionInformation?
+Shmuelie.Dsc.Json.DscConfigurationDocumentBase.ExecutionInformation.init -> void
+Shmuelie.Dsc.Json.DscConfigurationDocumentBase.Functions.get -> System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Json.DscUserFunction!>?
+Shmuelie.Dsc.Json.DscConfigurationDocumentBase.Functions.init -> void
+Shmuelie.Dsc.Json.DscConfigurationDocumentBase.Outputs.get -> System.Collections.Generic.IReadOnlyDictionary<string!, Shmuelie.Dsc.Json.DscOutput!>?
+Shmuelie.Dsc.Json.DscConfigurationDocumentBase.Outputs.init -> void
+Shmuelie.Dsc.Json.DscConfigurationDocumentBase.Parameters.get -> System.Collections.Generic.IReadOnlyDictionary<string!, Shmuelie.Dsc.Json.DscParameter!>?
+Shmuelie.Dsc.Json.DscConfigurationDocumentBase.Parameters.init -> void
+Shmuelie.Dsc.Json.DscConfigurationDocumentBase.Schema.get -> string!
+Shmuelie.Dsc.Json.DscConfigurationDocumentBase.Schema.init -> void
+Shmuelie.Dsc.Json.DscConfigurationDocumentBase.Variables.get -> System.Collections.Generic.IReadOnlyDictionary<string!, System.Text.Json.JsonElement>?
+Shmuelie.Dsc.Json.DscConfigurationDocumentBase.Variables.init -> void
+Shmuelie.Dsc.Json.DscConfigurationDocumentBuilder
+Shmuelie.Dsc.Json.DscConfigurationDocumentBuilder.AddFunction(Shmuelie.Dsc.Json.DscUserFunction! function) -> Shmuelie.Dsc.Json.DscConfigurationDocumentBuilder!
+Shmuelie.Dsc.Json.DscConfigurationDocumentBuilder.AddGroup(string! name, System.Action<Shmuelie.Dsc.Json.DscGroupResourceBuilder!>! configure, out Shmuelie.Dsc.Json.DscResourceReference reference) -> Shmuelie.Dsc.Json.DscConfigurationDocumentBuilder!
+Shmuelie.Dsc.Json.DscConfigurationDocumentBuilder.AddGroup(string! name, System.Action<Shmuelie.Dsc.Json.DscGroupResourceBuilder!>! configure) -> Shmuelie.Dsc.Json.DscConfigurationDocumentBuilder!
+Shmuelie.Dsc.Json.DscConfigurationDocumentBuilder.AddInclude(string! name, string! configurationFile, out Shmuelie.Dsc.Json.DscResourceReference reference, string? parametersFile, System.Action<Shmuelie.Dsc.Json.DscResourceBuilder!>? configure) -> Shmuelie.Dsc.Json.DscConfigurationDocumentBuilder!
+Shmuelie.Dsc.Json.DscConfigurationDocumentBuilder.AddInclude(string! name, string! configurationFile, out Shmuelie.Dsc.Json.DscResourceReference reference) -> Shmuelie.Dsc.Json.DscConfigurationDocumentBuilder!
+Shmuelie.Dsc.Json.DscConfigurationDocumentBuilder.AddInclude(string! name, string! configurationFile, string? parametersFile, System.Action<Shmuelie.Dsc.Json.DscResourceBuilder!>? configure) -> Shmuelie.Dsc.Json.DscConfigurationDocumentBuilder!
+Shmuelie.Dsc.Json.DscConfigurationDocumentBuilder.AddInclude(string! name, string! configurationFile) -> Shmuelie.Dsc.Json.DscConfigurationDocumentBuilder!
+Shmuelie.Dsc.Json.DscConfigurationDocumentBuilder.AddOutput(string! name, Shmuelie.Dsc.Json.DscDataType type, string? valueExpression = null, System.Action<Shmuelie.Dsc.Json.DscOutputBuilder!>? configure = null) -> Shmuelie.Dsc.Json.DscConfigurationDocumentBuilder!
+Shmuelie.Dsc.Json.DscConfigurationDocumentBuilder.AddOutput(string! name, Shmuelie.Dsc.Json.DscOutput! output) -> Shmuelie.Dsc.Json.DscConfigurationDocumentBuilder!
+Shmuelie.Dsc.Json.DscConfigurationDocumentBuilder.AddParameter(string! name, Shmuelie.Dsc.Json.DscDataType type, System.Action<Shmuelie.Dsc.Json.DscParameterBuilder!>? configure = null) -> Shmuelie.Dsc.Json.DscConfigurationDocumentBuilder!
+Shmuelie.Dsc.Json.DscConfigurationDocumentBuilder.AddParameter(string! name, Shmuelie.Dsc.Json.DscParameter! parameter) -> Shmuelie.Dsc.Json.DscConfigurationDocumentBuilder!
+Shmuelie.Dsc.Json.DscConfigurationDocumentBuilder.AddResource(Shmuelie.Dsc.Json.DscConfigurationResource! resource, out Shmuelie.Dsc.Json.DscResourceReference reference, System.Action<Shmuelie.Dsc.Json.DscResourceBuilder!>? configure) -> Shmuelie.Dsc.Json.DscConfigurationDocumentBuilder!
+Shmuelie.Dsc.Json.DscConfigurationDocumentBuilder.AddResource(Shmuelie.Dsc.Json.DscConfigurationResource! resource, out Shmuelie.Dsc.Json.DscResourceReference reference) -> Shmuelie.Dsc.Json.DscConfigurationDocumentBuilder!
+Shmuelie.Dsc.Json.DscConfigurationDocumentBuilder.AddResource(Shmuelie.Dsc.Json.DscConfigurationResource! resource, System.Action<Shmuelie.Dsc.Json.DscResourceBuilder!>? configure) -> Shmuelie.Dsc.Json.DscConfigurationDocumentBuilder!
+Shmuelie.Dsc.Json.DscConfigurationDocumentBuilder.AddResource(Shmuelie.Dsc.Json.DscConfigurationResource! resource) -> Shmuelie.Dsc.Json.DscConfigurationDocumentBuilder!
+Shmuelie.Dsc.Json.DscConfigurationDocumentBuilder.AddResource<TResource>(TResource! resource, System.Text.Json.Serialization.Metadata.JsonTypeInfo<TResource!>! jsonTypeInfo, out Shmuelie.Dsc.Json.DscResourceReference reference, System.Action<Shmuelie.Dsc.Json.DscResourceBuilder!>? configure) -> Shmuelie.Dsc.Json.DscConfigurationDocumentBuilder!
+Shmuelie.Dsc.Json.DscConfigurationDocumentBuilder.AddResource<TResource>(TResource! resource, System.Text.Json.Serialization.Metadata.JsonTypeInfo<TResource!>! jsonTypeInfo, out Shmuelie.Dsc.Json.DscResourceReference reference) -> Shmuelie.Dsc.Json.DscConfigurationDocumentBuilder!
+Shmuelie.Dsc.Json.DscConfigurationDocumentBuilder.AddResource<TResource>(TResource! resource, System.Text.Json.Serialization.Metadata.JsonTypeInfo<TResource!>! jsonTypeInfo, System.Action<Shmuelie.Dsc.Json.DscResourceBuilder!>? configure) -> Shmuelie.Dsc.Json.DscConfigurationDocumentBuilder!
+Shmuelie.Dsc.Json.DscConfigurationDocumentBuilder.AddResource<TResource>(TResource! resource, System.Text.Json.Serialization.Metadata.JsonTypeInfo<TResource!>! jsonTypeInfo) -> Shmuelie.Dsc.Json.DscConfigurationDocumentBuilder!
+Shmuelie.Dsc.Json.DscConfigurationDocumentBuilder.AddVariable(string! name, bool value) -> Shmuelie.Dsc.Json.DscConfigurationDocumentBuilder!
+Shmuelie.Dsc.Json.DscConfigurationDocumentBuilder.AddVariable(string! name, long value) -> Shmuelie.Dsc.Json.DscConfigurationDocumentBuilder!
+Shmuelie.Dsc.Json.DscConfigurationDocumentBuilder.AddVariable(string! name, string! value) -> Shmuelie.Dsc.Json.DscConfigurationDocumentBuilder!
+Shmuelie.Dsc.Json.DscConfigurationDocumentBuilder.AddVariable(string! name, System.Text.Json.JsonElement value) -> Shmuelie.Dsc.Json.DscConfigurationDocumentBuilder!
+Shmuelie.Dsc.Json.DscConfigurationDocumentBuilder.AddVariable<T>(string! name, T value, System.Text.Json.Serialization.Metadata.JsonTypeInfo<T>! jsonTypeInfo) -> Shmuelie.Dsc.Json.DscConfigurationDocumentBuilder!
+Shmuelie.Dsc.Json.DscConfigurationDocumentBuilder.Build() -> Shmuelie.Dsc.Json.DscConfigurationDocument!
+Shmuelie.Dsc.Json.DscConfigurationDocumentBuilder.DscConfigurationDocumentBuilder(string! schema = "https://aka.ms/dsc/schemas/v3/bundled/config/document.json") -> void
+Shmuelie.Dsc.Json.DscConfigurationDocumentBuilder.WithContentVersion(string! contentVersion) -> Shmuelie.Dsc.Json.DscConfigurationDocumentBuilder!
+Shmuelie.Dsc.Json.DscConfigurationDocumentBuilder.WithDirectives(Shmuelie.Dsc.Json.DscConfigurationDirectives! directives) -> Shmuelie.Dsc.Json.DscConfigurationDocumentBuilder!
+Shmuelie.Dsc.Json.DscConfigurationDocumentBuilder.WithMetadata(Shmuelie.Dsc.Json.DscMetadata! metadata) -> Shmuelie.Dsc.Json.DscConfigurationDocumentBuilder!
+Shmuelie.Dsc.Json.DscConfigurationDocumentBuilder.WithMetadata<TMetadata>(TMetadata! metadata, System.Text.Json.Serialization.Metadata.JsonTypeInfo<TMetadata!>! jsonTypeInfo) -> Shmuelie.Dsc.Json.DscConfigurationDocumentBuilder!
+Shmuelie.Dsc.Json.DscConfigurationDocumentBuilder.WithMetadataProperty<T>(string! propertyName, T value, System.Text.Json.Serialization.Metadata.JsonTypeInfo<T>! jsonTypeInfo) -> Shmuelie.Dsc.Json.DscConfigurationDocumentBuilder!
+Shmuelie.Dsc.Json.DscConfigurationDocumentBuilder.WithSchema(string! schema) -> Shmuelie.Dsc.Json.DscConfigurationDocumentBuilder!
+Shmuelie.Dsc.Json.DscConfigurationGetResult
+Shmuelie.Dsc.Json.DscConfigurationGetResult.DscConfigurationGetResult() -> void
+Shmuelie.Dsc.Json.DscConfigurationGetResult.Equals(Shmuelie.Dsc.Json.DscConfigurationGetResult? other) -> bool
+Shmuelie.Dsc.Json.DscConfigurationGetResult<TDocumentMetadata, TResourceMetadata>
+Shmuelie.Dsc.Json.DscConfigurationGetResult<TDocumentMetadata, TResourceMetadata>.DscConfigurationGetResult() -> void
+Shmuelie.Dsc.Json.DscConfigurationGetResult<TDocumentMetadata>
+Shmuelie.Dsc.Json.DscConfigurationGetResult<TDocumentMetadata>.DscConfigurationGetResult() -> void
+Shmuelie.Dsc.Json.DscConfigurationResource
+Shmuelie.Dsc.Json.DscConfigurationResource.DscConfigurationResource() -> void
+Shmuelie.Dsc.Json.DscConfigurationResource.Equals(Shmuelie.Dsc.Json.DscConfigurationResource? other) -> bool
+Shmuelie.Dsc.Json.DscConfigurationResource.Metadata.get -> Shmuelie.Dsc.Json.DscMetadata?
+Shmuelie.Dsc.Json.DscConfigurationResource.Metadata.init -> void
+Shmuelie.Dsc.Json.DscConfigurationResource.Properties.get -> System.Text.Json.JsonElement?
+Shmuelie.Dsc.Json.DscConfigurationResource.Properties.init -> void
+Shmuelie.Dsc.Json.DscConfigurationResource.Resources.get -> System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Json.DscConfigurationResource!>?
+Shmuelie.Dsc.Json.DscConfigurationResource.Resources.init -> void
+Shmuelie.Dsc.Json.DscConfigurationResource.ToResource<TResource>(System.Text.Json.Serialization.Metadata.JsonTypeInfo<TResource!>! jsonTypeInfo) -> TResource!
+Shmuelie.Dsc.Json.DscConfigurationResource.WithProperties<TProperties>(TProperties? properties, System.Text.Json.Serialization.Metadata.JsonTypeInfo<TProperties>! jsonTypeInfo) -> Shmuelie.Dsc.Json.DscConfigurationResource!
+Shmuelie.Dsc.Json.DscConfigurationResource<TResourceMetadata>
+Shmuelie.Dsc.Json.DscConfigurationResource<TResourceMetadata>.DscConfigurationResource() -> void
+Shmuelie.Dsc.Json.DscConfigurationResource<TResourceMetadata>.Equals(Shmuelie.Dsc.Json.DscConfigurationResource<TResourceMetadata!>? other) -> bool
+Shmuelie.Dsc.Json.DscConfigurationResource<TResourceMetadata>.Metadata.get -> TResourceMetadata?
+Shmuelie.Dsc.Json.DscConfigurationResource<TResourceMetadata>.Metadata.init -> void
+Shmuelie.Dsc.Json.DscConfigurationResource<TResourceMetadata>.Properties.get -> System.Text.Json.JsonElement?
+Shmuelie.Dsc.Json.DscConfigurationResource<TResourceMetadata>.Properties.init -> void
+Shmuelie.Dsc.Json.DscConfigurationResource<TResourceMetadata>.Resources.get -> System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Json.DscConfigurationResource<TResourceMetadata!>!>?
+Shmuelie.Dsc.Json.DscConfigurationResource<TResourceMetadata>.Resources.init -> void
+Shmuelie.Dsc.Json.DscConfigurationResourceBase
+Shmuelie.Dsc.Json.DscConfigurationResourceBase.Condition.get -> string?
+Shmuelie.Dsc.Json.DscConfigurationResourceBase.Condition.init -> void
+Shmuelie.Dsc.Json.DscConfigurationResourceBase.Copy.get -> Shmuelie.Dsc.Json.DscCopy?
+Shmuelie.Dsc.Json.DscConfigurationResourceBase.Copy.init -> void
+Shmuelie.Dsc.Json.DscConfigurationResourceBase.DependsOn.get -> System.Collections.Generic.IReadOnlyList<string!>?
+Shmuelie.Dsc.Json.DscConfigurationResourceBase.DependsOn.init -> void
+Shmuelie.Dsc.Json.DscConfigurationResourceBase.Directives.get -> Shmuelie.Dsc.Json.DscResourceDirectives?
+Shmuelie.Dsc.Json.DscConfigurationResourceBase.Directives.init -> void
+Shmuelie.Dsc.Json.DscConfigurationResourceBase.DscConfigurationResourceBase() -> void
+Shmuelie.Dsc.Json.DscConfigurationResourceBase.DscConfigurationResourceBase(Shmuelie.Dsc.Json.DscConfigurationResourceBase! original) -> void
+Shmuelie.Dsc.Json.DscConfigurationResourceBase.ExecutionInformation.get -> Shmuelie.Dsc.Json.DscExecutionInformation?
+Shmuelie.Dsc.Json.DscConfigurationResourceBase.ExecutionInformation.init -> void
+Shmuelie.Dsc.Json.DscConfigurationResourceBase.GetProperties<TProperties>(System.Text.Json.Serialization.Metadata.JsonTypeInfo<TProperties>! jsonTypeInfo) -> TProperties?
+Shmuelie.Dsc.Json.DscConfigurationResourceBase.Name.get -> string?
+Shmuelie.Dsc.Json.DscConfigurationResourceBase.Name.init -> void
+Shmuelie.Dsc.Json.DscConfigurationResourceBase.RequireVersion.get -> string?
+Shmuelie.Dsc.Json.DscConfigurationResourceBase.RequireVersion.init -> void
+Shmuelie.Dsc.Json.DscConfigurationResourceBase.TryGetProperties<TProperties>(System.Text.Json.Serialization.Metadata.JsonTypeInfo<TProperties>! jsonTypeInfo, out TProperties? properties) -> bool
+Shmuelie.Dsc.Json.DscConfigurationResourceBase.Type.get -> string!
+Shmuelie.Dsc.Json.DscConfigurationResourceBase.Type.init -> void
+Shmuelie.Dsc.Json.DscConfigurationResult<TResponse, TDocumentMetadata, TResourceMetadata>
+Shmuelie.Dsc.Json.DscConfigurationResult<TResponse, TDocumentMetadata, TResourceMetadata>.DscConfigurationResult() -> void
+Shmuelie.Dsc.Json.DscConfigurationResult<TResponse, TDocumentMetadata, TResourceMetadata>.Metadata.get -> TDocumentMetadata?
+Shmuelie.Dsc.Json.DscConfigurationResult<TResponse, TDocumentMetadata, TResourceMetadata>.Metadata.init -> void
+Shmuelie.Dsc.Json.DscConfigurationResult<TResponse, TDocumentMetadata, TResourceMetadata>.Results.get -> System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Json.DscResourceResult<TResponse!, TResourceMetadata!>!>!
+Shmuelie.Dsc.Json.DscConfigurationResult<TResponse, TDocumentMetadata, TResourceMetadata>.Results.init -> void
+Shmuelie.Dsc.Json.DscConfigurationResult<TResponse, TDocumentMetadata>
+Shmuelie.Dsc.Json.DscConfigurationResult<TResponse, TDocumentMetadata>.DscConfigurationResult() -> void
+Shmuelie.Dsc.Json.DscConfigurationResult<TResponse, TDocumentMetadata>.Metadata.get -> TDocumentMetadata?
+Shmuelie.Dsc.Json.DscConfigurationResult<TResponse, TDocumentMetadata>.Metadata.init -> void
+Shmuelie.Dsc.Json.DscConfigurationResult<TResponse, TDocumentMetadata>.Results.get -> System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Json.DscResourceResult<TResponse!>!>!
+Shmuelie.Dsc.Json.DscConfigurationResult<TResponse, TDocumentMetadata>.Results.init -> void
+Shmuelie.Dsc.Json.DscConfigurationResult<TResponse>
+Shmuelie.Dsc.Json.DscConfigurationResult<TResponse>.DscConfigurationResult() -> void
+Shmuelie.Dsc.Json.DscConfigurationResult<TResponse>.Metadata.get -> Shmuelie.Dsc.Json.DscMetadata?
+Shmuelie.Dsc.Json.DscConfigurationResult<TResponse>.Metadata.init -> void
+Shmuelie.Dsc.Json.DscConfigurationResult<TResponse>.Results.get -> System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Json.DscResourceResult<TResponse!>!>!
+Shmuelie.Dsc.Json.DscConfigurationResult<TResponse>.Results.init -> void
+Shmuelie.Dsc.Json.DscConfigurationResultBase
+Shmuelie.Dsc.Json.DscConfigurationResultBase.DscConfigurationResultBase(Shmuelie.Dsc.Json.DscConfigurationResultBase! original) -> void
+Shmuelie.Dsc.Json.DscConfigurationResultBase.ExecutionInformation.get -> Shmuelie.Dsc.Json.DscExecutionInformation?
+Shmuelie.Dsc.Json.DscConfigurationResultBase.ExecutionInformation.init -> void
+Shmuelie.Dsc.Json.DscConfigurationResultBase.HadErrors.get -> bool
+Shmuelie.Dsc.Json.DscConfigurationResultBase.HadErrors.init -> void
+Shmuelie.Dsc.Json.DscConfigurationResultBase.Messages.get -> System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Json.DscResourceMessage!>!
+Shmuelie.Dsc.Json.DscConfigurationResultBase.Messages.init -> void
+Shmuelie.Dsc.Json.DscConfigurationResultBase.Outputs.get -> System.Collections.Generic.IReadOnlyDictionary<string!, System.Text.Json.JsonElement>?
+Shmuelie.Dsc.Json.DscConfigurationResultBase.Outputs.init -> void
+Shmuelie.Dsc.Json.DscConfigurationSetResult
+Shmuelie.Dsc.Json.DscConfigurationSetResult.DscConfigurationSetResult() -> void
+Shmuelie.Dsc.Json.DscConfigurationSetResult.Equals(Shmuelie.Dsc.Json.DscConfigurationSetResult? other) -> bool
+Shmuelie.Dsc.Json.DscConfigurationSetResult<TDocumentMetadata, TResourceMetadata>
+Shmuelie.Dsc.Json.DscConfigurationSetResult<TDocumentMetadata, TResourceMetadata>.DscConfigurationSetResult() -> void
+Shmuelie.Dsc.Json.DscConfigurationSetResult<TDocumentMetadata>
+Shmuelie.Dsc.Json.DscConfigurationSetResult<TDocumentMetadata>.DscConfigurationSetResult() -> void
+Shmuelie.Dsc.Json.DscConfigurationTestResult
+Shmuelie.Dsc.Json.DscConfigurationTestResult.DscConfigurationTestResult() -> void
+Shmuelie.Dsc.Json.DscConfigurationTestResult.Equals(Shmuelie.Dsc.Json.DscConfigurationTestResult? other) -> bool
+Shmuelie.Dsc.Json.DscConfigurationTestResult<TDocumentMetadata, TResourceMetadata>
+Shmuelie.Dsc.Json.DscConfigurationTestResult<TDocumentMetadata, TResourceMetadata>.DscConfigurationTestResult() -> void
+Shmuelie.Dsc.Json.DscConfigurationTestResult<TDocumentMetadata>
+Shmuelie.Dsc.Json.DscConfigurationTestResult<TDocumentMetadata>.DscConfigurationTestResult() -> void
+Shmuelie.Dsc.Json.DscCopy
+Shmuelie.Dsc.Json.DscCopy.<Clone>$() -> Shmuelie.Dsc.Json.DscCopy!
+Shmuelie.Dsc.Json.DscCopy.BatchSize.get -> System.Text.Json.JsonElement?
+Shmuelie.Dsc.Json.DscCopy.BatchSize.init -> void
+Shmuelie.Dsc.Json.DscCopy.Count.get -> System.Text.Json.JsonElement
+Shmuelie.Dsc.Json.DscCopy.Count.init -> void
+Shmuelie.Dsc.Json.DscCopy.DscCopy() -> void
+Shmuelie.Dsc.Json.DscCopy.Equals(Shmuelie.Dsc.Json.DscCopy? other) -> bool
+Shmuelie.Dsc.Json.DscCopy.Mode.get -> Shmuelie.Dsc.Json.DscCopyMode?
+Shmuelie.Dsc.Json.DscCopy.Mode.init -> void
+Shmuelie.Dsc.Json.DscCopy.Name.get -> string!
+Shmuelie.Dsc.Json.DscCopy.Name.init -> void
+Shmuelie.Dsc.Json.DscCopyMode
+Shmuelie.Dsc.Json.DscCopyMode.Parallel = 1 -> Shmuelie.Dsc.Json.DscCopyMode
+Shmuelie.Dsc.Json.DscCopyMode.Serial = 0 -> Shmuelie.Dsc.Json.DscCopyMode
+Shmuelie.Dsc.Json.DscCustomCommandArgument
+Shmuelie.Dsc.Json.DscCustomCommandArgument.DscCustomCommandArgument() -> void
+Shmuelie.Dsc.Json.DscCustomCommandArgument.Equals(Shmuelie.Dsc.Json.DscCustomCommandArgument? other) -> bool
+Shmuelie.Dsc.Json.DscCustomCommandArgument.RawValue.get -> System.Text.Json.JsonElement
+Shmuelie.Dsc.Json.DscCustomCommandArgument.RawValue.init -> void
+Shmuelie.Dsc.Json.DscDataType
+Shmuelie.Dsc.Json.DscDataType.Array = 6 -> Shmuelie.Dsc.Json.DscDataType
+Shmuelie.Dsc.Json.DscDataType.Bool = 3 -> Shmuelie.Dsc.Json.DscDataType
+Shmuelie.Dsc.Json.DscDataType.Int = 2 -> Shmuelie.Dsc.Json.DscDataType
+Shmuelie.Dsc.Json.DscDataType.Object = 4 -> Shmuelie.Dsc.Json.DscDataType
+Shmuelie.Dsc.Json.DscDataType.SecureObject = 5 -> Shmuelie.Dsc.Json.DscDataType
+Shmuelie.Dsc.Json.DscDataType.SecureString = 1 -> Shmuelie.Dsc.Json.DscDataType
+Shmuelie.Dsc.Json.DscDataType.String = 0 -> Shmuelie.Dsc.Json.DscDataType
+Shmuelie.Dsc.Json.DscExecutionInformation
+Shmuelie.Dsc.Json.DscExecutionInformation.<Clone>$() -> Shmuelie.Dsc.Json.DscExecutionInformation!
+Shmuelie.Dsc.Json.DscExecutionInformation.CopyLoops.get -> System.Collections.Generic.IReadOnlyDictionary<string!, System.Text.Json.JsonElement>?
+Shmuelie.Dsc.Json.DscExecutionInformation.CopyLoops.init -> void
+Shmuelie.Dsc.Json.DscExecutionInformation.DscExecutionInformation() -> void
+Shmuelie.Dsc.Json.DscExecutionInformation.Duration.get -> string?
+Shmuelie.Dsc.Json.DscExecutionInformation.Duration.init -> void
+Shmuelie.Dsc.Json.DscExecutionInformation.EndDatetime.get -> System.DateTimeOffset?
+Shmuelie.Dsc.Json.DscExecutionInformation.EndDatetime.init -> void
+Shmuelie.Dsc.Json.DscExecutionInformation.Equals(Shmuelie.Dsc.Json.DscExecutionInformation? other) -> bool
+Shmuelie.Dsc.Json.DscExecutionInformation.ExecutionType.get -> Shmuelie.Dsc.Json.DscExecutionKind?
+Shmuelie.Dsc.Json.DscExecutionInformation.ExecutionType.init -> void
+Shmuelie.Dsc.Json.DscExecutionInformation.Operation.get -> Shmuelie.Dsc.Json.DscOperation?
+Shmuelie.Dsc.Json.DscExecutionInformation.Operation.init -> void
+Shmuelie.Dsc.Json.DscExecutionInformation.RestartRequired.get -> System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Json.DscRestartRequired!>?
+Shmuelie.Dsc.Json.DscExecutionInformation.RestartRequired.init -> void
+Shmuelie.Dsc.Json.DscExecutionInformation.SecurityContext.get -> Shmuelie.Dsc.Json.DscSecurityContextKind?
+Shmuelie.Dsc.Json.DscExecutionInformation.SecurityContext.init -> void
+Shmuelie.Dsc.Json.DscExecutionInformation.StartDatetime.get -> System.DateTimeOffset?
+Shmuelie.Dsc.Json.DscExecutionInformation.StartDatetime.init -> void
+Shmuelie.Dsc.Json.DscExecutionInformation.Version.get -> string?
+Shmuelie.Dsc.Json.DscExecutionInformation.Version.init -> void
+Shmuelie.Dsc.Json.DscExecutionInformation.WhatIf.get -> System.Text.Json.JsonElement?
+Shmuelie.Dsc.Json.DscExecutionInformation.WhatIf.init -> void
+Shmuelie.Dsc.Json.DscExecutionKind
+Shmuelie.Dsc.Json.DscExecutionKind.Actual = 0 -> Shmuelie.Dsc.Json.DscExecutionKind
+Shmuelie.Dsc.Json.DscExecutionKind.WhatIf = 1 -> Shmuelie.Dsc.Json.DscExecutionKind
+Shmuelie.Dsc.Json.DscGetResponse
+Shmuelie.Dsc.Json.DscGetResponse.ActualState.get -> System.Text.Json.JsonElement
+Shmuelie.Dsc.Json.DscGetResponse.ActualState.init -> void
+Shmuelie.Dsc.Json.DscGetResponse.DscGetResponse() -> void
+Shmuelie.Dsc.Json.DscGetResponse.Equals(Shmuelie.Dsc.Json.DscGetResponse? other) -> bool
+Shmuelie.Dsc.Json.DscGetResponse.GetActualState<TState>(System.Text.Json.Serialization.Metadata.JsonTypeInfo<TState>! jsonTypeInfo) -> TState?
+Shmuelie.Dsc.Json.DscGetResponse.ToTypedResponse<TState>(System.Text.Json.Serialization.Metadata.JsonTypeInfo<TState>! jsonTypeInfo) -> Shmuelie.Dsc.Json.DscGetResponse<TState>!
+Shmuelie.Dsc.Json.DscGetResponse.TryGetActualState<TState>(System.Text.Json.Serialization.Metadata.JsonTypeInfo<TState>! jsonTypeInfo, out TState? state) -> bool
+Shmuelie.Dsc.Json.DscGetResponse<TState>
+Shmuelie.Dsc.Json.DscGetResponse<TState>.ActualState.get -> TState
+Shmuelie.Dsc.Json.DscGetResponse<TState>.ActualState.init -> void
+Shmuelie.Dsc.Json.DscGetResponse<TState>.DscGetResponse() -> void
+Shmuelie.Dsc.Json.DscGetResponse<TState>.Equals(Shmuelie.Dsc.Json.DscGetResponse<TState>? other) -> bool
+Shmuelie.Dsc.Json.DscGroupResource
+Shmuelie.Dsc.Json.DscGroupResource.DscGroupResource() -> void
+Shmuelie.Dsc.Json.DscGroupResource.Equals(Shmuelie.Dsc.Json.DscGroupResource? other) -> bool
+Shmuelie.Dsc.Json.DscGroupResource.Metadata.get -> Shmuelie.Dsc.Json.DscMetadata?
+Shmuelie.Dsc.Json.DscGroupResource.Metadata.init -> void
+Shmuelie.Dsc.Json.DscGroupResource.Properties.get -> Shmuelie.Dsc.Json.DscConfigurationDocument?
+Shmuelie.Dsc.Json.DscGroupResource.Properties.init -> void
+Shmuelie.Dsc.Json.DscGroupResource.Resources.get -> System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Json.DscConfigurationResource!>?
+Shmuelie.Dsc.Json.DscGroupResource.Resources.init -> void
+Shmuelie.Dsc.Json.DscGroupResourceBuilder
+Shmuelie.Dsc.Json.DscGroupResourceBuilder.AddGroup(string! name, System.Action<Shmuelie.Dsc.Json.DscGroupResourceBuilder!>! configure, out Shmuelie.Dsc.Json.DscResourceReference reference) -> Shmuelie.Dsc.Json.DscGroupResourceBuilder!
+Shmuelie.Dsc.Json.DscGroupResourceBuilder.AddGroup(string! name, System.Action<Shmuelie.Dsc.Json.DscGroupResourceBuilder!>! configure) -> Shmuelie.Dsc.Json.DscGroupResourceBuilder!
+Shmuelie.Dsc.Json.DscGroupResourceBuilder.AddParameter(string! name, Shmuelie.Dsc.Json.DscDataType type, System.Action<Shmuelie.Dsc.Json.DscParameterBuilder!>? configure = null) -> Shmuelie.Dsc.Json.DscGroupResourceBuilder!
+Shmuelie.Dsc.Json.DscGroupResourceBuilder.AddResource(Shmuelie.Dsc.Json.DscConfigurationResource! resource, out Shmuelie.Dsc.Json.DscResourceReference reference, System.Action<Shmuelie.Dsc.Json.DscResourceBuilder!>? configure) -> Shmuelie.Dsc.Json.DscGroupResourceBuilder!
+Shmuelie.Dsc.Json.DscGroupResourceBuilder.AddResource(Shmuelie.Dsc.Json.DscConfigurationResource! resource, out Shmuelie.Dsc.Json.DscResourceReference reference) -> Shmuelie.Dsc.Json.DscGroupResourceBuilder!
+Shmuelie.Dsc.Json.DscGroupResourceBuilder.AddResource(Shmuelie.Dsc.Json.DscConfigurationResource! resource, System.Action<Shmuelie.Dsc.Json.DscResourceBuilder!>? configure) -> Shmuelie.Dsc.Json.DscGroupResourceBuilder!
+Shmuelie.Dsc.Json.DscGroupResourceBuilder.AddResource(Shmuelie.Dsc.Json.DscConfigurationResource! resource) -> Shmuelie.Dsc.Json.DscGroupResourceBuilder!
+Shmuelie.Dsc.Json.DscGroupResourceBuilder.AddResource<TResource>(TResource! resource, System.Text.Json.Serialization.Metadata.JsonTypeInfo<TResource!>! jsonTypeInfo, out Shmuelie.Dsc.Json.DscResourceReference reference, System.Action<Shmuelie.Dsc.Json.DscResourceBuilder!>? configure) -> Shmuelie.Dsc.Json.DscGroupResourceBuilder!
+Shmuelie.Dsc.Json.DscGroupResourceBuilder.AddResource<TResource>(TResource! resource, System.Text.Json.Serialization.Metadata.JsonTypeInfo<TResource!>! jsonTypeInfo, out Shmuelie.Dsc.Json.DscResourceReference reference) -> Shmuelie.Dsc.Json.DscGroupResourceBuilder!
+Shmuelie.Dsc.Json.DscGroupResourceBuilder.AddResource<TResource>(TResource! resource, System.Text.Json.Serialization.Metadata.JsonTypeInfo<TResource!>! jsonTypeInfo, System.Action<Shmuelie.Dsc.Json.DscResourceBuilder!>? configure) -> Shmuelie.Dsc.Json.DscGroupResourceBuilder!
+Shmuelie.Dsc.Json.DscGroupResourceBuilder.AddResource<TResource>(TResource! resource, System.Text.Json.Serialization.Metadata.JsonTypeInfo<TResource!>! jsonTypeInfo) -> Shmuelie.Dsc.Json.DscGroupResourceBuilder!
+Shmuelie.Dsc.Json.DscGroupResourceBuilder.AddVariable(string! name, string! value) -> Shmuelie.Dsc.Json.DscGroupResourceBuilder!
+Shmuelie.Dsc.Json.DscGroupResourceBuilder.AddVariable(string! name, System.Text.Json.JsonElement value) -> Shmuelie.Dsc.Json.DscGroupResourceBuilder!
+Shmuelie.Dsc.Json.DscGroupResourceBuilder.AddVariable<T>(string! name, T value, System.Text.Json.Serialization.Metadata.JsonTypeInfo<T>! jsonTypeInfo) -> Shmuelie.Dsc.Json.DscGroupResourceBuilder!
+Shmuelie.Dsc.Json.DscGroupResourceBuilder.Build() -> Shmuelie.Dsc.Json.DscGroupResource!
+Shmuelie.Dsc.Json.DscGroupResourceBuilder.DependsOn(Shmuelie.Dsc.Json.DscConfigurationResourceBase! resource) -> Shmuelie.Dsc.Json.DscGroupResourceBuilder!
+Shmuelie.Dsc.Json.DscGroupResourceBuilder.DependsOn(Shmuelie.Dsc.Json.DscResourceReference reference) -> Shmuelie.Dsc.Json.DscGroupResourceBuilder!
+Shmuelie.Dsc.Json.DscGroupResourceBuilder.DependsOn(string! resourceType, string! resourceName) -> Shmuelie.Dsc.Json.DscGroupResourceBuilder!
+Shmuelie.Dsc.Json.DscGroupResourceBuilder.DependsOnExpression(string! expression) -> Shmuelie.Dsc.Json.DscGroupResourceBuilder!
+Shmuelie.Dsc.Json.DscGroupResourceBuilder.DscGroupResourceBuilder(string! name, string! schema = "https://aka.ms/dsc/schemas/v3/bundled/config/document.json") -> void
+Shmuelie.Dsc.Json.DscGroupResourceBuilder.Reference.get -> Shmuelie.Dsc.Json.DscResourceReference
+Shmuelie.Dsc.Json.DscGroupResourceBuilder.WithCondition(string! condition) -> Shmuelie.Dsc.Json.DscGroupResourceBuilder!
+Shmuelie.Dsc.Json.DscGroupResourceBuilder.WithCopy(Shmuelie.Dsc.Json.DscCopy! copy) -> Shmuelie.Dsc.Json.DscGroupResourceBuilder!
+Shmuelie.Dsc.Json.DscGroupResourceBuilder.WithDirectives(Shmuelie.Dsc.Json.DscResourceDirectives! directives) -> Shmuelie.Dsc.Json.DscGroupResourceBuilder!
+Shmuelie.Dsc.Json.DscGroupResourceBuilder.WithMetadata(Shmuelie.Dsc.Json.DscMetadata! metadata) -> Shmuelie.Dsc.Json.DscGroupResourceBuilder!
+Shmuelie.Dsc.Json.DscGroupResourceBuilder.WithMetadata<TMetadata>(TMetadata! metadata, System.Text.Json.Serialization.Metadata.JsonTypeInfo<TMetadata!>! jsonTypeInfo) -> Shmuelie.Dsc.Json.DscGroupResourceBuilder!
+Shmuelie.Dsc.Json.DscGroupResourceBuilder.WithMetadataProperty<T>(string! propertyName, T value, System.Text.Json.Serialization.Metadata.JsonTypeInfo<T>! jsonTypeInfo) -> Shmuelie.Dsc.Json.DscGroupResourceBuilder!
+Shmuelie.Dsc.Json.DscGroupResourceBuilder.WithRequireVersion(string! requireVersion) -> Shmuelie.Dsc.Json.DscGroupResourceBuilder!
+Shmuelie.Dsc.Json.DscGroupResourceBuilder.WithSchema(string! schema) -> Shmuelie.Dsc.Json.DscGroupResourceBuilder!
+Shmuelie.Dsc.Json.DscIncludeProperties
+Shmuelie.Dsc.Json.DscIncludeProperties.<Clone>$() -> Shmuelie.Dsc.Json.DscIncludeProperties!
+Shmuelie.Dsc.Json.DscIncludeProperties.ConfigurationContent.get -> string?
+Shmuelie.Dsc.Json.DscIncludeProperties.ConfigurationContent.init -> void
+Shmuelie.Dsc.Json.DscIncludeProperties.ConfigurationFile.get -> string?
+Shmuelie.Dsc.Json.DscIncludeProperties.ConfigurationFile.init -> void
+Shmuelie.Dsc.Json.DscIncludeProperties.DscIncludeProperties() -> void
+Shmuelie.Dsc.Json.DscIncludeProperties.Equals(Shmuelie.Dsc.Json.DscIncludeProperties? other) -> bool
+Shmuelie.Dsc.Json.DscIncludeProperties.ParametersContent.get -> string?
+Shmuelie.Dsc.Json.DscIncludeProperties.ParametersContent.init -> void
+Shmuelie.Dsc.Json.DscIncludeProperties.ParametersFile.get -> string?
+Shmuelie.Dsc.Json.DscIncludeProperties.ParametersFile.init -> void
+Shmuelie.Dsc.Json.DscIncludeResource
+Shmuelie.Dsc.Json.DscIncludeResource.DscIncludeResource() -> void
+Shmuelie.Dsc.Json.DscIncludeResource.Equals(Shmuelie.Dsc.Json.DscIncludeResource? other) -> bool
+Shmuelie.Dsc.Json.DscIncludeResource.Metadata.get -> Shmuelie.Dsc.Json.DscMetadata?
+Shmuelie.Dsc.Json.DscIncludeResource.Metadata.init -> void
+Shmuelie.Dsc.Json.DscIncludeResource.Properties.get -> Shmuelie.Dsc.Json.DscIncludeProperties?
+Shmuelie.Dsc.Json.DscIncludeResource.Properties.init -> void
+Shmuelie.Dsc.Json.DscInputKind
+Shmuelie.Dsc.Json.DscInputKind.Env = 0 -> Shmuelie.Dsc.Json.DscInputKind
+Shmuelie.Dsc.Json.DscInputKind.Stdin = 1 -> Shmuelie.Dsc.Json.DscInputKind
+Shmuelie.Dsc.Json.DscJsonInputCommandArgument
+Shmuelie.Dsc.Json.DscJsonInputCommandArgument.DscJsonInputCommandArgument() -> void
+Shmuelie.Dsc.Json.DscJsonInputCommandArgument.Equals(Shmuelie.Dsc.Json.DscJsonInputCommandArgument? other) -> bool
+Shmuelie.Dsc.Json.DscJsonInputCommandArgument.JsonInputArg.get -> string!
+Shmuelie.Dsc.Json.DscJsonInputCommandArgument.JsonInputArg.init -> void
+Shmuelie.Dsc.Json.DscJsonInputCommandArgument.Mandatory.get -> bool?
+Shmuelie.Dsc.Json.DscJsonInputCommandArgument.Mandatory.init -> void
+Shmuelie.Dsc.Json.DscJsonSerializerContext
+Shmuelie.Dsc.Json.DscJsonSerializerContext.DscJsonSerializerContext() -> void
+Shmuelie.Dsc.Json.DscJsonSerializerContext.DscJsonSerializerContext(System.Text.Json.JsonSerializerOptions! options) -> void
+Shmuelie.Dsc.Json.DscLeafResult<TResponse, TResourceMetadata>
+Shmuelie.Dsc.Json.DscLeafResult<TResponse, TResourceMetadata>.DscLeafResult(TResponse! response) -> void
+Shmuelie.Dsc.Json.DscLeafResult<TResponse, TResourceMetadata>.Equals(Shmuelie.Dsc.Json.DscLeafResult<TResponse!, TResourceMetadata!>? other) -> bool
+Shmuelie.Dsc.Json.DscLeafResult<TResponse, TResourceMetadata>.Response.get -> TResponse!
+Shmuelie.Dsc.Json.DscLeafResult<TResponse>
+Shmuelie.Dsc.Json.DscLeafResult<TResponse>.DscLeafResult(TResponse! response) -> void
+Shmuelie.Dsc.Json.DscLeafResult<TResponse>.Equals(Shmuelie.Dsc.Json.DscLeafResult<TResponse!>? other) -> bool
+Shmuelie.Dsc.Json.DscLeafResult<TResponse>.Response.get -> TResponse!
+Shmuelie.Dsc.Json.DscMessageLevel
+Shmuelie.Dsc.Json.DscMessageLevel.Error = 0 -> Shmuelie.Dsc.Json.DscMessageLevel
+Shmuelie.Dsc.Json.DscMessageLevel.Information = 2 -> Shmuelie.Dsc.Json.DscMessageLevel
+Shmuelie.Dsc.Json.DscMessageLevel.Warning = 1 -> Shmuelie.Dsc.Json.DscMessageLevel
+Shmuelie.Dsc.Json.DscMetadata
+Shmuelie.Dsc.Json.DscMetadata.DscMetadata() -> void
+Shmuelie.Dsc.Json.DscMetadata.DscMetadata(Shmuelie.Dsc.Json.DscMetadata! original) -> void
+Shmuelie.Dsc.Json.DscMetadata.ExtensionData.get -> System.Collections.Generic.Dictionary<string!, System.Text.Json.JsonElement>?
+Shmuelie.Dsc.Json.DscMetadata.ExtensionData.set -> void
+Shmuelie.Dsc.Json.DscMetadata.MicrosoftDsc.get -> Shmuelie.Dsc.Json.DscExecutionInformation?
+Shmuelie.Dsc.Json.DscMetadata.MicrosoftDsc.init -> void
+Shmuelie.Dsc.Json.DscMetadata.RemoveProperty(string! propertyName) -> bool
+Shmuelie.Dsc.Json.DscMetadata.SetProperty<T>(string! propertyName, T value, System.Text.Json.Serialization.Metadata.JsonTypeInfo<T>! jsonTypeInfo) -> void
+Shmuelie.Dsc.Json.DscMetadata.ToMetadata<TMetadata>(System.Text.Json.Serialization.Metadata.JsonTypeInfo<TMetadata!>! jsonTypeInfo) -> TMetadata!
+Shmuelie.Dsc.Json.DscMetadata.TryGetProperty<T>(string! propertyName, System.Text.Json.Serialization.Metadata.JsonTypeInfo<T>! jsonTypeInfo, out T? value) -> bool
+Shmuelie.Dsc.Json.DscOperation
+Shmuelie.Dsc.Json.DscOperation.Export = 3 -> Shmuelie.Dsc.Json.DscOperation
+Shmuelie.Dsc.Json.DscOperation.Get = 0 -> Shmuelie.Dsc.Json.DscOperation
+Shmuelie.Dsc.Json.DscOperation.Set = 1 -> Shmuelie.Dsc.Json.DscOperation
+Shmuelie.Dsc.Json.DscOperation.Test = 2 -> Shmuelie.Dsc.Json.DscOperation
+Shmuelie.Dsc.Json.DscOutput
+Shmuelie.Dsc.Json.DscOutput.<Clone>$() -> Shmuelie.Dsc.Json.DscOutput!
+Shmuelie.Dsc.Json.DscOutput.Condition.get -> string?
+Shmuelie.Dsc.Json.DscOutput.Condition.init -> void
+Shmuelie.Dsc.Json.DscOutput.Copy.get -> Shmuelie.Dsc.Json.DscCopy?
+Shmuelie.Dsc.Json.DscOutput.Copy.init -> void
+Shmuelie.Dsc.Json.DscOutput.DscOutput() -> void
+Shmuelie.Dsc.Json.DscOutput.Equals(Shmuelie.Dsc.Json.DscOutput? other) -> bool
+Shmuelie.Dsc.Json.DscOutput.Type.get -> Shmuelie.Dsc.Json.DscDataType
+Shmuelie.Dsc.Json.DscOutput.Type.init -> void
+Shmuelie.Dsc.Json.DscOutput.Value.get -> string?
+Shmuelie.Dsc.Json.DscOutput.Value.init -> void
+Shmuelie.Dsc.Json.DscOutputBuilder
+Shmuelie.Dsc.Json.DscOutputBuilder.Build() -> Shmuelie.Dsc.Json.DscOutput!
+Shmuelie.Dsc.Json.DscOutputBuilder.DscOutputBuilder(Shmuelie.Dsc.Json.DscDataType type, string? valueExpression = null) -> void
+Shmuelie.Dsc.Json.DscOutputBuilder.WithCondition(string! condition) -> Shmuelie.Dsc.Json.DscOutputBuilder!
+Shmuelie.Dsc.Json.DscOutputBuilder.WithCopy(Shmuelie.Dsc.Json.DscCopy! copy) -> Shmuelie.Dsc.Json.DscOutputBuilder!
+Shmuelie.Dsc.Json.DscOutputBuilder.WithValue(string! expression) -> Shmuelie.Dsc.Json.DscOutputBuilder!
+Shmuelie.Dsc.Json.DscParameter
+Shmuelie.Dsc.Json.DscParameter.<Clone>$() -> Shmuelie.Dsc.Json.DscParameter!
+Shmuelie.Dsc.Json.DscParameter.AllowedValues.get -> System.Collections.Generic.IReadOnlyList<System.Text.Json.JsonElement>?
+Shmuelie.Dsc.Json.DscParameter.AllowedValues.init -> void
+Shmuelie.Dsc.Json.DscParameter.DefaultValue.get -> System.Text.Json.JsonElement?
+Shmuelie.Dsc.Json.DscParameter.DefaultValue.init -> void
+Shmuelie.Dsc.Json.DscParameter.Description.get -> string?
+Shmuelie.Dsc.Json.DscParameter.Description.init -> void
+Shmuelie.Dsc.Json.DscParameter.DscParameter() -> void
+Shmuelie.Dsc.Json.DscParameter.Equals(Shmuelie.Dsc.Json.DscParameter? other) -> bool
+Shmuelie.Dsc.Json.DscParameter.MaxLength.get -> long?
+Shmuelie.Dsc.Json.DscParameter.MaxLength.init -> void
+Shmuelie.Dsc.Json.DscParameter.MaxValue.get -> long?
+Shmuelie.Dsc.Json.DscParameter.MaxValue.init -> void
+Shmuelie.Dsc.Json.DscParameter.Metadata.get -> System.Collections.Generic.IReadOnlyDictionary<string!, System.Text.Json.JsonElement>?
+Shmuelie.Dsc.Json.DscParameter.Metadata.init -> void
+Shmuelie.Dsc.Json.DscParameter.MinLength.get -> long?
+Shmuelie.Dsc.Json.DscParameter.MinLength.init -> void
+Shmuelie.Dsc.Json.DscParameter.MinValue.get -> long?
+Shmuelie.Dsc.Json.DscParameter.MinValue.init -> void
+Shmuelie.Dsc.Json.DscParameter.Type.get -> Shmuelie.Dsc.Json.DscDataType
+Shmuelie.Dsc.Json.DscParameter.Type.init -> void
+Shmuelie.Dsc.Json.DscParameterBuilder
+Shmuelie.Dsc.Json.DscParameterBuilder.Build() -> Shmuelie.Dsc.Json.DscParameter!
+Shmuelie.Dsc.Json.DscParameterBuilder.DscParameterBuilder(Shmuelie.Dsc.Json.DscDataType type) -> void
+Shmuelie.Dsc.Json.DscParameterBuilder.WithAllowedValues(params System.ReadOnlySpan<string!> values) -> Shmuelie.Dsc.Json.DscParameterBuilder!
+Shmuelie.Dsc.Json.DscParameterBuilder.WithAllowedValues(params System.ReadOnlySpan<System.Text.Json.JsonElement> values) -> Shmuelie.Dsc.Json.DscParameterBuilder!
+Shmuelie.Dsc.Json.DscParameterBuilder.WithAllowedValues<T>(System.Collections.Generic.IEnumerable<T>! values, System.Text.Json.Serialization.Metadata.JsonTypeInfo<T>! jsonTypeInfo) -> Shmuelie.Dsc.Json.DscParameterBuilder!
+Shmuelie.Dsc.Json.DscParameterBuilder.WithDefaultValue(bool value) -> Shmuelie.Dsc.Json.DscParameterBuilder!
+Shmuelie.Dsc.Json.DscParameterBuilder.WithDefaultValue(long value) -> Shmuelie.Dsc.Json.DscParameterBuilder!
+Shmuelie.Dsc.Json.DscParameterBuilder.WithDefaultValue(string! value) -> Shmuelie.Dsc.Json.DscParameterBuilder!
+Shmuelie.Dsc.Json.DscParameterBuilder.WithDefaultValue(System.Text.Json.JsonElement value) -> Shmuelie.Dsc.Json.DscParameterBuilder!
+Shmuelie.Dsc.Json.DscParameterBuilder.WithDefaultValue<T>(T value, System.Text.Json.Serialization.Metadata.JsonTypeInfo<T>! jsonTypeInfo) -> Shmuelie.Dsc.Json.DscParameterBuilder!
+Shmuelie.Dsc.Json.DscParameterBuilder.WithDescription(string! description) -> Shmuelie.Dsc.Json.DscParameterBuilder!
+Shmuelie.Dsc.Json.DscParameterBuilder.WithMaxLength(long maxLength) -> Shmuelie.Dsc.Json.DscParameterBuilder!
+Shmuelie.Dsc.Json.DscParameterBuilder.WithMaxValue(long maxValue) -> Shmuelie.Dsc.Json.DscParameterBuilder!
+Shmuelie.Dsc.Json.DscParameterBuilder.WithMetadata(string! key, System.Text.Json.JsonElement value) -> Shmuelie.Dsc.Json.DscParameterBuilder!
+Shmuelie.Dsc.Json.DscParameterBuilder.WithMetadata<T>(string! key, T value, System.Text.Json.Serialization.Metadata.JsonTypeInfo<T>! jsonTypeInfo) -> Shmuelie.Dsc.Json.DscParameterBuilder!
+Shmuelie.Dsc.Json.DscParameterBuilder.WithMinLength(long minLength) -> Shmuelie.Dsc.Json.DscParameterBuilder!
+Shmuelie.Dsc.Json.DscParameterBuilder.WithMinValue(long minValue) -> Shmuelie.Dsc.Json.DscParameterBuilder!
+Shmuelie.Dsc.Json.DscResource<TProperties, TResourceMetadata>
+Shmuelie.Dsc.Json.DscResource<TProperties, TResourceMetadata>.DscResource() -> void
+Shmuelie.Dsc.Json.DscResource<TProperties, TResourceMetadata>.Metadata.get -> TResourceMetadata?
+Shmuelie.Dsc.Json.DscResource<TProperties, TResourceMetadata>.Metadata.init -> void
+Shmuelie.Dsc.Json.DscResource<TProperties, TResourceMetadata>.Properties.get -> TProperties?
+Shmuelie.Dsc.Json.DscResource<TProperties, TResourceMetadata>.Properties.init -> void
+Shmuelie.Dsc.Json.DscResource<TProperties, TResourceMetadata>.Resources.get -> System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Json.DscConfigurationResource<TResourceMetadata!>!>?
+Shmuelie.Dsc.Json.DscResource<TProperties, TResourceMetadata>.Resources.init -> void
+Shmuelie.Dsc.Json.DscResource<TProperties>
+Shmuelie.Dsc.Json.DscResource<TProperties>.DscResource() -> void
+Shmuelie.Dsc.Json.DscResource<TProperties>.DscResource(Shmuelie.Dsc.Json.DscResource<TProperties>! original) -> void
+Shmuelie.Dsc.Json.DscResource<TProperties>.Metadata.get -> Shmuelie.Dsc.Json.DscMetadata?
+Shmuelie.Dsc.Json.DscResource<TProperties>.Metadata.init -> void
+Shmuelie.Dsc.Json.DscResource<TProperties>.Properties.get -> TProperties?
+Shmuelie.Dsc.Json.DscResource<TProperties>.Properties.init -> void
+Shmuelie.Dsc.Json.DscResource<TProperties>.Resources.get -> System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Json.DscConfigurationResource!>?
+Shmuelie.Dsc.Json.DscResource<TProperties>.Resources.init -> void
+Shmuelie.Dsc.Json.DscResourceAdapter
+Shmuelie.Dsc.Json.DscResourceAdapter.<Clone>$() -> Shmuelie.Dsc.Json.DscResourceAdapter!
+Shmuelie.Dsc.Json.DscResourceAdapter.DscResourceAdapter() -> void
+Shmuelie.Dsc.Json.DscResourceAdapter.Equals(Shmuelie.Dsc.Json.DscResourceAdapter? other) -> bool
+Shmuelie.Dsc.Json.DscResourceAdapter.ExtensionData.get -> System.Collections.Generic.Dictionary<string!, System.Text.Json.JsonElement>?
+Shmuelie.Dsc.Json.DscResourceAdapter.ExtensionData.set -> void
+Shmuelie.Dsc.Json.DscResourceAdapter.InputKind.get -> Shmuelie.Dsc.Json.DscAdapterInputKind
+Shmuelie.Dsc.Json.DscResourceAdapter.InputKind.init -> void
+Shmuelie.Dsc.Json.DscResourceAdapter.List.get -> Shmuelie.Dsc.Json.DscResourceListMethod?
+Shmuelie.Dsc.Json.DscResourceAdapter.List.init -> void
+Shmuelie.Dsc.Json.DscResourceBuilder
+Shmuelie.Dsc.Json.DscResourceBuilder.DependsOn(Shmuelie.Dsc.Json.DscConfigurationResourceBase! resource) -> Shmuelie.Dsc.Json.DscResourceBuilder!
+Shmuelie.Dsc.Json.DscResourceBuilder.DependsOn(Shmuelie.Dsc.Json.DscResourceReference reference) -> Shmuelie.Dsc.Json.DscResourceBuilder!
+Shmuelie.Dsc.Json.DscResourceBuilder.DependsOn(string! resourceType, string! resourceName) -> Shmuelie.Dsc.Json.DscResourceBuilder!
+Shmuelie.Dsc.Json.DscResourceBuilder.DependsOnExpression(string! expression) -> Shmuelie.Dsc.Json.DscResourceBuilder!
+Shmuelie.Dsc.Json.DscResourceBuilder.Reference.get -> Shmuelie.Dsc.Json.DscResourceReference?
+Shmuelie.Dsc.Json.DscResourceBuilder.WithCondition(string! condition) -> Shmuelie.Dsc.Json.DscResourceBuilder!
+Shmuelie.Dsc.Json.DscResourceBuilder.WithCopy(Shmuelie.Dsc.Json.DscCopy! copy) -> Shmuelie.Dsc.Json.DscResourceBuilder!
+Shmuelie.Dsc.Json.DscResourceBuilder.WithDirectives(Shmuelie.Dsc.Json.DscResourceDirectives! directives) -> Shmuelie.Dsc.Json.DscResourceBuilder!
+Shmuelie.Dsc.Json.DscResourceBuilder.WithMetadata(Shmuelie.Dsc.Json.DscMetadata! metadata) -> Shmuelie.Dsc.Json.DscResourceBuilder!
+Shmuelie.Dsc.Json.DscResourceBuilder.WithMetadata<TMetadata>(TMetadata! metadata, System.Text.Json.Serialization.Metadata.JsonTypeInfo<TMetadata!>! jsonTypeInfo) -> Shmuelie.Dsc.Json.DscResourceBuilder!
+Shmuelie.Dsc.Json.DscResourceBuilder.WithMetadataProperty<T>(string! propertyName, T value, System.Text.Json.Serialization.Metadata.JsonTypeInfo<T>! jsonTypeInfo) -> Shmuelie.Dsc.Json.DscResourceBuilder!
+Shmuelie.Dsc.Json.DscResourceBuilder.WithRequireVersion(string! requireVersion) -> Shmuelie.Dsc.Json.DscResourceBuilder!
+Shmuelie.Dsc.Json.DscResourceDeleteMethod
+Shmuelie.Dsc.Json.DscResourceDeleteMethod.<Clone>$() -> Shmuelie.Dsc.Json.DscResourceDeleteMethod!
+Shmuelie.Dsc.Json.DscResourceDeleteMethod.Args.get -> System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Json.DscCommandArgument!>?
+Shmuelie.Dsc.Json.DscResourceDeleteMethod.Args.init -> void
+Shmuelie.Dsc.Json.DscResourceDeleteMethod.DscResourceDeleteMethod() -> void
+Shmuelie.Dsc.Json.DscResourceDeleteMethod.Equals(Shmuelie.Dsc.Json.DscResourceDeleteMethod? other) -> bool
+Shmuelie.Dsc.Json.DscResourceDeleteMethod.Executable.get -> string?
+Shmuelie.Dsc.Json.DscResourceDeleteMethod.Executable.init -> void
+Shmuelie.Dsc.Json.DscResourceDeleteMethod.ExtensionData.get -> System.Collections.Generic.Dictionary<string!, System.Text.Json.JsonElement>?
+Shmuelie.Dsc.Json.DscResourceDeleteMethod.ExtensionData.set -> void
+Shmuelie.Dsc.Json.DscResourceDeleteMethod.Input.get -> Shmuelie.Dsc.Json.DscInputKind?
+Shmuelie.Dsc.Json.DscResourceDeleteMethod.Input.init -> void
+Shmuelie.Dsc.Json.DscResourceDeleteMethod.RequireSecurityContext.get -> Shmuelie.Dsc.Json.DscSecurityContextKind?
+Shmuelie.Dsc.Json.DscResourceDeleteMethod.RequireSecurityContext.init -> void
+Shmuelie.Dsc.Json.DscResourceDirectives
+Shmuelie.Dsc.Json.DscResourceDirectives.<Clone>$() -> Shmuelie.Dsc.Json.DscResourceDirectives!
+Shmuelie.Dsc.Json.DscResourceDirectives.DscResourceDirectives() -> void
+Shmuelie.Dsc.Json.DscResourceDirectives.Equals(Shmuelie.Dsc.Json.DscResourceDirectives? other) -> bool
+Shmuelie.Dsc.Json.DscResourceDirectives.RequireAdapter.get -> string?
+Shmuelie.Dsc.Json.DscResourceDirectives.RequireAdapter.init -> void
+Shmuelie.Dsc.Json.DscResourceDirectives.SecurityContext.get -> Shmuelie.Dsc.Json.DscSecurityContextKind?
+Shmuelie.Dsc.Json.DscResourceDirectives.SecurityContext.init -> void
+Shmuelie.Dsc.Json.DscResourceDiscoveryMode
+Shmuelie.Dsc.Json.DscResourceDiscoveryMode.DuringDeployment = 1 -> Shmuelie.Dsc.Json.DscResourceDiscoveryMode
+Shmuelie.Dsc.Json.DscResourceDiscoveryMode.PreDeployment = 0 -> Shmuelie.Dsc.Json.DscResourceDiscoveryMode
+Shmuelie.Dsc.Json.DscResourceExportMethod
+Shmuelie.Dsc.Json.DscResourceExportMethod.<Clone>$() -> Shmuelie.Dsc.Json.DscResourceExportMethod!
+Shmuelie.Dsc.Json.DscResourceExportMethod.Args.get -> System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Json.DscCommandArgument!>?
+Shmuelie.Dsc.Json.DscResourceExportMethod.Args.init -> void
+Shmuelie.Dsc.Json.DscResourceExportMethod.DscResourceExportMethod() -> void
+Shmuelie.Dsc.Json.DscResourceExportMethod.Equals(Shmuelie.Dsc.Json.DscResourceExportMethod? other) -> bool
+Shmuelie.Dsc.Json.DscResourceExportMethod.Executable.get -> string?
+Shmuelie.Dsc.Json.DscResourceExportMethod.Executable.init -> void
+Shmuelie.Dsc.Json.DscResourceExportMethod.ExtensionData.get -> System.Collections.Generic.Dictionary<string!, System.Text.Json.JsonElement>?
+Shmuelie.Dsc.Json.DscResourceExportMethod.ExtensionData.set -> void
+Shmuelie.Dsc.Json.DscResourceExportMethod.Input.get -> Shmuelie.Dsc.Json.DscInputKind?
+Shmuelie.Dsc.Json.DscResourceExportMethod.Input.init -> void
+Shmuelie.Dsc.Json.DscResourceExportMethod.RequireSecurityContext.get -> Shmuelie.Dsc.Json.DscSecurityContextKind?
+Shmuelie.Dsc.Json.DscResourceExportMethod.RequireSecurityContext.init -> void
+Shmuelie.Dsc.Json.DscResourceExportMethod.Schema.get -> Shmuelie.Dsc.Json.DscResourceSchema?
+Shmuelie.Dsc.Json.DscResourceExportMethod.Schema.init -> void
+Shmuelie.Dsc.Json.DscResourceExportMethod.SupportsFiltering.get -> bool?
+Shmuelie.Dsc.Json.DscResourceExportMethod.SupportsFiltering.init -> void
+Shmuelie.Dsc.Json.DscResourceGetMethod
+Shmuelie.Dsc.Json.DscResourceGetMethod.<Clone>$() -> Shmuelie.Dsc.Json.DscResourceGetMethod!
+Shmuelie.Dsc.Json.DscResourceGetMethod.Args.get -> System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Json.DscCommandArgument!>?
+Shmuelie.Dsc.Json.DscResourceGetMethod.Args.init -> void
+Shmuelie.Dsc.Json.DscResourceGetMethod.DscResourceGetMethod() -> void
+Shmuelie.Dsc.Json.DscResourceGetMethod.Equals(Shmuelie.Dsc.Json.DscResourceGetMethod? other) -> bool
+Shmuelie.Dsc.Json.DscResourceGetMethod.Executable.get -> string?
+Shmuelie.Dsc.Json.DscResourceGetMethod.Executable.init -> void
+Shmuelie.Dsc.Json.DscResourceGetMethod.ExtensionData.get -> System.Collections.Generic.Dictionary<string!, System.Text.Json.JsonElement>?
+Shmuelie.Dsc.Json.DscResourceGetMethod.ExtensionData.set -> void
+Shmuelie.Dsc.Json.DscResourceGetMethod.Input.get -> Shmuelie.Dsc.Json.DscInputKind?
+Shmuelie.Dsc.Json.DscResourceGetMethod.Input.init -> void
+Shmuelie.Dsc.Json.DscResourceGetMethod.RequireSecurityContext.get -> Shmuelie.Dsc.Json.DscSecurityContextKind?
+Shmuelie.Dsc.Json.DscResourceGetMethod.RequireSecurityContext.init -> void
+Shmuelie.Dsc.Json.DscResourceJsonRpc
+Shmuelie.Dsc.Json.DscResourceJsonRpc.<Clone>$() -> Shmuelie.Dsc.Json.DscResourceJsonRpc!
+Shmuelie.Dsc.Json.DscResourceJsonRpc.Args.get -> System.Collections.Generic.IReadOnlyList<string!>?
+Shmuelie.Dsc.Json.DscResourceJsonRpc.Args.init -> void
+Shmuelie.Dsc.Json.DscResourceJsonRpc.DscResourceJsonRpc() -> void
+Shmuelie.Dsc.Json.DscResourceJsonRpc.Equals(Shmuelie.Dsc.Json.DscResourceJsonRpc? other) -> bool
+Shmuelie.Dsc.Json.DscResourceJsonRpc.Executable.get -> string!
+Shmuelie.Dsc.Json.DscResourceJsonRpc.Executable.init -> void
+Shmuelie.Dsc.Json.DscResourceJsonRpc.ExtensionData.get -> System.Collections.Generic.Dictionary<string!, System.Text.Json.JsonElement>?
+Shmuelie.Dsc.Json.DscResourceJsonRpc.ExtensionData.set -> void
+Shmuelie.Dsc.Json.DscResourceJsonRpc.InitializeTimeoutMs.get -> ulong?
+Shmuelie.Dsc.Json.DscResourceJsonRpc.InitializeTimeoutMs.init -> void
+Shmuelie.Dsc.Json.DscResourceJsonRpc.RequestTimeoutMs.get -> ulong?
+Shmuelie.Dsc.Json.DscResourceJsonRpc.RequestTimeoutMs.init -> void
+Shmuelie.Dsc.Json.DscResourceJsonRpc.ShutdownTimeoutMs.get -> ulong?
+Shmuelie.Dsc.Json.DscResourceJsonRpc.ShutdownTimeoutMs.init -> void
+Shmuelie.Dsc.Json.DscResourceKind
+Shmuelie.Dsc.Json.DscResourceKind.Adapter = 1 -> Shmuelie.Dsc.Json.DscResourceKind
+Shmuelie.Dsc.Json.DscResourceKind.ConfigResource = 5 -> Shmuelie.Dsc.Json.DscResourceKind
+Shmuelie.Dsc.Json.DscResourceKind.Exporter = 4 -> Shmuelie.Dsc.Json.DscResourceKind
+Shmuelie.Dsc.Json.DscResourceKind.Group = 2 -> Shmuelie.Dsc.Json.DscResourceKind
+Shmuelie.Dsc.Json.DscResourceKind.Importer = 3 -> Shmuelie.Dsc.Json.DscResourceKind
+Shmuelie.Dsc.Json.DscResourceKind.Resource = 0 -> Shmuelie.Dsc.Json.DscResourceKind
+Shmuelie.Dsc.Json.DscResourceListMethod
+Shmuelie.Dsc.Json.DscResourceListMethod.<Clone>$() -> Shmuelie.Dsc.Json.DscResourceListMethod!
+Shmuelie.Dsc.Json.DscResourceListMethod.Args.get -> System.Collections.Generic.IReadOnlyList<string!>?
+Shmuelie.Dsc.Json.DscResourceListMethod.Args.init -> void
+Shmuelie.Dsc.Json.DscResourceListMethod.DscResourceListMethod() -> void
+Shmuelie.Dsc.Json.DscResourceListMethod.Equals(Shmuelie.Dsc.Json.DscResourceListMethod? other) -> bool
+Shmuelie.Dsc.Json.DscResourceListMethod.Executable.get -> string!
+Shmuelie.Dsc.Json.DscResourceListMethod.Executable.init -> void
+Shmuelie.Dsc.Json.DscResourceListMethod.ExtensionData.get -> System.Collections.Generic.Dictionary<string!, System.Text.Json.JsonElement>?
+Shmuelie.Dsc.Json.DscResourceListMethod.ExtensionData.set -> void
+Shmuelie.Dsc.Json.DscResourceManifest
+Shmuelie.Dsc.Json.DscResourceManifest.<Clone>$() -> Shmuelie.Dsc.Json.DscResourceManifest!
+Shmuelie.Dsc.Json.DscResourceManifest.Adapter.get -> Shmuelie.Dsc.Json.DscResourceAdapter?
+Shmuelie.Dsc.Json.DscResourceManifest.Adapter.init -> void
+Shmuelie.Dsc.Json.DscResourceManifest.Condition.get -> string?
+Shmuelie.Dsc.Json.DscResourceManifest.Condition.init -> void
+Shmuelie.Dsc.Json.DscResourceManifest.Delete.get -> Shmuelie.Dsc.Json.DscResourceDeleteMethod?
+Shmuelie.Dsc.Json.DscResourceManifest.Delete.init -> void
+Shmuelie.Dsc.Json.DscResourceManifest.DeprecationMessage.get -> string?
+Shmuelie.Dsc.Json.DscResourceManifest.DeprecationMessage.init -> void
+Shmuelie.Dsc.Json.DscResourceManifest.Description.get -> string?
+Shmuelie.Dsc.Json.DscResourceManifest.Description.init -> void
+Shmuelie.Dsc.Json.DscResourceManifest.DscResourceManifest() -> void
+Shmuelie.Dsc.Json.DscResourceManifest.Equals(Shmuelie.Dsc.Json.DscResourceManifest? other) -> bool
+Shmuelie.Dsc.Json.DscResourceManifest.ExitCodes.get -> System.Collections.Generic.IReadOnlyDictionary<string!, string!>?
+Shmuelie.Dsc.Json.DscResourceManifest.ExitCodes.init -> void
+Shmuelie.Dsc.Json.DscResourceManifest.Export.get -> Shmuelie.Dsc.Json.DscResourceExportMethod?
+Shmuelie.Dsc.Json.DscResourceManifest.Export.init -> void
+Shmuelie.Dsc.Json.DscResourceManifest.ExtensionData.get -> System.Collections.Generic.Dictionary<string!, System.Text.Json.JsonElement>?
+Shmuelie.Dsc.Json.DscResourceManifest.ExtensionData.set -> void
+Shmuelie.Dsc.Json.DscResourceManifest.Get.get -> Shmuelie.Dsc.Json.DscResourceGetMethod?
+Shmuelie.Dsc.Json.DscResourceManifest.Get.init -> void
+Shmuelie.Dsc.Json.DscResourceManifest.JsonRpc.get -> Shmuelie.Dsc.Json.DscResourceJsonRpc?
+Shmuelie.Dsc.Json.DscResourceManifest.JsonRpc.init -> void
+Shmuelie.Dsc.Json.DscResourceManifest.Kind.get -> Shmuelie.Dsc.Json.DscResourceKind?
+Shmuelie.Dsc.Json.DscResourceManifest.Kind.init -> void
+Shmuelie.Dsc.Json.DscResourceManifest.Metadata.get -> Shmuelie.Dsc.Json.DscMetadata?
+Shmuelie.Dsc.Json.DscResourceManifest.Metadata.init -> void
+Shmuelie.Dsc.Json.DscResourceManifest.Resolve.get -> Shmuelie.Dsc.Json.DscResourceResolveMethod?
+Shmuelie.Dsc.Json.DscResourceManifest.Resolve.init -> void
+Shmuelie.Dsc.Json.DscResourceManifest.ResourceSchema.get -> Shmuelie.Dsc.Json.DscResourceSchema?
+Shmuelie.Dsc.Json.DscResourceManifest.ResourceSchema.init -> void
+Shmuelie.Dsc.Json.DscResourceManifest.Schema.get -> string!
+Shmuelie.Dsc.Json.DscResourceManifest.Schema.init -> void
+Shmuelie.Dsc.Json.DscResourceManifest.Set.get -> Shmuelie.Dsc.Json.DscResourceSetMethod?
+Shmuelie.Dsc.Json.DscResourceManifest.Set.init -> void
+Shmuelie.Dsc.Json.DscResourceManifest.Tags.get -> System.Collections.Generic.IReadOnlyList<string!>?
+Shmuelie.Dsc.Json.DscResourceManifest.Tags.init -> void
+Shmuelie.Dsc.Json.DscResourceManifest.Test.get -> Shmuelie.Dsc.Json.DscResourceTestMethod?
+Shmuelie.Dsc.Json.DscResourceManifest.Test.init -> void
+Shmuelie.Dsc.Json.DscResourceManifest.Type.get -> string!
+Shmuelie.Dsc.Json.DscResourceManifest.Type.init -> void
+Shmuelie.Dsc.Json.DscResourceManifest.Validate.get -> Shmuelie.Dsc.Json.DscResourceValidateMethod?
+Shmuelie.Dsc.Json.DscResourceManifest.Validate.init -> void
+Shmuelie.Dsc.Json.DscResourceManifest.Version.get -> string!
+Shmuelie.Dsc.Json.DscResourceManifest.Version.init -> void
+Shmuelie.Dsc.Json.DscResourceManifest.WhatIf.get -> Shmuelie.Dsc.Json.DscResourceSetMethod?
+Shmuelie.Dsc.Json.DscResourceManifest.WhatIf.init -> void
+Shmuelie.Dsc.Json.DscResourceManifestList
+Shmuelie.Dsc.Json.DscResourceManifestList.<Clone>$() -> Shmuelie.Dsc.Json.DscResourceManifestList!
+Shmuelie.Dsc.Json.DscResourceManifestList.DscResourceManifestList() -> void
+Shmuelie.Dsc.Json.DscResourceManifestList.Equals(Shmuelie.Dsc.Json.DscResourceManifestList? other) -> bool
+Shmuelie.Dsc.Json.DscResourceManifestList.ExtensionData.get -> System.Collections.Generic.Dictionary<string!, System.Text.Json.JsonElement>?
+Shmuelie.Dsc.Json.DscResourceManifestList.ExtensionData.set -> void
+Shmuelie.Dsc.Json.DscResourceManifestList.Resources.get -> System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Json.DscResourceManifest!>!
+Shmuelie.Dsc.Json.DscResourceManifestList.Resources.init -> void
+Shmuelie.Dsc.Json.DscResourceMessage
+Shmuelie.Dsc.Json.DscResourceMessage.<Clone>$() -> Shmuelie.Dsc.Json.DscResourceMessage!
+Shmuelie.Dsc.Json.DscResourceMessage.DscResourceMessage() -> void
+Shmuelie.Dsc.Json.DscResourceMessage.Equals(Shmuelie.Dsc.Json.DscResourceMessage? other) -> bool
+Shmuelie.Dsc.Json.DscResourceMessage.Level.get -> Shmuelie.Dsc.Json.DscMessageLevel
+Shmuelie.Dsc.Json.DscResourceMessage.Level.init -> void
+Shmuelie.Dsc.Json.DscResourceMessage.Message.get -> string!
+Shmuelie.Dsc.Json.DscResourceMessage.Message.init -> void
+Shmuelie.Dsc.Json.DscResourceMessage.Name.get -> string!
+Shmuelie.Dsc.Json.DscResourceMessage.Name.init -> void
+Shmuelie.Dsc.Json.DscResourceMessage.Type.get -> string!
+Shmuelie.Dsc.Json.DscResourceMessage.Type.init -> void
+Shmuelie.Dsc.Json.DscResourcePathCommandArgument
+Shmuelie.Dsc.Json.DscResourcePathCommandArgument.DscResourcePathCommandArgument() -> void
+Shmuelie.Dsc.Json.DscResourcePathCommandArgument.Equals(Shmuelie.Dsc.Json.DscResourcePathCommandArgument? other) -> bool
+Shmuelie.Dsc.Json.DscResourcePathCommandArgument.IncludeQuotes.get -> bool?
+Shmuelie.Dsc.Json.DscResourcePathCommandArgument.IncludeQuotes.init -> void
+Shmuelie.Dsc.Json.DscResourcePathCommandArgument.ResourcePathArg.get -> string!
+Shmuelie.Dsc.Json.DscResourcePathCommandArgument.ResourcePathArg.init -> void
+Shmuelie.Dsc.Json.DscResourceReference
+Shmuelie.Dsc.Json.DscResourceReference.DscResourceReference() -> void
+Shmuelie.Dsc.Json.DscResourceReference.DscResourceReference(string! type, string! name) -> void
+Shmuelie.Dsc.Json.DscResourceReference.Equals(Shmuelie.Dsc.Json.DscResourceReference other) -> bool
+Shmuelie.Dsc.Json.DscResourceReference.Name.get -> string!
+Shmuelie.Dsc.Json.DscResourceReference.ToResourceIdExpression() -> string!
+Shmuelie.Dsc.Json.DscResourceReference.Type.get -> string!
+Shmuelie.Dsc.Json.DscResourceResolveMethod
+Shmuelie.Dsc.Json.DscResourceResolveMethod.<Clone>$() -> Shmuelie.Dsc.Json.DscResourceResolveMethod!
+Shmuelie.Dsc.Json.DscResourceResolveMethod.Args.get -> System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Json.DscCommandArgument!>?
+Shmuelie.Dsc.Json.DscResourceResolveMethod.Args.init -> void
+Shmuelie.Dsc.Json.DscResourceResolveMethod.DscResourceResolveMethod() -> void
+Shmuelie.Dsc.Json.DscResourceResolveMethod.Equals(Shmuelie.Dsc.Json.DscResourceResolveMethod? other) -> bool
+Shmuelie.Dsc.Json.DscResourceResolveMethod.Executable.get -> string?
+Shmuelie.Dsc.Json.DscResourceResolveMethod.Executable.init -> void
+Shmuelie.Dsc.Json.DscResourceResolveMethod.ExtensionData.get -> System.Collections.Generic.Dictionary<string!, System.Text.Json.JsonElement>?
+Shmuelie.Dsc.Json.DscResourceResolveMethod.ExtensionData.set -> void
+Shmuelie.Dsc.Json.DscResourceResolveMethod.Input.get -> Shmuelie.Dsc.Json.DscInputKind?
+Shmuelie.Dsc.Json.DscResourceResolveMethod.Input.init -> void
+Shmuelie.Dsc.Json.DscResourceResult<TResponse, TResourceMetadata>
+Shmuelie.Dsc.Json.DscResourceResult<TResponse, TResourceMetadata>.DscResourceResult() -> void
+Shmuelie.Dsc.Json.DscResourceResult<TResponse, TResourceMetadata>.ExecutionInformation.get -> Shmuelie.Dsc.Json.DscExecutionInformation?
+Shmuelie.Dsc.Json.DscResourceResult<TResponse, TResourceMetadata>.ExecutionInformation.init -> void
+Shmuelie.Dsc.Json.DscResourceResult<TResponse, TResourceMetadata>.Metadata.get -> TResourceMetadata?
+Shmuelie.Dsc.Json.DscResourceResult<TResponse, TResourceMetadata>.Metadata.init -> void
+Shmuelie.Dsc.Json.DscResourceResult<TResponse, TResourceMetadata>.Name.get -> string!
+Shmuelie.Dsc.Json.DscResourceResult<TResponse, TResourceMetadata>.Name.init -> void
+Shmuelie.Dsc.Json.DscResourceResult<TResponse, TResourceMetadata>.Result.get -> Shmuelie.Dsc.Json.DscResult<TResponse!, TResourceMetadata!>!
+Shmuelie.Dsc.Json.DscResourceResult<TResponse, TResourceMetadata>.Result.init -> void
+Shmuelie.Dsc.Json.DscResourceResult<TResponse, TResourceMetadata>.Type.get -> string!
+Shmuelie.Dsc.Json.DscResourceResult<TResponse, TResourceMetadata>.Type.init -> void
+Shmuelie.Dsc.Json.DscResourceResult<TResponse>
+Shmuelie.Dsc.Json.DscResourceResult<TResponse>.DscResourceResult() -> void
+Shmuelie.Dsc.Json.DscResourceResult<TResponse>.ExecutionInformation.get -> Shmuelie.Dsc.Json.DscExecutionInformation?
+Shmuelie.Dsc.Json.DscResourceResult<TResponse>.ExecutionInformation.init -> void
+Shmuelie.Dsc.Json.DscResourceResult<TResponse>.Metadata.get -> Shmuelie.Dsc.Json.DscMetadata?
+Shmuelie.Dsc.Json.DscResourceResult<TResponse>.Metadata.init -> void
+Shmuelie.Dsc.Json.DscResourceResult<TResponse>.Name.get -> string!
+Shmuelie.Dsc.Json.DscResourceResult<TResponse>.Name.init -> void
+Shmuelie.Dsc.Json.DscResourceResult<TResponse>.Result.get -> Shmuelie.Dsc.Json.DscResult<TResponse!>!
+Shmuelie.Dsc.Json.DscResourceResult<TResponse>.Result.init -> void
+Shmuelie.Dsc.Json.DscResourceResult<TResponse>.Type.get -> string!
+Shmuelie.Dsc.Json.DscResourceResult<TResponse>.Type.init -> void
+Shmuelie.Dsc.Json.DscResourceSchema
+Shmuelie.Dsc.Json.DscResourceSchema.<Clone>$() -> Shmuelie.Dsc.Json.DscResourceSchema!
+Shmuelie.Dsc.Json.DscResourceSchema.Command.get -> Shmuelie.Dsc.Json.DscResourceSchemaCommand?
+Shmuelie.Dsc.Json.DscResourceSchema.Command.init -> void
+Shmuelie.Dsc.Json.DscResourceSchema.DscResourceSchema() -> void
+Shmuelie.Dsc.Json.DscResourceSchema.Embedded.get -> System.Text.Json.JsonElement?
+Shmuelie.Dsc.Json.DscResourceSchema.Embedded.init -> void
+Shmuelie.Dsc.Json.DscResourceSchema.Equals(Shmuelie.Dsc.Json.DscResourceSchema? other) -> bool
+Shmuelie.Dsc.Json.DscResourceSchema.ExtensionData.get -> System.Collections.Generic.Dictionary<string!, System.Text.Json.JsonElement>?
+Shmuelie.Dsc.Json.DscResourceSchema.ExtensionData.set -> void
+Shmuelie.Dsc.Json.DscResourceSchemaCommand
+Shmuelie.Dsc.Json.DscResourceSchemaCommand.<Clone>$() -> Shmuelie.Dsc.Json.DscResourceSchemaCommand!
+Shmuelie.Dsc.Json.DscResourceSchemaCommand.Args.get -> System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Json.DscCommandArgument!>?
+Shmuelie.Dsc.Json.DscResourceSchemaCommand.Args.init -> void
+Shmuelie.Dsc.Json.DscResourceSchemaCommand.DscResourceSchemaCommand() -> void
+Shmuelie.Dsc.Json.DscResourceSchemaCommand.Equals(Shmuelie.Dsc.Json.DscResourceSchemaCommand? other) -> bool
+Shmuelie.Dsc.Json.DscResourceSchemaCommand.Executable.get -> string?
+Shmuelie.Dsc.Json.DscResourceSchemaCommand.Executable.init -> void
+Shmuelie.Dsc.Json.DscResourceSchemaCommand.ExtensionData.get -> System.Collections.Generic.Dictionary<string!, System.Text.Json.JsonElement>?
+Shmuelie.Dsc.Json.DscResourceSchemaCommand.ExtensionData.set -> void
+Shmuelie.Dsc.Json.DscResourceSetMethod
+Shmuelie.Dsc.Json.DscResourceSetMethod.<Clone>$() -> Shmuelie.Dsc.Json.DscResourceSetMethod!
+Shmuelie.Dsc.Json.DscResourceSetMethod.Args.get -> System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Json.DscCommandArgument!>?
+Shmuelie.Dsc.Json.DscResourceSetMethod.Args.init -> void
+Shmuelie.Dsc.Json.DscResourceSetMethod.DscResourceSetMethod() -> void
+Shmuelie.Dsc.Json.DscResourceSetMethod.Equals(Shmuelie.Dsc.Json.DscResourceSetMethod? other) -> bool
+Shmuelie.Dsc.Json.DscResourceSetMethod.Executable.get -> string?
+Shmuelie.Dsc.Json.DscResourceSetMethod.Executable.init -> void
+Shmuelie.Dsc.Json.DscResourceSetMethod.ExtensionData.get -> System.Collections.Generic.Dictionary<string!, System.Text.Json.JsonElement>?
+Shmuelie.Dsc.Json.DscResourceSetMethod.ExtensionData.set -> void
+Shmuelie.Dsc.Json.DscResourceSetMethod.HandlesExist.get -> bool?
+Shmuelie.Dsc.Json.DscResourceSetMethod.HandlesExist.init -> void
+Shmuelie.Dsc.Json.DscResourceSetMethod.ImplementsPretest.get -> bool?
+Shmuelie.Dsc.Json.DscResourceSetMethod.ImplementsPretest.init -> void
+Shmuelie.Dsc.Json.DscResourceSetMethod.Input.get -> Shmuelie.Dsc.Json.DscInputKind?
+Shmuelie.Dsc.Json.DscResourceSetMethod.Input.init -> void
+Shmuelie.Dsc.Json.DscResourceSetMethod.RequireSecurityContext.get -> Shmuelie.Dsc.Json.DscSecurityContextKind?
+Shmuelie.Dsc.Json.DscResourceSetMethod.RequireSecurityContext.init -> void
+Shmuelie.Dsc.Json.DscResourceSetMethod.Return.get -> Shmuelie.Dsc.Json.DscReturnKind?
+Shmuelie.Dsc.Json.DscResourceSetMethod.Return.init -> void
+Shmuelie.Dsc.Json.DscResourceSetMethod.WhatIfReturns.get -> Shmuelie.Dsc.Json.DscReturnKind?
+Shmuelie.Dsc.Json.DscResourceSetMethod.WhatIfReturns.init -> void
+Shmuelie.Dsc.Json.DscResourceTestMethod
+Shmuelie.Dsc.Json.DscResourceTestMethod.<Clone>$() -> Shmuelie.Dsc.Json.DscResourceTestMethod!
+Shmuelie.Dsc.Json.DscResourceTestMethod.Args.get -> System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Json.DscCommandArgument!>?
+Shmuelie.Dsc.Json.DscResourceTestMethod.Args.init -> void
+Shmuelie.Dsc.Json.DscResourceTestMethod.DscResourceTestMethod() -> void
+Shmuelie.Dsc.Json.DscResourceTestMethod.Equals(Shmuelie.Dsc.Json.DscResourceTestMethod? other) -> bool
+Shmuelie.Dsc.Json.DscResourceTestMethod.Executable.get -> string?
+Shmuelie.Dsc.Json.DscResourceTestMethod.Executable.init -> void
+Shmuelie.Dsc.Json.DscResourceTestMethod.ExtensionData.get -> System.Collections.Generic.Dictionary<string!, System.Text.Json.JsonElement>?
+Shmuelie.Dsc.Json.DscResourceTestMethod.ExtensionData.set -> void
+Shmuelie.Dsc.Json.DscResourceTestMethod.Input.get -> Shmuelie.Dsc.Json.DscInputKind?
+Shmuelie.Dsc.Json.DscResourceTestMethod.Input.init -> void
+Shmuelie.Dsc.Json.DscResourceTestMethod.RequireSecurityContext.get -> Shmuelie.Dsc.Json.DscSecurityContextKind?
+Shmuelie.Dsc.Json.DscResourceTestMethod.RequireSecurityContext.init -> void
+Shmuelie.Dsc.Json.DscResourceTestMethod.Return.get -> Shmuelie.Dsc.Json.DscReturnKind?
+Shmuelie.Dsc.Json.DscResourceTestMethod.Return.init -> void
+Shmuelie.Dsc.Json.DscResourceTypeCommandArgument
+Shmuelie.Dsc.Json.DscResourceTypeCommandArgument.Deconstruct(out string! ResourceTypeArg) -> void
+Shmuelie.Dsc.Json.DscResourceTypeCommandArgument.DscResourceTypeCommandArgument(string! ResourceTypeArg) -> void
+Shmuelie.Dsc.Json.DscResourceTypeCommandArgument.Equals(Shmuelie.Dsc.Json.DscResourceTypeCommandArgument? other) -> bool
+Shmuelie.Dsc.Json.DscResourceTypeCommandArgument.ResourceTypeArg.get -> string!
+Shmuelie.Dsc.Json.DscResourceTypeCommandArgument.ResourceTypeArg.init -> void
+Shmuelie.Dsc.Json.DscResourceValidateMethod
+Shmuelie.Dsc.Json.DscResourceValidateMethod.<Clone>$() -> Shmuelie.Dsc.Json.DscResourceValidateMethod!
+Shmuelie.Dsc.Json.DscResourceValidateMethod.Args.get -> System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Json.DscCommandArgument!>?
+Shmuelie.Dsc.Json.DscResourceValidateMethod.Args.init -> void
+Shmuelie.Dsc.Json.DscResourceValidateMethod.DscResourceValidateMethod() -> void
+Shmuelie.Dsc.Json.DscResourceValidateMethod.Equals(Shmuelie.Dsc.Json.DscResourceValidateMethod? other) -> bool
+Shmuelie.Dsc.Json.DscResourceValidateMethod.Executable.get -> string?
+Shmuelie.Dsc.Json.DscResourceValidateMethod.Executable.init -> void
+Shmuelie.Dsc.Json.DscResourceValidateMethod.ExtensionData.get -> System.Collections.Generic.Dictionary<string!, System.Text.Json.JsonElement>?
+Shmuelie.Dsc.Json.DscResourceValidateMethod.ExtensionData.set -> void
+Shmuelie.Dsc.Json.DscResourceValidateMethod.Input.get -> Shmuelie.Dsc.Json.DscInputKind?
+Shmuelie.Dsc.Json.DscResourceValidateMethod.Input.init -> void
+Shmuelie.Dsc.Json.DscResourceVersionCommandArgument
+Shmuelie.Dsc.Json.DscResourceVersionCommandArgument.Deconstruct(out string! ResourceVersionArg) -> void
+Shmuelie.Dsc.Json.DscResourceVersionCommandArgument.DscResourceVersionCommandArgument(string! ResourceVersionArg) -> void
+Shmuelie.Dsc.Json.DscResourceVersionCommandArgument.Equals(Shmuelie.Dsc.Json.DscResourceVersionCommandArgument? other) -> bool
+Shmuelie.Dsc.Json.DscResourceVersionCommandArgument.ResourceVersionArg.get -> string!
+Shmuelie.Dsc.Json.DscResourceVersionCommandArgument.ResourceVersionArg.init -> void
+Shmuelie.Dsc.Json.DscResponse
+Shmuelie.Dsc.Json.DscResponse.DscResponse(Shmuelie.Dsc.Json.DscResponse! original) -> void
+Shmuelie.Dsc.Json.DscRestartProcess
+Shmuelie.Dsc.Json.DscRestartProcess.<Clone>$() -> Shmuelie.Dsc.Json.DscRestartProcess!
+Shmuelie.Dsc.Json.DscRestartProcess.DscRestartProcess() -> void
+Shmuelie.Dsc.Json.DscRestartProcess.Equals(Shmuelie.Dsc.Json.DscRestartProcess? other) -> bool
+Shmuelie.Dsc.Json.DscRestartProcess.Id.get -> uint
+Shmuelie.Dsc.Json.DscRestartProcess.Id.init -> void
+Shmuelie.Dsc.Json.DscRestartProcess.Name.get -> string!
+Shmuelie.Dsc.Json.DscRestartProcess.Name.init -> void
+Shmuelie.Dsc.Json.DscRestartRequired
+Shmuelie.Dsc.Json.DscRestartRequired.<Clone>$() -> Shmuelie.Dsc.Json.DscRestartRequired!
+Shmuelie.Dsc.Json.DscRestartRequired.DscRestartRequired() -> void
+Shmuelie.Dsc.Json.DscRestartRequired.Equals(Shmuelie.Dsc.Json.DscRestartRequired? other) -> bool
+Shmuelie.Dsc.Json.DscRestartRequired.Process.get -> Shmuelie.Dsc.Json.DscRestartProcess?
+Shmuelie.Dsc.Json.DscRestartRequired.Process.init -> void
+Shmuelie.Dsc.Json.DscRestartRequired.Service.get -> string?
+Shmuelie.Dsc.Json.DscRestartRequired.Service.init -> void
+Shmuelie.Dsc.Json.DscRestartRequired.System.get -> string?
+Shmuelie.Dsc.Json.DscRestartRequired.System.init -> void
+Shmuelie.Dsc.Json.DscResult<TResponse, TResourceMetadata>
+Shmuelie.Dsc.Json.DscResult<TResponse>
+Shmuelie.Dsc.Json.DscReturnKind
+Shmuelie.Dsc.Json.DscReturnKind.State = 0 -> Shmuelie.Dsc.Json.DscReturnKind
+Shmuelie.Dsc.Json.DscReturnKind.StateAndDiff = 1 -> Shmuelie.Dsc.Json.DscReturnKind
+Shmuelie.Dsc.Json.DscSecurityContextKind
+Shmuelie.Dsc.Json.DscSecurityContextKind.Current = 0 -> Shmuelie.Dsc.Json.DscSecurityContextKind
+Shmuelie.Dsc.Json.DscSecurityContextKind.Elevated = 1 -> Shmuelie.Dsc.Json.DscSecurityContextKind
+Shmuelie.Dsc.Json.DscSecurityContextKind.Restricted = 2 -> Shmuelie.Dsc.Json.DscSecurityContextKind
+Shmuelie.Dsc.Json.DscSetResponse
+Shmuelie.Dsc.Json.DscSetResponse.AfterState.get -> System.Text.Json.JsonElement
+Shmuelie.Dsc.Json.DscSetResponse.AfterState.init -> void
+Shmuelie.Dsc.Json.DscSetResponse.BeforeState.get -> System.Text.Json.JsonElement
+Shmuelie.Dsc.Json.DscSetResponse.BeforeState.init -> void
+Shmuelie.Dsc.Json.DscSetResponse.ChangedProperties.get -> System.Collections.Generic.IReadOnlyList<string!>?
+Shmuelie.Dsc.Json.DscSetResponse.ChangedProperties.init -> void
+Shmuelie.Dsc.Json.DscSetResponse.DscSetResponse() -> void
+Shmuelie.Dsc.Json.DscSetResponse.Equals(Shmuelie.Dsc.Json.DscSetResponse? other) -> bool
+Shmuelie.Dsc.Json.DscSetResponse.GetAfterState<TState>(System.Text.Json.Serialization.Metadata.JsonTypeInfo<TState>! jsonTypeInfo) -> TState?
+Shmuelie.Dsc.Json.DscSetResponse.GetBeforeState<TState>(System.Text.Json.Serialization.Metadata.JsonTypeInfo<TState>! jsonTypeInfo) -> TState?
+Shmuelie.Dsc.Json.DscSetResponse.ToTypedResponse<TState>(System.Text.Json.Serialization.Metadata.JsonTypeInfo<TState>! jsonTypeInfo) -> Shmuelie.Dsc.Json.DscSetResponse<TState>!
+Shmuelie.Dsc.Json.DscSetResponse.TryGetAfterState<TState>(System.Text.Json.Serialization.Metadata.JsonTypeInfo<TState>! jsonTypeInfo, out TState? state) -> bool
+Shmuelie.Dsc.Json.DscSetResponse.TryGetBeforeState<TState>(System.Text.Json.Serialization.Metadata.JsonTypeInfo<TState>! jsonTypeInfo, out TState? state) -> bool
+Shmuelie.Dsc.Json.DscSetResponse<TState>
+Shmuelie.Dsc.Json.DscSetResponse<TState>.AfterState.get -> TState
+Shmuelie.Dsc.Json.DscSetResponse<TState>.AfterState.init -> void
+Shmuelie.Dsc.Json.DscSetResponse<TState>.BeforeState.get -> TState
+Shmuelie.Dsc.Json.DscSetResponse<TState>.BeforeState.init -> void
+Shmuelie.Dsc.Json.DscSetResponse<TState>.ChangedProperties.get -> System.Collections.Generic.IReadOnlyList<string!>?
+Shmuelie.Dsc.Json.DscSetResponse<TState>.ChangedProperties.init -> void
+Shmuelie.Dsc.Json.DscSetResponse<TState>.DscSetResponse() -> void
+Shmuelie.Dsc.Json.DscSetResponse<TState>.Equals(Shmuelie.Dsc.Json.DscSetResponse<TState>? other) -> bool
+Shmuelie.Dsc.Json.DscStringCommandArgument
+Shmuelie.Dsc.Json.DscStringCommandArgument.Deconstruct(out string! Value) -> void
+Shmuelie.Dsc.Json.DscStringCommandArgument.DscStringCommandArgument(string! Value) -> void
+Shmuelie.Dsc.Json.DscStringCommandArgument.Equals(Shmuelie.Dsc.Json.DscStringCommandArgument? other) -> bool
+Shmuelie.Dsc.Json.DscStringCommandArgument.Value.get -> string!
+Shmuelie.Dsc.Json.DscStringCommandArgument.Value.init -> void
+Shmuelie.Dsc.Json.DscTestResponse
+Shmuelie.Dsc.Json.DscTestResponse.ActualState.get -> System.Text.Json.JsonElement
+Shmuelie.Dsc.Json.DscTestResponse.ActualState.init -> void
+Shmuelie.Dsc.Json.DscTestResponse.DesiredState.get -> System.Text.Json.JsonElement
+Shmuelie.Dsc.Json.DscTestResponse.DesiredState.init -> void
+Shmuelie.Dsc.Json.DscTestResponse.DifferingProperties.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Shmuelie.Dsc.Json.DscTestResponse.DifferingProperties.init -> void
+Shmuelie.Dsc.Json.DscTestResponse.DscTestResponse() -> void
+Shmuelie.Dsc.Json.DscTestResponse.Equals(Shmuelie.Dsc.Json.DscTestResponse? other) -> bool
+Shmuelie.Dsc.Json.DscTestResponse.GetActualState<TState>(System.Text.Json.Serialization.Metadata.JsonTypeInfo<TState>! jsonTypeInfo) -> TState?
+Shmuelie.Dsc.Json.DscTestResponse.GetDesiredState<TState>(System.Text.Json.Serialization.Metadata.JsonTypeInfo<TState>! jsonTypeInfo) -> TState?
+Shmuelie.Dsc.Json.DscTestResponse.InDesiredState.get -> bool
+Shmuelie.Dsc.Json.DscTestResponse.InDesiredState.init -> void
+Shmuelie.Dsc.Json.DscTestResponse.ToTypedResponse<TState>(System.Text.Json.Serialization.Metadata.JsonTypeInfo<TState>! jsonTypeInfo) -> Shmuelie.Dsc.Json.DscTestResponse<TState>!
+Shmuelie.Dsc.Json.DscTestResponse.TryGetActualState<TState>(System.Text.Json.Serialization.Metadata.JsonTypeInfo<TState>! jsonTypeInfo, out TState? state) -> bool
+Shmuelie.Dsc.Json.DscTestResponse.TryGetDesiredState<TState>(System.Text.Json.Serialization.Metadata.JsonTypeInfo<TState>! jsonTypeInfo, out TState? state) -> bool
+Shmuelie.Dsc.Json.DscTestResponse<TState>
+Shmuelie.Dsc.Json.DscTestResponse<TState>.ActualState.get -> TState
+Shmuelie.Dsc.Json.DscTestResponse<TState>.ActualState.init -> void
+Shmuelie.Dsc.Json.DscTestResponse<TState>.DesiredState.get -> TState
+Shmuelie.Dsc.Json.DscTestResponse<TState>.DesiredState.init -> void
+Shmuelie.Dsc.Json.DscTestResponse<TState>.DifferingProperties.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Shmuelie.Dsc.Json.DscTestResponse<TState>.DifferingProperties.init -> void
+Shmuelie.Dsc.Json.DscTestResponse<TState>.DscTestResponse() -> void
+Shmuelie.Dsc.Json.DscTestResponse<TState>.Equals(Shmuelie.Dsc.Json.DscTestResponse<TState>? other) -> bool
+Shmuelie.Dsc.Json.DscTestResponse<TState>.InDesiredState.get -> bool
+Shmuelie.Dsc.Json.DscTestResponse<TState>.InDesiredState.init -> void
+Shmuelie.Dsc.Json.DscTypedConfigurationDocument<TResource, TDocumentMetadata>
+Shmuelie.Dsc.Json.DscTypedConfigurationDocument<TResource, TDocumentMetadata>.DscTypedConfigurationDocument() -> void
+Shmuelie.Dsc.Json.DscTypedConfigurationDocument<TResource, TDocumentMetadata>.Equals(Shmuelie.Dsc.Json.DscTypedConfigurationDocument<TResource!, TDocumentMetadata!>? other) -> bool
+Shmuelie.Dsc.Json.DscTypedConfigurationDocument<TResource, TDocumentMetadata>.Metadata.get -> TDocumentMetadata?
+Shmuelie.Dsc.Json.DscTypedConfigurationDocument<TResource, TDocumentMetadata>.Metadata.init -> void
+Shmuelie.Dsc.Json.DscTypedConfigurationDocument<TResource, TDocumentMetadata>.Resources.get -> System.Collections.Generic.IReadOnlyList<TResource!>!
+Shmuelie.Dsc.Json.DscTypedConfigurationDocument<TResource, TDocumentMetadata>.Resources.init -> void
+Shmuelie.Dsc.Json.DscTypedConfigurationDocument<TResource>
+Shmuelie.Dsc.Json.DscTypedConfigurationDocument<TResource>.DscTypedConfigurationDocument() -> void
+Shmuelie.Dsc.Json.DscTypedConfigurationDocument<TResource>.Equals(Shmuelie.Dsc.Json.DscTypedConfigurationDocument<TResource!>? other) -> bool
+Shmuelie.Dsc.Json.DscTypedConfigurationDocument<TResource>.Metadata.get -> Shmuelie.Dsc.Json.DscMetadata?
+Shmuelie.Dsc.Json.DscTypedConfigurationDocument<TResource>.Metadata.init -> void
+Shmuelie.Dsc.Json.DscTypedConfigurationDocument<TResource>.Resources.get -> System.Collections.Generic.IReadOnlyList<TResource!>!
+Shmuelie.Dsc.Json.DscTypedConfigurationDocument<TResource>.Resources.init -> void
+Shmuelie.Dsc.Json.DscUserFunction
+Shmuelie.Dsc.Json.DscUserFunction.<Clone>$() -> Shmuelie.Dsc.Json.DscUserFunction!
+Shmuelie.Dsc.Json.DscUserFunction.DscUserFunction() -> void
+Shmuelie.Dsc.Json.DscUserFunction.Equals(Shmuelie.Dsc.Json.DscUserFunction? other) -> bool
+Shmuelie.Dsc.Json.DscUserFunction.Members.get -> System.Collections.Generic.IReadOnlyDictionary<string!, Shmuelie.Dsc.Json.DscUserFunctionDefinition!>!
+Shmuelie.Dsc.Json.DscUserFunction.Members.init -> void
+Shmuelie.Dsc.Json.DscUserFunction.Namespace.get -> string!
+Shmuelie.Dsc.Json.DscUserFunction.Namespace.init -> void
+Shmuelie.Dsc.Json.DscUserFunctionDefinition
+Shmuelie.Dsc.Json.DscUserFunctionDefinition.<Clone>$() -> Shmuelie.Dsc.Json.DscUserFunctionDefinition!
+Shmuelie.Dsc.Json.DscUserFunctionDefinition.DscUserFunctionDefinition() -> void
+Shmuelie.Dsc.Json.DscUserFunctionDefinition.Equals(Shmuelie.Dsc.Json.DscUserFunctionDefinition? other) -> bool
+Shmuelie.Dsc.Json.DscUserFunctionDefinition.Output.get -> Shmuelie.Dsc.Json.DscUserFunctionOutput!
+Shmuelie.Dsc.Json.DscUserFunctionDefinition.Output.init -> void
+Shmuelie.Dsc.Json.DscUserFunctionDefinition.Parameters.get -> System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Json.DscUserFunctionParameter!>?
+Shmuelie.Dsc.Json.DscUserFunctionDefinition.Parameters.init -> void
+Shmuelie.Dsc.Json.DscUserFunctionOutput
+Shmuelie.Dsc.Json.DscUserFunctionOutput.<Clone>$() -> Shmuelie.Dsc.Json.DscUserFunctionOutput!
+Shmuelie.Dsc.Json.DscUserFunctionOutput.DscUserFunctionOutput() -> void
+Shmuelie.Dsc.Json.DscUserFunctionOutput.Equals(Shmuelie.Dsc.Json.DscUserFunctionOutput? other) -> bool
+Shmuelie.Dsc.Json.DscUserFunctionOutput.Type.get -> Shmuelie.Dsc.Json.DscDataType
+Shmuelie.Dsc.Json.DscUserFunctionOutput.Type.init -> void
+Shmuelie.Dsc.Json.DscUserFunctionOutput.Value.get -> string!
+Shmuelie.Dsc.Json.DscUserFunctionOutput.Value.init -> void
+Shmuelie.Dsc.Json.DscUserFunctionParameter
+Shmuelie.Dsc.Json.DscUserFunctionParameter.<Clone>$() -> Shmuelie.Dsc.Json.DscUserFunctionParameter!
+Shmuelie.Dsc.Json.DscUserFunctionParameter.DscUserFunctionParameter() -> void
+Shmuelie.Dsc.Json.DscUserFunctionParameter.Equals(Shmuelie.Dsc.Json.DscUserFunctionParameter? other) -> bool
+Shmuelie.Dsc.Json.DscUserFunctionParameter.Name.get -> string!
+Shmuelie.Dsc.Json.DscUserFunctionParameter.Name.init -> void
+Shmuelie.Dsc.Json.DscUserFunctionParameter.Type.get -> Shmuelie.Dsc.Json.DscDataType
+Shmuelie.Dsc.Json.DscUserFunctionParameter.Type.init -> void
+Shmuelie.Dsc.Json.DscWhatIfCommandArgument
+Shmuelie.Dsc.Json.DscWhatIfCommandArgument.Deconstruct(out string! WhatIfArg) -> void
+Shmuelie.Dsc.Json.DscWhatIfCommandArgument.DscWhatIfCommandArgument(string! WhatIfArg) -> void
+Shmuelie.Dsc.Json.DscWhatIfCommandArgument.Equals(Shmuelie.Dsc.Json.DscWhatIfCommandArgument? other) -> bool
+Shmuelie.Dsc.Json.DscWhatIfCommandArgument.WhatIfArg.get -> string!
+Shmuelie.Dsc.Json.DscWhatIfCommandArgument.WhatIfArg.init -> void
+Shmuelie.Dsc.Json.Serialization.DscCommandArgumentJsonConverter
+Shmuelie.Dsc.Json.Serialization.DscCommandArgumentJsonConverter.DscCommandArgumentJsonConverter() -> void
+Shmuelie.Dsc.Json.Serialization.DscEquality
+Shmuelie.Dsc.Json.Serialization.DscResultJsonConverter<TResponse, TResourceMetadata>
+Shmuelie.Dsc.Json.Serialization.DscResultJsonConverter<TResponse, TResourceMetadata>.DscResultJsonConverter() -> void
+Shmuelie.Dsc.Json.Serialization.DscResultJsonConverter<TResponse>
+Shmuelie.Dsc.Json.Serialization.DscResultJsonConverter<TResponse>.DscResultJsonConverter() -> void
+Shmuelie.Dsc.Json.Serialization.DscResultJsonConverterFactory
+Shmuelie.Dsc.Json.Serialization.DscResultJsonConverterFactory.DscResultJsonConverterFactory() -> void
+static Shmuelie.Dsc.Json.DscAdaptedContentCommandArgument.operator !=(Shmuelie.Dsc.Json.DscAdaptedContentCommandArgument? left, Shmuelie.Dsc.Json.DscAdaptedContentCommandArgument? right) -> bool
+static Shmuelie.Dsc.Json.DscAdaptedContentCommandArgument.operator ==(Shmuelie.Dsc.Json.DscAdaptedContentCommandArgument? left, Shmuelie.Dsc.Json.DscAdaptedContentCommandArgument? right) -> bool
+static Shmuelie.Dsc.Json.DscCommandArgument.operator !=(Shmuelie.Dsc.Json.DscCommandArgument? left, Shmuelie.Dsc.Json.DscCommandArgument? right) -> bool
+static Shmuelie.Dsc.Json.DscCommandArgument.operator ==(Shmuelie.Dsc.Json.DscCommandArgument? left, Shmuelie.Dsc.Json.DscCommandArgument? right) -> bool
+static Shmuelie.Dsc.Json.DscConfigurationDirectives.operator !=(Shmuelie.Dsc.Json.DscConfigurationDirectives? left, Shmuelie.Dsc.Json.DscConfigurationDirectives? right) -> bool
+static Shmuelie.Dsc.Json.DscConfigurationDirectives.operator ==(Shmuelie.Dsc.Json.DscConfigurationDirectives? left, Shmuelie.Dsc.Json.DscConfigurationDirectives? right) -> bool
+static Shmuelie.Dsc.Json.DscConfigurationDocument.operator !=(Shmuelie.Dsc.Json.DscConfigurationDocument? left, Shmuelie.Dsc.Json.DscConfigurationDocument? right) -> bool
+static Shmuelie.Dsc.Json.DscConfigurationDocument.operator ==(Shmuelie.Dsc.Json.DscConfigurationDocument? left, Shmuelie.Dsc.Json.DscConfigurationDocument? right) -> bool
+static Shmuelie.Dsc.Json.DscConfigurationDocumentBase.operator !=(Shmuelie.Dsc.Json.DscConfigurationDocumentBase? left, Shmuelie.Dsc.Json.DscConfigurationDocumentBase? right) -> bool
+static Shmuelie.Dsc.Json.DscConfigurationDocumentBase.operator ==(Shmuelie.Dsc.Json.DscConfigurationDocumentBase? left, Shmuelie.Dsc.Json.DscConfigurationDocumentBase? right) -> bool
+static Shmuelie.Dsc.Json.DscConfigurationGetResult.operator !=(Shmuelie.Dsc.Json.DscConfigurationGetResult? left, Shmuelie.Dsc.Json.DscConfigurationGetResult? right) -> bool
+static Shmuelie.Dsc.Json.DscConfigurationGetResult.operator ==(Shmuelie.Dsc.Json.DscConfigurationGetResult? left, Shmuelie.Dsc.Json.DscConfigurationGetResult? right) -> bool
+static Shmuelie.Dsc.Json.DscConfigurationResource.FromResource<TResource>(TResource! resource, System.Text.Json.Serialization.Metadata.JsonTypeInfo<TResource!>! jsonTypeInfo) -> Shmuelie.Dsc.Json.DscConfigurationResource!
+static Shmuelie.Dsc.Json.DscConfigurationResource.operator !=(Shmuelie.Dsc.Json.DscConfigurationResource? left, Shmuelie.Dsc.Json.DscConfigurationResource? right) -> bool
+static Shmuelie.Dsc.Json.DscConfigurationResource.operator ==(Shmuelie.Dsc.Json.DscConfigurationResource? left, Shmuelie.Dsc.Json.DscConfigurationResource? right) -> bool
+static Shmuelie.Dsc.Json.DscConfigurationResourceBase.operator !=(Shmuelie.Dsc.Json.DscConfigurationResourceBase? left, Shmuelie.Dsc.Json.DscConfigurationResourceBase? right) -> bool
+static Shmuelie.Dsc.Json.DscConfigurationResourceBase.operator ==(Shmuelie.Dsc.Json.DscConfigurationResourceBase? left, Shmuelie.Dsc.Json.DscConfigurationResourceBase? right) -> bool
+static Shmuelie.Dsc.Json.DscConfigurationResultBase.operator !=(Shmuelie.Dsc.Json.DscConfigurationResultBase? left, Shmuelie.Dsc.Json.DscConfigurationResultBase? right) -> bool
+static Shmuelie.Dsc.Json.DscConfigurationResultBase.operator ==(Shmuelie.Dsc.Json.DscConfigurationResultBase? left, Shmuelie.Dsc.Json.DscConfigurationResultBase? right) -> bool
+static Shmuelie.Dsc.Json.DscConfigurationSetResult.operator !=(Shmuelie.Dsc.Json.DscConfigurationSetResult? left, Shmuelie.Dsc.Json.DscConfigurationSetResult? right) -> bool
+static Shmuelie.Dsc.Json.DscConfigurationSetResult.operator ==(Shmuelie.Dsc.Json.DscConfigurationSetResult? left, Shmuelie.Dsc.Json.DscConfigurationSetResult? right) -> bool
+static Shmuelie.Dsc.Json.DscConfigurationTestResult.operator !=(Shmuelie.Dsc.Json.DscConfigurationTestResult? left, Shmuelie.Dsc.Json.DscConfigurationTestResult? right) -> bool
+static Shmuelie.Dsc.Json.DscConfigurationTestResult.operator ==(Shmuelie.Dsc.Json.DscConfigurationTestResult? left, Shmuelie.Dsc.Json.DscConfigurationTestResult? right) -> bool
+static Shmuelie.Dsc.Json.DscCopy.operator !=(Shmuelie.Dsc.Json.DscCopy? left, Shmuelie.Dsc.Json.DscCopy? right) -> bool
+static Shmuelie.Dsc.Json.DscCopy.operator ==(Shmuelie.Dsc.Json.DscCopy? left, Shmuelie.Dsc.Json.DscCopy? right) -> bool
+static Shmuelie.Dsc.Json.DscCustomCommandArgument.operator !=(Shmuelie.Dsc.Json.DscCustomCommandArgument? left, Shmuelie.Dsc.Json.DscCustomCommandArgument? right) -> bool
+static Shmuelie.Dsc.Json.DscCustomCommandArgument.operator ==(Shmuelie.Dsc.Json.DscCustomCommandArgument? left, Shmuelie.Dsc.Json.DscCustomCommandArgument? right) -> bool
+static Shmuelie.Dsc.Json.DscExecutionInformation.operator !=(Shmuelie.Dsc.Json.DscExecutionInformation? left, Shmuelie.Dsc.Json.DscExecutionInformation? right) -> bool
+static Shmuelie.Dsc.Json.DscExecutionInformation.operator ==(Shmuelie.Dsc.Json.DscExecutionInformation? left, Shmuelie.Dsc.Json.DscExecutionInformation? right) -> bool
+static Shmuelie.Dsc.Json.DscGetResponse.FromState<TState>(TState actualState, System.Text.Json.Serialization.Metadata.JsonTypeInfo<TState>! jsonTypeInfo) -> Shmuelie.Dsc.Json.DscGetResponse!
+static Shmuelie.Dsc.Json.DscGetResponse.operator !=(Shmuelie.Dsc.Json.DscGetResponse? left, Shmuelie.Dsc.Json.DscGetResponse? right) -> bool
+static Shmuelie.Dsc.Json.DscGetResponse.operator ==(Shmuelie.Dsc.Json.DscGetResponse? left, Shmuelie.Dsc.Json.DscGetResponse? right) -> bool
+static Shmuelie.Dsc.Json.DscGetResponse<TState>.operator !=(Shmuelie.Dsc.Json.DscGetResponse<TState>? left, Shmuelie.Dsc.Json.DscGetResponse<TState>? right) -> bool
+static Shmuelie.Dsc.Json.DscGetResponse<TState>.operator ==(Shmuelie.Dsc.Json.DscGetResponse<TState>? left, Shmuelie.Dsc.Json.DscGetResponse<TState>? right) -> bool
+static Shmuelie.Dsc.Json.DscGroupResource.operator !=(Shmuelie.Dsc.Json.DscGroupResource? left, Shmuelie.Dsc.Json.DscGroupResource? right) -> bool
+static Shmuelie.Dsc.Json.DscGroupResource.operator ==(Shmuelie.Dsc.Json.DscGroupResource? left, Shmuelie.Dsc.Json.DscGroupResource? right) -> bool
+static Shmuelie.Dsc.Json.DscIncludeProperties.operator !=(Shmuelie.Dsc.Json.DscIncludeProperties? left, Shmuelie.Dsc.Json.DscIncludeProperties? right) -> bool
+static Shmuelie.Dsc.Json.DscIncludeProperties.operator ==(Shmuelie.Dsc.Json.DscIncludeProperties? left, Shmuelie.Dsc.Json.DscIncludeProperties? right) -> bool
+static Shmuelie.Dsc.Json.DscIncludeResource.operator !=(Shmuelie.Dsc.Json.DscIncludeResource? left, Shmuelie.Dsc.Json.DscIncludeResource? right) -> bool
+static Shmuelie.Dsc.Json.DscIncludeResource.operator ==(Shmuelie.Dsc.Json.DscIncludeResource? left, Shmuelie.Dsc.Json.DscIncludeResource? right) -> bool
+static Shmuelie.Dsc.Json.DscJsonInputCommandArgument.operator !=(Shmuelie.Dsc.Json.DscJsonInputCommandArgument? left, Shmuelie.Dsc.Json.DscJsonInputCommandArgument? right) -> bool
+static Shmuelie.Dsc.Json.DscJsonInputCommandArgument.operator ==(Shmuelie.Dsc.Json.DscJsonInputCommandArgument? left, Shmuelie.Dsc.Json.DscJsonInputCommandArgument? right) -> bool
+static Shmuelie.Dsc.Json.DscJsonSerializerContext.Default.get -> Shmuelie.Dsc.Json.DscJsonSerializerContext!
+static Shmuelie.Dsc.Json.DscMetadata.FromMetadata<TMetadata>(TMetadata! metadata, System.Text.Json.Serialization.Metadata.JsonTypeInfo<TMetadata!>! jsonTypeInfo) -> Shmuelie.Dsc.Json.DscMetadata!
+static Shmuelie.Dsc.Json.DscMetadata.operator !=(Shmuelie.Dsc.Json.DscMetadata? left, Shmuelie.Dsc.Json.DscMetadata? right) -> bool
+static Shmuelie.Dsc.Json.DscMetadata.operator ==(Shmuelie.Dsc.Json.DscMetadata? left, Shmuelie.Dsc.Json.DscMetadata? right) -> bool
+static Shmuelie.Dsc.Json.DscOutput.operator !=(Shmuelie.Dsc.Json.DscOutput? left, Shmuelie.Dsc.Json.DscOutput? right) -> bool
+static Shmuelie.Dsc.Json.DscOutput.operator ==(Shmuelie.Dsc.Json.DscOutput? left, Shmuelie.Dsc.Json.DscOutput? right) -> bool
+static Shmuelie.Dsc.Json.DscParameter.operator !=(Shmuelie.Dsc.Json.DscParameter? left, Shmuelie.Dsc.Json.DscParameter? right) -> bool
+static Shmuelie.Dsc.Json.DscParameter.operator ==(Shmuelie.Dsc.Json.DscParameter? left, Shmuelie.Dsc.Json.DscParameter? right) -> bool
+static Shmuelie.Dsc.Json.DscResource<TProperties>.operator !=(Shmuelie.Dsc.Json.DscResource<TProperties>? left, Shmuelie.Dsc.Json.DscResource<TProperties>? right) -> bool
+static Shmuelie.Dsc.Json.DscResource<TProperties>.operator ==(Shmuelie.Dsc.Json.DscResource<TProperties>? left, Shmuelie.Dsc.Json.DscResource<TProperties>? right) -> bool
+static Shmuelie.Dsc.Json.DscResourceAdapter.operator !=(Shmuelie.Dsc.Json.DscResourceAdapter? left, Shmuelie.Dsc.Json.DscResourceAdapter? right) -> bool
+static Shmuelie.Dsc.Json.DscResourceAdapter.operator ==(Shmuelie.Dsc.Json.DscResourceAdapter? left, Shmuelie.Dsc.Json.DscResourceAdapter? right) -> bool
+static Shmuelie.Dsc.Json.DscResourceDeleteMethod.operator !=(Shmuelie.Dsc.Json.DscResourceDeleteMethod? left, Shmuelie.Dsc.Json.DscResourceDeleteMethod? right) -> bool
+static Shmuelie.Dsc.Json.DscResourceDeleteMethod.operator ==(Shmuelie.Dsc.Json.DscResourceDeleteMethod? left, Shmuelie.Dsc.Json.DscResourceDeleteMethod? right) -> bool
+static Shmuelie.Dsc.Json.DscResourceDirectives.operator !=(Shmuelie.Dsc.Json.DscResourceDirectives? left, Shmuelie.Dsc.Json.DscResourceDirectives? right) -> bool
+static Shmuelie.Dsc.Json.DscResourceDirectives.operator ==(Shmuelie.Dsc.Json.DscResourceDirectives? left, Shmuelie.Dsc.Json.DscResourceDirectives? right) -> bool
+static Shmuelie.Dsc.Json.DscResourceExportMethod.operator !=(Shmuelie.Dsc.Json.DscResourceExportMethod? left, Shmuelie.Dsc.Json.DscResourceExportMethod? right) -> bool
+static Shmuelie.Dsc.Json.DscResourceExportMethod.operator ==(Shmuelie.Dsc.Json.DscResourceExportMethod? left, Shmuelie.Dsc.Json.DscResourceExportMethod? right) -> bool
+static Shmuelie.Dsc.Json.DscResourceGetMethod.operator !=(Shmuelie.Dsc.Json.DscResourceGetMethod? left, Shmuelie.Dsc.Json.DscResourceGetMethod? right) -> bool
+static Shmuelie.Dsc.Json.DscResourceGetMethod.operator ==(Shmuelie.Dsc.Json.DscResourceGetMethod? left, Shmuelie.Dsc.Json.DscResourceGetMethod? right) -> bool
+static Shmuelie.Dsc.Json.DscResourceJsonRpc.operator !=(Shmuelie.Dsc.Json.DscResourceJsonRpc? left, Shmuelie.Dsc.Json.DscResourceJsonRpc? right) -> bool
+static Shmuelie.Dsc.Json.DscResourceJsonRpc.operator ==(Shmuelie.Dsc.Json.DscResourceJsonRpc? left, Shmuelie.Dsc.Json.DscResourceJsonRpc? right) -> bool
+static Shmuelie.Dsc.Json.DscResourceListMethod.operator !=(Shmuelie.Dsc.Json.DscResourceListMethod? left, Shmuelie.Dsc.Json.DscResourceListMethod? right) -> bool
+static Shmuelie.Dsc.Json.DscResourceListMethod.operator ==(Shmuelie.Dsc.Json.DscResourceListMethod? left, Shmuelie.Dsc.Json.DscResourceListMethod? right) -> bool
+static Shmuelie.Dsc.Json.DscResourceManifest.operator !=(Shmuelie.Dsc.Json.DscResourceManifest? left, Shmuelie.Dsc.Json.DscResourceManifest? right) -> bool
+static Shmuelie.Dsc.Json.DscResourceManifest.operator ==(Shmuelie.Dsc.Json.DscResourceManifest? left, Shmuelie.Dsc.Json.DscResourceManifest? right) -> bool
+static Shmuelie.Dsc.Json.DscResourceManifestList.operator !=(Shmuelie.Dsc.Json.DscResourceManifestList? left, Shmuelie.Dsc.Json.DscResourceManifestList? right) -> bool
+static Shmuelie.Dsc.Json.DscResourceManifestList.operator ==(Shmuelie.Dsc.Json.DscResourceManifestList? left, Shmuelie.Dsc.Json.DscResourceManifestList? right) -> bool
+static Shmuelie.Dsc.Json.DscResourceMessage.operator !=(Shmuelie.Dsc.Json.DscResourceMessage? left, Shmuelie.Dsc.Json.DscResourceMessage? right) -> bool
+static Shmuelie.Dsc.Json.DscResourceMessage.operator ==(Shmuelie.Dsc.Json.DscResourceMessage? left, Shmuelie.Dsc.Json.DscResourceMessage? right) -> bool
+static Shmuelie.Dsc.Json.DscResourcePathCommandArgument.operator !=(Shmuelie.Dsc.Json.DscResourcePathCommandArgument? left, Shmuelie.Dsc.Json.DscResourcePathCommandArgument? right) -> bool
+static Shmuelie.Dsc.Json.DscResourcePathCommandArgument.operator ==(Shmuelie.Dsc.Json.DscResourcePathCommandArgument? left, Shmuelie.Dsc.Json.DscResourcePathCommandArgument? right) -> bool
+static Shmuelie.Dsc.Json.DscResourceReference.From(Shmuelie.Dsc.Json.DscConfigurationResourceBase! resource) -> Shmuelie.Dsc.Json.DscResourceReference
+static Shmuelie.Dsc.Json.DscResourceReference.operator !=(Shmuelie.Dsc.Json.DscResourceReference left, Shmuelie.Dsc.Json.DscResourceReference right) -> bool
+static Shmuelie.Dsc.Json.DscResourceReference.operator ==(Shmuelie.Dsc.Json.DscResourceReference left, Shmuelie.Dsc.Json.DscResourceReference right) -> bool
+static Shmuelie.Dsc.Json.DscResourceReference.ResourceId(string! type, string! name) -> string!
+static Shmuelie.Dsc.Json.DscResourceResolveMethod.operator !=(Shmuelie.Dsc.Json.DscResourceResolveMethod? left, Shmuelie.Dsc.Json.DscResourceResolveMethod? right) -> bool
+static Shmuelie.Dsc.Json.DscResourceResolveMethod.operator ==(Shmuelie.Dsc.Json.DscResourceResolveMethod? left, Shmuelie.Dsc.Json.DscResourceResolveMethod? right) -> bool
+static Shmuelie.Dsc.Json.DscResourceSchema.operator !=(Shmuelie.Dsc.Json.DscResourceSchema? left, Shmuelie.Dsc.Json.DscResourceSchema? right) -> bool
+static Shmuelie.Dsc.Json.DscResourceSchema.operator ==(Shmuelie.Dsc.Json.DscResourceSchema? left, Shmuelie.Dsc.Json.DscResourceSchema? right) -> bool
+static Shmuelie.Dsc.Json.DscResourceSchemaCommand.operator !=(Shmuelie.Dsc.Json.DscResourceSchemaCommand? left, Shmuelie.Dsc.Json.DscResourceSchemaCommand? right) -> bool
+static Shmuelie.Dsc.Json.DscResourceSchemaCommand.operator ==(Shmuelie.Dsc.Json.DscResourceSchemaCommand? left, Shmuelie.Dsc.Json.DscResourceSchemaCommand? right) -> bool
+static Shmuelie.Dsc.Json.DscResourceSetMethod.operator !=(Shmuelie.Dsc.Json.DscResourceSetMethod? left, Shmuelie.Dsc.Json.DscResourceSetMethod? right) -> bool
+static Shmuelie.Dsc.Json.DscResourceSetMethod.operator ==(Shmuelie.Dsc.Json.DscResourceSetMethod? left, Shmuelie.Dsc.Json.DscResourceSetMethod? right) -> bool
+static Shmuelie.Dsc.Json.DscResourceTestMethod.operator !=(Shmuelie.Dsc.Json.DscResourceTestMethod? left, Shmuelie.Dsc.Json.DscResourceTestMethod? right) -> bool
+static Shmuelie.Dsc.Json.DscResourceTestMethod.operator ==(Shmuelie.Dsc.Json.DscResourceTestMethod? left, Shmuelie.Dsc.Json.DscResourceTestMethod? right) -> bool
+static Shmuelie.Dsc.Json.DscResourceTypeCommandArgument.operator !=(Shmuelie.Dsc.Json.DscResourceTypeCommandArgument? left, Shmuelie.Dsc.Json.DscResourceTypeCommandArgument? right) -> bool
+static Shmuelie.Dsc.Json.DscResourceTypeCommandArgument.operator ==(Shmuelie.Dsc.Json.DscResourceTypeCommandArgument? left, Shmuelie.Dsc.Json.DscResourceTypeCommandArgument? right) -> bool
+static Shmuelie.Dsc.Json.DscResourceValidateMethod.operator !=(Shmuelie.Dsc.Json.DscResourceValidateMethod? left, Shmuelie.Dsc.Json.DscResourceValidateMethod? right) -> bool
+static Shmuelie.Dsc.Json.DscResourceValidateMethod.operator ==(Shmuelie.Dsc.Json.DscResourceValidateMethod? left, Shmuelie.Dsc.Json.DscResourceValidateMethod? right) -> bool
+static Shmuelie.Dsc.Json.DscResourceVersionCommandArgument.operator !=(Shmuelie.Dsc.Json.DscResourceVersionCommandArgument? left, Shmuelie.Dsc.Json.DscResourceVersionCommandArgument? right) -> bool
+static Shmuelie.Dsc.Json.DscResourceVersionCommandArgument.operator ==(Shmuelie.Dsc.Json.DscResourceVersionCommandArgument? left, Shmuelie.Dsc.Json.DscResourceVersionCommandArgument? right) -> bool
+static Shmuelie.Dsc.Json.DscResponse.operator !=(Shmuelie.Dsc.Json.DscResponse? left, Shmuelie.Dsc.Json.DscResponse? right) -> bool
+static Shmuelie.Dsc.Json.DscResponse.operator ==(Shmuelie.Dsc.Json.DscResponse? left, Shmuelie.Dsc.Json.DscResponse? right) -> bool
+static Shmuelie.Dsc.Json.DscRestartProcess.operator !=(Shmuelie.Dsc.Json.DscRestartProcess? left, Shmuelie.Dsc.Json.DscRestartProcess? right) -> bool
+static Shmuelie.Dsc.Json.DscRestartProcess.operator ==(Shmuelie.Dsc.Json.DscRestartProcess? left, Shmuelie.Dsc.Json.DscRestartProcess? right) -> bool
+static Shmuelie.Dsc.Json.DscRestartRequired.operator !=(Shmuelie.Dsc.Json.DscRestartRequired? left, Shmuelie.Dsc.Json.DscRestartRequired? right) -> bool
+static Shmuelie.Dsc.Json.DscRestartRequired.operator ==(Shmuelie.Dsc.Json.DscRestartRequired? left, Shmuelie.Dsc.Json.DscRestartRequired? right) -> bool
+static Shmuelie.Dsc.Json.DscSetResponse.FromState<TState>(TState beforeState, TState afterState, System.Collections.Generic.IReadOnlyList<string!>? changedProperties, System.Text.Json.Serialization.Metadata.JsonTypeInfo<TState>! jsonTypeInfo) -> Shmuelie.Dsc.Json.DscSetResponse!
+static Shmuelie.Dsc.Json.DscSetResponse.operator !=(Shmuelie.Dsc.Json.DscSetResponse? left, Shmuelie.Dsc.Json.DscSetResponse? right) -> bool
+static Shmuelie.Dsc.Json.DscSetResponse.operator ==(Shmuelie.Dsc.Json.DscSetResponse? left, Shmuelie.Dsc.Json.DscSetResponse? right) -> bool
+static Shmuelie.Dsc.Json.DscSetResponse<TState>.operator !=(Shmuelie.Dsc.Json.DscSetResponse<TState>? left, Shmuelie.Dsc.Json.DscSetResponse<TState>? right) -> bool
+static Shmuelie.Dsc.Json.DscSetResponse<TState>.operator ==(Shmuelie.Dsc.Json.DscSetResponse<TState>? left, Shmuelie.Dsc.Json.DscSetResponse<TState>? right) -> bool
+static Shmuelie.Dsc.Json.DscStringCommandArgument.operator !=(Shmuelie.Dsc.Json.DscStringCommandArgument? left, Shmuelie.Dsc.Json.DscStringCommandArgument? right) -> bool
+static Shmuelie.Dsc.Json.DscStringCommandArgument.operator ==(Shmuelie.Dsc.Json.DscStringCommandArgument? left, Shmuelie.Dsc.Json.DscStringCommandArgument? right) -> bool
+static Shmuelie.Dsc.Json.DscTestResponse.FromState<TState>(TState desiredState, TState actualState, bool inDesiredState, System.Collections.Generic.IReadOnlyList<string!>! differingProperties, System.Text.Json.Serialization.Metadata.JsonTypeInfo<TState>! jsonTypeInfo) -> Shmuelie.Dsc.Json.DscTestResponse!
+static Shmuelie.Dsc.Json.DscTestResponse.operator !=(Shmuelie.Dsc.Json.DscTestResponse? left, Shmuelie.Dsc.Json.DscTestResponse? right) -> bool
+static Shmuelie.Dsc.Json.DscTestResponse.operator ==(Shmuelie.Dsc.Json.DscTestResponse? left, Shmuelie.Dsc.Json.DscTestResponse? right) -> bool
+static Shmuelie.Dsc.Json.DscTestResponse<TState>.operator !=(Shmuelie.Dsc.Json.DscTestResponse<TState>? left, Shmuelie.Dsc.Json.DscTestResponse<TState>? right) -> bool
+static Shmuelie.Dsc.Json.DscTestResponse<TState>.operator ==(Shmuelie.Dsc.Json.DscTestResponse<TState>? left, Shmuelie.Dsc.Json.DscTestResponse<TState>? right) -> bool
+static Shmuelie.Dsc.Json.DscUserFunction.operator !=(Shmuelie.Dsc.Json.DscUserFunction? left, Shmuelie.Dsc.Json.DscUserFunction? right) -> bool
+static Shmuelie.Dsc.Json.DscUserFunction.operator ==(Shmuelie.Dsc.Json.DscUserFunction? left, Shmuelie.Dsc.Json.DscUserFunction? right) -> bool
+static Shmuelie.Dsc.Json.DscUserFunctionDefinition.operator !=(Shmuelie.Dsc.Json.DscUserFunctionDefinition? left, Shmuelie.Dsc.Json.DscUserFunctionDefinition? right) -> bool
+static Shmuelie.Dsc.Json.DscUserFunctionDefinition.operator ==(Shmuelie.Dsc.Json.DscUserFunctionDefinition? left, Shmuelie.Dsc.Json.DscUserFunctionDefinition? right) -> bool
+static Shmuelie.Dsc.Json.DscUserFunctionOutput.operator !=(Shmuelie.Dsc.Json.DscUserFunctionOutput? left, Shmuelie.Dsc.Json.DscUserFunctionOutput? right) -> bool
+static Shmuelie.Dsc.Json.DscUserFunctionOutput.operator ==(Shmuelie.Dsc.Json.DscUserFunctionOutput? left, Shmuelie.Dsc.Json.DscUserFunctionOutput? right) -> bool
+static Shmuelie.Dsc.Json.DscUserFunctionParameter.operator !=(Shmuelie.Dsc.Json.DscUserFunctionParameter? left, Shmuelie.Dsc.Json.DscUserFunctionParameter? right) -> bool
+static Shmuelie.Dsc.Json.DscUserFunctionParameter.operator ==(Shmuelie.Dsc.Json.DscUserFunctionParameter? left, Shmuelie.Dsc.Json.DscUserFunctionParameter? right) -> bool
+static Shmuelie.Dsc.Json.DscWhatIfCommandArgument.operator !=(Shmuelie.Dsc.Json.DscWhatIfCommandArgument? left, Shmuelie.Dsc.Json.DscWhatIfCommandArgument? right) -> bool
+static Shmuelie.Dsc.Json.DscWhatIfCommandArgument.operator ==(Shmuelie.Dsc.Json.DscWhatIfCommandArgument? left, Shmuelie.Dsc.Json.DscWhatIfCommandArgument? right) -> bool
+static Shmuelie.Dsc.Json.Serialization.DscEquality.DictionaryEquals<TValue>(System.Collections.Generic.IReadOnlyDictionary<string!, TValue>? left, System.Collections.Generic.IReadOnlyDictionary<string!, TValue>? right, System.Func<TValue, TValue, bool>! valueEquals) -> bool
+static Shmuelie.Dsc.Json.Serialization.DscEquality.DictionaryEquals<TValue>(System.Collections.Generic.IReadOnlyDictionary<string!, TValue>? left, System.Collections.Generic.IReadOnlyDictionary<string!, TValue>? right) -> bool
+static Shmuelie.Dsc.Json.Serialization.DscEquality.GetDictionaryHashCode<TValue>(System.Collections.Generic.IReadOnlyDictionary<string!, TValue>? dictionary, System.Func<TValue, int>! valueHashCode) -> int
+static Shmuelie.Dsc.Json.Serialization.DscEquality.GetDictionaryHashCode<TValue>(System.Collections.Generic.IReadOnlyDictionary<string!, TValue>? dictionary) -> int
+static Shmuelie.Dsc.Json.Serialization.DscEquality.GetJsonDictionaryHashCode(System.Collections.Generic.IReadOnlyDictionary<string!, System.Text.Json.JsonElement>? dictionary) -> int
+static Shmuelie.Dsc.Json.Serialization.DscEquality.GetJsonElementHashCode(System.Text.Json.JsonElement element) -> int
+static Shmuelie.Dsc.Json.Serialization.DscEquality.GetJsonNestedSequenceHashCode(System.Collections.Generic.IReadOnlyList<System.Collections.Generic.IReadOnlyList<System.Text.Json.JsonElement>?>? items) -> int
+static Shmuelie.Dsc.Json.Serialization.DscEquality.GetJsonSequenceDictionaryHashCode(System.Collections.Generic.IReadOnlyDictionary<string!, System.Collections.Generic.IReadOnlyList<System.Text.Json.JsonElement>!>? dictionary) -> int
+static Shmuelie.Dsc.Json.Serialization.DscEquality.GetJsonSequenceHashCode(System.Collections.Generic.IReadOnlyList<System.Text.Json.JsonElement>? items) -> int
+static Shmuelie.Dsc.Json.Serialization.DscEquality.GetNestedSequenceHashCode<TElement>(System.Collections.Generic.IReadOnlyList<System.Collections.Generic.IReadOnlyList<TElement>?>? items) -> int
+static Shmuelie.Dsc.Json.Serialization.DscEquality.GetNullableJsonDictionaryHashCode(System.Collections.Generic.IReadOnlyDictionary<string!, System.Text.Json.JsonElement?>? dictionary) -> int
+static Shmuelie.Dsc.Json.Serialization.DscEquality.GetNullableJsonElementHashCode(System.Text.Json.JsonElement? element) -> int
+static Shmuelie.Dsc.Json.Serialization.DscEquality.GetNullableJsonNestedSequenceHashCode(System.Collections.Generic.IReadOnlyList<System.Collections.Generic.IReadOnlyList<System.Text.Json.JsonElement?>?>? items) -> int
+static Shmuelie.Dsc.Json.Serialization.DscEquality.GetNullableJsonSequenceDictionaryHashCode(System.Collections.Generic.IReadOnlyDictionary<string!, System.Collections.Generic.IReadOnlyList<System.Text.Json.JsonElement?>!>? dictionary) -> int
+static Shmuelie.Dsc.Json.Serialization.DscEquality.GetNullableJsonSequenceHashCode(System.Collections.Generic.IReadOnlyList<System.Text.Json.JsonElement?>? items) -> int
+static Shmuelie.Dsc.Json.Serialization.DscEquality.GetSequenceDictionaryHashCode<TElement>(System.Collections.Generic.IReadOnlyDictionary<string!, System.Collections.Generic.IReadOnlyList<TElement>!>? dictionary) -> int
+static Shmuelie.Dsc.Json.Serialization.DscEquality.GetSequenceHashCode<T>(System.Collections.Generic.IReadOnlyList<T>? items, System.Func<T, int>! itemHashCode) -> int
+static Shmuelie.Dsc.Json.Serialization.DscEquality.GetSequenceHashCode<T>(System.Collections.Generic.IReadOnlyList<T>? items) -> int
+static Shmuelie.Dsc.Json.Serialization.DscEquality.GetValueHashCode<T>(T? value) -> int
+static Shmuelie.Dsc.Json.Serialization.DscEquality.JsonDictionaryEquals(System.Collections.Generic.IReadOnlyDictionary<string!, System.Text.Json.JsonElement>? left, System.Collections.Generic.IReadOnlyDictionary<string!, System.Text.Json.JsonElement>? right) -> bool
+static Shmuelie.Dsc.Json.Serialization.DscEquality.JsonElementEquals(System.Text.Json.JsonElement left, System.Text.Json.JsonElement right) -> bool
+static Shmuelie.Dsc.Json.Serialization.DscEquality.JsonNestedSequenceEquals(System.Collections.Generic.IReadOnlyList<System.Collections.Generic.IReadOnlyList<System.Text.Json.JsonElement>?>? left, System.Collections.Generic.IReadOnlyList<System.Collections.Generic.IReadOnlyList<System.Text.Json.JsonElement>?>? right) -> bool
+static Shmuelie.Dsc.Json.Serialization.DscEquality.JsonSequenceDictionaryEquals(System.Collections.Generic.IReadOnlyDictionary<string!, System.Collections.Generic.IReadOnlyList<System.Text.Json.JsonElement>!>? left, System.Collections.Generic.IReadOnlyDictionary<string!, System.Collections.Generic.IReadOnlyList<System.Text.Json.JsonElement>!>? right) -> bool
+static Shmuelie.Dsc.Json.Serialization.DscEquality.JsonSequenceEquals(System.Collections.Generic.IReadOnlyList<System.Text.Json.JsonElement>? left, System.Collections.Generic.IReadOnlyList<System.Text.Json.JsonElement>? right) -> bool
+static Shmuelie.Dsc.Json.Serialization.DscEquality.NestedSequenceEquals<TElement>(System.Collections.Generic.IReadOnlyList<System.Collections.Generic.IReadOnlyList<TElement>?>? left, System.Collections.Generic.IReadOnlyList<System.Collections.Generic.IReadOnlyList<TElement>?>? right) -> bool
+static Shmuelie.Dsc.Json.Serialization.DscEquality.NullableJsonDictionaryEquals(System.Collections.Generic.IReadOnlyDictionary<string!, System.Text.Json.JsonElement?>? left, System.Collections.Generic.IReadOnlyDictionary<string!, System.Text.Json.JsonElement?>? right) -> bool
+static Shmuelie.Dsc.Json.Serialization.DscEquality.NullableJsonElementEquals(System.Text.Json.JsonElement? left, System.Text.Json.JsonElement? right) -> bool
+static Shmuelie.Dsc.Json.Serialization.DscEquality.NullableJsonNestedSequenceEquals(System.Collections.Generic.IReadOnlyList<System.Collections.Generic.IReadOnlyList<System.Text.Json.JsonElement?>?>? left, System.Collections.Generic.IReadOnlyList<System.Collections.Generic.IReadOnlyList<System.Text.Json.JsonElement?>?>? right) -> bool
+static Shmuelie.Dsc.Json.Serialization.DscEquality.NullableJsonSequenceDictionaryEquals(System.Collections.Generic.IReadOnlyDictionary<string!, System.Collections.Generic.IReadOnlyList<System.Text.Json.JsonElement?>!>? left, System.Collections.Generic.IReadOnlyDictionary<string!, System.Collections.Generic.IReadOnlyList<System.Text.Json.JsonElement?>!>? right) -> bool
+static Shmuelie.Dsc.Json.Serialization.DscEquality.NullableJsonSequenceEquals(System.Collections.Generic.IReadOnlyList<System.Text.Json.JsonElement?>? left, System.Collections.Generic.IReadOnlyList<System.Text.Json.JsonElement?>? right) -> bool
+static Shmuelie.Dsc.Json.Serialization.DscEquality.SequenceDictionaryEquals<TElement>(System.Collections.Generic.IReadOnlyDictionary<string!, System.Collections.Generic.IReadOnlyList<TElement>!>? left, System.Collections.Generic.IReadOnlyDictionary<string!, System.Collections.Generic.IReadOnlyList<TElement>!>? right) -> bool
+static Shmuelie.Dsc.Json.Serialization.DscEquality.SequenceEquals<T>(System.Collections.Generic.IReadOnlyList<T>? left, System.Collections.Generic.IReadOnlyList<T>? right, System.Func<T, T, bool>! itemEquals) -> bool
+static Shmuelie.Dsc.Json.Serialization.DscEquality.SequenceEquals<T>(System.Collections.Generic.IReadOnlyList<T>? left, System.Collections.Generic.IReadOnlyList<T>? right) -> bool
+static Shmuelie.Dsc.Json.Serialization.DscEquality.ValueEquals<T>(T? left, T? right) -> bool
+virtual Shmuelie.Dsc.Json.DscCommandArgument.EqualityContract.get -> System.Type!
+virtual Shmuelie.Dsc.Json.DscCommandArgument.Equals(Shmuelie.Dsc.Json.DscCommandArgument? other) -> bool
+virtual Shmuelie.Dsc.Json.DscCommandArgument.PrintMembers(System.Text.StringBuilder! builder) -> bool
+virtual Shmuelie.Dsc.Json.DscConfigurationDocumentBase.EqualityContract.get -> System.Type!
+virtual Shmuelie.Dsc.Json.DscConfigurationDocumentBase.Equals(Shmuelie.Dsc.Json.DscConfigurationDocumentBase? other) -> bool
+virtual Shmuelie.Dsc.Json.DscConfigurationDocumentBase.PrintMembers(System.Text.StringBuilder! builder) -> bool
+virtual Shmuelie.Dsc.Json.DscConfigurationResourceBase.EqualityContract.get -> System.Type!
+virtual Shmuelie.Dsc.Json.DscConfigurationResourceBase.Equals(Shmuelie.Dsc.Json.DscConfigurationResourceBase? other) -> bool
+virtual Shmuelie.Dsc.Json.DscConfigurationResourceBase.GetProperties() -> System.Text.Json.JsonElement?
+virtual Shmuelie.Dsc.Json.DscConfigurationResourceBase.GetResources() -> System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Json.DscConfigurationResourceBase!>?
+virtual Shmuelie.Dsc.Json.DscConfigurationResourceBase.PrintMembers(System.Text.StringBuilder! builder) -> bool
+virtual Shmuelie.Dsc.Json.DscConfigurationResult<TResponse, TDocumentMetadata, TResourceMetadata>.Equals(Shmuelie.Dsc.Json.DscConfigurationResult<TResponse!, TDocumentMetadata!, TResourceMetadata!>? other) -> bool
+virtual Shmuelie.Dsc.Json.DscConfigurationResult<TResponse, TDocumentMetadata>.Equals(Shmuelie.Dsc.Json.DscConfigurationResult<TResponse!, TDocumentMetadata!>? other) -> bool
+virtual Shmuelie.Dsc.Json.DscConfigurationResult<TResponse>.Equals(Shmuelie.Dsc.Json.DscConfigurationResult<TResponse!>? other) -> bool
+virtual Shmuelie.Dsc.Json.DscConfigurationResultBase.EqualityContract.get -> System.Type!
+virtual Shmuelie.Dsc.Json.DscConfigurationResultBase.Equals(Shmuelie.Dsc.Json.DscConfigurationResultBase? other) -> bool
+virtual Shmuelie.Dsc.Json.DscConfigurationResultBase.PrintMembers(System.Text.StringBuilder! builder) -> bool
+virtual Shmuelie.Dsc.Json.DscMetadata.<Clone>$() -> Shmuelie.Dsc.Json.DscMetadata!
+virtual Shmuelie.Dsc.Json.DscMetadata.EqualityContract.get -> System.Type!
+virtual Shmuelie.Dsc.Json.DscMetadata.Equals(Shmuelie.Dsc.Json.DscMetadata? other) -> bool
+virtual Shmuelie.Dsc.Json.DscMetadata.PrintMembers(System.Text.StringBuilder! builder) -> bool
+virtual Shmuelie.Dsc.Json.DscResource<TProperties, TResourceMetadata>.Equals(Shmuelie.Dsc.Json.DscResource<TProperties, TResourceMetadata!>? other) -> bool
+virtual Shmuelie.Dsc.Json.DscResource<TProperties>.Equals(Shmuelie.Dsc.Json.DscResource<TProperties>? other) -> bool
+virtual Shmuelie.Dsc.Json.DscResponse.EqualityContract.get -> System.Type!
+virtual Shmuelie.Dsc.Json.DscResponse.Equals(Shmuelie.Dsc.Json.DscResponse? other) -> bool
+virtual Shmuelie.Dsc.Json.DscResponse.PrintMembers(System.Text.StringBuilder! builder) -> bool
+virtual Shmuelie.Dsc.Json.DscResult<TResponse, TResourceMetadata>.EqualityContract.get -> System.Type!
+virtual Shmuelie.Dsc.Json.DscResult<TResponse, TResourceMetadata>.PrintMembers(System.Text.StringBuilder! builder) -> bool
+virtual Shmuelie.Dsc.Json.DscResult<TResponse>.EqualityContract.get -> System.Type!
+virtual Shmuelie.Dsc.Json.DscResult<TResponse>.PrintMembers(System.Text.StringBuilder! builder) -> bool

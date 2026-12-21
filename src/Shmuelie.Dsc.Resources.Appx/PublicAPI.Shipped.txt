@@ -1,1 +1,98 @@
 #nullable enable
+~Shmuelie.Dsc.Resources.Appx.AppxResourcesJsonSerializerContext.AppxPackageProperties.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Appx.AppxPackageProperties>
+~Shmuelie.Dsc.Resources.Appx.AppxResourcesJsonSerializerContext.AppxPackageResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Appx.AppxPackageResource>
+~Shmuelie.Dsc.Resources.Appx.AppxResourcesJsonSerializerContext.Boolean.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<bool>
+~Shmuelie.Dsc.Resources.Appx.AppxResourcesJsonSerializerContext.DateTimeOffset.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.DateTimeOffset>
+~Shmuelie.Dsc.Resources.Appx.AppxResourcesJsonSerializerContext.DictionaryStringJsonElement.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.Dictionary<string, System.Text.Json.JsonElement>>
+~Shmuelie.Dsc.Resources.Appx.AppxResourcesJsonSerializerContext.DscConfigurationDirectives.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscConfigurationDirectives>
+~Shmuelie.Dsc.Resources.Appx.AppxResourcesJsonSerializerContext.DscCopy.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscCopy>
+~Shmuelie.Dsc.Resources.Appx.AppxResourcesJsonSerializerContext.DscCopyMode.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscCopyMode>
+~Shmuelie.Dsc.Resources.Appx.AppxResourcesJsonSerializerContext.DscDataType.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscDataType>
+~Shmuelie.Dsc.Resources.Appx.AppxResourcesJsonSerializerContext.DscExecutionInformation.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscExecutionInformation>
+~Shmuelie.Dsc.Resources.Appx.AppxResourcesJsonSerializerContext.DscExecutionKind.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscExecutionKind>
+~Shmuelie.Dsc.Resources.Appx.AppxResourcesJsonSerializerContext.DscMetadata.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscMetadata>
+~Shmuelie.Dsc.Resources.Appx.AppxResourcesJsonSerializerContext.DscOperation.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscOperation>
+~Shmuelie.Dsc.Resources.Appx.AppxResourcesJsonSerializerContext.DscOutput.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscOutput>
+~Shmuelie.Dsc.Resources.Appx.AppxResourcesJsonSerializerContext.DscParameter.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscParameter>
+~Shmuelie.Dsc.Resources.Appx.AppxResourcesJsonSerializerContext.DscResourceDirectives.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscResourceDirectives>
+~Shmuelie.Dsc.Resources.Appx.AppxResourcesJsonSerializerContext.DscResourceDiscoveryMode.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscResourceDiscoveryMode>
+~Shmuelie.Dsc.Resources.Appx.AppxResourcesJsonSerializerContext.DscRestartProcess.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscRestartProcess>
+~Shmuelie.Dsc.Resources.Appx.AppxResourcesJsonSerializerContext.DscRestartRequired.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscRestartRequired>
+~Shmuelie.Dsc.Resources.Appx.AppxResourcesJsonSerializerContext.DscSecurityContextKind.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscSecurityContextKind>
+~Shmuelie.Dsc.Resources.Appx.AppxResourcesJsonSerializerContext.DscTypedConfigurationDocumentAppxPackageResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscTypedConfigurationDocument<Shmuelie.Dsc.Resources.Appx.AppxPackageResource>>
+~Shmuelie.Dsc.Resources.Appx.AppxResourcesJsonSerializerContext.DscUserFunction.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscUserFunction>
+~Shmuelie.Dsc.Resources.Appx.AppxResourcesJsonSerializerContext.DscUserFunctionDefinition.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscUserFunctionDefinition>
+~Shmuelie.Dsc.Resources.Appx.AppxResourcesJsonSerializerContext.DscUserFunctionOutput.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscUserFunctionOutput>
+~Shmuelie.Dsc.Resources.Appx.AppxResourcesJsonSerializerContext.DscUserFunctionParameter.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscUserFunctionParameter>
+~Shmuelie.Dsc.Resources.Appx.AppxResourcesJsonSerializerContext.Int64.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<long>
+~Shmuelie.Dsc.Resources.Appx.AppxResourcesJsonSerializerContext.IReadOnlyDictionaryStringDscOutput.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyDictionary<string, Shmuelie.Dsc.Json.DscOutput>>
+~Shmuelie.Dsc.Resources.Appx.AppxResourcesJsonSerializerContext.IReadOnlyDictionaryStringDscParameter.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyDictionary<string, Shmuelie.Dsc.Json.DscParameter>>
+~Shmuelie.Dsc.Resources.Appx.AppxResourcesJsonSerializerContext.IReadOnlyDictionaryStringDscUserFunctionDefinition.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyDictionary<string, Shmuelie.Dsc.Json.DscUserFunctionDefinition>>
+~Shmuelie.Dsc.Resources.Appx.AppxResourcesJsonSerializerContext.IReadOnlyDictionaryStringJsonElement.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyDictionary<string, System.Text.Json.JsonElement>>
+~Shmuelie.Dsc.Resources.Appx.AppxResourcesJsonSerializerContext.IReadOnlyListAppxPackageResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.Appx.AppxPackageResource>>
+~Shmuelie.Dsc.Resources.Appx.AppxResourcesJsonSerializerContext.IReadOnlyListDscRestartRequired.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Json.DscRestartRequired>>
+~Shmuelie.Dsc.Resources.Appx.AppxResourcesJsonSerializerContext.IReadOnlyListDscUserFunction.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Json.DscUserFunction>>
+~Shmuelie.Dsc.Resources.Appx.AppxResourcesJsonSerializerContext.IReadOnlyListDscUserFunctionParameter.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Json.DscUserFunctionParameter>>
+~Shmuelie.Dsc.Resources.Appx.AppxResourcesJsonSerializerContext.IReadOnlyListJsonElement.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<System.Text.Json.JsonElement>>
+~Shmuelie.Dsc.Resources.Appx.AppxResourcesJsonSerializerContext.IReadOnlyListString.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<string>>
+~Shmuelie.Dsc.Resources.Appx.AppxResourcesJsonSerializerContext.JsonElement.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Text.Json.JsonElement>
+~Shmuelie.Dsc.Resources.Appx.AppxResourcesJsonSerializerContext.NullableBoolean.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<bool?>
+~Shmuelie.Dsc.Resources.Appx.AppxResourcesJsonSerializerContext.NullableDateTimeOffset.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.DateTimeOffset?>
+~Shmuelie.Dsc.Resources.Appx.AppxResourcesJsonSerializerContext.NullableDscCopyMode.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscCopyMode?>
+~Shmuelie.Dsc.Resources.Appx.AppxResourcesJsonSerializerContext.NullableDscExecutionKind.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscExecutionKind?>
+~Shmuelie.Dsc.Resources.Appx.AppxResourcesJsonSerializerContext.NullableDscOperation.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscOperation?>
+~Shmuelie.Dsc.Resources.Appx.AppxResourcesJsonSerializerContext.NullableDscResourceDiscoveryMode.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscResourceDiscoveryMode?>
+~Shmuelie.Dsc.Resources.Appx.AppxResourcesJsonSerializerContext.NullableDscSecurityContextKind.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscSecurityContextKind?>
+~Shmuelie.Dsc.Resources.Appx.AppxResourcesJsonSerializerContext.NullableInt64.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<long?>
+~Shmuelie.Dsc.Resources.Appx.AppxResourcesJsonSerializerContext.NullableJsonElement.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Text.Json.JsonElement?>
+~Shmuelie.Dsc.Resources.Appx.AppxResourcesJsonSerializerContext.String.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<string>
+~Shmuelie.Dsc.Resources.Appx.AppxResourcesJsonSerializerContext.UInt32.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<uint>
+const Shmuelie.Dsc.Resources.Appx.AppxPackageResource.ResourceType = "Microsoft.Appx/Package" -> string!
+override sealed Shmuelie.Dsc.Resources.Appx.AppxPackageResource.Equals(Shmuelie.Dsc.Json.DscConfigurationResourceBase? other) -> bool
+override Shmuelie.Dsc.Resources.Appx.AppxPackageProperties.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.Appx.AppxPackageProperties.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.Appx.AppxPackageProperties.ToString() -> string!
+override Shmuelie.Dsc.Resources.Appx.AppxPackageResource.<Clone>$() -> Shmuelie.Dsc.Resources.Appx.AppxPackageResource!
+override Shmuelie.Dsc.Resources.Appx.AppxPackageResource.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.Appx.AppxPackageResource.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.Appx.AppxPackageResource.ToString() -> string!
+override Shmuelie.Dsc.Resources.Appx.AppxResourcesJsonSerializerContext.GetTypeInfo(System.Type! type) -> System.Text.Json.Serialization.Metadata.JsonTypeInfo?
+Shmuelie.Dsc.Resources.Appx.AppxPackageProperties
+Shmuelie.Dsc.Resources.Appx.AppxPackageProperties.<Clone>$() -> Shmuelie.Dsc.Resources.Appx.AppxPackageProperties!
+Shmuelie.Dsc.Resources.Appx.AppxPackageProperties.AllowUnsigned.get -> bool?
+Shmuelie.Dsc.Resources.Appx.AppxPackageProperties.AllowUnsigned.init -> void
+Shmuelie.Dsc.Resources.Appx.AppxPackageProperties.AppxPackageProperties() -> void
+Shmuelie.Dsc.Resources.Appx.AppxPackageProperties.Equals(Shmuelie.Dsc.Resources.Appx.AppxPackageProperties? other) -> bool
+Shmuelie.Dsc.Resources.Appx.AppxPackageProperties.Exist.get -> bool?
+Shmuelie.Dsc.Resources.Appx.AppxPackageProperties.Exist.init -> void
+Shmuelie.Dsc.Resources.Appx.AppxPackageProperties.ForceApplicationShutdown.get -> bool?
+Shmuelie.Dsc.Resources.Appx.AppxPackageProperties.ForceApplicationShutdown.init -> void
+Shmuelie.Dsc.Resources.Appx.AppxPackageProperties.InDesiredState.get -> bool?
+Shmuelie.Dsc.Resources.Appx.AppxPackageProperties.InDesiredState.init -> void
+Shmuelie.Dsc.Resources.Appx.AppxPackageProperties.Installed.get -> bool?
+Shmuelie.Dsc.Resources.Appx.AppxPackageProperties.Installed.init -> void
+Shmuelie.Dsc.Resources.Appx.AppxPackageProperties.Metadata.get -> System.Text.Json.JsonElement?
+Shmuelie.Dsc.Resources.Appx.AppxPackageProperties.Metadata.init -> void
+Shmuelie.Dsc.Resources.Appx.AppxPackageProperties.Name.get -> string?
+Shmuelie.Dsc.Resources.Appx.AppxPackageProperties.Name.init -> void
+Shmuelie.Dsc.Resources.Appx.AppxPackageProperties.PackageFamilyName.get -> string?
+Shmuelie.Dsc.Resources.Appx.AppxPackageProperties.PackageFamilyName.init -> void
+Shmuelie.Dsc.Resources.Appx.AppxPackageProperties.Path.get -> string?
+Shmuelie.Dsc.Resources.Appx.AppxPackageProperties.Path.init -> void
+Shmuelie.Dsc.Resources.Appx.AppxPackageProperties.Version.get -> string?
+Shmuelie.Dsc.Resources.Appx.AppxPackageProperties.Version.init -> void
+Shmuelie.Dsc.Resources.Appx.AppxPackageResource
+Shmuelie.Dsc.Resources.Appx.AppxPackageResource.AppxPackageResource() -> void
+Shmuelie.Dsc.Resources.Appx.AppxPackageResource.Equals(Shmuelie.Dsc.Resources.Appx.AppxPackageResource? other) -> bool
+Shmuelie.Dsc.Resources.Appx.AppxPackageResource.Metadata.get -> Shmuelie.Dsc.Json.DscMetadata?
+Shmuelie.Dsc.Resources.Appx.AppxPackageResource.Metadata.init -> void
+Shmuelie.Dsc.Resources.Appx.AppxPackageResource.Properties.get -> Shmuelie.Dsc.Resources.Appx.AppxPackageProperties?
+Shmuelie.Dsc.Resources.Appx.AppxPackageResource.Properties.init -> void
+Shmuelie.Dsc.Resources.Appx.AppxResourcesJsonSerializerContext
+Shmuelie.Dsc.Resources.Appx.AppxResourcesJsonSerializerContext.AppxResourcesJsonSerializerContext() -> void
+Shmuelie.Dsc.Resources.Appx.AppxResourcesJsonSerializerContext.AppxResourcesJsonSerializerContext(System.Text.Json.JsonSerializerOptions! options) -> void
+static Shmuelie.Dsc.Resources.Appx.AppxPackageProperties.operator !=(Shmuelie.Dsc.Resources.Appx.AppxPackageProperties? left, Shmuelie.Dsc.Resources.Appx.AppxPackageProperties? right) -> bool
+static Shmuelie.Dsc.Resources.Appx.AppxPackageProperties.operator ==(Shmuelie.Dsc.Resources.Appx.AppxPackageProperties? left, Shmuelie.Dsc.Resources.Appx.AppxPackageProperties? right) -> bool
+static Shmuelie.Dsc.Resources.Appx.AppxPackageResource.operator !=(Shmuelie.Dsc.Resources.Appx.AppxPackageResource? left, Shmuelie.Dsc.Resources.Appx.AppxPackageResource? right) -> bool
+static Shmuelie.Dsc.Resources.Appx.AppxPackageResource.operator ==(Shmuelie.Dsc.Resources.Appx.AppxPackageResource? left, Shmuelie.Dsc.Resources.Appx.AppxPackageResource? right) -> bool
+static Shmuelie.Dsc.Resources.Appx.AppxResourcesJsonSerializerContext.Default.get -> Shmuelie.Dsc.Resources.Appx.AppxResourcesJsonSerializerContext!

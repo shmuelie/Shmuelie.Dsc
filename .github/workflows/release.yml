@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: 'SemVer package version to pack (e.g. 0.1.0-alpha.1). Defaults to the repository Version property.'
+        description: 'SemVer package version to pack (e.g. 1.0.0). Defaults to the repository Version property.'
         required: false
         type: string
       create_release:
