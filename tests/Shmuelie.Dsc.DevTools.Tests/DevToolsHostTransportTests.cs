@@ -1,0 +1,113 @@
+using System.IO.Pipes;
+using System.Text.Json;
+using Shmuelie.Dsc.Hosting;
+using Shmuelie.Dsc.Json;
+using Shmuelie.Dsc.JsonRpc.Client;
+using Shmuelie.Dsc.JsonRpc.Server;
+using Shmuelie.Dsc.Resources.Shmuelie.DevTools;
+using Shmuelie.Dsc.Tools.DevTools;
+using Xunit;
+
+namespace Shmuelie.Dsc.DevTools.Tests;
+
+public sealed class DevToolsHostTransportTests
+{
+    [Fact]
+    public async Task ManifestPrint_IncludesAllFiveDevToolsResourcesWithCliAndJsonRpc()
+    {
+        DscResourceHost host = DevToolsHostFactory.Create(new FakeProcessRunner());
+        StringWriter stdout = new();
+        StringWriter stderr = new();
+
+        int exitCode = await host.RunAsync(["manifest", "print"], TextReader.Null, stdout, stderr, TestContext.Current.CancellationToken);
+        Assert.Equal(DscHostExitCodes.Success, exitCode);
+
+        DscResourceManifestList? list = JsonSerializer.Deserialize(
+            stdout.ToString(),
+            DscJsonSerializerContext.Default.DscResourceManifestList);
+        Assert.NotNull(list);
+        Assert.Equal(5, list.Resources.Count);
+        Assert.All(list.Resources, manifest =>
+        {
+            Assert.NotNull(manifest.JsonRpc);
+            Assert.Equal("shmuelie-dsc-devtools", manifest.JsonRpc.Executable);
+            Assert.NotNull(manifest.Get);
+            Assert.NotNull(manifest.Test);
+            Assert.NotNull(manifest.Set);
+            Assert.NotNull(manifest.WhatIf);
+        });
+    }
+
+    [Fact]
+    public async Task CliAndJsonRpc_AgreeOnUvToolTest()
+    {
+        FakeProcessRunner runner = new FakeProcessRunner()
+            .WithCommand("uv", "/usr/bin/uv")
+            .EnqueueResult(0, "ruff v0.9.0\n")
+            .EnqueueResult(0, "ruff v0.9.0\n");
+
+        DscResourceHost host = DevToolsHostFactory.Create(runner);
+
+        // CLI path (StateAndDiff: line 0 = actualState, line 1 = differing properties)
+        StringWriter cliOut = new();
+        StringWriter cliErr = new();
+        int cliExit = await host.RunAsync(
+            ["uv-tool", "test"],
+            new StringReader("""{"name":"ruff"}"""),
+            cliOut,
+            cliErr,
+            TestContext.Current.CancellationToken);
+        Assert.Equal(DscHostExitCodes.Success, cliExit);
+        string[] cliLines = cliOut.ToString().Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+        Assert.Equal(2, cliLines.Length);
+        using JsonDocument cliDoc = JsonDocument.Parse(cliLines[0]);
+        Assert.True(cliDoc.RootElement.GetProperty("installed").GetBoolean());
+        Assert.Equal("[]", cliLines[1]);
+
+        // JSON-RPC path via DscJsonRpcClient
+        using AnonymousPipeServerStream clientToServerOut = new(PipeDirection.Out);
+        using AnonymousPipeClientStream clientToServerIn = new(PipeDirection.In, clientToServerOut.ClientSafePipeHandle);
+        using AnonymousPipeServerStream serverToClientOut = new(PipeDirection.Out);
+        using AnonymousPipeClientStream serverToClientIn = new(PipeDirection.In, serverToClientOut.ClientSafePipeHandle);
+
+        DscJsonRpcServer server = host.CreateJsonRpcServer();
+        Task serverTask = server.ServeAsync(clientToServerIn, serverToClientOut, TestContext.Current.CancellationToken);
+
+        await using (DscJsonRpcClient client = new(serverToClientIn, clientToServerOut))
+        {
+            await client.InitializeAsync(cancellationToken: TestContext.Current.CancellationToken);
+            DscTestResponse rpcTest = await client.ResourceTestAsync(
+                UvToolResource.ResourceType,
+                new UvToolProperties { Name = "ruff" },
+                ShmuelieDevToolsResourcesJsonSerializerContext.Default.UvToolProperties,
+                TestContext.Current.CancellationToken);
+            Assert.True(rpcTest.InDesiredState);
+            Assert.Empty(rpcTest.DifferingProperties);
+            await client.ShutdownAsync(TestContext.Current.CancellationToken);
+            await client.ExitAsync(TestContext.Current.CancellationToken);
+        }
+
+        await serverTask;
+    }
+
+    [Fact]
+    public void ProviderModels_RoundTripAndConvertToUntyped()
+    {
+        CopilotPluginResource plugin = new() { Name = "p", Properties = new CopilotPluginProperties { Source = "shmuelie/demo", Name = "demo", Installed = true } };
+        CopilotMarketplaceResource market = new() { Name = "m", Properties = new CopilotMarketplaceProperties { Name = "skills", Repository = "shmuelie/skills", Installed = true } };
+        UvToolResource uv = new() { Name = "u", Properties = new UvToolProperties { Name = "ruff", Installed = true } };
+        NuGetSourceResource nuget = new() { Name = "n", Properties = new NuGetSourceProperties { Name = "nuget.org", Source = "https://api.nuget.org/v3/index.json", Enabled = true } };
+        PythonRuntimeResource py = new() { Name = "py", Properties = new PythonRuntimeProperties { Version = "3.14", Executable = "/usr/bin/python3.14" } };
+
+        Assert.Equal(plugin, JsonSerializer.Deserialize(JsonSerializer.Serialize(plugin, ShmuelieDevToolsResourcesJsonSerializerContext.Default.CopilotPluginResource), ShmuelieDevToolsResourcesJsonSerializerContext.Default.CopilotPluginResource));
+        Assert.Equal(market, JsonSerializer.Deserialize(JsonSerializer.Serialize(market, ShmuelieDevToolsResourcesJsonSerializerContext.Default.CopilotMarketplaceResource), ShmuelieDevToolsResourcesJsonSerializerContext.Default.CopilotMarketplaceResource));
+        Assert.Equal(uv, JsonSerializer.Deserialize(JsonSerializer.Serialize(uv, ShmuelieDevToolsResourcesJsonSerializerContext.Default.UvToolResource), ShmuelieDevToolsResourcesJsonSerializerContext.Default.UvToolResource));
+        Assert.Equal(nuget, JsonSerializer.Deserialize(JsonSerializer.Serialize(nuget, ShmuelieDevToolsResourcesJsonSerializerContext.Default.NuGetSourceResource), ShmuelieDevToolsResourcesJsonSerializerContext.Default.NuGetSourceResource));
+        Assert.Equal(py, JsonSerializer.Deserialize(JsonSerializer.Serialize(py, ShmuelieDevToolsResourcesJsonSerializerContext.Default.PythonRuntimeResource), ShmuelieDevToolsResourcesJsonSerializerContext.Default.PythonRuntimeResource));
+
+        DscConfigurationResource untyped = DscConfigurationResource.FromResource(
+            nuget,
+            ShmuelieDevToolsResourcesJsonSerializerContext.Default.NuGetSourceResource);
+        Assert.Equal(NuGetSourceResource.ResourceType, untyped.Type);
+    }
+}

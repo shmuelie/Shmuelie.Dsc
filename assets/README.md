@@ -40,6 +40,8 @@ All icons in `Shmuelie.Dsc` use **SVG as the master source format** and follow a
 | `Shmuelie.Dsc.Resources.WindowsDeveloper` | Provider | Purple (`#6D28D9`) | Developer code chevrons (`</>`) |
 | `Shmuelie.Dsc.Resources.Shmuelie.FileSystem` | Provider | Amber (`#B45309`) | Outlined folder bar |
 | `Shmuelie.Dsc.Tools.FileSystem` | CLI Tool | Orange (`#C2410C`) | Checked folder |
+| `Shmuelie.Dsc.Resources.Shmuelie.DevTools` | Provider | Emerald (`#047857`) | Terminal prompt (`>_`) |
+| `Shmuelie.Dsc.Tools.DevTools` | CLI Tool | Teal (`#0F766E`) | Crossed developer tools |
 
 ## Regenerating Icons or Adding a New Package Icon
 
