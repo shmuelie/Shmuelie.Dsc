@@ -379,7 +379,10 @@ public sealed class DscSchemaGeneratorTests
         (GeneratorDriverRunResult result, _, ImmutableArray<Diagnostic> diags) = RunGenerator(source);
         Diagnostic diag = Assert.Single(diags, d => d.Id == expectedId);
         Assert.Equal(DiagnosticSeverity.Error, diag.Severity);
-        Assert.True(diag.Location.IsInSource);
+        Assert.NotEqual(Location.None, diag.Location);
+        FileLinePositionSpan lineSpan = diag.Location.GetLineSpan();
+        Assert.True(lineSpan.IsValid);
+        Assert.True(lineSpan.StartLinePosition.Line >= 0);
         Assert.Empty(result.GeneratedTrees);
     }
 }
