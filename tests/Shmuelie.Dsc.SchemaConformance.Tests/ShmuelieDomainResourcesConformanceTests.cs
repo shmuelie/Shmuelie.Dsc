@@ -229,7 +229,7 @@ public sealed class ShmuelieDomainResourcesConformanceTests
             await File.WriteAllTextAsync(sampleMcpJson, """{"servers":{"demo":{"command":"echo"}}}""", TestContext.Current.CancellationToken);
 
             string sampleFlagsJson = Path.Combine(tempRoot, "flags.json");
-            await File.WriteAllTextAsync(sampleFlagsJson, """{"flags":["sample-flag@1"]}""", TestContext.Current.CancellationToken);
+            await File.WriteAllTextAsync(sampleFlagsJson, """["sample-flag@1"]""", TestContext.Current.CancellationToken);
 
             string sampleVsSettings = Path.Combine(tempRoot, "vs.vssettings");
             await File.WriteAllTextAsync(sampleVsSettings, "<UserSettings />", TestContext.Current.CancellationToken);
