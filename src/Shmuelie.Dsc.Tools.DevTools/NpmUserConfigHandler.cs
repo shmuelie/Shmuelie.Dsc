@@ -6,40 +6,8 @@ using Shmuelie.Dsc.Resources.Shmuelie.DevTools;
 namespace Shmuelie.Dsc.Tools.DevTools;
 
 internal sealed partial class NpmUserConfigHandler
-    : DscResourceHandlerBase<NpmUserConfigProperties>
+    : DscSchemaResourceHandlerBase<NpmUserConfigProperties>
 {
-    private const string SchemaJson = """
-        {
-          "$schema": "https://json-schema.org/draft/2020-12/schema",
-          "title": "NpmUserConfig",
-          "type": "object",
-          "additionalProperties": false,
-          "required": ["path", "registry"],
-          "properties": {
-            "path": {
-              "type": "string",
-              "minLength": 1,
-              "description": "Path to the target .npmrc file."
-            },
-            "registry": {
-              "type": "string",
-              "minLength": 1,
-              "description": "Default npm registry URL (written as registry=<registry>)."
-            },
-            "authLines": {
-              "type": "array",
-              "items": { "type": "string" },
-              "description": "Optional additional required .npmrc lines (such as scoped registries or token references)."
-            },
-            "inSync": {
-              "type": "boolean",
-              "readOnly": true,
-              "description": "Indicates whether .npmrc contains the desired registry and all required auth lines."
-            }
-          }
-        }
-        """;
-
     public NpmUserConfigHandler()
         : base(ShmuelieDevToolsResourcesJsonSerializerContext.Default.NpmUserConfigProperties)
     {
@@ -55,8 +23,6 @@ internal sealed partial class NpmUserConfigHandler
 
     public override DscResourceCapabilities Capabilities =>
         DscResourceCapabilities.Get | DscResourceCapabilities.Test | DscResourceCapabilities.Set | DscResourceCapabilities.WhatIf;
-
-    public override string JsonSchemaText => SchemaJson;
 
     internal static List<string> NormalizeAuthLines(IReadOnlyList<string>? authLines)
     {

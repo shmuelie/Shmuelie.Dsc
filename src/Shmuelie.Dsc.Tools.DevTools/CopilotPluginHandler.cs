@@ -5,35 +5,9 @@ using Shmuelie.Dsc.Resources.Shmuelie.DevTools;
 namespace Shmuelie.Dsc.Tools.DevTools;
 
 internal sealed class CopilotPluginHandler(IDscToolProcessRunner processRunner)
-    : DscResourceHandlerBase<CopilotPluginProperties>(
+    : DscSchemaResourceHandlerBase<CopilotPluginProperties>(
         ShmuelieDevToolsResourcesJsonSerializerContext.Default.CopilotPluginProperties)
 {
-    private const string SchemaJson = """
-        {
-          "$schema": "https://json-schema.org/draft/2020-12/schema",
-          "title": "CopilotPlugin",
-          "type": "object",
-          "additionalProperties": false,
-          "required": ["source"],
-          "properties": {
-            "source": {
-              "type": "string",
-              "minLength": 1,
-              "description": "Plugin source (owner/repo, plugin@marketplace, market:plugin@marketplace, or URL)."
-            },
-            "name": {
-              "type": "string",
-              "description": "Optional explicit plugin name used for presence matching."
-            },
-            "installed": {
-              "type": "boolean",
-              "readOnly": true,
-              "description": "Indicates whether the plugin is currently installed."
-            }
-          }
-        }
-        """;
-
     public override string ResourceType => CopilotPluginResource.ResourceType;
 
     public override string CommandName => "copilot-plugin";
@@ -44,8 +18,6 @@ internal sealed class CopilotPluginHandler(IDscToolProcessRunner processRunner)
 
     public override DscResourceCapabilities Capabilities =>
         DscResourceCapabilities.Get | DscResourceCapabilities.Test | DscResourceCapabilities.Set | DscResourceCapabilities.WhatIf;
-
-    public override string JsonSchemaText => SchemaJson;
 
     internal static string ResolvePluginName(string source, string? explicitName)
     {

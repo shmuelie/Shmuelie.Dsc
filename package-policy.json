@@ -384,5 +384,13 @@
     "license": { "type": "expression", "value": "MIT" },
     "icon": "icon.png",
     "tfm": "net10.0"
+  },
+  {
+    "packageId": "Shmuelie.Dsc.SchemaGen",
+    "kind": "analyzer",
+    "repository": "shmuelie/Shmuelie.Dsc",
+    "authors": "Shmueli Englard",
+    "license": { "type": "expression", "value": "MIT" },
+    "icon": "icon.png"
   }
 ]

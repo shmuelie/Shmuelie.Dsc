@@ -8,32 +8,34 @@
 
 ## Implementing a Resource Handler
 
-Derive from `DscResourceHandlerBase<TProperties>` and pass your source-generated `JsonTypeInfo<TProperties>`:
+Annotate your `partial` properties record with `[DscResourceSchema]` (from `Shmuelie.Dsc.Json`) and reference `Shmuelie.Dsc.SchemaGen` (`PrivateAssets="all"`). Then derive your handler from `DscSchemaResourceHandlerBase<TProperties>` — no hand-written `JsonSchemaText` string needed:
 
 ```csharp
+using System.Text.Json.Serialization;
 using Shmuelie.Dsc.Hosting;
 using Shmuelie.Dsc.Json;
 
+[DscResourceSchema(Title = "Greeting")]
+public sealed partial record GreetingProperties
+{
+    /// <summary>Target file path.</summary>
+    [JsonPropertyName("path")]
+    [DscSchemaProperty(MinLength = 1)]
+    public required string Path { get; init; }
+
+    /// <summary>Desired greeting text.</summary>
+    [JsonPropertyName("text")]
+    public required string Text { get; init; }
+}
+
 internal sealed class GreetingHandler()
-    : DscResourceHandlerBase<GreetingProperties>(GreetingJsonContext.Default.GreetingProperties)
+    : DscSchemaResourceHandlerBase<GreetingProperties>(GreetingJsonContext.Default.GreetingProperties)
 {
     public override string ResourceType => "Contoso.Example/Greeting";
     public override string CommandName => "greeting";
     public override string Description => "Ensure a greeting file contains the desired text.";
     public override DscResourceCapabilities Capabilities =>
         DscResourceCapabilities.Get | DscResourceCapabilities.Test | DscResourceCapabilities.Set | DscResourceCapabilities.WhatIf;
-    public override string JsonSchemaText => """
-        {
-          "$schema": "https://json-schema.org/draft/2020-12/schema",
-          "type": "object",
-          "additionalProperties": false,
-          "required": ["path", "text"],
-          "properties": {
-            "path": { "type": "string", "minLength": 1 },
-            "text": { "type": "string" }
-          }
-        }
-        """;
 
     protected override Task<GreetingProperties> GetCoreAsync(
         GreetingProperties desired,

@@ -4,31 +4,8 @@ using Shmuelie.Dsc.Resources.Shmuelie.FileSystem;
 
 namespace Shmuelie.Dsc.Tools.FileSystem.Handlers;
 
-internal sealed class SymbolicLinkResourceHandler : DscResourceHandlerBase<SymbolicLinkProperties>
+internal sealed class SymbolicLinkResourceHandler : DscSchemaResourceHandlerBase<SymbolicLinkProperties>
 {
-    private const string SchemaJson = """
-        {
-          "$schema": "https://json-schema.org/draft/2020-12/schema",
-          "title": "SymbolicLink",
-          "description": "Creates and verifies a filesystem symbolic link.",
-          "type": "object",
-          "required": ["path", "target"],
-          "properties": {
-            "path": {
-              "type": "string",
-              "minLength": 1,
-              "description": "Filesystem path of the symbolic link."
-            },
-            "target": {
-              "type": "string",
-              "minLength": 1,
-              "description": "Target file or directory path."
-            }
-          },
-          "additionalProperties": false
-        }
-        """;
-
     public SymbolicLinkResourceHandler()
         : base(ShmuelieFileSystemResourcesJsonSerializerContext.Default.SymbolicLinkProperties)
     {
@@ -44,8 +21,6 @@ internal sealed class SymbolicLinkResourceHandler : DscResourceHandlerBase<Symbo
 
     public override DscResourceCapabilities Capabilities =>
         DscResourceCapabilities.Get | DscResourceCapabilities.Test | DscResourceCapabilities.Set | DscResourceCapabilities.WhatIf;
-
-    public override string JsonSchemaText => SchemaJson;
 
     protected override Task<SymbolicLinkProperties> GetCoreAsync(
         SymbolicLinkProperties desired,

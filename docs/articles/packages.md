@@ -21,6 +21,7 @@
 | --- | --- | --- |
 | `Shmuelie.Dsc.ResourceGen` | `.NET` Tool (`dsc-resourcegen`) | Generates NativeAOT C# resource models and optional `JsonSerializerContext` classes from JSON Schemas, `*.dsc.resource.json` manifests, or local `dsc` discovery. |
 | `Shmuelie.Dsc.ResourceGen.Build` | MSBuild Task (`DevelopmentDependency`) | Runs `ResourceGen` incrementally before `CoreCompile` so `System.Text.Json` source generation can consume emitted types directly. |
+| `Shmuelie.Dsc.SchemaGen` | Roslyn Source Generator (`DevelopmentDependency`) | Emits compile-time DSC v3 JSON Schema (`draft/2020-12`) documents from `[DscResourceSchema]` and `[DscSchemaFor]` C# models with zero runtime reflection. |
 
 ## Resource Provider Packages
 

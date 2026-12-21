@@ -1,1 +1,4 @@
 #nullable enable
+override Shmuelie.Dsc.Hosting.DscSchemaResourceHandlerBase<TProperties>.JsonSchemaText.get -> string!
+Shmuelie.Dsc.Hosting.DscSchemaResourceHandlerBase<TProperties>
+Shmuelie.Dsc.Hosting.DscSchemaResourceHandlerBase<TProperties>.DscSchemaResourceHandlerBase(System.Text.Json.Serialization.Metadata.JsonTypeInfo<TProperties!>! propertiesTypeInfo) -> void

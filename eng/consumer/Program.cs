@@ -188,6 +188,19 @@ if (hostExit != 0 || !hostOut.ToString().Contains("Contoso/HostedSmoke", StringC
     throw new InvalidOperationException("Shmuelie.Dsc.Hosting smoke check failed.");
 }
 
+if (!SmokeSchemaModel.JsonSchema.Contains("\"smokeName\"", StringComparison.Ordinal)
+    || !DirectoryProperties.JsonSchema.Contains("\"path\"", StringComparison.Ordinal))
+{
+    throw new InvalidOperationException("Shmuelie.Dsc.SchemaGen smoke check failed.");
+}
+
+[DscResourceSchema(Title = "SmokeSchemaModel")]
+sealed partial record SmokeSchemaModel
+{
+    [System.Text.Json.Serialization.JsonPropertyName("smokeName")]
+    public required string SmokeName { get; init; }
+}
+
 sealed class SmokeHostedResource : IDscResourceHandler
 {
     public string ResourceType => "Contoso/HostedSmoke";

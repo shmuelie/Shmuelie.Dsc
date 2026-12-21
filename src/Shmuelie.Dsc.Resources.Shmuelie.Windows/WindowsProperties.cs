@@ -1,28 +1,34 @@
+using System.ComponentModel;
 using System.Text.Json.Serialization;
+using Shmuelie.Dsc.Json;
 
 namespace Shmuelie.Dsc.Resources.Shmuelie.Windows;
 
 /// <summary>
 /// Represents the properties of a <c>Shmuelie.Dsc.Windows/RegistryJsonString</c> resource instance.
 /// </summary>
-public sealed record RegistryJsonStringProperties
+[DscResourceSchema(Title = "RegistryJsonString")]
+public sealed partial record RegistryJsonStringProperties
 {
     /// <summary>
     /// Gets the Windows registry key path (for example, <c>HKCU:\Software\Example</c> or <c>HKCU\Software\Example</c>).
     /// </summary>
     [JsonPropertyName("keyPath")]
+    [DscSchemaProperty(MinLength = 1)]
     public required string KeyPath { get; init; }
 
     /// <summary>
     /// Gets the registry value name under <see cref="KeyPath"/>.
     /// </summary>
     [JsonPropertyName("valueName")]
+    [DscSchemaProperty(MinLength = 1)]
     public required string ValueName { get; init; }
 
     /// <summary>
     /// Gets the path to the source JSON file to minify and store as a <c>REG_SZ</c> string value.
     /// </summary>
     [JsonPropertyName("jsonFile")]
+    [DscSchemaProperty(MinLength = 1)]
     public required string JsonFile { get; init; }
 
     /// <summary>
@@ -30,6 +36,7 @@ public sealed record RegistryJsonStringProperties
     /// </summary>
     [JsonPropertyName("inSync")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [DscSchemaProperty(ReadOnly = true)]
     public bool? InSync { get; init; }
 
     /// <inheritdoc/>
@@ -61,12 +68,14 @@ public sealed record RegistryJsonStringProperties
 /// <summary>
 /// Represents the properties of a <c>Shmuelie.Dsc.Windows/ScheduledTask</c> resource instance.
 /// </summary>
-public sealed record ScheduledTaskProperties
+[DscResourceSchema(Title = "ScheduledTask")]
+public sealed partial record ScheduledTaskProperties
 {
     /// <summary>
     /// Gets the scheduled task name.
     /// </summary>
     [JsonPropertyName("name")]
+    [DscSchemaProperty(MinLength = 1)]
     public required string Name { get; init; }
 
     /// <summary>
@@ -109,6 +118,7 @@ public sealed record ScheduledTaskProperties
     /// </summary>
     [JsonPropertyName("runLevel")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [DscSchemaProperty(AllowedValues = ["Limited", "LeastPrivilege", "Highest", "HighestAvailable"])]
     public string? RunLevel { get; init; }
 
     /// <summary>
@@ -130,6 +140,7 @@ public sealed record ScheduledTaskProperties
     /// </summary>
     [JsonPropertyName("executionTimeLimitHours")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [DscSchemaProperty(Minimum = 0)]
     public int? ExecutionTimeLimitHours { get; init; }
 
     /// <summary>
@@ -137,6 +148,7 @@ public sealed record ScheduledTaskProperties
     /// </summary>
     [JsonPropertyName("registered")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [DscSchemaProperty(ReadOnly = true)]
     public bool? Registered { get; init; }
 
     /// <inheritdoc/>
@@ -183,18 +195,21 @@ public sealed record ScheduledTaskProperties
 /// <summary>
 /// Represents the properties of a <c>Shmuelie.Dsc.Windows/LocalGroupMember</c> resource instance.
 /// </summary>
-public sealed record LocalGroupMemberProperties
+[DscResourceSchema(Title = "LocalGroupMember")]
+public sealed partial record LocalGroupMemberProperties
 {
     /// <summary>
     /// Gets the local Windows group name.
     /// </summary>
     [JsonPropertyName("groupName")]
+    [DscSchemaProperty(MinLength = 1)]
     public required string GroupName { get; init; }
 
     /// <summary>
     /// Gets the principals to ensure are members of <see cref="GroupName"/> (additive).
     /// </summary>
     [JsonPropertyName("members")]
+    [DscSchemaProperty(MinItems = 1)]
     public required IReadOnlyList<string> Members { get; init; }
 
     /// <summary>
@@ -202,6 +217,7 @@ public sealed record LocalGroupMemberProperties
     /// </summary>
     [JsonPropertyName("currentMembers")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [DscSchemaProperty(ReadOnly = true)]
     public IReadOnlyList<string>? CurrentMembers { get; init; }
 
     /// <inheritdoc/>
@@ -269,24 +285,28 @@ public sealed record LocalGroupMemberProperties
 /// <summary>
 /// Represents the properties of a <c>Shmuelie.Dsc.Windows/VsSettings</c> resource instance.
 /// </summary>
-public sealed record VsSettingsProperties
+[DscResourceSchema(Title = "VsSettings")]
+public sealed partial record VsSettingsProperties
 {
     /// <summary>
     /// Gets the Visual Studio product ID passed to <c>vswhere -products</c>.
     /// </summary>
     [JsonPropertyName("productId")]
+    [DscSchemaProperty(MinLength = 1)]
     public required string ProductId { get; init; }
 
     /// <summary>
     /// Gets the Visual Studio channel ID or major-version prefix (for example, <c>VisualStudio.18.Release</c> or <c>18</c>).
     /// </summary>
     [JsonPropertyName("channelId")]
+    [DscSchemaProperty(MinLength = 1)]
     public required string ChannelId { get; init; }
 
     /// <summary>
     /// Gets the path to the source <c>.vssettings</c> file to import.
     /// </summary>
     [JsonPropertyName("settingsFile")]
+    [DscSchemaProperty(MinLength = 1)]
     public required string SettingsFile { get; init; }
 
     /// <summary>
@@ -294,6 +314,8 @@ public sealed record VsSettingsProperties
     /// </summary>
     [JsonPropertyName("timeoutSeconds")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [DscSchemaProperty(Minimum = 1)]
+    [DefaultValue(180)]
     public int? TimeoutSeconds { get; init; }
 
     /// <summary>
@@ -308,6 +330,7 @@ public sealed record VsSettingsProperties
     /// </summary>
     [JsonPropertyName("inSync")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [DscSchemaProperty(ReadOnly = true)]
     public bool? InSync { get; init; }
 
     /// <inheritdoc/>

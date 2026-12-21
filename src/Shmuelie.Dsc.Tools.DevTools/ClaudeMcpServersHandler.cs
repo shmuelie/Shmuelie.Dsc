@@ -9,35 +9,9 @@ using Shmuelie.Dsc.Resources.Shmuelie.DevTools;
 namespace Shmuelie.Dsc.Tools.DevTools;
 
 internal sealed partial class ClaudeMcpServersHandler(IDscToolProcessRunner processRunner)
-    : DscResourceHandlerBase<ClaudeMcpServersProperties>(
+    : DscSchemaResourceHandlerBase<ClaudeMcpServersProperties>(
         ShmuelieDevToolsResourcesJsonSerializerContext.Default.ClaudeMcpServersProperties)
 {
-    private const string SchemaJson = """
-        {
-          "$schema": "https://json-schema.org/draft/2020-12/schema",
-          "title": "ClaudeMcpServers",
-          "type": "object",
-          "additionalProperties": false,
-          "required": ["sourceFile"],
-          "properties": {
-            "sourceFile": {
-              "type": "string",
-              "minLength": 1,
-              "description": "Path to the shared MCP servers JSON file containing a top-level 'servers' object."
-            },
-            "claudeConfigPath": {
-              "type": "string",
-              "description": "Optional path override for Claude Code's user configuration file (defaults to ~/.claude.json)."
-            },
-            "inSync": {
-              "type": "boolean",
-              "readOnly": true,
-              "description": "Indicates whether all desired MCP servers are registered with matching normalized configuration."
-            }
-          }
-        }
-        """;
-
     private static readonly JsonSerializerOptions CompactRelaxedJson = new()
     {
         WriteIndented = false,
@@ -54,8 +28,6 @@ internal sealed partial class ClaudeMcpServersHandler(IDscToolProcessRunner proc
 
     public override DscResourceCapabilities Capabilities =>
         DscResourceCapabilities.Get | DscResourceCapabilities.Test | DscResourceCapabilities.Set | DscResourceCapabilities.WhatIf;
-
-    public override string JsonSchemaText => SchemaJson;
 
     internal static JsonObject NormalizeServerConfig(JsonObject serverConfig)
     {

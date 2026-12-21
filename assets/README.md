@@ -32,6 +32,7 @@ All icons in `Shmuelie.Dsc` use **SVG as the master source format** and follow a
 | `Shmuelie.Dsc.Resources` | Core | Indigo (`#4F46E5`) | 2×2 resource blocks |
 | `Shmuelie.Dsc.ResourceGen` | CLI Tool | Orange (`#EA580C`) | Code-generation bolt |
 | `Shmuelie.Dsc.ResourceGen.Build` | MSBuild Task | Burnt Orange (`#B45309`) | Build gear cog |
+| `Shmuelie.Dsc.SchemaGen` | Source Generator | Violet (`#6B21A8`) | Schema document lines |
 | `Shmuelie.Dsc.Resources.WinGet` | Provider | Sky Blue (`#0284C7`) | Package download arrow |
 | `Shmuelie.Dsc.Resources.PSResourceGet` | Provider | Royal Blue (`#1D4ED8`) | Terminal prompt (`>_`) |
 | `Shmuelie.Dsc.Resources.VisualStudio` | Provider | Violet (`#7C3AED`) | Folded prism ribbon |

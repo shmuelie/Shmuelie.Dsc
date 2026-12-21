@@ -7,38 +7,9 @@ namespace Shmuelie.Dsc.Tools.Windows;
 internal sealed class LocalGroupMemberHandler(
     IWindowsPlatform platform,
     ILocalGroupStore localGroupStore)
-    : DscResourceHandlerBase<LocalGroupMemberProperties>(
+    : DscSchemaResourceHandlerBase<LocalGroupMemberProperties>(
         ShmuelieWindowsResourcesJsonSerializerContext.Default.LocalGroupMemberProperties)
 {
-    private const string SchemaJson = """
-        {
-          "$schema": "https://json-schema.org/draft/2020-12/schema",
-          "title": "LocalGroupMember",
-          "type": "object",
-          "additionalProperties": false,
-          "required": ["groupName", "members"],
-          "properties": {
-            "groupName": {
-              "type": "string",
-              "minLength": 1,
-              "description": "The local Windows group name."
-            },
-            "members": {
-              "type": "array",
-              "minItems": 1,
-              "items": { "type": "string", "minLength": 1 },
-              "description": "Principals to ensure are members of the local group (additive)."
-            },
-            "currentMembers": {
-              "type": "array",
-              "readOnly": true,
-              "items": { "type": "string" },
-              "description": "Current member names in the local Windows group."
-            }
-          }
-        }
-        """;
-
     public override string ResourceType => LocalGroupMemberResource.ResourceType;
 
     public override string CommandName => "local-group-member";
@@ -49,8 +20,6 @@ internal sealed class LocalGroupMemberHandler(
 
     public override DscResourceCapabilities Capabilities =>
         DscResourceCapabilities.Get | DscResourceCapabilities.Test | DscResourceCapabilities.Set | DscResourceCapabilities.WhatIf;
-
-    public override string JsonSchemaText => SchemaJson;
 
     internal static bool IsMemberPresent(string desiredMember, IReadOnlyList<string> existingMembers)
     {
