@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <PackAsTool>true</PackAsTool>
+    <ToolCommandName>shmuelie-dsc-devtools</ToolCommandName>
+    <RootNamespace>Shmuelie.Dsc.Tools.DevTools</RootNamespace>
+    <Description>Cross-platform DSC v3 CLI and JSON-RPC 2.0 resource tool hosting Shmuelie.Dsc.DevTools resources (CopilotPlugin, CopilotMarketplace, UvTool, NuGetSource, PythonRuntime).</Description>
+    <PackageTags>$(PackageTags);Tool;DevTools;Copilot;Uv;NuGet;Python;JsonRpc</PackageTags>
+    <PublishAot>false</PublishAot>
+    <IsAotCompatible>true</IsAotCompatible>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <IncludeSymbols>false</IncludeSymbols>
+    <EnablePackageValidation>false</EnablePackageValidation>
+    <EnablePublicApiTracking>false</EnablePublicApiTracking>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Shmuelie.Dsc.Hosting\Shmuelie.Dsc.Hosting.csproj" />
+    <ProjectReference Include="..\Shmuelie.Dsc.Resources.Shmuelie.DevTools\Shmuelie.Dsc.Resources.Shmuelie.DevTools.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Shmuelie.Dsc.DevTools.Tests" />
+  </ItemGroup>
+
+</Project>

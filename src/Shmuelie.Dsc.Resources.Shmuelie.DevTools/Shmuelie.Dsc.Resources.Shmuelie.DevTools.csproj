@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>Shmuelie.Dsc.Resources.Shmuelie.DevTools</RootNamespace>
+    <HasShippedBaseline>false</HasShippedBaseline>
+    <Description>Strongly-typed, NativeAOT-compatible .NET 10 DSC v3 resource models and System.Text.Json serializer context for Shmuelie.Dsc.DevTools resources.</Description>
+    <PackageTags>$(PackageTags);DevTools;Copilot;Uv;NuGet;Python</PackageTags>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Shmuelie.Dsc.Json\Shmuelie.Dsc.Json.csproj" />
+  </ItemGroup>
+
+</Project>

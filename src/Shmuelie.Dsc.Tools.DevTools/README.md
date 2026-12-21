@@ -1,0 +1,23 @@
+# Shmuelie.Dsc.Tools.DevTools (`shmuelie-dsc-devtools`)
+
+Cross-platform .NET 10 DSC v3 tool hosting the `Shmuelie.Dsc.DevTools/*` resources over both CLI (`get`/`test`/`set`/`schema`) and persistent JSON-RPC 2.0 (`rpc`).
+
+## Install
+
+```bash
+dotnet tool install --global Shmuelie.Dsc.Tools.DevTools
+```
+
+## Export DSC v3 Manifests
+
+```bash
+shmuelie-dsc-devtools manifest export --dir ./manifests
+```
+
+## Resources
+
+- `Shmuelie.Dsc.DevTools/CopilotPlugin` (`copilot-plugin`)
+- `Shmuelie.Dsc.DevTools/CopilotMarketplace` (`copilot-marketplace`)
+- `Shmuelie.Dsc.DevTools/UvTool` (`uv-tool`)
+- `Shmuelie.Dsc.DevTools/NuGetSource` (`nuget-source`)
+- `Shmuelie.Dsc.DevTools/PythonRuntime` (`python-runtime`)

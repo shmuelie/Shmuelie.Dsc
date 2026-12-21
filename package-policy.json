@@ -311,6 +311,34 @@
     "tfm": "net10.0"
   },
   {
+    "packageId": "Shmuelie.Dsc.Resources.Shmuelie.DevTools",
+    "kind": "library",
+    "repository": "shmuelie/Shmuelie.Dsc",
+    "authors": "Shmueli Englard",
+    "license": { "type": "expression", "value": "MIT" },
+    "icon": "icon.png",
+    "requirePublicApi": true,
+    "frameworks": [
+      {
+        "tfm": "net10.0",
+        "assemblies": ["Shmuelie.Dsc.Resources.Shmuelie.DevTools"],
+        "dependencies": [
+          { "id": "Shmuelie.Dsc.Json", "version": "{{version}}", "include": "", "exclude": "Build,Analyzers" }
+        ]
+      }
+    ]
+  },
+  {
+    "packageId": "Shmuelie.Dsc.Tools.DevTools",
+    "kind": "dotnetTool",
+    "repository": "shmuelie/Shmuelie.Dsc",
+    "authors": "Shmueli Englard",
+    "license": { "type": "expression", "value": "MIT" },
+    "icon": "icon.png",
+    "toolCommandName": "shmuelie-dsc-devtools",
+    "tfm": "net10.0"
+  },
+  {
     "packageId": "Shmuelie.Dsc.ResourceGen",
     "kind": "dotnetTool",
     "repository": "shmuelie/Shmuelie.Dsc",

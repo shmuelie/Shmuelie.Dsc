@@ -11,6 +11,7 @@ using Shmuelie.Dsc.Resources.Appx;
 using Shmuelie.Dsc.Resources.FileSystem;
 using Shmuelie.Dsc.Resources.Git;
 using Shmuelie.Dsc.Resources.PSResourceGet;
+using Shmuelie.Dsc.Resources.Shmuelie.DevTools;
 using Shmuelie.Dsc.Resources.Shmuelie.FileSystem;
 using Shmuelie.Dsc.Resources.VisualStudio;
 using Shmuelie.Dsc.Resources.Windows;
@@ -93,6 +94,12 @@ DirectoryResource shmuelieDir = new()
     Properties = new DirectoryProperties { Path = "/tmp/workspace", Ensure = true }
 };
 
+UvToolResource uvTool = new()
+{
+    Name = "RuffTool",
+    Properties = new UvToolProperties { Name = "ruff" }
+};
+
 DscConfigurationDocument doc = new()
 {
     Schema = schema,
@@ -107,7 +114,8 @@ DscConfigurationDocument doc = new()
         DscConfigurationResource.FromResource(file, FileSystemResourcesJsonSerializerContext.Default.FileContentResource),
         DscConfigurationResource.FromResource(updates, WindowsUpdateResourcesJsonSerializerContext.Default.UpdateListResource),
         DscConfigurationResource.FromResource(explorer, WindowsDeveloperResourcesJsonSerializerContext.Default.WindowsExplorerResource),
-        DscConfigurationResource.FromResource(shmuelieDir, ShmuelieFileSystemResourcesJsonSerializerContext.Default.DirectoryResource)
+        DscConfigurationResource.FromResource(shmuelieDir, ShmuelieFileSystemResourcesJsonSerializerContext.Default.DirectoryResource),
+        DscConfigurationResource.FromResource(uvTool, ShmuelieDevToolsResourcesJsonSerializerContext.Default.UvToolResource)
     ]
 };
 
@@ -118,12 +126,12 @@ DscExportSelectionResult match = DscExportMatcher.SelectBestMatch(
     doc,
     [new DscExportCandidate("self", reparsed)]);
 
-if (match.BestMatch.Score < 0.999 || match.BestMatch.MatchedResourceCount != 10)
+if (match.BestMatch.Score < 0.999 || match.BestMatch.MatchedResourceCount != 11)
 {
-    throw new InvalidOperationException($"Expected perfect 10-resource match, got score={match.BestMatch.Score}, matched={match.BestMatch.MatchedResourceCount}.");
+    throw new InvalidOperationException($"Expected perfect 11-resource match, got score={match.BestMatch.Score}, matched={match.BestMatch.MatchedResourceCount}.");
 }
 
-Console.WriteLine($"Package smoke passed: {match.BestMatch.MatchedResourceCount}/10 resources matched (score {match.BestMatch.Score:F4}).");
+Console.WriteLine($"Package smoke passed: {match.BestMatch.MatchedResourceCount}/11 resources matched (score {match.BestMatch.Score:F4}).");
 
 DscCliClient cli = new(
     new DscCliOptions { ExecutablePath = "dsc", TraceLevel = DscTraceLevel.Warn },

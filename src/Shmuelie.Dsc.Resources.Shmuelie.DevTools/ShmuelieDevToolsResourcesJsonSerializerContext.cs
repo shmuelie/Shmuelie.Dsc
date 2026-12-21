@@ -1,0 +1,30 @@
+using System.Text.Json;
+using System.Text.Json.Serialization;
+using Shmuelie.Dsc.Json;
+
+namespace Shmuelie.Dsc.Resources.Shmuelie.DevTools;
+
+/// <summary>
+/// Source-generated <see cref="JsonSerializerContext"/> providing reflection-free serialization and deserialization
+/// metadata for <c>Shmuelie.Dsc.DevTools</c> DSC resource types.
+/// </summary>
+[JsonSourceGenerationOptions(
+    AllowTrailingCommas = false,
+    ReadCommentHandling = JsonCommentHandling.Disallow,
+    RespectNullableAnnotations = true)]
+[JsonSerializable(typeof(CopilotPluginResource))]
+[JsonSerializable(typeof(CopilotPluginProperties))]
+[JsonSerializable(typeof(DscTypedConfigurationDocument<CopilotPluginResource>))]
+[JsonSerializable(typeof(CopilotMarketplaceResource))]
+[JsonSerializable(typeof(CopilotMarketplaceProperties))]
+[JsonSerializable(typeof(DscTypedConfigurationDocument<CopilotMarketplaceResource>))]
+[JsonSerializable(typeof(UvToolResource))]
+[JsonSerializable(typeof(UvToolProperties))]
+[JsonSerializable(typeof(DscTypedConfigurationDocument<UvToolResource>))]
+[JsonSerializable(typeof(NuGetSourceResource))]
+[JsonSerializable(typeof(NuGetSourceProperties))]
+[JsonSerializable(typeof(DscTypedConfigurationDocument<NuGetSourceResource>))]
+[JsonSerializable(typeof(PythonRuntimeResource))]
+[JsonSerializable(typeof(PythonRuntimeProperties))]
+[JsonSerializable(typeof(DscTypedConfigurationDocument<PythonRuntimeResource>))]
+public sealed partial class ShmuelieDevToolsResourcesJsonSerializerContext : JsonSerializerContext;
