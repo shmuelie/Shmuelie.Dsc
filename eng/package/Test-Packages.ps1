@@ -196,7 +196,7 @@ try {
         }
 
         $rpcRequests = @(
-            '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":1}}'
+            '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersions":[1]}}'
             '{"jsonrpc":"2.0","id":2,"method":"shutdown"}'
             '{"jsonrpc":"2.0","method":"exit"}'
         ) -join "`n"

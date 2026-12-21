@@ -21,7 +21,8 @@
             "Shmuelie.Dsc.Resources.Git/Shmuelie.Dsc.Resources.Git.csproj",
             "Shmuelie.Dsc.Resources.FileSystem/Shmuelie.Dsc.Resources.FileSystem.csproj",
             "Shmuelie.Dsc.Resources.WindowsUpdate/Shmuelie.Dsc.Resources.WindowsUpdate.csproj",
-            "Shmuelie.Dsc.Resources.WindowsDeveloper/Shmuelie.Dsc.Resources.WindowsDeveloper.csproj"
+            "Shmuelie.Dsc.Resources.WindowsDeveloper/Shmuelie.Dsc.Resources.WindowsDeveloper.csproj",
+            "Shmuelie.Dsc.Resources.Shmuelie.FileSystem/Shmuelie.Dsc.Resources.Shmuelie.FileSystem.csproj"
           ]
         }
       ],

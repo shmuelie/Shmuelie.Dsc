@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>Shmuelie.Dsc.Tools.FileSystem</RootNamespace>
+    <AssemblyName>Shmuelie.Dsc.Tools.FileSystem</AssemblyName>
+    <PackAsTool>true</PackAsTool>
+    <ToolCommandName>shmuelie-dsc-fs</ToolCommandName>
+    <IncludeSymbols>false</IncludeSymbols>
+    <EnablePackageValidation>false</EnablePackageValidation>
+    <EnablePublicApiTracking>false</EnablePublicApiTracking>
+    <Description>Cross-platform, NativeAOT-compatible .NET tool hosting Shmuelie.Dsc.FileSystem DSC v3 resources (Directory, FileCopy, SymbolicLink) over both CLI and JSON-RPC 2.0.</Description>
+    <PackageTags>$(PackageTags);dotnet-tool;FileSystem;Directory;FileCopy;SymbolicLink;JsonRpc</PackageTags>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Shmuelie.Dsc.FileSystem.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Shmuelie.Dsc.Hosting\Shmuelie.Dsc.Hosting.csproj" />
+    <ProjectReference Include="..\Shmuelie.Dsc.Json\Shmuelie.Dsc.Json.csproj" />
+    <ProjectReference Include="..\Shmuelie.Dsc.Resources.Shmuelie.FileSystem\Shmuelie.Dsc.Resources.Shmuelie.FileSystem.csproj" />
+  </ItemGroup>
+
+</Project>

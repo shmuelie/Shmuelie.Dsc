@@ -16,6 +16,8 @@
     <Project Path="src/Shmuelie.Dsc.Resources.FileSystem/Shmuelie.Dsc.Resources.FileSystem.csproj" />
     <Project Path="src/Shmuelie.Dsc.Resources.WindowsUpdate/Shmuelie.Dsc.Resources.WindowsUpdate.csproj" />
     <Project Path="src/Shmuelie.Dsc.Resources.WindowsDeveloper/Shmuelie.Dsc.Resources.WindowsDeveloper.csproj" />
+    <Project Path="src/Shmuelie.Dsc.Resources.Shmuelie.FileSystem/Shmuelie.Dsc.Resources.Shmuelie.FileSystem.csproj" />
+    <Project Path="src/Shmuelie.Dsc.Tools.FileSystem/Shmuelie.Dsc.Tools.FileSystem.csproj" />
     <Project Path="src/Shmuelie.Dsc.ResourceGen/Shmuelie.Dsc.ResourceGen.csproj" />
     <Project Path="src/Shmuelie.Dsc.ResourceGen.Build/Shmuelie.Dsc.ResourceGen.Build.csproj" />
   </Folder>
@@ -35,6 +37,7 @@
     <Project Path="tests/Shmuelie.Dsc.Resources.FileSystem.Tests/Shmuelie.Dsc.Resources.FileSystem.Tests.csproj" />
     <Project Path="tests/Shmuelie.Dsc.Resources.WindowsUpdate.Tests/Shmuelie.Dsc.Resources.WindowsUpdate.Tests.csproj" />
     <Project Path="tests/Shmuelie.Dsc.Resources.WindowsDeveloper.Tests/Shmuelie.Dsc.Resources.WindowsDeveloper.Tests.csproj" />
+    <Project Path="tests/Shmuelie.Dsc.FileSystem.Tests/Shmuelie.Dsc.FileSystem.Tests.csproj" />
     <Project Path="tests/Shmuelie.Dsc.ResourceGen.Tests/Shmuelie.Dsc.ResourceGen.Tests.csproj" />
     <Project Path="tests/Shmuelie.Dsc.ResourceGen.Build.Tests/Shmuelie.Dsc.ResourceGen.Build.Tests.csproj" />
     <Project Path="tests/Shmuelie.Dsc.SchemaConformance.Tests/Shmuelie.Dsc.SchemaConformance.Tests.csproj" />
