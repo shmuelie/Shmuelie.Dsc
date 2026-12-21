@@ -75,7 +75,10 @@ internal sealed partial class VsSettingsHandler(
         string InstallationPath,
         Version InstallationVersion,
         string ChannelId,
-        string ProductPath);
+        string ProductPath,
+        bool IsComplete,
+        bool IsLaunchable,
+        bool IsRebootRequired);
 
     internal static VsInstanceInfo? SelectBestInstance(string vsWhereJson, string channelId)
     {
@@ -133,12 +136,30 @@ internal sealed partial class VsSettingsHandler(
                 productPath = Path.Combine(installPath, "Common7", "IDE", "devenv.exe");
             }
 
-            matches.Add(new VsInstanceInfo(instanceId, installPath, parsedVer, instChannel, productPath));
+            bool isComplete = TryGetBool(inst, "isComplete", defaultValue: true);
+            bool isLaunchable = TryGetBool(inst, "isLaunchable", defaultValue: true);
+            bool isRebootRequired = TryGetBool(inst, "isRebootRequired", defaultValue: false);
+
+            matches.Add(new VsInstanceInfo(
+                instanceId,
+                installPath,
+                parsedVer,
+                instChannel,
+                productPath,
+                isComplete,
+                isLaunchable,
+                isRebootRequired));
         }
 
         return matches.Count == 0
             ? null
-            : matches.OrderByDescending(m => m.InstallationVersion).First();
+            : matches
+                .OrderByDescending(m => m.IsComplete && !m.IsRebootRequired && m.IsLaunchable)
+                .ThenByDescending(m => m.IsLaunchable)
+                .ThenByDescending(m => m.IsComplete)
+                .ThenByDescending(m => !m.IsRebootRequired)
+                .ThenByDescending(m => m.InstallationVersion)
+                .First();
     }
 
     protected override async Task<VsSettingsProperties> GetCoreAsync(
@@ -148,7 +169,7 @@ internal sealed partial class VsSettingsHandler(
     {
         WindowsHostFactory.EnsureWindows(platform, ResourceType);
         ValidateInput(desired);
-        bool inSync = await EvaluateInSyncAsync(desired, cancellationToken).ConfigureAwait(false);
+        bool inSync = await EvaluateInSyncAsync(desired, context, cancellationToken).ConfigureAwait(false);
 
         return new VsSettingsProperties
         {
@@ -193,6 +214,11 @@ internal sealed partial class VsSettingsHandler(
         {
             throw new InvalidOperationException(
                 $"No installed Visual Studio instance matched ProductId '{desired.ProductId}' and ChannelId '{desired.ChannelId}'.");
+        }
+
+        if (!instance.IsLaunchable)
+        {
+            throw new InvalidOperationException(FormatUnlaunchableMessage(instance));
         }
 
         (string currentSettingsPath, string stampPath) = GetSettingsPaths(instance, desired.LocalAppDataDir);
@@ -249,7 +275,10 @@ internal sealed partial class VsSettingsHandler(
         return new DscResourceSetResult<VsSettingsProperties>(before, after, ["inSync"]);
     }
 
-    private async Task<bool> EvaluateInSyncAsync(VsSettingsProperties desired, CancellationToken cancellationToken)
+    private async Task<bool> EvaluateInSyncAsync(
+        VsSettingsProperties desired,
+        DscResourceContext context,
+        CancellationToken cancellationToken)
     {
         string resolvedSettings = Path.GetFullPath(desired.SettingsFile);
         if (!File.Exists(resolvedSettings))
@@ -260,6 +289,12 @@ internal sealed partial class VsSettingsHandler(
         VsInstanceInfo? instance = await FindInstanceAsync(desired.ProductId, desired.ChannelId, cancellationToken).ConfigureAwait(false);
         if (instance is null)
         {
+            return false;
+        }
+
+        if (!instance.IsLaunchable)
+        {
+            await context.TraceAsync(DscMessageLevel.Warning, FormatUnlaunchableMessage(instance), cancellationToken).ConfigureAwait(false);
             return false;
         }
 
@@ -285,7 +320,7 @@ internal sealed partial class VsSettingsHandler(
 
         DscToolProcessResult result = await processRunner.RunAsync(
             vsWhere,
-            ["-products", productId, "-prerelease", "-format", "json", "-utf8"],
+            ["-products", productId, "-all", "-prerelease", "-format", "json", "-utf8"],
             timeout: TimeSpan.FromSeconds(30),
             cancellationToken).ConfigureAwait(false);
 
@@ -296,6 +331,16 @@ internal sealed partial class VsSettingsHandler(
         }
 
         return SelectBestInstance(result.StandardOutput, channelId);
+    }
+
+    private static string FormatUnlaunchableMessage(VsInstanceInfo instance)
+    {
+        if (instance.IsRebootRequired)
+        {
+            return $"Visual Studio instance '{instance.InstanceId}' at '{instance.InstallationPath}' requires a system reboot before settings can be imported (isRebootRequired=true, isLaunchable=false). Reboot and retry.";
+        }
+
+        return $"Visual Studio instance '{instance.InstanceId}' at '{instance.InstallationPath}' is incomplete or not launchable (isComplete={instance.IsComplete}, isLaunchable=false). Complete installation or repair Visual Studio and retry.";
     }
 
     private (string CurrentSettingsPath, string StampPath) GetSettingsPaths(VsInstanceInfo instance, string? localAppDataOverride)
@@ -314,6 +359,24 @@ internal sealed partial class VsSettingsHandler(
         return (
             Path.Combine(settingsDir, "CurrentSettings.vssettings"),
             Path.Combine(settingsDir, "Shmuelie.Dsc.vssettings.sha256"));
+    }
+
+    private static bool TryGetBool(JsonElement obj, string propertyName, bool defaultValue)
+    {
+        if (obj.TryGetProperty(propertyName, out JsonElement prop))
+        {
+            if (prop.ValueKind == JsonValueKind.True)
+            {
+                return true;
+            }
+
+            if (prop.ValueKind == JsonValueKind.False)
+            {
+                return false;
+            }
+        }
+
+        return defaultValue;
     }
 
     private static string? TryGetString(JsonElement obj, string propertyName)

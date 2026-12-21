@@ -232,11 +232,122 @@ public sealed class WindowsResourceHandlerTests : IDisposable
 
         DscSetResponse set = await handler.SetAsync(input, CreateContext(handler.ResourceType), TestContext.Current.CancellationToken);
         Assert.True(set.AfterState.GetProperty("inSync").GetBoolean());
+        Assert.Contains("-all", runner.Invocations[0].Arguments);
         Assert.Equal(TimeSpan.FromSeconds(90), runner.Invocations[1].Timeout);
         Assert.Equal(["/NoSplash", "/ResetSettings", settingsFile, "/Command", "File.Exit"], runner.Invocations[1].Arguments);
 
         DscTestResponse after = await handler.TestAsync(input, CreateContext(handler.ResourceType), TestContext.Current.CancellationToken);
         Assert.True(after.InDesiredState);
+    }
+
+    [Fact]
+    public async Task VsSettings_PrefersHealthyInstance_AcceptsLaunchableRebootPending_AndExplainsUnlaunchable()
+    {
+        string settingsFile = Path.Combine(_root, "reboot.vssettings");
+        File.WriteAllText(settingsFile, "<UserSettings />");
+        string devenvPath = Path.Combine(_root, "devenv-reboot.exe");
+        File.WriteAllText(devenvPath, "stub");
+        string localAppData = Path.Combine(_root, "LocalAppDataReboot");
+        string escapedRoot = _root.Replace("\\", "\\\\", StringComparison.Ordinal);
+        string escapedDevenv = devenvPath.Replace("\\", "\\\\", StringComparison.Ordinal);
+
+        // Prefers complete + no-reboot (18.0) over newer reboot-required instance (18.5)
+        string mixedJson = $$"""
+            [
+              {
+                "instanceId": "healthy1",
+                "installationPath": "{{escapedRoot}}",
+                "installationVersion": "18.0.100.1",
+                "channelId": "VisualStudio.18.Release",
+                "productPath": "{{escapedDevenv}}",
+                "isComplete": true,
+                "isLaunchable": true,
+                "isRebootRequired": false
+              },
+              {
+                "instanceId": "reboot99",
+                "installationPath": "{{escapedRoot}}",
+                "installationVersion": "18.5.900.9",
+                "channelId": "VisualStudio.18.Release",
+                "productPath": "{{escapedDevenv}}",
+                "isComplete": true,
+                "isLaunchable": true,
+                "isRebootRequired": true
+              }
+            ]
+            """;
+
+        VsSettingsHandler.VsInstanceInfo? preferred = VsSettingsHandler.SelectBestInstance(mixedJson, "18");
+        Assert.NotNull(preferred);
+        Assert.Equal("healthy1", preferred.InstanceId);
+
+        // Accepts launchable reboot-required instance when it is the only match
+        string launchableRebootJson = $$"""
+            [
+              {
+                "instanceId": "rebootok",
+                "installationPath": "{{escapedRoot}}",
+                "installationVersion": "18.1.0.0",
+                "channelId": "VisualStudio.18.Release",
+                "productPath": "{{escapedDevenv}}",
+                "isComplete": true,
+                "isLaunchable": true,
+                "isRebootRequired": true
+              }
+            ]
+            """;
+
+        FakeProcessRunner launchableRunner = new FakeProcessRunner()
+            .EnqueueResult(0, launchableRebootJson)
+            .EnqueueResult(0, "");
+        VsSettingsHandler launchableHandler = new(
+            new FakeWindowsPlatform(true),
+            launchableRunner,
+            new FakeVsEnvironment("/vswhere.exe", devenvRunning: false, localAppData));
+
+        JsonElement input = ToElement(
+            new VsSettingsProperties
+            {
+                ProductId = "Microsoft.VisualStudio.Product.Enterprise",
+                ChannelId = "18",
+                SettingsFile = settingsFile,
+                LocalAppDataDir = localAppData,
+            },
+            ShmuelieWindowsResourcesJsonSerializerContext.Default.VsSettingsProperties);
+
+        DscSetResponse launchableSet = await launchableHandler.SetAsync(input, CreateContext(launchableHandler.ResourceType), TestContext.Current.CancellationToken);
+        Assert.True(launchableSet.AfterState.GetProperty("inSync").GetBoolean());
+
+        // Unlaunchable reboot-required instance surfaces explicit reboot diagnostic instead of "No installed Visual Studio instance matched"
+        string unlaunchableRebootJson = $$"""
+            [
+              {
+                "instanceId": "rebootno",
+                "installationPath": "{{escapedRoot}}",
+                "installationVersion": "18.1.0.0",
+                "channelId": "VisualStudio.18.Release",
+                "productPath": "{{escapedDevenv}}",
+                "isComplete": false,
+                "isLaunchable": false,
+                "isRebootRequired": true
+              }
+            ]
+            """;
+
+        FakeProcessRunner unlaunchableRunner = new FakeProcessRunner()
+            .EnqueueResult(0, unlaunchableRebootJson)
+            .EnqueueResult(0, unlaunchableRebootJson);
+        VsSettingsHandler unlaunchableHandler = new(
+            new FakeWindowsPlatform(true),
+            unlaunchableRunner,
+            new FakeVsEnvironment("/vswhere.exe", devenvRunning: false, localAppData));
+
+        DscTestResponse unlaunchableTest = await unlaunchableHandler.TestAsync(input, CreateContext(unlaunchableHandler.ResourceType), TestContext.Current.CancellationToken);
+        Assert.False(unlaunchableTest.InDesiredState);
+
+        InvalidOperationException ex = await Assert.ThrowsAsync<InvalidOperationException>(
+            () => unlaunchableHandler.SetAsync(input, CreateContext(unlaunchableHandler.ResourceType), TestContext.Current.CancellationToken));
+        Assert.Contains("requires a system reboot", ex.Message, StringComparison.OrdinalIgnoreCase);
     }
 
     [Fact]
