@@ -26,7 +26,8 @@
       ],
       "dest": "api",
       "properties": {
-        "Configuration": "Release"
+        "Configuration": "Release",
+        "EnablePublicApiTracking": "false"
       },
       "namespaceLayout": "nested",
       "memberLayout": "samePage",
