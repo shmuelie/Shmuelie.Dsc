@@ -312,11 +312,11 @@ public sealed class DscSchemaGeneratorTests
             parseOptions: (CSharpParseOptions)comp1.SyntaxTrees[0].Options,
             driverOptions: new GeneratorDriverOptions(default, trackIncrementalGeneratorSteps: true));
 
-        GeneratorDriver run1 = driver.RunGenerators(comp1);
+        GeneratorDriver run1 = driver.RunGenerators(comp1, TestContext.Current.CancellationToken);
         CSharpCompilation comp2 = comp1.ReplaceSyntaxTree(
             comp1.SyntaxTrees[0],
-            CSharpSyntaxTree.ParseText(source2, (CSharpParseOptions)comp1.SyntaxTrees[0].Options, path: "TestInput.cs"));
-        GeneratorDriver run2 = run1.RunGenerators(comp2);
+            CSharpSyntaxTree.ParseText(source2, (CSharpParseOptions)comp1.SyntaxTrees[0].Options, path: "TestInput.cs", cancellationToken: TestContext.Current.CancellationToken));
+        GeneratorDriver run2 = run1.RunGenerators(comp2, TestContext.Current.CancellationToken);
 
         GeneratorRunResult secondResult = run2.GetRunResult().Results[0];
         ImmutableArray<IncrementalGeneratorRunStep> outputSteps = secondResult.TrackedOutputSteps
