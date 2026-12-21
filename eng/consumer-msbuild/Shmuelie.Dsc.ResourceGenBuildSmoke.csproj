@@ -7,7 +7,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <JsonSerializerIsReflectionEnabledByDefault>false</JsonSerializerIsReflectionEnabledByDefault>
-    <DscPackageVersion Condition="'$(DscPackageVersion)' == ''">0.1.0-alpha.1</DscPackageVersion>
+    <DscPackageVersion Condition="'$(DscPackageVersion)' == ''">1.0.0</DscPackageVersion>
     <DscResourceGenRootNamespace>BuildSmoke.Dsc</DscResourceGenRootNamespace>
     <DscResourceGenContextName>GeneratedWidgetJsonContext</DscResourceGenContextName>
   </PropertyGroup>

@@ -10,10 +10,10 @@
 Install `Shmuelie.Dsc.Json` along with any built-in or provider resource packages you need:
 
 ```powershell
-dotnet add package Shmuelie.Dsc.Json --prerelease
-dotnet add package Shmuelie.Dsc.Yaml --prerelease
-dotnet add package Shmuelie.Dsc.Resources --prerelease
-dotnet add package Shmuelie.Dsc.Resources.WinGet --prerelease
+dotnet add package Shmuelie.Dsc.Json
+dotnet add package Shmuelie.Dsc.Yaml
+dotnet add package Shmuelie.Dsc.Resources
+dotnet add package Shmuelie.Dsc.Resources.WinGet
 ```
 
 ## Building a Configuration Document

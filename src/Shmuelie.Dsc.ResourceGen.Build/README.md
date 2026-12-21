@@ -8,8 +8,8 @@ Because Roslyn source generators cannot observe types produced by other source g
 
 ```xml
 <ItemGroup>
-  <PackageReference Include="Shmuelie.Dsc.Json" Version="0.1.0-alpha.1" />
-  <PackageReference Include="Shmuelie.Dsc.ResourceGen.Build" Version="0.1.0-alpha.1" PrivateAssets="all" />
+  <PackageReference Include="Shmuelie.Dsc.Json" Version="1.0.0" />
+  <PackageReference Include="Shmuelie.Dsc.ResourceGen.Build" Version="1.0.0" PrivateAssets="all" />
 </ItemGroup>
 
 <PropertyGroup>

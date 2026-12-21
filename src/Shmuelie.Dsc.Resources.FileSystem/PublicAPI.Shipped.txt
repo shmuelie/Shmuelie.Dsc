@@ -1,1 +1,90 @@
 #nullable enable
+~Shmuelie.Dsc.Resources.FileSystem.FileSystemResourcesJsonSerializerContext.Boolean.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<bool>
+~Shmuelie.Dsc.Resources.FileSystem.FileSystemResourcesJsonSerializerContext.DateTimeOffset.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.DateTimeOffset>
+~Shmuelie.Dsc.Resources.FileSystem.FileSystemResourcesJsonSerializerContext.DictionaryStringJsonElement.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.Dictionary<string, System.Text.Json.JsonElement>>
+~Shmuelie.Dsc.Resources.FileSystem.FileSystemResourcesJsonSerializerContext.DscConfigurationDirectives.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscConfigurationDirectives>
+~Shmuelie.Dsc.Resources.FileSystem.FileSystemResourcesJsonSerializerContext.DscCopy.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscCopy>
+~Shmuelie.Dsc.Resources.FileSystem.FileSystemResourcesJsonSerializerContext.DscCopyMode.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscCopyMode>
+~Shmuelie.Dsc.Resources.FileSystem.FileSystemResourcesJsonSerializerContext.DscDataType.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscDataType>
+~Shmuelie.Dsc.Resources.FileSystem.FileSystemResourcesJsonSerializerContext.DscExecutionInformation.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscExecutionInformation>
+~Shmuelie.Dsc.Resources.FileSystem.FileSystemResourcesJsonSerializerContext.DscExecutionKind.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscExecutionKind>
+~Shmuelie.Dsc.Resources.FileSystem.FileSystemResourcesJsonSerializerContext.DscMetadata.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscMetadata>
+~Shmuelie.Dsc.Resources.FileSystem.FileSystemResourcesJsonSerializerContext.DscOperation.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscOperation>
+~Shmuelie.Dsc.Resources.FileSystem.FileSystemResourcesJsonSerializerContext.DscOutput.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscOutput>
+~Shmuelie.Dsc.Resources.FileSystem.FileSystemResourcesJsonSerializerContext.DscParameter.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscParameter>
+~Shmuelie.Dsc.Resources.FileSystem.FileSystemResourcesJsonSerializerContext.DscResourceDirectives.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscResourceDirectives>
+~Shmuelie.Dsc.Resources.FileSystem.FileSystemResourcesJsonSerializerContext.DscResourceDiscoveryMode.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscResourceDiscoveryMode>
+~Shmuelie.Dsc.Resources.FileSystem.FileSystemResourcesJsonSerializerContext.DscRestartProcess.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscRestartProcess>
+~Shmuelie.Dsc.Resources.FileSystem.FileSystemResourcesJsonSerializerContext.DscRestartRequired.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscRestartRequired>
+~Shmuelie.Dsc.Resources.FileSystem.FileSystemResourcesJsonSerializerContext.DscSecurityContextKind.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscSecurityContextKind>
+~Shmuelie.Dsc.Resources.FileSystem.FileSystemResourcesJsonSerializerContext.DscTypedConfigurationDocumentFileContentResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscTypedConfigurationDocument<Shmuelie.Dsc.Resources.FileSystem.FileContentResource>>
+~Shmuelie.Dsc.Resources.FileSystem.FileSystemResourcesJsonSerializerContext.DscUserFunction.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscUserFunction>
+~Shmuelie.Dsc.Resources.FileSystem.FileSystemResourcesJsonSerializerContext.DscUserFunctionDefinition.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscUserFunctionDefinition>
+~Shmuelie.Dsc.Resources.FileSystem.FileSystemResourcesJsonSerializerContext.DscUserFunctionOutput.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscUserFunctionOutput>
+~Shmuelie.Dsc.Resources.FileSystem.FileSystemResourcesJsonSerializerContext.DscUserFunctionParameter.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscUserFunctionParameter>
+~Shmuelie.Dsc.Resources.FileSystem.FileSystemResourcesJsonSerializerContext.FileContentProperties.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.FileSystem.FileContentProperties>
+~Shmuelie.Dsc.Resources.FileSystem.FileSystemResourcesJsonSerializerContext.FileContentResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.FileSystem.FileContentResource>
+~Shmuelie.Dsc.Resources.FileSystem.FileSystemResourcesJsonSerializerContext.Int64.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<long>
+~Shmuelie.Dsc.Resources.FileSystem.FileSystemResourcesJsonSerializerContext.IReadOnlyDictionaryStringDscOutput.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyDictionary<string, Shmuelie.Dsc.Json.DscOutput>>
+~Shmuelie.Dsc.Resources.FileSystem.FileSystemResourcesJsonSerializerContext.IReadOnlyDictionaryStringDscParameter.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyDictionary<string, Shmuelie.Dsc.Json.DscParameter>>
+~Shmuelie.Dsc.Resources.FileSystem.FileSystemResourcesJsonSerializerContext.IReadOnlyDictionaryStringDscUserFunctionDefinition.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyDictionary<string, Shmuelie.Dsc.Json.DscUserFunctionDefinition>>
+~Shmuelie.Dsc.Resources.FileSystem.FileSystemResourcesJsonSerializerContext.IReadOnlyDictionaryStringJsonElement.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyDictionary<string, System.Text.Json.JsonElement>>
+~Shmuelie.Dsc.Resources.FileSystem.FileSystemResourcesJsonSerializerContext.IReadOnlyListDscRestartRequired.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Json.DscRestartRequired>>
+~Shmuelie.Dsc.Resources.FileSystem.FileSystemResourcesJsonSerializerContext.IReadOnlyListDscUserFunction.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Json.DscUserFunction>>
+~Shmuelie.Dsc.Resources.FileSystem.FileSystemResourcesJsonSerializerContext.IReadOnlyListDscUserFunctionParameter.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Json.DscUserFunctionParameter>>
+~Shmuelie.Dsc.Resources.FileSystem.FileSystemResourcesJsonSerializerContext.IReadOnlyListFileContentResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.FileSystem.FileContentResource>>
+~Shmuelie.Dsc.Resources.FileSystem.FileSystemResourcesJsonSerializerContext.IReadOnlyListJsonElement.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<System.Text.Json.JsonElement>>
+~Shmuelie.Dsc.Resources.FileSystem.FileSystemResourcesJsonSerializerContext.IReadOnlyListString.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<string>>
+~Shmuelie.Dsc.Resources.FileSystem.FileSystemResourcesJsonSerializerContext.JsonElement.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Text.Json.JsonElement>
+~Shmuelie.Dsc.Resources.FileSystem.FileSystemResourcesJsonSerializerContext.NullableBoolean.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<bool?>
+~Shmuelie.Dsc.Resources.FileSystem.FileSystemResourcesJsonSerializerContext.NullableDateTimeOffset.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.DateTimeOffset?>
+~Shmuelie.Dsc.Resources.FileSystem.FileSystemResourcesJsonSerializerContext.NullableDscCopyMode.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscCopyMode?>
+~Shmuelie.Dsc.Resources.FileSystem.FileSystemResourcesJsonSerializerContext.NullableDscExecutionKind.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscExecutionKind?>
+~Shmuelie.Dsc.Resources.FileSystem.FileSystemResourcesJsonSerializerContext.NullableDscOperation.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscOperation?>
+~Shmuelie.Dsc.Resources.FileSystem.FileSystemResourcesJsonSerializerContext.NullableDscResourceDiscoveryMode.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscResourceDiscoveryMode?>
+~Shmuelie.Dsc.Resources.FileSystem.FileSystemResourcesJsonSerializerContext.NullableDscSecurityContextKind.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscSecurityContextKind?>
+~Shmuelie.Dsc.Resources.FileSystem.FileSystemResourcesJsonSerializerContext.NullableInt64.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<long?>
+~Shmuelie.Dsc.Resources.FileSystem.FileSystemResourcesJsonSerializerContext.NullableJsonElement.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Text.Json.JsonElement?>
+~Shmuelie.Dsc.Resources.FileSystem.FileSystemResourcesJsonSerializerContext.String.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<string>
+~Shmuelie.Dsc.Resources.FileSystem.FileSystemResourcesJsonSerializerContext.UInt32.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<uint>
+const Shmuelie.Dsc.Resources.FileSystem.FileContentResource.ResourceType = "Microsoft.Filesystem.File/Content" -> string!
+override sealed Shmuelie.Dsc.Resources.FileSystem.FileContentResource.Equals(Shmuelie.Dsc.Json.DscConfigurationResourceBase? other) -> bool
+override Shmuelie.Dsc.Resources.FileSystem.FileContentProperties.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.FileSystem.FileContentProperties.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.FileSystem.FileContentProperties.ToString() -> string!
+override Shmuelie.Dsc.Resources.FileSystem.FileContentResource.<Clone>$() -> Shmuelie.Dsc.Resources.FileSystem.FileContentResource!
+override Shmuelie.Dsc.Resources.FileSystem.FileContentResource.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.FileSystem.FileContentResource.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.FileSystem.FileContentResource.ToString() -> string!
+override Shmuelie.Dsc.Resources.FileSystem.FileSystemResourcesJsonSerializerContext.GetTypeInfo(System.Type! type) -> System.Text.Json.Serialization.Metadata.JsonTypeInfo?
+Shmuelie.Dsc.Resources.FileSystem.FileContentProperties
+Shmuelie.Dsc.Resources.FileSystem.FileContentProperties.<Clone>$() -> Shmuelie.Dsc.Resources.FileSystem.FileContentProperties!
+Shmuelie.Dsc.Resources.FileSystem.FileContentProperties.Content.get -> string?
+Shmuelie.Dsc.Resources.FileSystem.FileContentProperties.Content.init -> void
+Shmuelie.Dsc.Resources.FileSystem.FileContentProperties.Equals(Shmuelie.Dsc.Resources.FileSystem.FileContentProperties? other) -> bool
+Shmuelie.Dsc.Resources.FileSystem.FileContentProperties.Exist.get -> bool?
+Shmuelie.Dsc.Resources.FileSystem.FileContentProperties.Exist.init -> void
+Shmuelie.Dsc.Resources.FileSystem.FileContentProperties.FileContentProperties() -> void
+Shmuelie.Dsc.Resources.FileSystem.FileContentProperties.InDesiredState.get -> bool?
+Shmuelie.Dsc.Resources.FileSystem.FileContentProperties.InDesiredState.init -> void
+Shmuelie.Dsc.Resources.FileSystem.FileContentProperties.Path.get -> string!
+Shmuelie.Dsc.Resources.FileSystem.FileContentProperties.Path.init -> void
+Shmuelie.Dsc.Resources.FileSystem.FileContentProperties.Sha256.get -> string?
+Shmuelie.Dsc.Resources.FileSystem.FileContentProperties.Sha256.init -> void
+Shmuelie.Dsc.Resources.FileSystem.FileContentProperties.Sha512.get -> string?
+Shmuelie.Dsc.Resources.FileSystem.FileContentProperties.Sha512.init -> void
+Shmuelie.Dsc.Resources.FileSystem.FileContentResource
+Shmuelie.Dsc.Resources.FileSystem.FileContentResource.Equals(Shmuelie.Dsc.Resources.FileSystem.FileContentResource? other) -> bool
+Shmuelie.Dsc.Resources.FileSystem.FileContentResource.FileContentResource() -> void
+Shmuelie.Dsc.Resources.FileSystem.FileContentResource.Metadata.get -> Shmuelie.Dsc.Json.DscMetadata?
+Shmuelie.Dsc.Resources.FileSystem.FileContentResource.Metadata.init -> void
+Shmuelie.Dsc.Resources.FileSystem.FileContentResource.Properties.get -> Shmuelie.Dsc.Resources.FileSystem.FileContentProperties?
+Shmuelie.Dsc.Resources.FileSystem.FileContentResource.Properties.init -> void
+Shmuelie.Dsc.Resources.FileSystem.FileSystemResourcesJsonSerializerContext
+Shmuelie.Dsc.Resources.FileSystem.FileSystemResourcesJsonSerializerContext.FileSystemResourcesJsonSerializerContext() -> void
+Shmuelie.Dsc.Resources.FileSystem.FileSystemResourcesJsonSerializerContext.FileSystemResourcesJsonSerializerContext(System.Text.Json.JsonSerializerOptions! options) -> void
+static Shmuelie.Dsc.Resources.FileSystem.FileContentProperties.operator !=(Shmuelie.Dsc.Resources.FileSystem.FileContentProperties? left, Shmuelie.Dsc.Resources.FileSystem.FileContentProperties? right) -> bool
+static Shmuelie.Dsc.Resources.FileSystem.FileContentProperties.operator ==(Shmuelie.Dsc.Resources.FileSystem.FileContentProperties? left, Shmuelie.Dsc.Resources.FileSystem.FileContentProperties? right) -> bool
+static Shmuelie.Dsc.Resources.FileSystem.FileContentResource.operator !=(Shmuelie.Dsc.Resources.FileSystem.FileContentResource? left, Shmuelie.Dsc.Resources.FileSystem.FileContentResource? right) -> bool
+static Shmuelie.Dsc.Resources.FileSystem.FileContentResource.operator ==(Shmuelie.Dsc.Resources.FileSystem.FileContentResource? left, Shmuelie.Dsc.Resources.FileSystem.FileContentResource? right) -> bool
+static Shmuelie.Dsc.Resources.FileSystem.FileSystemResourcesJsonSerializerContext.Default.get -> Shmuelie.Dsc.Resources.FileSystem.FileSystemResourcesJsonSerializerContext!

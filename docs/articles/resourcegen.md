@@ -10,7 +10,7 @@
 ### Install
 
 ```powershell
-dotnet tool install -g Shmuelie.Dsc.ResourceGen --prerelease
+dotnet tool install -g Shmuelie.Dsc.ResourceGen
 ```
 
 ### Common Commands
@@ -72,8 +72,8 @@ Reference `Shmuelie.Dsc.ResourceGen.Build` with `PrivateAssets="all"` alongside 
 
 ```xml
 <ItemGroup>
-  <PackageReference Include="Shmuelie.Dsc.Json" Version="0.1.0-alpha.1" />
-  <PackageReference Include="Shmuelie.Dsc.ResourceGen.Build" Version="0.1.0-alpha.1" PrivateAssets="all" />
+  <PackageReference Include="Shmuelie.Dsc.Json" Version="1.0.0" />
+  <PackageReference Include="Shmuelie.Dsc.ResourceGen.Build" Version="1.0.0" PrivateAssets="all" />
 </ItemGroup>
 
 <PropertyGroup>
