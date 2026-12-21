@@ -35,7 +35,7 @@ public sealed class DevToolsConfigHandlerTests : IDisposable
         JsonSerializer.SerializeToElement(value, typeInfo);
 
     [Fact]
-    public async Task ClaudeMcpServers_NormalizesImplicitStdioAndEmptyArgs_AndReplacesDriftedServer()
+    public async Task ClaudeMcpServers_ReadsClaudeJsonDirectly_NormalizesNamesAndConfigs_AndReplacesDriftedServer()
     {
         string sourceFile = Path.Combine(_root, "mcp-servers.json");
         string claudeConfig = Path.Combine(_root, ".claude.json");
@@ -43,51 +43,77 @@ public sealed class DevToolsConfigHandlerTests : IDisposable
         File.WriteAllText(sourceFile, """
             {
               "servers": {
-                "alpha": { "command": "npx", "args": [] },
-                "beta": { "type": "http", "url": "https://example.invalid/mcp" }
+                "Microsoft Learn": { "command": "npx", "args": [] },
+                "Azure  DevOps": { "type": "http", "url": "https://example.invalid/mcp" },
+                "gamma": { "type": "http", "url": "https://new.invalid/mcp" }
               }
             }
             """);
 
-        // alpha matches after normalization (implicit stdio + empty args omitted), beta has drifted URL
+        // Microsoft-Learn matches after name + config normalization; Azure-DevOps has drifted URL; gamma is absent.
         File.WriteAllText(claudeConfig, """
             {
               "mcpServers": {
-                "alpha": { "type": "stdio", "command": "npx" },
-                "beta": { "url": "https://old.invalid/mcp", "type": "http" }
+                "Microsoft-Learn": { "type": "stdio", "command": "npx" },
+                "Azure-DevOps": { "url": "https://old.invalid/mcp", "type": "http" }
               }
             }
             """);
 
         FakeProcessRunner runner = new FakeProcessRunner()
             .WithCommand("claude", "/usr/bin/claude")
-            .EnqueueResult(0, "alpha: npx\nbeta: https://old.invalid/mcp\n") // Test
-            .EnqueueResult(0, "alpha: npx\nbeta: https://old.invalid/mcp\n") // Set -> before Get
-            .EnqueueResult(0, "alpha: npx\nbeta: https://old.invalid/mcp\n") // Set -> QueryListed
-            .EnqueueResult(0, "Removed beta\n") // remove beta
-            .EnqueueResult(0, "Added beta\n");  // add-json beta
+            .EnqueueResult(0, "Removed Azure-DevOps\n")
+            .EnqueueResult(0, "Added Azure-DevOps\n")
+            .EnqueueResult(0, "Added gamma\n");
 
         ClaudeMcpServersHandler handler = new(runner);
         JsonElement input = ToElement(
             new ClaudeMcpServersProperties { SourceFile = sourceFile, ClaudeConfigPath = claudeConfig },
             ShmuelieDevToolsResourcesJsonSerializerContext.Default.ClaudeMcpServersProperties);
 
+        // Test reads ~/.claude.json directly without invoking 'claude mcp list'
         DscTestResponse test = await handler.TestAsync(input, CreateContext(handler.ResourceType), TestContext.Current.CancellationToken);
         Assert.False(test.InDesiredState);
         Assert.Equal(["inSync"], test.DifferingProperties);
+        Assert.Empty(runner.Invocations);
 
         DscSetResponse set = await handler.SetAsync(input, CreateContext(handler.ResourceType), TestContext.Current.CancellationToken);
         Assert.True(set.AfterState.GetProperty("inSync").GetBoolean());
         Assert.Equal(["inSync"], set.ChangedProperties);
 
-        // Only beta should be removed and re-added; alpha was normalized-equal!
-        Assert.Equal(["mcp", "remove", "beta", "--scope", "user"], runner.Invocations[3].Arguments);
-        Assert.Equal("add-json", runner.Invocations[4].Arguments[1]);
-        Assert.Equal("beta", runner.Invocations[4].Arguments[2]);
+        // Only Azure-DevOps (remove + add-json) and gamma (add-json) should be invoked; Microsoft-Learn was already in sync!
+        Assert.Equal(3, runner.Invocations.Count);
+        Assert.Equal(["mcp", "remove", "Azure-DevOps", "--scope", "user"], runner.Invocations[0].Arguments);
+        Assert.Equal("add-json", runner.Invocations[1].Arguments[1]);
+        Assert.Equal("Azure-DevOps", runner.Invocations[1].Arguments[2]);
+        Assert.Equal("add-json", runner.Invocations[2].Arguments[1]);
+        Assert.Equal("gamma", runner.Invocations[2].Arguments[2]);
     }
 
     [Fact]
-    public async Task ClaudeMcpServers_MissingCli_TestFalse_SetThrows()
+    public async Task ClaudeMcpServers_NormalizedNameCollision_ThrowsFormatException()
+    {
+        string sourceFile = Path.Combine(_root, "mcp-collision.json");
+        File.WriteAllText(sourceFile, """
+            {
+              "servers": {
+                "My Server": { "command": "npx" },
+                "My-Server": { "command": "node" }
+              }
+            }
+            """);
+
+        ClaudeMcpServersHandler handler = new(new FakeProcessRunner());
+        JsonElement input = ToElement(
+            new ClaudeMcpServersProperties { SourceFile = sourceFile, ClaudeConfigPath = Path.Combine(_root, "empty.json") },
+            ShmuelieDevToolsResourcesJsonSerializerContext.Default.ClaudeMcpServersProperties);
+
+        await Assert.ThrowsAsync<FormatException>(
+            () => handler.TestAsync(input, CreateContext(handler.ResourceType), TestContext.Current.CancellationToken));
+    }
+
+    [Fact]
+    public async Task ClaudeMcpServers_MissingCli_TestFalseWhenAbsent_SetThrows()
     {
         string sourceFile = Path.Combine(_root, "mcp-missing-cli.json");
         File.WriteAllText(sourceFile, """{"servers":{"demo":{"command":"node"}}}""");
