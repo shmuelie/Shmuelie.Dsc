@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>Shmuelie.Dsc.Hosting.Tests</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Shmuelie.Dsc.Hosting\Shmuelie.Dsc.Hosting.csproj" />
+    <ProjectReference Include="..\..\src\Shmuelie.Dsc.Json\Shmuelie.Dsc.Json.csproj" />
+    <ProjectReference Include="..\..\src\Shmuelie.Dsc.JsonRpc.Client\Shmuelie.Dsc.JsonRpc.Client.csproj" />
+    <ProjectReference Include="..\..\src\Shmuelie.Dsc.JsonRpc.Server\Shmuelie.Dsc.JsonRpc.Server.csproj" />
+  </ItemGroup>
+
+</Project>

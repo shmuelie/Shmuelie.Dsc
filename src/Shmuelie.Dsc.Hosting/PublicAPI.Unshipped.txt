@@ -1,0 +1,149 @@
+#nullable enable
+abstract Shmuelie.Dsc.Hosting.DscResourceHandlerBase<TProperties>.CommandName.get -> string!
+abstract Shmuelie.Dsc.Hosting.DscResourceHandlerBase<TProperties>.Description.get -> string!
+abstract Shmuelie.Dsc.Hosting.DscResourceHandlerBase<TProperties>.GetCoreAsync(TProperties! desired, Shmuelie.Dsc.Hosting.DscResourceContext! context, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task<TProperties!>!
+abstract Shmuelie.Dsc.Hosting.DscResourceHandlerBase<TProperties>.JsonSchemaText.get -> string!
+abstract Shmuelie.Dsc.Hosting.DscResourceHandlerBase<TProperties>.ResourceType.get -> string!
+abstract Shmuelie.Dsc.Hosting.DscResourceHandlerBase<TProperties>.SetCoreAsync(TProperties! desired, Shmuelie.Dsc.Hosting.DscResourceContext! context, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task<Shmuelie.Dsc.Hosting.DscResourceSetResult<TProperties!>!>!
+abstract Shmuelie.Dsc.Hosting.DscResourceHandlerBase<TProperties>.TestCoreAsync(TProperties! desired, Shmuelie.Dsc.Hosting.DscResourceContext! context, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task<Shmuelie.Dsc.Hosting.DscResourceTestResult<TProperties!>!>!
+const Shmuelie.Dsc.Hosting.DscHostExitCodes.Error = 1 -> int
+const Shmuelie.Dsc.Hosting.DscHostExitCodes.InvalidInput = 2 -> int
+const Shmuelie.Dsc.Hosting.DscHostExitCodes.Success = 0 -> int
+const Shmuelie.Dsc.Hosting.DscHostExitCodes.Unsupported = 3 -> int
+const Shmuelie.Dsc.Hosting.DscResourceHost.ResourceManifestSchemaUri = "https://aka.ms/dsc/schemas/v3/bundled/resource/manifest.json" -> string!
+override Shmuelie.Dsc.Hosting.DscResourceSetResult<TProperties>.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Hosting.DscResourceSetResult<TProperties>.GetHashCode() -> int
+override Shmuelie.Dsc.Hosting.DscResourceSetResult<TProperties>.ToString() -> string!
+override Shmuelie.Dsc.Hosting.DscResourceTestResult<TProperties>.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Hosting.DscResourceTestResult<TProperties>.GetHashCode() -> int
+override Shmuelie.Dsc.Hosting.DscResourceTestResult<TProperties>.ToString() -> string!
+override Shmuelie.Dsc.Hosting.DscToolProcessResult.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Hosting.DscToolProcessResult.GetHashCode() -> int
+override Shmuelie.Dsc.Hosting.DscToolProcessResult.ToString() -> string!
+Shmuelie.Dsc.Hosting.DscFileUtilities
+Shmuelie.Dsc.Hosting.DscHostExitCodes
+Shmuelie.Dsc.Hosting.DscResourceCapabilities
+Shmuelie.Dsc.Hosting.DscResourceCapabilities.Delete = 16 -> Shmuelie.Dsc.Hosting.DscResourceCapabilities
+Shmuelie.Dsc.Hosting.DscResourceCapabilities.Export = 32 -> Shmuelie.Dsc.Hosting.DscResourceCapabilities
+Shmuelie.Dsc.Hosting.DscResourceCapabilities.Get = 1 -> Shmuelie.Dsc.Hosting.DscResourceCapabilities
+Shmuelie.Dsc.Hosting.DscResourceCapabilities.None = 0 -> Shmuelie.Dsc.Hosting.DscResourceCapabilities
+Shmuelie.Dsc.Hosting.DscResourceCapabilities.Set = 4 -> Shmuelie.Dsc.Hosting.DscResourceCapabilities
+Shmuelie.Dsc.Hosting.DscResourceCapabilities.Test = 2 -> Shmuelie.Dsc.Hosting.DscResourceCapabilities
+Shmuelie.Dsc.Hosting.DscResourceCapabilities.WhatIf = 8 -> Shmuelie.Dsc.Hosting.DscResourceCapabilities
+Shmuelie.Dsc.Hosting.DscResourceContext
+Shmuelie.Dsc.Hosting.DscResourceContext.DscResourceContext(string! resourceType, Shmuelie.Dsc.Json.DscExecutionKind executionType, System.Func<Shmuelie.Dsc.Json.DscMessageLevel, string!, System.Threading.CancellationToken, System.Threading.Tasks.Task!>! trace, System.Func<string!, int?, System.Threading.CancellationToken, System.Threading.Tasks.Task!>! progress) -> void
+Shmuelie.Dsc.Hosting.DscResourceContext.ExecutionType.get -> Shmuelie.Dsc.Json.DscExecutionKind
+Shmuelie.Dsc.Hosting.DscResourceContext.ProgressAsync(string! activity, int? percentComplete, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task!
+Shmuelie.Dsc.Hosting.DscResourceContext.ProgressAsync(string! activity, int? percentComplete) -> System.Threading.Tasks.Task!
+Shmuelie.Dsc.Hosting.DscResourceContext.ResourceType.get -> string!
+Shmuelie.Dsc.Hosting.DscResourceContext.TraceAsync(Shmuelie.Dsc.Json.DscMessageLevel level, string! message, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task!
+Shmuelie.Dsc.Hosting.DscResourceContext.TraceAsync(Shmuelie.Dsc.Json.DscMessageLevel level, string! message) -> System.Threading.Tasks.Task!
+Shmuelie.Dsc.Hosting.DscResourceHandlerBase<TProperties>
+Shmuelie.Dsc.Hosting.DscResourceHandlerBase<TProperties>.DeleteAsync(System.Text.Json.JsonElement? properties, Shmuelie.Dsc.Hosting.DscResourceContext! context, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task!
+Shmuelie.Dsc.Hosting.DscResourceHandlerBase<TProperties>.DscResourceHandlerBase(System.Text.Json.Serialization.Metadata.JsonTypeInfo<TProperties!>! propertiesTypeInfo) -> void
+Shmuelie.Dsc.Hosting.DscResourceHandlerBase<TProperties>.ExportAsync(System.Text.Json.JsonElement? properties, Shmuelie.Dsc.Hosting.DscResourceContext! context, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task<Shmuelie.Dsc.Json.DscConfigurationDocument!>!
+Shmuelie.Dsc.Hosting.DscResourceHandlerBase<TProperties>.GetAsync(System.Text.Json.JsonElement? properties, Shmuelie.Dsc.Hosting.DscResourceContext! context, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task<Shmuelie.Dsc.Json.DscGetResponse!>!
+Shmuelie.Dsc.Hosting.DscResourceHandlerBase<TProperties>.SetAsync(System.Text.Json.JsonElement? properties, Shmuelie.Dsc.Hosting.DscResourceContext! context, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task<Shmuelie.Dsc.Json.DscSetResponse!>!
+Shmuelie.Dsc.Hosting.DscResourceHandlerBase<TProperties>.TestAsync(System.Text.Json.JsonElement? properties, Shmuelie.Dsc.Hosting.DscResourceContext! context, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task<Shmuelie.Dsc.Json.DscTestResponse!>!
+Shmuelie.Dsc.Hosting.DscResourceHost
+Shmuelie.Dsc.Hosting.DscResourceHost.CreateJsonRpcServer() -> Shmuelie.Dsc.JsonRpc.Server.DscJsonRpcServer!
+Shmuelie.Dsc.Hosting.DscResourceHost.CreateManifest(Shmuelie.Dsc.Hosting.IDscResourceHandler! handler) -> Shmuelie.Dsc.Json.DscResourceManifest!
+Shmuelie.Dsc.Hosting.DscResourceHost.CreateManifestList() -> Shmuelie.Dsc.Json.DscResourceManifestList!
+Shmuelie.Dsc.Hosting.DscResourceHost.Description.get -> string?
+Shmuelie.Dsc.Hosting.DscResourceHost.ExecutableName.get -> string!
+Shmuelie.Dsc.Hosting.DscResourceHost.Resources.get -> System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Hosting.IDscResourceHandler!>!
+Shmuelie.Dsc.Hosting.DscResourceHost.RunAsync(string![]! args, System.IO.TextReader! stdin, System.IO.TextWriter! stdout, System.IO.TextWriter! stderr, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task<int>!
+Shmuelie.Dsc.Hosting.DscResourceHost.RunAsync(string![]! args, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task<int>!
+Shmuelie.Dsc.Hosting.DscResourceHost.RunAsync(string![]! args) -> System.Threading.Tasks.Task<int>!
+Shmuelie.Dsc.Hosting.DscResourceHost.Version.get -> string!
+Shmuelie.Dsc.Hosting.DscResourceHostBuilder
+Shmuelie.Dsc.Hosting.DscResourceHostBuilder.AddResource(Shmuelie.Dsc.Hosting.IDscResourceHandler! handler) -> Shmuelie.Dsc.Hosting.DscResourceHostBuilder!
+Shmuelie.Dsc.Hosting.DscResourceHostBuilder.Build() -> Shmuelie.Dsc.Hosting.DscResourceHost!
+Shmuelie.Dsc.Hosting.DscResourceHostBuilder.Description.get -> string?
+Shmuelie.Dsc.Hosting.DscResourceHostBuilder.Description.set -> void
+Shmuelie.Dsc.Hosting.DscResourceHostBuilder.DscResourceHostBuilder(string! executableName, string! version) -> void
+Shmuelie.Dsc.Hosting.DscResourceHostBuilder.ExecutableName.get -> string!
+Shmuelie.Dsc.Hosting.DscResourceHostBuilder.Version.get -> string!
+Shmuelie.Dsc.Hosting.DscResourceInputException
+Shmuelie.Dsc.Hosting.DscResourceInputException.DscResourceInputException(string! message, System.Exception? innerException) -> void
+Shmuelie.Dsc.Hosting.DscResourceInputException.DscResourceInputException(string! message) -> void
+Shmuelie.Dsc.Hosting.DscResourceSetResult<TProperties>
+Shmuelie.Dsc.Hosting.DscResourceSetResult<TProperties>.<Clone>$() -> Shmuelie.Dsc.Hosting.DscResourceSetResult<TProperties>!
+Shmuelie.Dsc.Hosting.DscResourceSetResult<TProperties>.AfterState.get -> TProperties
+Shmuelie.Dsc.Hosting.DscResourceSetResult<TProperties>.AfterState.init -> void
+Shmuelie.Dsc.Hosting.DscResourceSetResult<TProperties>.BeforeState.get -> TProperties
+Shmuelie.Dsc.Hosting.DscResourceSetResult<TProperties>.BeforeState.init -> void
+Shmuelie.Dsc.Hosting.DscResourceSetResult<TProperties>.ChangedProperties.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Shmuelie.Dsc.Hosting.DscResourceSetResult<TProperties>.ChangedProperties.init -> void
+Shmuelie.Dsc.Hosting.DscResourceSetResult<TProperties>.Deconstruct(out TProperties BeforeState, out TProperties AfterState, out System.Collections.Generic.IReadOnlyList<string!>! ChangedProperties) -> void
+Shmuelie.Dsc.Hosting.DscResourceSetResult<TProperties>.DscResourceSetResult(TProperties BeforeState, TProperties AfterState, System.Collections.Generic.IReadOnlyList<string!>! ChangedProperties) -> void
+Shmuelie.Dsc.Hosting.DscResourceSetResult<TProperties>.Equals(Shmuelie.Dsc.Hosting.DscResourceSetResult<TProperties>? other) -> bool
+Shmuelie.Dsc.Hosting.DscResourceTestResult<TProperties>
+Shmuelie.Dsc.Hosting.DscResourceTestResult<TProperties>.<Clone>$() -> Shmuelie.Dsc.Hosting.DscResourceTestResult<TProperties>!
+Shmuelie.Dsc.Hosting.DscResourceTestResult<TProperties>.ActualState.get -> TProperties
+Shmuelie.Dsc.Hosting.DscResourceTestResult<TProperties>.ActualState.init -> void
+Shmuelie.Dsc.Hosting.DscResourceTestResult<TProperties>.Deconstruct(out TProperties ActualState, out bool InDesiredState, out System.Collections.Generic.IReadOnlyList<string!>! DifferingProperties) -> void
+Shmuelie.Dsc.Hosting.DscResourceTestResult<TProperties>.DifferingProperties.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Shmuelie.Dsc.Hosting.DscResourceTestResult<TProperties>.DifferingProperties.init -> void
+Shmuelie.Dsc.Hosting.DscResourceTestResult<TProperties>.DscResourceTestResult(TProperties ActualState, bool InDesiredState, System.Collections.Generic.IReadOnlyList<string!>! DifferingProperties) -> void
+Shmuelie.Dsc.Hosting.DscResourceTestResult<TProperties>.Equals(Shmuelie.Dsc.Hosting.DscResourceTestResult<TProperties>? other) -> bool
+Shmuelie.Dsc.Hosting.DscResourceTestResult<TProperties>.InDesiredState.get -> bool
+Shmuelie.Dsc.Hosting.DscResourceTestResult<TProperties>.InDesiredState.init -> void
+Shmuelie.Dsc.Hosting.DscResourceUnsupportedException
+Shmuelie.Dsc.Hosting.DscResourceUnsupportedException.DscResourceUnsupportedException(string! message) -> void
+Shmuelie.Dsc.Hosting.DscToolProcessResult
+Shmuelie.Dsc.Hosting.DscToolProcessResult.<Clone>$() -> Shmuelie.Dsc.Hosting.DscToolProcessResult!
+Shmuelie.Dsc.Hosting.DscToolProcessResult.Deconstruct(out int ExitCode, out string! StandardOutput, out string! StandardError, out bool Found) -> void
+Shmuelie.Dsc.Hosting.DscToolProcessResult.DscToolProcessResult(int ExitCode, string! StandardOutput, string! StandardError, bool Found) -> void
+Shmuelie.Dsc.Hosting.DscToolProcessResult.Equals(Shmuelie.Dsc.Hosting.DscToolProcessResult? other) -> bool
+Shmuelie.Dsc.Hosting.DscToolProcessResult.ExitCode.get -> int
+Shmuelie.Dsc.Hosting.DscToolProcessResult.ExitCode.init -> void
+Shmuelie.Dsc.Hosting.DscToolProcessResult.Found.get -> bool
+Shmuelie.Dsc.Hosting.DscToolProcessResult.Found.init -> void
+Shmuelie.Dsc.Hosting.DscToolProcessResult.StandardError.get -> string!
+Shmuelie.Dsc.Hosting.DscToolProcessResult.StandardError.init -> void
+Shmuelie.Dsc.Hosting.DscToolProcessResult.StandardOutput.get -> string!
+Shmuelie.Dsc.Hosting.DscToolProcessResult.StandardOutput.init -> void
+Shmuelie.Dsc.Hosting.DscToolProcessRunner
+Shmuelie.Dsc.Hosting.DscToolProcessRunner.DscToolProcessRunner() -> void
+Shmuelie.Dsc.Hosting.DscToolProcessRunner.RefreshProcessPath() -> void
+Shmuelie.Dsc.Hosting.DscToolProcessRunner.ResolveExecutable(string! executableName) -> string?
+Shmuelie.Dsc.Hosting.DscToolProcessRunner.RunAsync(string! executablePath, System.Collections.Generic.IReadOnlyList<string!>! arguments, System.TimeSpan? timeout, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task<Shmuelie.Dsc.Hosting.DscToolProcessResult!>!
+Shmuelie.Dsc.Hosting.IDscResourceHandler
+Shmuelie.Dsc.Hosting.IDscResourceHandler.Capabilities.get -> Shmuelie.Dsc.Hosting.DscResourceCapabilities
+Shmuelie.Dsc.Hosting.IDscResourceHandler.CommandName.get -> string!
+Shmuelie.Dsc.Hosting.IDscResourceHandler.DeleteAsync(System.Text.Json.JsonElement? properties, Shmuelie.Dsc.Hosting.DscResourceContext! context, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task!
+Shmuelie.Dsc.Hosting.IDscResourceHandler.Description.get -> string!
+Shmuelie.Dsc.Hosting.IDscResourceHandler.ExportAsync(System.Text.Json.JsonElement? properties, Shmuelie.Dsc.Hosting.DscResourceContext! context, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task<Shmuelie.Dsc.Json.DscConfigurationDocument!>!
+Shmuelie.Dsc.Hosting.IDscResourceHandler.GetAsync(System.Text.Json.JsonElement? properties, Shmuelie.Dsc.Hosting.DscResourceContext! context, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task<Shmuelie.Dsc.Json.DscGetResponse!>!
+Shmuelie.Dsc.Hosting.IDscResourceHandler.HandlesExist.get -> bool
+Shmuelie.Dsc.Hosting.IDscResourceHandler.ImplementsPretest.get -> bool
+Shmuelie.Dsc.Hosting.IDscResourceHandler.JsonSchemaText.get -> string!
+Shmuelie.Dsc.Hosting.IDscResourceHandler.ResourceType.get -> string!
+Shmuelie.Dsc.Hosting.IDscResourceHandler.SetAsync(System.Text.Json.JsonElement? properties, Shmuelie.Dsc.Hosting.DscResourceContext! context, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task<Shmuelie.Dsc.Json.DscSetResponse!>!
+Shmuelie.Dsc.Hosting.IDscResourceHandler.Tags.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Shmuelie.Dsc.Hosting.IDscResourceHandler.TestAsync(System.Text.Json.JsonElement? properties, Shmuelie.Dsc.Hosting.DscResourceContext! context, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task<Shmuelie.Dsc.Json.DscTestResponse!>!
+Shmuelie.Dsc.Hosting.IDscToolProcessRunner
+Shmuelie.Dsc.Hosting.IDscToolProcessRunner.RefreshProcessPath() -> void
+Shmuelie.Dsc.Hosting.IDscToolProcessRunner.ResolveExecutable(string! executableName) -> string?
+Shmuelie.Dsc.Hosting.IDscToolProcessRunner.RunAsync(string! executablePath, System.Collections.Generic.IReadOnlyList<string!>! arguments, System.TimeSpan? timeout, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task<Shmuelie.Dsc.Hosting.DscToolProcessResult!>!
+static Shmuelie.Dsc.Hosting.DscFileUtilities.ComputeSha256Hex(string! filePath) -> string!
+static Shmuelie.Dsc.Hosting.DscFileUtilities.ComputeSha256Hex(System.ReadOnlySpan<byte> data) -> string!
+static Shmuelie.Dsc.Hosting.DscFileUtilities.JsonNodeDeepEquals(System.Text.Json.Nodes.JsonNode? left, System.Text.Json.Nodes.JsonNode? right) -> bool
+static Shmuelie.Dsc.Hosting.DscFileUtilities.WriteAllTextUtf8NoBomAtomic(string! path, string! content) -> void
+static Shmuelie.Dsc.Hosting.DscResourceSetResult<TProperties>.operator !=(Shmuelie.Dsc.Hosting.DscResourceSetResult<TProperties>? left, Shmuelie.Dsc.Hosting.DscResourceSetResult<TProperties>? right) -> bool
+static Shmuelie.Dsc.Hosting.DscResourceSetResult<TProperties>.operator ==(Shmuelie.Dsc.Hosting.DscResourceSetResult<TProperties>? left, Shmuelie.Dsc.Hosting.DscResourceSetResult<TProperties>? right) -> bool
+static Shmuelie.Dsc.Hosting.DscResourceTestResult<TProperties>.operator !=(Shmuelie.Dsc.Hosting.DscResourceTestResult<TProperties>? left, Shmuelie.Dsc.Hosting.DscResourceTestResult<TProperties>? right) -> bool
+static Shmuelie.Dsc.Hosting.DscResourceTestResult<TProperties>.operator ==(Shmuelie.Dsc.Hosting.DscResourceTestResult<TProperties>? left, Shmuelie.Dsc.Hosting.DscResourceTestResult<TProperties>? right) -> bool
+static Shmuelie.Dsc.Hosting.DscToolProcessResult.operator !=(Shmuelie.Dsc.Hosting.DscToolProcessResult? left, Shmuelie.Dsc.Hosting.DscToolProcessResult? right) -> bool
+static Shmuelie.Dsc.Hosting.DscToolProcessResult.operator ==(Shmuelie.Dsc.Hosting.DscToolProcessResult? left, Shmuelie.Dsc.Hosting.DscToolProcessResult? right) -> bool
+static Shmuelie.Dsc.Hosting.DscToolProcessRunner.ContainsWholeToken(string! output, string! token, System.StringComparison comparison) -> bool
+static Shmuelie.Dsc.Hosting.DscToolProcessRunner.Shared.get -> Shmuelie.Dsc.Hosting.DscToolProcessRunner!
+static Shmuelie.Dsc.Hosting.DscToolProcessRunner.StripAnsiSequences(string! text) -> string!
+static Shmuelie.Dsc.Hosting.DscToolProcessRunner.ValidateShellSafeArgument(string! value, string! parameterName) -> void
+virtual Shmuelie.Dsc.Hosting.DscResourceHandlerBase<TProperties>.Capabilities.get -> Shmuelie.Dsc.Hosting.DscResourceCapabilities
+virtual Shmuelie.Dsc.Hosting.DscResourceHandlerBase<TProperties>.DeleteCoreAsync(TProperties! desired, Shmuelie.Dsc.Hosting.DscResourceContext! context, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task!
+virtual Shmuelie.Dsc.Hosting.DscResourceHandlerBase<TProperties>.ExportCoreAsync(TProperties? filter, Shmuelie.Dsc.Hosting.DscResourceContext! context, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task<Shmuelie.Dsc.Json.DscConfigurationDocument!>!
+virtual Shmuelie.Dsc.Hosting.DscResourceHandlerBase<TProperties>.HandlesExist.get -> bool
+virtual Shmuelie.Dsc.Hosting.DscResourceHandlerBase<TProperties>.ImplementsPretest.get -> bool
+virtual Shmuelie.Dsc.Hosting.DscResourceHandlerBase<TProperties>.Tags.get -> System.Collections.Generic.IReadOnlyList<string!>!

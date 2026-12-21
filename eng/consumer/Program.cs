@@ -2,6 +2,7 @@ using System.IO.Pipes;
 using System.Text.Json;
 using Shmuelie.Dsc.Cli;
 using Shmuelie.Dsc.ExportMatcher;
+using Shmuelie.Dsc.Hosting;
 using Shmuelie.Dsc.Json;
 using Shmuelie.Dsc.JsonRpc.Client;
 using Shmuelie.Dsc.JsonRpc.Server;
@@ -152,6 +153,43 @@ await using (DscJsonRpcClient rpcClient = new(serverToClientIn, clientToServerOu
     await rpcClient.ExitAsync();
 }
 await serverTask;
+
+DscResourceHost hosted = new DscResourceHostBuilder("smoke-host", "1.0.0")
+    .AddResource(new SmokeHostedResource())
+    .Build();
+StringWriter hostOut = new();
+int hostExit = await hosted.RunAsync(["manifest", "print"], new StringReader(string.Empty), hostOut, new StringWriter(), CancellationToken.None);
+if (hostExit != 0 || !hostOut.ToString().Contains("Contoso/HostedSmoke", StringComparison.Ordinal))
+{
+    throw new InvalidOperationException("Shmuelie.Dsc.Hosting smoke check failed.");
+}
+
+sealed class SmokeHostedResource : IDscResourceHandler
+{
+    public string ResourceType => "Contoso/HostedSmoke";
+    public string CommandName => "smoke";
+    public string Description => "Smoke test resource.";
+    public IReadOnlyList<string> Tags => [];
+    public DscResourceCapabilities Capabilities => DscResourceCapabilities.Get;
+    public bool ImplementsPretest => true;
+    public bool HandlesExist => false;
+    public string JsonSchemaText => """{"type":"object"}""";
+
+    public Task<DscGetResponse> GetAsync(JsonElement? properties, DscResourceContext context, CancellationToken cancellationToken) =>
+        Task.FromResult(new DscGetResponse { ActualState = JsonDocument.Parse("""{"ok":true}""").RootElement.Clone() });
+
+    public Task<DscTestResponse> TestAsync(JsonElement? properties, DscResourceContext context, CancellationToken cancellationToken) =>
+        throw new DscResourceUnsupportedException("test");
+
+    public Task<DscSetResponse> SetAsync(JsonElement? properties, DscResourceContext context, CancellationToken cancellationToken) =>
+        throw new DscResourceUnsupportedException("set");
+
+    public Task DeleteAsync(JsonElement? properties, DscResourceContext context, CancellationToken cancellationToken) =>
+        throw new DscResourceUnsupportedException("delete");
+
+    public Task<DscConfigurationDocument> ExportAsync(JsonElement? properties, DscResourceContext context, CancellationToken cancellationToken) =>
+        throw new DscResourceUnsupportedException("export");
+}
 
 sealed class SmokeRpcHandler : IDscResourceRpcHandler
 {

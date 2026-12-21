@@ -11,6 +11,7 @@
             "Shmuelie.Dsc.Yaml/Shmuelie.Dsc.Yaml.csproj",
             "Shmuelie.Dsc.JsonRpc.Server/Shmuelie.Dsc.JsonRpc.Server.csproj",
             "Shmuelie.Dsc.JsonRpc.Client/Shmuelie.Dsc.JsonRpc.Client.csproj",
+            "Shmuelie.Dsc.Hosting/Shmuelie.Dsc.Hosting.csproj",
             "Shmuelie.Dsc.ExportMatcher/Shmuelie.Dsc.ExportMatcher.csproj",
             "Shmuelie.Dsc.Resources/Shmuelie.Dsc.Resources.csproj",
             "Shmuelie.Dsc.Resources.WinGet/Shmuelie.Dsc.Resources.WinGet.csproj",
