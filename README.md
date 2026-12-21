@@ -2,6 +2,8 @@
 
 Portable, trim-safe, NativeAOT-compatible .NET 10 libraries and tooling for Microsoft Desired State Configuration (DSC) v3. All packages disable reflection-based JSON serialization (`JsonSerializerIsReflectionEnabledByDefault=false`) and implement structural equality across models.
 
+**Documentation:** [https://shmuelie.github.io/Shmuelie.Dsc/](https://shmuelie.github.io/Shmuelie.Dsc/)
+
 ## Packages
 
 ### Core
@@ -40,6 +42,10 @@ dotnet build Shmuelie.Dsc.slnx -c Release
 dotnet test --solution Shmuelie.Dsc.slnx -c Release --no-build
 dotnet pack Shmuelie.Dsc.slnx -c Release --no-build
 .\eng\package\Test-Packages.ps1
+
+# Build documentation site locally
+dotnet tool restore
+dotnet docfx docs/docfx.json --serve
 ```
 
 ## License

@@ -2,6 +2,8 @@
 bin/
 obj/
 artifacts/
+docs/_site/
+docs/api/*.yml
 TestResults/
 *.user
 *.suo

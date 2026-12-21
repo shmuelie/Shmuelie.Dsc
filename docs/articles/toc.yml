@@ -1,0 +1,8 @@
+- name: Getting Started
+  href: getting-started.md
+- name: Packages Overview
+  href: packages.md
+- name: Resource Generation (CLI & MSBuild)
+  href: resourcegen.md
+- name: Schema Conformance & Snapshots
+  href: schema-conformance.md
