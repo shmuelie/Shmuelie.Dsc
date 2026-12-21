@@ -62,7 +62,8 @@
         "files": [
           "logo.svg",
           "favicon.ico",
-          "favicon.svg"
+          "favicon.svg",
+          "social-preview.png"
         ],
         "dest": "images"
       }
@@ -76,9 +77,13 @@
     "globalMetadata": {
       "_appName": "Shmuelie.Dsc",
       "_appTitle": "Shmuelie.Dsc",
+      "_description": "Portable, trim-safe, NativeAOT-compatible .NET 10 libraries and dual-transport CLI + JSON-RPC 2.0 tooling for Microsoft Desired State Configuration (DSC) v3.",
+      "_siteBaseUrl": "https://shmuelie.github.io/Shmuelie.Dsc/",
+      "_ogImage": "https://shmuelie.github.io/Shmuelie.Dsc/images/social-preview.png",
+      "_ogImageAlt": "Shmuelie.Dsc — NativeAOT .NET 10 Libraries and Tooling for Microsoft DSC v3",
       "_appLogoPath": "images/logo.svg",
       "_appFaviconPath": "images/favicon.ico",
-      "_appFooter": "MIT License · Shmueli Englard",
+      "_appFooter": "MIT License · Shmueli Englard · <a href=\"https://github.com/shmuelie/Shmuelie.Dsc\" target=\"_blank\" rel=\"noopener noreferrer\">GitHub</a> · <a href=\"https://www.nuget.org/profiles/shmuelie\" target=\"_blank\" rel=\"noopener noreferrer\">NuGet</a>",
       "_enableSearch": true,
       "_enableNewTab": true,
       "_disableContribution": false,

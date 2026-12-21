@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#091E3A" />
+      <stop offset="55%" stop-color="#113A6D" />
+      <stop offset="100%" stop-color="#1E65A7" />
+    </linearGradient>
+    <radialGradient id="glow" cx="85%" cy="20%" r="55%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="plate" x1="88" y1="150" x2="348" y2="410" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2575C0" />
+      <stop offset="100%" stop-color="#0D2F5A" />
+    </linearGradient>
+    <linearGradient id="accent" x1="230" y1="295" x2="355" y2="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#0284C7" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)" />
+  <rect width="1200" height="630" fill="url(#glow)" />
+
+  <!-- Subtle architectural border -->
+  <rect x="28" y="28" width="1144" height="574" rx="28" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="2" />
+
+  <!-- Left brand emblem (Shmuelie.Dsc declarative motif) -->
+  <g transform="translate(86, 165)">
+    <rect x="0" y="0" width="260" height="260" rx="56" fill="url(#plate)" />
+    <rect x="2" y="2" width="256" height="256" rx="54" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="4" />
+    <rect x="44" y="54" width="144" height="24" rx="12" fill="#FFFFFF" fill-opacity="0.96" />
+    <rect x="44" y="98" width="106" height="24" rx="12" fill="#BAE6FD" fill-opacity="0.92" />
+    <rect x="44" y="142" width="72" height="24" rx="12" fill="#7DD3FC" fill-opacity="0.88" />
+    <circle cx="196" cy="196" r="62" fill="url(#accent)" stroke="#0D2F5A" stroke-width="11" />
+    <path d="M170 196 L188 214 L224 176" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+
+  <!-- Right typography -->
+  <text x="410" y="232" fill="#FFFFFF" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="76" font-weight="700" letter-spacing="-1.5">Shmuelie.Dsc</text>
+  <text x="410" y="298" fill="#E0F2FE" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="31" font-weight="400">NativeAOT .NET 10 Libraries &amp; Tooling</text>
+  <text x="410" y="340" fill="#BAE6FD" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="31" font-weight="400">for Microsoft DSC v3</text>
+
+  <!-- Feature pills -->
+  <g font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="20" font-weight="600">
+    <rect x="410" y="388" width="248" height="44" rx="22" fill="#FFFFFF" fill-opacity="0.12" stroke="#7DD3FC" stroke-opacity="0.45" stroke-width="1.5" />
+    <text x="534" y="417" text-anchor="middle" fill="#F0F9FF">Zero Reflection AOT</text>
+
+    <rect x="674" y="388" width="224" height="44" rx="22" fill="#FFFFFF" fill-opacity="0.12" stroke="#7DD3FC" stroke-opacity="0.45" stroke-width="1.5" />
+    <text x="786" y="417" text-anchor="middle" fill="#F0F9FF">CLI &amp; JSON-RPC 2.0</text>
+
+    <rect x="914" y="388" width="198" height="44" rx="22" fill="#FFFFFF" fill-opacity="0.12" stroke="#7DD3FC" stroke-opacity="0.45" stroke-width="1.5" />
+    <text x="1013" y="417" text-anchor="middle" fill="#F0F9FF">NuGet Packages</text>
+  </g>
+
+  <!-- Footer URL -->
+  <text x="410" y="518" fill="#7DD3FC" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="24" font-weight="500">shmuelie.github.io/Shmuelie.Dsc</text>
+</svg>
