@@ -5,8 +5,8 @@
     <PackAsTool>true</PackAsTool>
     <ToolCommandName>shmuelie-dsc-devtools</ToolCommandName>
     <RootNamespace>Shmuelie.Dsc.Tools.DevTools</RootNamespace>
-    <Description>Cross-platform DSC v3 CLI and JSON-RPC 2.0 resource tool hosting Shmuelie.Dsc.DevTools resources (CopilotPlugin, CopilotMarketplace, UvTool, NuGetSource, PythonRuntime).</Description>
-    <PackageTags>$(PackageTags);Tool;DevTools;Copilot;Uv;NuGet;Python;JsonRpc</PackageTags>
+    <Description>Cross-platform DSC v3 CLI and JSON-RPC 2.0 resource tool hosting Shmuelie.Dsc.DevTools resources (CopilotPlugin, CopilotMarketplace, UvTool, NuGetSource, PythonRuntime, ClaudeMcpServers, VsCodeUserProfile, EdgeLocalStateFlags, NpmUserConfig).</Description>
+    <PackageTags>$(PackageTags);Tool;DevTools;Copilot;Uv;NuGet;Python;Claude;VsCode;Edge;Npm;JsonRpc</PackageTags>
     <PublishAot>false</PublishAot>
     <IsAotCompatible>true</IsAotCompatible>
     <GenerateDocumentationFile>false</GenerateDocumentationFile>

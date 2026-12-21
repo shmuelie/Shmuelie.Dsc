@@ -9,3 +9,7 @@ Strongly-typed, NativeAOT-compatible .NET 10 DSC v3 resource models and a source
 - `UvToolResource` / `UvToolProperties` (`Shmuelie.Dsc.DevTools/UvTool`)
 - `NuGetSourceResource` / `NuGetSourceProperties` (`Shmuelie.Dsc.DevTools/NuGetSource`)
 - `PythonRuntimeResource` / `PythonRuntimeProperties` (`Shmuelie.Dsc.DevTools/PythonRuntime`)
+- `ClaudeMcpServersResource` / `ClaudeMcpServersProperties` (`Shmuelie.Dsc.DevTools/ClaudeMcpServers`)
+- `VsCodeUserProfileResource` / `VsCodeUserProfileProperties` (`Shmuelie.Dsc.DevTools/VsCodeUserProfile`)
+- `EdgeLocalStateFlagsResource` / `EdgeLocalStateFlagsProperties` (`Shmuelie.Dsc.DevTools/EdgeLocalStateFlags`)
+- `NpmUserConfigResource` / `NpmUserConfigProperties` (`Shmuelie.Dsc.DevTools/NpmUserConfig`)

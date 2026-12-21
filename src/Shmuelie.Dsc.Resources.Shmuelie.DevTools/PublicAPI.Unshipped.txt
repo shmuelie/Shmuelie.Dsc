@@ -1,5 +1,7 @@
 #nullable enable
 ~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.Boolean.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<bool>
+~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.ClaudeMcpServersProperties.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Shmuelie.DevTools.ClaudeMcpServersProperties>
+~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.ClaudeMcpServersResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Shmuelie.DevTools.ClaudeMcpServersResource>
 ~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.CopilotMarketplaceProperties.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Shmuelie.DevTools.CopilotMarketplaceProperties>
 ~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.CopilotMarketplaceResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Shmuelie.DevTools.CopilotMarketplaceResource>
 ~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.CopilotPluginProperties.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Shmuelie.DevTools.CopilotPluginProperties>
@@ -21,31 +23,43 @@
 ~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.DscRestartProcess.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscRestartProcess>
 ~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.DscRestartRequired.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscRestartRequired>
 ~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.DscSecurityContextKind.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscSecurityContextKind>
+~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.DscTypedConfigurationDocumentClaudeMcpServersResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscTypedConfigurationDocument<Shmuelie.Dsc.Resources.Shmuelie.DevTools.ClaudeMcpServersResource>>
 ~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.DscTypedConfigurationDocumentCopilotMarketplaceResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscTypedConfigurationDocument<Shmuelie.Dsc.Resources.Shmuelie.DevTools.CopilotMarketplaceResource>>
 ~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.DscTypedConfigurationDocumentCopilotPluginResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscTypedConfigurationDocument<Shmuelie.Dsc.Resources.Shmuelie.DevTools.CopilotPluginResource>>
+~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.DscTypedConfigurationDocumentEdgeLocalStateFlagsResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscTypedConfigurationDocument<Shmuelie.Dsc.Resources.Shmuelie.DevTools.EdgeLocalStateFlagsResource>>
+~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.DscTypedConfigurationDocumentNpmUserConfigResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscTypedConfigurationDocument<Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmUserConfigResource>>
 ~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.DscTypedConfigurationDocumentNuGetSourceResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscTypedConfigurationDocument<Shmuelie.Dsc.Resources.Shmuelie.DevTools.NuGetSourceResource>>
 ~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.DscTypedConfigurationDocumentPythonRuntimeResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscTypedConfigurationDocument<Shmuelie.Dsc.Resources.Shmuelie.DevTools.PythonRuntimeResource>>
 ~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.DscTypedConfigurationDocumentUvToolResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscTypedConfigurationDocument<Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolResource>>
+~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.DscTypedConfigurationDocumentVsCodeUserProfileResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscTypedConfigurationDocument<Shmuelie.Dsc.Resources.Shmuelie.DevTools.VsCodeUserProfileResource>>
 ~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.DscUserFunction.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscUserFunction>
 ~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.DscUserFunctionDefinition.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscUserFunctionDefinition>
 ~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.DscUserFunctionOutput.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscUserFunctionOutput>
 ~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.DscUserFunctionParameter.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscUserFunctionParameter>
+~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.EdgeLocalStateFlagsProperties.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Shmuelie.DevTools.EdgeLocalStateFlagsProperties>
+~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.EdgeLocalStateFlagsResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Shmuelie.DevTools.EdgeLocalStateFlagsResource>
 ~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.Int64.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<long>
 ~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.IReadOnlyDictionaryStringDscOutput.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyDictionary<string, Shmuelie.Dsc.Json.DscOutput>>
 ~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.IReadOnlyDictionaryStringDscParameter.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyDictionary<string, Shmuelie.Dsc.Json.DscParameter>>
 ~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.IReadOnlyDictionaryStringDscUserFunctionDefinition.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyDictionary<string, Shmuelie.Dsc.Json.DscUserFunctionDefinition>>
 ~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.IReadOnlyDictionaryStringJsonElement.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyDictionary<string, System.Text.Json.JsonElement>>
+~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.IReadOnlyListClaudeMcpServersResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.Shmuelie.DevTools.ClaudeMcpServersResource>>
 ~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.IReadOnlyListCopilotMarketplaceResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.Shmuelie.DevTools.CopilotMarketplaceResource>>
 ~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.IReadOnlyListCopilotPluginResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.Shmuelie.DevTools.CopilotPluginResource>>
 ~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.IReadOnlyListDscRestartRequired.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Json.DscRestartRequired>>
 ~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.IReadOnlyListDscUserFunction.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Json.DscUserFunction>>
 ~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.IReadOnlyListDscUserFunctionParameter.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Json.DscUserFunctionParameter>>
+~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.IReadOnlyListEdgeLocalStateFlagsResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.Shmuelie.DevTools.EdgeLocalStateFlagsResource>>
 ~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.IReadOnlyListJsonElement.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<System.Text.Json.JsonElement>>
+~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.IReadOnlyListNpmUserConfigResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmUserConfigResource>>
 ~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.IReadOnlyListNuGetSourceResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.Shmuelie.DevTools.NuGetSourceResource>>
 ~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.IReadOnlyListPythonRuntimeResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.Shmuelie.DevTools.PythonRuntimeResource>>
 ~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.IReadOnlyListString.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<string>>
 ~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.IReadOnlyListUvToolResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolResource>>
+~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.IReadOnlyListVsCodeUserProfileResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.Shmuelie.DevTools.VsCodeUserProfileResource>>
 ~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.JsonElement.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Text.Json.JsonElement>
+~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.NpmUserConfigProperties.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmUserConfigProperties>
+~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.NpmUserConfigResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmUserConfigResource>
 ~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.NuGetSourceProperties.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Shmuelie.DevTools.NuGetSourceProperties>
 ~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.NuGetSourceResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Shmuelie.DevTools.NuGetSourceResource>
 ~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.NullableBoolean.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<bool?>
@@ -63,16 +77,33 @@
 ~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.UInt32.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<uint>
 ~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.UvToolProperties.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolProperties>
 ~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.UvToolResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolResource>
+~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.VsCodeUserProfileProperties.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Shmuelie.DevTools.VsCodeUserProfileProperties>
+~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.VsCodeUserProfileResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Shmuelie.DevTools.VsCodeUserProfileResource>
+const Shmuelie.Dsc.Resources.Shmuelie.DevTools.ClaudeMcpServersResource.ResourceType = "Shmuelie.Dsc.DevTools/ClaudeMcpServers" -> string!
 const Shmuelie.Dsc.Resources.Shmuelie.DevTools.CopilotMarketplaceResource.ResourceType = "Shmuelie.Dsc.DevTools/CopilotMarketplace" -> string!
 const Shmuelie.Dsc.Resources.Shmuelie.DevTools.CopilotPluginResource.ResourceType = "Shmuelie.Dsc.DevTools/CopilotPlugin" -> string!
+const Shmuelie.Dsc.Resources.Shmuelie.DevTools.EdgeLocalStateFlagsResource.ResourceType = "Shmuelie.Dsc.DevTools/EdgeLocalStateFlags" -> string!
+const Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmUserConfigResource.ResourceType = "Shmuelie.Dsc.DevTools/NpmUserConfig" -> string!
 const Shmuelie.Dsc.Resources.Shmuelie.DevTools.NuGetSourceResource.ResourceType = "Shmuelie.Dsc.DevTools/NuGetSource" -> string!
 const Shmuelie.Dsc.Resources.Shmuelie.DevTools.PythonRuntimeResource.ResourceType = "Shmuelie.Dsc.DevTools/PythonRuntime" -> string!
 const Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolResource.ResourceType = "Shmuelie.Dsc.DevTools/UvTool" -> string!
+const Shmuelie.Dsc.Resources.Shmuelie.DevTools.VsCodeUserProfileResource.ResourceType = "Shmuelie.Dsc.DevTools/VsCodeUserProfile" -> string!
+override sealed Shmuelie.Dsc.Resources.Shmuelie.DevTools.ClaudeMcpServersResource.Equals(Shmuelie.Dsc.Json.DscConfigurationResourceBase? other) -> bool
 override sealed Shmuelie.Dsc.Resources.Shmuelie.DevTools.CopilotMarketplaceResource.Equals(Shmuelie.Dsc.Json.DscConfigurationResourceBase? other) -> bool
 override sealed Shmuelie.Dsc.Resources.Shmuelie.DevTools.CopilotPluginResource.Equals(Shmuelie.Dsc.Json.DscConfigurationResourceBase? other) -> bool
+override sealed Shmuelie.Dsc.Resources.Shmuelie.DevTools.EdgeLocalStateFlagsResource.Equals(Shmuelie.Dsc.Json.DscConfigurationResourceBase? other) -> bool
+override sealed Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmUserConfigResource.Equals(Shmuelie.Dsc.Json.DscConfigurationResourceBase? other) -> bool
 override sealed Shmuelie.Dsc.Resources.Shmuelie.DevTools.NuGetSourceResource.Equals(Shmuelie.Dsc.Json.DscConfigurationResourceBase? other) -> bool
 override sealed Shmuelie.Dsc.Resources.Shmuelie.DevTools.PythonRuntimeResource.Equals(Shmuelie.Dsc.Json.DscConfigurationResourceBase? other) -> bool
 override sealed Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolResource.Equals(Shmuelie.Dsc.Json.DscConfigurationResourceBase? other) -> bool
+override sealed Shmuelie.Dsc.Resources.Shmuelie.DevTools.VsCodeUserProfileResource.Equals(Shmuelie.Dsc.Json.DscConfigurationResourceBase? other) -> bool
+override Shmuelie.Dsc.Resources.Shmuelie.DevTools.ClaudeMcpServersProperties.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.Shmuelie.DevTools.ClaudeMcpServersProperties.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.Shmuelie.DevTools.ClaudeMcpServersProperties.ToString() -> string!
+override Shmuelie.Dsc.Resources.Shmuelie.DevTools.ClaudeMcpServersResource.<Clone>$() -> Shmuelie.Dsc.Resources.Shmuelie.DevTools.ClaudeMcpServersResource!
+override Shmuelie.Dsc.Resources.Shmuelie.DevTools.ClaudeMcpServersResource.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.Shmuelie.DevTools.ClaudeMcpServersResource.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.Shmuelie.DevTools.ClaudeMcpServersResource.ToString() -> string!
 override Shmuelie.Dsc.Resources.Shmuelie.DevTools.CopilotMarketplaceProperties.Equals(object? obj) -> bool
 override Shmuelie.Dsc.Resources.Shmuelie.DevTools.CopilotMarketplaceProperties.GetHashCode() -> int
 override Shmuelie.Dsc.Resources.Shmuelie.DevTools.CopilotMarketplaceProperties.ToString() -> string!
@@ -87,6 +118,20 @@ override Shmuelie.Dsc.Resources.Shmuelie.DevTools.CopilotPluginResource.<Clone>$
 override Shmuelie.Dsc.Resources.Shmuelie.DevTools.CopilotPluginResource.Equals(object? obj) -> bool
 override Shmuelie.Dsc.Resources.Shmuelie.DevTools.CopilotPluginResource.GetHashCode() -> int
 override Shmuelie.Dsc.Resources.Shmuelie.DevTools.CopilotPluginResource.ToString() -> string!
+override Shmuelie.Dsc.Resources.Shmuelie.DevTools.EdgeLocalStateFlagsProperties.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.Shmuelie.DevTools.EdgeLocalStateFlagsProperties.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.Shmuelie.DevTools.EdgeLocalStateFlagsProperties.ToString() -> string!
+override Shmuelie.Dsc.Resources.Shmuelie.DevTools.EdgeLocalStateFlagsResource.<Clone>$() -> Shmuelie.Dsc.Resources.Shmuelie.DevTools.EdgeLocalStateFlagsResource!
+override Shmuelie.Dsc.Resources.Shmuelie.DevTools.EdgeLocalStateFlagsResource.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.Shmuelie.DevTools.EdgeLocalStateFlagsResource.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.Shmuelie.DevTools.EdgeLocalStateFlagsResource.ToString() -> string!
+override Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmUserConfigProperties.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmUserConfigProperties.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmUserConfigProperties.ToString() -> string!
+override Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmUserConfigResource.<Clone>$() -> Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmUserConfigResource!
+override Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmUserConfigResource.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmUserConfigResource.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmUserConfigResource.ToString() -> string!
 override Shmuelie.Dsc.Resources.Shmuelie.DevTools.NuGetSourceProperties.Equals(object? obj) -> bool
 override Shmuelie.Dsc.Resources.Shmuelie.DevTools.NuGetSourceProperties.GetHashCode() -> int
 override Shmuelie.Dsc.Resources.Shmuelie.DevTools.NuGetSourceProperties.ToString() -> string!
@@ -109,6 +154,30 @@ override Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolResource.<Clone>$() -> S
 override Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolResource.Equals(object? obj) -> bool
 override Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolResource.GetHashCode() -> int
 override Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolResource.ToString() -> string!
+override Shmuelie.Dsc.Resources.Shmuelie.DevTools.VsCodeUserProfileProperties.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.Shmuelie.DevTools.VsCodeUserProfileProperties.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.Shmuelie.DevTools.VsCodeUserProfileProperties.ToString() -> string!
+override Shmuelie.Dsc.Resources.Shmuelie.DevTools.VsCodeUserProfileResource.<Clone>$() -> Shmuelie.Dsc.Resources.Shmuelie.DevTools.VsCodeUserProfileResource!
+override Shmuelie.Dsc.Resources.Shmuelie.DevTools.VsCodeUserProfileResource.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.Shmuelie.DevTools.VsCodeUserProfileResource.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.Shmuelie.DevTools.VsCodeUserProfileResource.ToString() -> string!
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.ClaudeMcpServersProperties
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.ClaudeMcpServersProperties.<Clone>$() -> Shmuelie.Dsc.Resources.Shmuelie.DevTools.ClaudeMcpServersProperties!
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.ClaudeMcpServersProperties.ClaudeConfigPath.get -> string?
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.ClaudeMcpServersProperties.ClaudeConfigPath.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.ClaudeMcpServersProperties.ClaudeMcpServersProperties() -> void
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.ClaudeMcpServersProperties.Equals(Shmuelie.Dsc.Resources.Shmuelie.DevTools.ClaudeMcpServersProperties? other) -> bool
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.ClaudeMcpServersProperties.InSync.get -> bool?
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.ClaudeMcpServersProperties.InSync.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.ClaudeMcpServersProperties.SourceFile.get -> string!
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.ClaudeMcpServersProperties.SourceFile.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.ClaudeMcpServersResource
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.ClaudeMcpServersResource.ClaudeMcpServersResource() -> void
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.ClaudeMcpServersResource.Equals(Shmuelie.Dsc.Resources.Shmuelie.DevTools.ClaudeMcpServersResource? other) -> bool
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.ClaudeMcpServersResource.Metadata.get -> Shmuelie.Dsc.Json.DscMetadata?
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.ClaudeMcpServersResource.Metadata.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.ClaudeMcpServersResource.Properties.get -> Shmuelie.Dsc.Resources.Shmuelie.DevTools.ClaudeMcpServersProperties?
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.ClaudeMcpServersResource.Properties.init -> void
 Shmuelie.Dsc.Resources.Shmuelie.DevTools.CopilotMarketplaceProperties
 Shmuelie.Dsc.Resources.Shmuelie.DevTools.CopilotMarketplaceProperties.<Clone>$() -> Shmuelie.Dsc.Resources.Shmuelie.DevTools.CopilotMarketplaceProperties!
 Shmuelie.Dsc.Resources.Shmuelie.DevTools.CopilotMarketplaceProperties.CopilotMarketplaceProperties() -> void
@@ -143,6 +212,42 @@ Shmuelie.Dsc.Resources.Shmuelie.DevTools.CopilotPluginResource.Metadata.get -> S
 Shmuelie.Dsc.Resources.Shmuelie.DevTools.CopilotPluginResource.Metadata.init -> void
 Shmuelie.Dsc.Resources.Shmuelie.DevTools.CopilotPluginResource.Properties.get -> Shmuelie.Dsc.Resources.Shmuelie.DevTools.CopilotPluginProperties?
 Shmuelie.Dsc.Resources.Shmuelie.DevTools.CopilotPluginResource.Properties.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.EdgeLocalStateFlagsProperties
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.EdgeLocalStateFlagsProperties.<Clone>$() -> Shmuelie.Dsc.Resources.Shmuelie.DevTools.EdgeLocalStateFlagsProperties!
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.EdgeLocalStateFlagsProperties.EdgeLocalStateFlagsProperties() -> void
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.EdgeLocalStateFlagsProperties.Equals(Shmuelie.Dsc.Resources.Shmuelie.DevTools.EdgeLocalStateFlagsProperties? other) -> bool
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.EdgeLocalStateFlagsProperties.FlagsFile.get -> string!
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.EdgeLocalStateFlagsProperties.FlagsFile.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.EdgeLocalStateFlagsProperties.InSync.get -> bool?
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.EdgeLocalStateFlagsProperties.InSync.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.EdgeLocalStateFlagsProperties.LocalStatePath.get -> string!
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.EdgeLocalStateFlagsProperties.LocalStatePath.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.EdgeLocalStateFlagsResource
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.EdgeLocalStateFlagsResource.EdgeLocalStateFlagsResource() -> void
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.EdgeLocalStateFlagsResource.Equals(Shmuelie.Dsc.Resources.Shmuelie.DevTools.EdgeLocalStateFlagsResource? other) -> bool
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.EdgeLocalStateFlagsResource.Metadata.get -> Shmuelie.Dsc.Json.DscMetadata?
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.EdgeLocalStateFlagsResource.Metadata.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.EdgeLocalStateFlagsResource.Properties.get -> Shmuelie.Dsc.Resources.Shmuelie.DevTools.EdgeLocalStateFlagsProperties?
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.EdgeLocalStateFlagsResource.Properties.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmUserConfigProperties
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmUserConfigProperties.<Clone>$() -> Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmUserConfigProperties!
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmUserConfigProperties.AuthLines.get -> System.Collections.Generic.IReadOnlyList<string!>?
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmUserConfigProperties.AuthLines.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmUserConfigProperties.Equals(Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmUserConfigProperties? other) -> bool
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmUserConfigProperties.InSync.get -> bool?
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmUserConfigProperties.InSync.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmUserConfigProperties.NpmUserConfigProperties() -> void
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmUserConfigProperties.Path.get -> string!
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmUserConfigProperties.Path.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmUserConfigProperties.Registry.get -> string!
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmUserConfigProperties.Registry.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmUserConfigResource
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmUserConfigResource.Equals(Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmUserConfigResource? other) -> bool
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmUserConfigResource.Metadata.get -> Shmuelie.Dsc.Json.DscMetadata?
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmUserConfigResource.Metadata.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmUserConfigResource.NpmUserConfigResource() -> void
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmUserConfigResource.Properties.get -> Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmUserConfigProperties?
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmUserConfigResource.Properties.init -> void
 Shmuelie.Dsc.Resources.Shmuelie.DevTools.NuGetSourceProperties
 Shmuelie.Dsc.Resources.Shmuelie.DevTools.NuGetSourceProperties.<Clone>$() -> Shmuelie.Dsc.Resources.Shmuelie.DevTools.NuGetSourceProperties!
 Shmuelie.Dsc.Resources.Shmuelie.DevTools.NuGetSourceProperties.Enabled.get -> bool?
@@ -195,6 +300,31 @@ Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolResource.Metadata.init -> void
 Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolResource.Properties.get -> Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolProperties?
 Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolResource.Properties.init -> void
 Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolResource.UvToolResource() -> void
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.VsCodeUserProfileProperties
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.VsCodeUserProfileProperties.<Clone>$() -> Shmuelie.Dsc.Resources.Shmuelie.DevTools.VsCodeUserProfileProperties!
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.VsCodeUserProfileProperties.Configured.get -> bool?
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.VsCodeUserProfileProperties.Configured.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.VsCodeUserProfileProperties.Equals(Shmuelie.Dsc.Resources.Shmuelie.DevTools.VsCodeUserProfileProperties? other) -> bool
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.VsCodeUserProfileProperties.Location.get -> string?
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.VsCodeUserProfileProperties.Location.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.VsCodeUserProfileProperties.Name.get -> string!
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.VsCodeUserProfileProperties.Name.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.VsCodeUserProfileProperties.SourceDir.get -> string!
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.VsCodeUserProfileProperties.SourceDir.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.VsCodeUserProfileProperties.UserDataDir.get -> string?
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.VsCodeUserProfileProperties.UserDataDir.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.VsCodeUserProfileProperties.VsCodeUserProfileProperties() -> void
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.VsCodeUserProfileResource
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.VsCodeUserProfileResource.Equals(Shmuelie.Dsc.Resources.Shmuelie.DevTools.VsCodeUserProfileResource? other) -> bool
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.VsCodeUserProfileResource.Metadata.get -> Shmuelie.Dsc.Json.DscMetadata?
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.VsCodeUserProfileResource.Metadata.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.VsCodeUserProfileResource.Properties.get -> Shmuelie.Dsc.Resources.Shmuelie.DevTools.VsCodeUserProfileProperties?
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.VsCodeUserProfileResource.Properties.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.VsCodeUserProfileResource.VsCodeUserProfileResource() -> void
+static Shmuelie.Dsc.Resources.Shmuelie.DevTools.ClaudeMcpServersProperties.operator !=(Shmuelie.Dsc.Resources.Shmuelie.DevTools.ClaudeMcpServersProperties? left, Shmuelie.Dsc.Resources.Shmuelie.DevTools.ClaudeMcpServersProperties? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.DevTools.ClaudeMcpServersProperties.operator ==(Shmuelie.Dsc.Resources.Shmuelie.DevTools.ClaudeMcpServersProperties? left, Shmuelie.Dsc.Resources.Shmuelie.DevTools.ClaudeMcpServersProperties? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.DevTools.ClaudeMcpServersResource.operator !=(Shmuelie.Dsc.Resources.Shmuelie.DevTools.ClaudeMcpServersResource? left, Shmuelie.Dsc.Resources.Shmuelie.DevTools.ClaudeMcpServersResource? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.DevTools.ClaudeMcpServersResource.operator ==(Shmuelie.Dsc.Resources.Shmuelie.DevTools.ClaudeMcpServersResource? left, Shmuelie.Dsc.Resources.Shmuelie.DevTools.ClaudeMcpServersResource? right) -> bool
 static Shmuelie.Dsc.Resources.Shmuelie.DevTools.CopilotMarketplaceProperties.operator !=(Shmuelie.Dsc.Resources.Shmuelie.DevTools.CopilotMarketplaceProperties? left, Shmuelie.Dsc.Resources.Shmuelie.DevTools.CopilotMarketplaceProperties? right) -> bool
 static Shmuelie.Dsc.Resources.Shmuelie.DevTools.CopilotMarketplaceProperties.operator ==(Shmuelie.Dsc.Resources.Shmuelie.DevTools.CopilotMarketplaceProperties? left, Shmuelie.Dsc.Resources.Shmuelie.DevTools.CopilotMarketplaceProperties? right) -> bool
 static Shmuelie.Dsc.Resources.Shmuelie.DevTools.CopilotMarketplaceResource.operator !=(Shmuelie.Dsc.Resources.Shmuelie.DevTools.CopilotMarketplaceResource? left, Shmuelie.Dsc.Resources.Shmuelie.DevTools.CopilotMarketplaceResource? right) -> bool
@@ -203,6 +333,14 @@ static Shmuelie.Dsc.Resources.Shmuelie.DevTools.CopilotPluginProperties.operator
 static Shmuelie.Dsc.Resources.Shmuelie.DevTools.CopilotPluginProperties.operator ==(Shmuelie.Dsc.Resources.Shmuelie.DevTools.CopilotPluginProperties? left, Shmuelie.Dsc.Resources.Shmuelie.DevTools.CopilotPluginProperties? right) -> bool
 static Shmuelie.Dsc.Resources.Shmuelie.DevTools.CopilotPluginResource.operator !=(Shmuelie.Dsc.Resources.Shmuelie.DevTools.CopilotPluginResource? left, Shmuelie.Dsc.Resources.Shmuelie.DevTools.CopilotPluginResource? right) -> bool
 static Shmuelie.Dsc.Resources.Shmuelie.DevTools.CopilotPluginResource.operator ==(Shmuelie.Dsc.Resources.Shmuelie.DevTools.CopilotPluginResource? left, Shmuelie.Dsc.Resources.Shmuelie.DevTools.CopilotPluginResource? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.DevTools.EdgeLocalStateFlagsProperties.operator !=(Shmuelie.Dsc.Resources.Shmuelie.DevTools.EdgeLocalStateFlagsProperties? left, Shmuelie.Dsc.Resources.Shmuelie.DevTools.EdgeLocalStateFlagsProperties? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.DevTools.EdgeLocalStateFlagsProperties.operator ==(Shmuelie.Dsc.Resources.Shmuelie.DevTools.EdgeLocalStateFlagsProperties? left, Shmuelie.Dsc.Resources.Shmuelie.DevTools.EdgeLocalStateFlagsProperties? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.DevTools.EdgeLocalStateFlagsResource.operator !=(Shmuelie.Dsc.Resources.Shmuelie.DevTools.EdgeLocalStateFlagsResource? left, Shmuelie.Dsc.Resources.Shmuelie.DevTools.EdgeLocalStateFlagsResource? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.DevTools.EdgeLocalStateFlagsResource.operator ==(Shmuelie.Dsc.Resources.Shmuelie.DevTools.EdgeLocalStateFlagsResource? left, Shmuelie.Dsc.Resources.Shmuelie.DevTools.EdgeLocalStateFlagsResource? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmUserConfigProperties.operator !=(Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmUserConfigProperties? left, Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmUserConfigProperties? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmUserConfigProperties.operator ==(Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmUserConfigProperties? left, Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmUserConfigProperties? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmUserConfigResource.operator !=(Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmUserConfigResource? left, Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmUserConfigResource? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmUserConfigResource.operator ==(Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmUserConfigResource? left, Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmUserConfigResource? right) -> bool
 static Shmuelie.Dsc.Resources.Shmuelie.DevTools.NuGetSourceProperties.operator !=(Shmuelie.Dsc.Resources.Shmuelie.DevTools.NuGetSourceProperties? left, Shmuelie.Dsc.Resources.Shmuelie.DevTools.NuGetSourceProperties? right) -> bool
 static Shmuelie.Dsc.Resources.Shmuelie.DevTools.NuGetSourceProperties.operator ==(Shmuelie.Dsc.Resources.Shmuelie.DevTools.NuGetSourceProperties? left, Shmuelie.Dsc.Resources.Shmuelie.DevTools.NuGetSourceProperties? right) -> bool
 static Shmuelie.Dsc.Resources.Shmuelie.DevTools.NuGetSourceResource.operator !=(Shmuelie.Dsc.Resources.Shmuelie.DevTools.NuGetSourceResource? left, Shmuelie.Dsc.Resources.Shmuelie.DevTools.NuGetSourceResource? right) -> bool
@@ -216,3 +354,7 @@ static Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolProperties.operator !=(Shm
 static Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolProperties.operator ==(Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolProperties? left, Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolProperties? right) -> bool
 static Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolResource.operator !=(Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolResource? left, Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolResource? right) -> bool
 static Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolResource.operator ==(Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolResource? left, Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolResource? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.DevTools.VsCodeUserProfileProperties.operator !=(Shmuelie.Dsc.Resources.Shmuelie.DevTools.VsCodeUserProfileProperties? left, Shmuelie.Dsc.Resources.Shmuelie.DevTools.VsCodeUserProfileProperties? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.DevTools.VsCodeUserProfileProperties.operator ==(Shmuelie.Dsc.Resources.Shmuelie.DevTools.VsCodeUserProfileProperties? left, Shmuelie.Dsc.Resources.Shmuelie.DevTools.VsCodeUserProfileProperties? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.DevTools.VsCodeUserProfileResource.operator !=(Shmuelie.Dsc.Resources.Shmuelie.DevTools.VsCodeUserProfileResource? left, Shmuelie.Dsc.Resources.Shmuelie.DevTools.VsCodeUserProfileResource? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.DevTools.VsCodeUserProfileResource.operator ==(Shmuelie.Dsc.Resources.Shmuelie.DevTools.VsCodeUserProfileResource? left, Shmuelie.Dsc.Resources.Shmuelie.DevTools.VsCodeUserProfileResource? right) -> bool
