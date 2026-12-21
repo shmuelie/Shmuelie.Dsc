@@ -1,0 +1,223 @@
+using System.IO.Pipes;
+using System.Text.Json;
+using System.Text.Json.Nodes;
+using System.Text.Json.Serialization;
+using Shmuelie.Dsc.Json;
+using Shmuelie.Dsc.JsonRpc.Client;
+using Shmuelie.Dsc.JsonRpc.Server;
+
+namespace Shmuelie.Dsc.Hosting.Tests;
+
+public sealed class DscResourceHostTests
+{
+    [Fact]
+    public async Task CliOperations_GetTestSetSchemaAndManifest_Succeed()
+    {
+        SampleWidgetHandler handler = new();
+        DscResourceHost host = new DscResourceHostBuilder("shmuelie-dsc-test", "1.1.0")
+            .AddResource(handler)
+            .Build();
+
+        // schema
+        StringWriter schemaOut = new();
+        int schemaExit = await host.RunAsync(["widget", "schema"], new StringReader(string.Empty), schemaOut, new StringWriter(), TestContext.Current.CancellationToken);
+        Assert.Equal(DscHostExitCodes.Success, schemaExit);
+        Assert.Contains("\"properties\"", schemaOut.ToString(), StringComparison.Ordinal);
+
+        // get
+        StringWriter getOut = new();
+        int getExit = await host.RunAsync(["widget", "get"], new StringReader("""{"name":"alpha"}"""), getOut, new StringWriter(), TestContext.Current.CancellationToken);
+        Assert.Equal(DscHostExitCodes.Success, getExit);
+        Assert.Contains("\"exists\":false", getOut.ToString(), StringComparison.Ordinal);
+
+        // test (non-compliant)
+        StringWriter testOut = new();
+        int testExit = await host.RunAsync(["widget", "test"], new StringReader("""{"name":"alpha","ensure":true}"""), testOut, new StringWriter(), TestContext.Current.CancellationToken);
+        Assert.Equal(DscHostExitCodes.Success, testExit);
+        string[] testLines = testOut.ToString().Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+        Assert.Equal(2, testLines.Length);
+        Assert.Equal("[\"ensure\"]", testLines[1]);
+
+        // set + trace
+        StringWriter setOut = new();
+        StringWriter setErr = new();
+        int setExit = await host.RunAsync(["widget", "set"], new StringReader("""{"name":"alpha","ensure":true}"""), setOut, setErr, TestContext.Current.CancellationToken);
+        Assert.Equal(DscHostExitCodes.Success, setExit);
+        Assert.Contains("\"exists\":true", setOut.ToString(), StringComparison.Ordinal);
+        Assert.Contains("\"level\":\"information\"", setErr.ToString(), StringComparison.Ordinal);
+
+        // manifest print & export
+        StringWriter manifestOut = new();
+        int manifestExit = await host.RunAsync(["manifest", "print"], new StringReader(string.Empty), manifestOut, new StringWriter(), TestContext.Current.CancellationToken);
+        Assert.Equal(DscHostExitCodes.Success, manifestExit);
+        DscResourceManifestList? list = JsonSerializer.Deserialize(manifestOut.ToString(), DscJsonSerializerContext.Default.DscResourceManifestList);
+        Assert.NotNull(list);
+        Assert.Single(list.Resources);
+        Assert.Equal("Shmuelie.Dsc.Test/Widget", list.Resources[0].Type);
+        Assert.Equal("shmuelie-dsc-test", list.Resources[0].JsonRpc?.Executable);
+        Assert.Equal(["rpc"], list.Resources[0].JsonRpc?.Args);
+
+        string tempDir = Path.Combine(Path.GetTempPath(), "dsc-hosting-test-" + Guid.NewGuid().ToString("N"));
+        try
+        {
+            int exportExit = await host.RunAsync(["manifest", "export", "--dir", tempDir, "--bundle"], new StringReader(string.Empty), new StringWriter(), new StringWriter(), TestContext.Current.CancellationToken);
+            Assert.Equal(DscHostExitCodes.Success, exportExit);
+            Assert.True(File.Exists(Path.Combine(tempDir, "shmuelie-dsc-test.dsc.manifests.json")));
+        }
+        finally
+        {
+            if (Directory.Exists(tempDir))
+            {
+                Directory.Delete(tempDir, recursive: true);
+            }
+        }
+    }
+
+    [Fact]
+    public async Task JsonRpcMode_ServesSameHandlerOverDuplexPipes()
+    {
+        SampleWidgetHandler handler = new();
+        DscResourceHost host = new DscResourceHostBuilder("shmuelie-dsc-test", "1.1.0")
+            .AddResource(handler)
+            .Build();
+
+        using AnonymousPipeServerStream clientToServerOut = new(PipeDirection.Out);
+        using AnonymousPipeClientStream clientToServerIn = new(PipeDirection.In, clientToServerOut.ClientSafePipeHandle);
+        using AnonymousPipeServerStream serverToClientOut = new(PipeDirection.Out);
+        using AnonymousPipeClientStream serverToClientIn = new(PipeDirection.In, serverToClientOut.ClientSafePipeHandle);
+
+        DscJsonRpcServer server = host.CreateJsonRpcServer();
+        Task serverTask = server.ServeAsync(clientToServerIn, serverToClientOut, TestContext.Current.CancellationToken);
+
+        await using (DscJsonRpcClient client = new(serverToClientIn, clientToServerOut))
+        {
+            DscClientInitializeResult init = await client.InitializeAsync(TestContext.Current.CancellationToken);
+            Assert.Equal(1, init.ProtocolVersion);
+
+            DscTestResponse testBefore = await client.ResourceTestAsync(
+                handler.ResourceType,
+                new SampleWidgetProperties { Name = "beta", Ensure = true },
+                SampleHostingJsonContext.Default.SampleWidgetProperties,
+                TestContext.Current.CancellationToken);
+            Assert.False(testBefore.InDesiredState);
+            Assert.Equal(["ensure"], testBefore.DifferingProperties);
+
+            DscSetResponse setResult = await client.ResourceSetAsync(
+                handler.ResourceType,
+                new SampleWidgetProperties { Name = "beta", Ensure = true },
+                SampleHostingJsonContext.Default.SampleWidgetProperties,
+                whatIf: false,
+                TestContext.Current.CancellationToken);
+            Assert.True(setResult.AfterState.GetProperty("exists").GetBoolean());
+            Assert.Equal(["ensure"], setResult.ChangedProperties);
+
+            DscGetResponse getAfter = await client.ResourceGetAsync(
+                handler.ResourceType,
+                new SampleWidgetProperties { Name = "beta" },
+                SampleHostingJsonContext.Default.SampleWidgetProperties,
+                TestContext.Current.CancellationToken);
+            Assert.True(getAfter.ActualState.GetProperty("exists").GetBoolean());
+
+            await client.ShutdownAsync(TestContext.Current.CancellationToken);
+            await client.ExitAsync(TestContext.Current.CancellationToken);
+        }
+
+        await serverTask;
+    }
+
+    [Fact]
+    public void Helpers_StripAnsiMatchWholeTokenValidateShellAndCompareJson()
+    {
+        Assert.Equal("hello world", DscToolProcessRunner.StripAnsiSequences("\u001b[32mhello\u001b[0m world"));
+        Assert.True(DscToolProcessRunner.ContainsWholeToken("foo\n\u001b[1mmy-tool\u001b[0m v1.0\n", "my-tool", StringComparison.OrdinalIgnoreCase));
+        Assert.False(DscToolProcessRunner.ContainsWholeToken("my-tool-extra v1.0", "my-tool", StringComparison.OrdinalIgnoreCase));
+
+        Assert.Throws<DscResourceInputException>(() => DscToolProcessRunner.ValidateShellSafeArgument("bad&whoami", "name"));
+        DscToolProcessRunner.ValidateShellSafeArgument("owner/repo@1.0.0", "source");
+
+        JsonNode? left = JsonNode.Parse("""{"b":[1,2],"a":{"y":true,"x":"ok"}}""");
+        JsonNode? right = JsonNode.Parse("""{"a":{"x":"ok","y":true},"b":[1,2]}""");
+        JsonNode? different = JsonNode.Parse("""{"a":{"x":"no","y":true},"b":[1,2]}""");
+        Assert.True(DscFileUtilities.JsonNodeDeepEquals(left, right));
+        Assert.False(DscFileUtilities.JsonNodeDeepEquals(left, different));
+    }
+
+    private sealed class SampleWidgetHandler : DscResourceHandlerBase<SampleWidgetProperties>
+    {
+        private readonly HashSet<string> _items = new(StringComparer.Ordinal);
+
+        public SampleWidgetHandler()
+            : base(SampleHostingJsonContext.Default.SampleWidgetProperties)
+        {
+        }
+
+        public override string ResourceType => "Shmuelie.Dsc.Test/Widget";
+
+        public override string CommandName => "widget";
+
+        public override string Description => "Test widget resource.";
+
+        public override string JsonSchemaText => """{"$schema":"https://json-schema.org/draft/2020-12/schema","type":"object","required":["name"],"properties":{"name":{"type":"string"},"ensure":{"type":"boolean"},"exists":{"type":"boolean","readOnly":true}}}""";
+
+        protected override Task<SampleWidgetProperties> GetCoreAsync(SampleWidgetProperties desired, DscResourceContext context, CancellationToken cancellationToken)
+        {
+            bool exists = _items.Contains(desired.Name);
+            return Task.FromResult(new SampleWidgetProperties { Name = desired.Name, Ensure = desired.Ensure, Exists = exists });
+        }
+
+        protected override async Task<DscResourceTestResult<SampleWidgetProperties>> TestCoreAsync(SampleWidgetProperties desired, DscResourceContext context, CancellationToken cancellationToken)
+        {
+            SampleWidgetProperties actual = await GetCoreAsync(desired, context, cancellationToken).ConfigureAwait(false);
+            bool want = desired.Ensure ?? true;
+            bool inDesired = actual.Exists == want;
+            return new DscResourceTestResult<SampleWidgetProperties>(actual, inDesired, inDesired ? [] : ["ensure"]);
+        }
+
+        protected override async Task<DscResourceSetResult<SampleWidgetProperties>> SetCoreAsync(SampleWidgetProperties desired, DscResourceContext context, CancellationToken cancellationToken)
+        {
+            SampleWidgetProperties before = await GetCoreAsync(desired, context, cancellationToken).ConfigureAwait(false);
+            bool want = desired.Ensure ?? true;
+            if (before.Exists == want)
+            {
+                return new DscResourceSetResult<SampleWidgetProperties>(before, before, []);
+            }
+
+            await context.TraceAsync(DscMessageLevel.Information, $"Updating widget '{desired.Name}'.", cancellationToken).ConfigureAwait(false);
+            if (context.ExecutionType == DscExecutionKind.Actual)
+            {
+                if (want)
+                {
+                    _items.Add(desired.Name);
+                }
+                else
+                {
+                    _items.Remove(desired.Name);
+                }
+            }
+
+            SampleWidgetProperties after = before with { Exists = want };
+            return new DscResourceSetResult<SampleWidgetProperties>(before, after, ["ensure"]);
+        }
+    }
+}
+
+internal sealed record SampleWidgetProperties
+{
+    [JsonPropertyName("name")]
+    public required string Name { get; init; }
+
+    [JsonPropertyName("ensure")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public bool? Ensure { get; init; }
+
+    [JsonPropertyName("exists")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public bool? Exists { get; init; }
+}
+
+[JsonSourceGenerationOptions(
+    AllowTrailingCommas = false,
+    ReadCommentHandling = JsonCommentHandling.Disallow,
+    RespectNullableAnnotations = true)]
+[JsonSerializable(typeof(SampleWidgetProperties))]
+internal sealed partial class SampleHostingJsonContext : JsonSerializerContext;

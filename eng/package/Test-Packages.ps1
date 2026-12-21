@@ -172,6 +172,40 @@ try {
         throw 'dsc-resourcegen did not emit expected C# resource output.'
     }
 
+    # Smoke-test any hosted DSC v3 resource .NET tools declared in package-policy.json
+    $hostedTools = @($policies | Where-Object { $_.kind -ceq 'dotnetTool' -and $_.packageId -cne 'Shmuelie.Dsc.ResourceGen' })
+    foreach ($toolPolicy in $hostedTools) {
+        $subToolDir = Join-Path $toolDir $toolPolicy.toolCommandName
+        New-Item -ItemType Directory -Force -Path $subToolDir | Out-Null
+        & dotnet tool install $toolPolicy.packageId `
+            --version $Version `
+            --tool-path $subToolDir `
+            --configfile $consumerNuGetConfig
+        if ($LASTEXITCODE -ne 0) { throw "Local-package dotnet tool install failed for '$($toolPolicy.packageId)'." }
+
+        $hostedExe = if ($IsWindows) { Join-Path $subToolDir "$($toolPolicy.toolCommandName).exe" } else { Join-Path $subToolDir $toolPolicy.toolCommandName }
+        if (-not (Test-Path -LiteralPath $hostedExe)) {
+            throw "Expected installed tool command at '$hostedExe'."
+        }
+
+        $manifestOut = (& $hostedExe manifest print) -join "`n"
+        if ($LASTEXITCODE -ne 0) { throw "Tool '$($toolPolicy.toolCommandName)' manifest print failed." }
+        $parsedManifests = $manifestOut | ConvertFrom-Json
+        if ($null -eq $parsedManifests.resources -or $parsedManifests.resources.Count -lt 1) {
+            throw "Tool '$($toolPolicy.toolCommandName)' did not emit any resources in manifest print."
+        }
+
+        $rpcRequests = @(
+            '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":1}}'
+            '{"jsonrpc":"2.0","id":2,"method":"shutdown"}'
+            '{"jsonrpc":"2.0","method":"exit"}'
+        ) -join "`n"
+        $rpcOut = ($rpcRequests | & $hostedExe rpc) -join "`n"
+        if ($LASTEXITCODE -ne 0 -or $rpcOut -notmatch '"protocolVersion":1') {
+            throw "Tool '$($toolPolicy.toolCommandName)' JSON-RPC initialize/shutdown smoke failed. Output: $rpcOut"
+        }
+    }
+
     # Isolated MSBuild ResourceGen.Build consumer smoke test (local feed only, with STJ source generation)
     $msbuildConsumerDir = Join-Path $root 'eng' 'consumer-msbuild'
     $msbuildConsumer = Join-Path $msbuildConsumerDir 'Shmuelie.Dsc.ResourceGenBuildSmoke.csproj'

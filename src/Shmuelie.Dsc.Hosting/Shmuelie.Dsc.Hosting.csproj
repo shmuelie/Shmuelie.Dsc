@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>Shmuelie.Dsc.Hosting</RootNamespace>
+    <HasShippedBaseline>false</HasShippedBaseline>
+    <Description>NativeAOT-compatible .NET 10 hosting library for building dual-transport (CLI and JSON-RPC 2.0) DSC v3 resource executables and .NET tools.</Description>
+    <PackageTags>$(PackageTags);Hosting;JsonRpc;CLI;Tool</PackageTags>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Shmuelie.Dsc.Json\Shmuelie.Dsc.Json.csproj" />
+    <ProjectReference Include="..\Shmuelie.Dsc.JsonRpc.Server\Shmuelie.Dsc.JsonRpc.Server.csproj" />
+  </ItemGroup>
+
+</Project>

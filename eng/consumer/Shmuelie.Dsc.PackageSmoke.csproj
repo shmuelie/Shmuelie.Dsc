@@ -17,6 +17,7 @@
     <PackageReference Include="Shmuelie.Dsc.Yaml" Version="$(DscPackageVersion)" />
     <PackageReference Include="Shmuelie.Dsc.JsonRpc.Server" Version="$(DscPackageVersion)" />
     <PackageReference Include="Shmuelie.Dsc.JsonRpc.Client" Version="$(DscPackageVersion)" />
+    <PackageReference Include="Shmuelie.Dsc.Hosting" Version="$(DscPackageVersion)" />
     <PackageReference Include="Shmuelie.Dsc.ExportMatcher" Version="$(DscPackageVersion)" />
     <PackageReference Include="Shmuelie.Dsc.Resources" Version="$(DscPackageVersion)" />
     <PackageReference Include="Shmuelie.Dsc.Resources.WinGet" Version="$(DscPackageVersion)" />
