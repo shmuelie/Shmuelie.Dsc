@@ -137,15 +137,18 @@ Shmuelie.Dsc.Resources.Shmuelie.FileSystem.SymbolicLinkResource.Metadata.init ->
 Shmuelie.Dsc.Resources.Shmuelie.FileSystem.SymbolicLinkResource.Properties.get -> Shmuelie.Dsc.Resources.Shmuelie.FileSystem.SymbolicLinkProperties?
 Shmuelie.Dsc.Resources.Shmuelie.FileSystem.SymbolicLinkResource.Properties.init -> void
 Shmuelie.Dsc.Resources.Shmuelie.FileSystem.SymbolicLinkResource.SymbolicLinkResource() -> void
+static Shmuelie.Dsc.Resources.Shmuelie.FileSystem.DirectoryProperties.JsonSchema.get -> string!
 static Shmuelie.Dsc.Resources.Shmuelie.FileSystem.DirectoryProperties.operator !=(Shmuelie.Dsc.Resources.Shmuelie.FileSystem.DirectoryProperties? left, Shmuelie.Dsc.Resources.Shmuelie.FileSystem.DirectoryProperties? right) -> bool
 static Shmuelie.Dsc.Resources.Shmuelie.FileSystem.DirectoryProperties.operator ==(Shmuelie.Dsc.Resources.Shmuelie.FileSystem.DirectoryProperties? left, Shmuelie.Dsc.Resources.Shmuelie.FileSystem.DirectoryProperties? right) -> bool
 static Shmuelie.Dsc.Resources.Shmuelie.FileSystem.DirectoryResource.operator !=(Shmuelie.Dsc.Resources.Shmuelie.FileSystem.DirectoryResource? left, Shmuelie.Dsc.Resources.Shmuelie.FileSystem.DirectoryResource? right) -> bool
 static Shmuelie.Dsc.Resources.Shmuelie.FileSystem.DirectoryResource.operator ==(Shmuelie.Dsc.Resources.Shmuelie.FileSystem.DirectoryResource? left, Shmuelie.Dsc.Resources.Shmuelie.FileSystem.DirectoryResource? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.FileSystem.FileCopyProperties.JsonSchema.get -> string!
 static Shmuelie.Dsc.Resources.Shmuelie.FileSystem.FileCopyProperties.operator !=(Shmuelie.Dsc.Resources.Shmuelie.FileSystem.FileCopyProperties? left, Shmuelie.Dsc.Resources.Shmuelie.FileSystem.FileCopyProperties? right) -> bool
 static Shmuelie.Dsc.Resources.Shmuelie.FileSystem.FileCopyProperties.operator ==(Shmuelie.Dsc.Resources.Shmuelie.FileSystem.FileCopyProperties? left, Shmuelie.Dsc.Resources.Shmuelie.FileSystem.FileCopyProperties? right) -> bool
 static Shmuelie.Dsc.Resources.Shmuelie.FileSystem.FileCopyResource.operator !=(Shmuelie.Dsc.Resources.Shmuelie.FileSystem.FileCopyResource? left, Shmuelie.Dsc.Resources.Shmuelie.FileSystem.FileCopyResource? right) -> bool
 static Shmuelie.Dsc.Resources.Shmuelie.FileSystem.FileCopyResource.operator ==(Shmuelie.Dsc.Resources.Shmuelie.FileSystem.FileCopyResource? left, Shmuelie.Dsc.Resources.Shmuelie.FileSystem.FileCopyResource? right) -> bool
 static Shmuelie.Dsc.Resources.Shmuelie.FileSystem.ShmuelieFileSystemResourcesJsonSerializerContext.Default.get -> Shmuelie.Dsc.Resources.Shmuelie.FileSystem.ShmuelieFileSystemResourcesJsonSerializerContext!
+static Shmuelie.Dsc.Resources.Shmuelie.FileSystem.SymbolicLinkProperties.JsonSchema.get -> string!
 static Shmuelie.Dsc.Resources.Shmuelie.FileSystem.SymbolicLinkProperties.operator !=(Shmuelie.Dsc.Resources.Shmuelie.FileSystem.SymbolicLinkProperties? left, Shmuelie.Dsc.Resources.Shmuelie.FileSystem.SymbolicLinkProperties? right) -> bool
 static Shmuelie.Dsc.Resources.Shmuelie.FileSystem.SymbolicLinkProperties.operator ==(Shmuelie.Dsc.Resources.Shmuelie.FileSystem.SymbolicLinkProperties? left, Shmuelie.Dsc.Resources.Shmuelie.FileSystem.SymbolicLinkProperties? right) -> bool
 static Shmuelie.Dsc.Resources.Shmuelie.FileSystem.SymbolicLinkResource.operator !=(Shmuelie.Dsc.Resources.Shmuelie.FileSystem.SymbolicLinkResource? left, Shmuelie.Dsc.Resources.Shmuelie.FileSystem.SymbolicLinkResource? right) -> bool

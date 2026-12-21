@@ -193,19 +193,23 @@ Shmuelie.Dsc.Resources.Shmuelie.Windows.VsSettingsResource.Metadata.init -> void
 Shmuelie.Dsc.Resources.Shmuelie.Windows.VsSettingsResource.Properties.get -> Shmuelie.Dsc.Resources.Shmuelie.Windows.VsSettingsProperties?
 Shmuelie.Dsc.Resources.Shmuelie.Windows.VsSettingsResource.Properties.init -> void
 Shmuelie.Dsc.Resources.Shmuelie.Windows.VsSettingsResource.VsSettingsResource() -> void
+static Shmuelie.Dsc.Resources.Shmuelie.Windows.LocalGroupMemberProperties.JsonSchema.get -> string!
 static Shmuelie.Dsc.Resources.Shmuelie.Windows.LocalGroupMemberProperties.operator !=(Shmuelie.Dsc.Resources.Shmuelie.Windows.LocalGroupMemberProperties? left, Shmuelie.Dsc.Resources.Shmuelie.Windows.LocalGroupMemberProperties? right) -> bool
 static Shmuelie.Dsc.Resources.Shmuelie.Windows.LocalGroupMemberProperties.operator ==(Shmuelie.Dsc.Resources.Shmuelie.Windows.LocalGroupMemberProperties? left, Shmuelie.Dsc.Resources.Shmuelie.Windows.LocalGroupMemberProperties? right) -> bool
 static Shmuelie.Dsc.Resources.Shmuelie.Windows.LocalGroupMemberResource.operator !=(Shmuelie.Dsc.Resources.Shmuelie.Windows.LocalGroupMemberResource? left, Shmuelie.Dsc.Resources.Shmuelie.Windows.LocalGroupMemberResource? right) -> bool
 static Shmuelie.Dsc.Resources.Shmuelie.Windows.LocalGroupMemberResource.operator ==(Shmuelie.Dsc.Resources.Shmuelie.Windows.LocalGroupMemberResource? left, Shmuelie.Dsc.Resources.Shmuelie.Windows.LocalGroupMemberResource? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.Windows.RegistryJsonStringProperties.JsonSchema.get -> string!
 static Shmuelie.Dsc.Resources.Shmuelie.Windows.RegistryJsonStringProperties.operator !=(Shmuelie.Dsc.Resources.Shmuelie.Windows.RegistryJsonStringProperties? left, Shmuelie.Dsc.Resources.Shmuelie.Windows.RegistryJsonStringProperties? right) -> bool
 static Shmuelie.Dsc.Resources.Shmuelie.Windows.RegistryJsonStringProperties.operator ==(Shmuelie.Dsc.Resources.Shmuelie.Windows.RegistryJsonStringProperties? left, Shmuelie.Dsc.Resources.Shmuelie.Windows.RegistryJsonStringProperties? right) -> bool
 static Shmuelie.Dsc.Resources.Shmuelie.Windows.RegistryJsonStringResource.operator !=(Shmuelie.Dsc.Resources.Shmuelie.Windows.RegistryJsonStringResource? left, Shmuelie.Dsc.Resources.Shmuelie.Windows.RegistryJsonStringResource? right) -> bool
 static Shmuelie.Dsc.Resources.Shmuelie.Windows.RegistryJsonStringResource.operator ==(Shmuelie.Dsc.Resources.Shmuelie.Windows.RegistryJsonStringResource? left, Shmuelie.Dsc.Resources.Shmuelie.Windows.RegistryJsonStringResource? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.Windows.ScheduledTaskProperties.JsonSchema.get -> string!
 static Shmuelie.Dsc.Resources.Shmuelie.Windows.ScheduledTaskProperties.operator !=(Shmuelie.Dsc.Resources.Shmuelie.Windows.ScheduledTaskProperties? left, Shmuelie.Dsc.Resources.Shmuelie.Windows.ScheduledTaskProperties? right) -> bool
 static Shmuelie.Dsc.Resources.Shmuelie.Windows.ScheduledTaskProperties.operator ==(Shmuelie.Dsc.Resources.Shmuelie.Windows.ScheduledTaskProperties? left, Shmuelie.Dsc.Resources.Shmuelie.Windows.ScheduledTaskProperties? right) -> bool
 static Shmuelie.Dsc.Resources.Shmuelie.Windows.ScheduledTaskResource.operator !=(Shmuelie.Dsc.Resources.Shmuelie.Windows.ScheduledTaskResource? left, Shmuelie.Dsc.Resources.Shmuelie.Windows.ScheduledTaskResource? right) -> bool
 static Shmuelie.Dsc.Resources.Shmuelie.Windows.ScheduledTaskResource.operator ==(Shmuelie.Dsc.Resources.Shmuelie.Windows.ScheduledTaskResource? left, Shmuelie.Dsc.Resources.Shmuelie.Windows.ScheduledTaskResource? right) -> bool
 static Shmuelie.Dsc.Resources.Shmuelie.Windows.ShmuelieWindowsResourcesJsonSerializerContext.Default.get -> Shmuelie.Dsc.Resources.Shmuelie.Windows.ShmuelieWindowsResourcesJsonSerializerContext!
+static Shmuelie.Dsc.Resources.Shmuelie.Windows.VsSettingsProperties.JsonSchema.get -> string!
 static Shmuelie.Dsc.Resources.Shmuelie.Windows.VsSettingsProperties.operator !=(Shmuelie.Dsc.Resources.Shmuelie.Windows.VsSettingsProperties? left, Shmuelie.Dsc.Resources.Shmuelie.Windows.VsSettingsProperties? right) -> bool
 static Shmuelie.Dsc.Resources.Shmuelie.Windows.VsSettingsProperties.operator ==(Shmuelie.Dsc.Resources.Shmuelie.Windows.VsSettingsProperties? left, Shmuelie.Dsc.Resources.Shmuelie.Windows.VsSettingsProperties? right) -> bool
 static Shmuelie.Dsc.Resources.Shmuelie.Windows.VsSettingsResource.operator !=(Shmuelie.Dsc.Resources.Shmuelie.Windows.VsSettingsResource? left, Shmuelie.Dsc.Resources.Shmuelie.Windows.VsSettingsResource? right) -> bool
