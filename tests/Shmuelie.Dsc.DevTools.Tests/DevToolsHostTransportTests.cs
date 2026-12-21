@@ -12,7 +12,7 @@ namespace Shmuelie.Dsc.DevTools.Tests;
 public sealed class DevToolsHostTransportTests
 {
     [Fact]
-    public async Task ManifestPrint_IncludesAllFiveDevToolsResourcesWithCliAndJsonRpc()
+    public async Task ManifestPrint_IncludesAllNineDevToolsResourcesWithCliAndJsonRpc()
     {
         DscResourceHost host = DevToolsHostFactory.Create(new FakeProcessRunner());
         StringWriter stdout = new();
@@ -25,7 +25,7 @@ public sealed class DevToolsHostTransportTests
             stdout.ToString(),
             DscJsonSerializerContext.Default.DscResourceManifestList);
         Assert.NotNull(list);
-        Assert.Equal(5, list.Resources.Count);
+        Assert.Equal(9, list.Resources.Count);
         Assert.All(list.Resources, manifest =>
         {
             Assert.NotNull(manifest.JsonRpc);
@@ -97,12 +97,20 @@ public sealed class DevToolsHostTransportTests
         UvToolResource uv = new() { Name = "u", Properties = new UvToolProperties { Name = "ruff", Installed = true } };
         NuGetSourceResource nuget = new() { Name = "n", Properties = new NuGetSourceProperties { Name = "nuget.org", Source = "https://api.nuget.org/v3/index.json", Enabled = true } };
         PythonRuntimeResource py = new() { Name = "py", Properties = new PythonRuntimeProperties { Version = "3.14", Executable = "/usr/bin/python3.14" } };
+        ClaudeMcpServersResource claude = new() { Name = "cl", Properties = new ClaudeMcpServersProperties { SourceFile = "/tmp/mcp.json", ClaudeConfigPath = "/tmp/.claude.json", InSync = true } };
+        VsCodeUserProfileResource vsc = new() { Name = "vs", Properties = new VsCodeUserProfileProperties { Name = "Work", SourceDir = "/tmp/vsc", UserDataDir = "/tmp/user", Location = "work0001", Configured = true } };
+        EdgeLocalStateFlagsResource edge = new() { Name = "ed", Properties = new EdgeLocalStateFlagsProperties { LocalStatePath = "/tmp/Local State", FlagsFile = "/tmp/flags.json", InSync = true } };
+        NpmUserConfigResource npm = new() { Name = "np", Properties = new NpmUserConfigProperties { Path = "/tmp/.npmrc", Registry = "https://registry.npmjs.org/", AuthLines = ["@scope:registry=https://example.org/"], InSync = true } };
 
         Assert.Equal(plugin, JsonSerializer.Deserialize(JsonSerializer.Serialize(plugin, ShmuelieDevToolsResourcesJsonSerializerContext.Default.CopilotPluginResource), ShmuelieDevToolsResourcesJsonSerializerContext.Default.CopilotPluginResource));
         Assert.Equal(market, JsonSerializer.Deserialize(JsonSerializer.Serialize(market, ShmuelieDevToolsResourcesJsonSerializerContext.Default.CopilotMarketplaceResource), ShmuelieDevToolsResourcesJsonSerializerContext.Default.CopilotMarketplaceResource));
         Assert.Equal(uv, JsonSerializer.Deserialize(JsonSerializer.Serialize(uv, ShmuelieDevToolsResourcesJsonSerializerContext.Default.UvToolResource), ShmuelieDevToolsResourcesJsonSerializerContext.Default.UvToolResource));
         Assert.Equal(nuget, JsonSerializer.Deserialize(JsonSerializer.Serialize(nuget, ShmuelieDevToolsResourcesJsonSerializerContext.Default.NuGetSourceResource), ShmuelieDevToolsResourcesJsonSerializerContext.Default.NuGetSourceResource));
         Assert.Equal(py, JsonSerializer.Deserialize(JsonSerializer.Serialize(py, ShmuelieDevToolsResourcesJsonSerializerContext.Default.PythonRuntimeResource), ShmuelieDevToolsResourcesJsonSerializerContext.Default.PythonRuntimeResource));
+        Assert.Equal(claude, JsonSerializer.Deserialize(JsonSerializer.Serialize(claude, ShmuelieDevToolsResourcesJsonSerializerContext.Default.ClaudeMcpServersResource), ShmuelieDevToolsResourcesJsonSerializerContext.Default.ClaudeMcpServersResource));
+        Assert.Equal(vsc, JsonSerializer.Deserialize(JsonSerializer.Serialize(vsc, ShmuelieDevToolsResourcesJsonSerializerContext.Default.VsCodeUserProfileResource), ShmuelieDevToolsResourcesJsonSerializerContext.Default.VsCodeUserProfileResource));
+        Assert.Equal(edge, JsonSerializer.Deserialize(JsonSerializer.Serialize(edge, ShmuelieDevToolsResourcesJsonSerializerContext.Default.EdgeLocalStateFlagsResource), ShmuelieDevToolsResourcesJsonSerializerContext.Default.EdgeLocalStateFlagsResource));
+        Assert.Equal(npm, JsonSerializer.Deserialize(JsonSerializer.Serialize(npm, ShmuelieDevToolsResourcesJsonSerializerContext.Default.NpmUserConfigResource), ShmuelieDevToolsResourcesJsonSerializerContext.Default.NpmUserConfigResource));
 
         DscConfigurationResource untyped = DscConfigurationResource.FromResource(
             nuget,

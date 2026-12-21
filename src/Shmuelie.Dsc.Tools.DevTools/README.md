@@ -21,3 +21,7 @@ shmuelie-dsc-devtools manifest export --dir ./manifests
 - `Shmuelie.Dsc.DevTools/UvTool` (`uv-tool`)
 - `Shmuelie.Dsc.DevTools/NuGetSource` (`nuget-source`)
 - `Shmuelie.Dsc.DevTools/PythonRuntime` (`python-runtime`)
+- `Shmuelie.Dsc.DevTools/ClaudeMcpServers` (`claude-mcp-servers`)
+- `Shmuelie.Dsc.DevTools/VsCodeUserProfile` (`vscode-user-profile`)
+- `Shmuelie.Dsc.DevTools/EdgeLocalStateFlags` (`edge-local-state-flags`)
+- `Shmuelie.Dsc.DevTools/NpmUserConfig` (`npm-user-config`)

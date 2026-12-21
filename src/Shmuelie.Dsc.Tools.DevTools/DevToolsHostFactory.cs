@@ -17,6 +17,10 @@ internal static class DevToolsHostFactory
             .AddResource(new UvToolHandler(runner))
             .AddResource(new NuGetSourceHandler(runner))
             .AddResource(new PythonRuntimeHandler(runner))
+            .AddResource(new ClaudeMcpServersHandler(runner))
+            .AddResource(new VsCodeUserProfileHandler())
+            .AddResource(new EdgeLocalStateFlagsHandler())
+            .AddResource(new NpmUserConfigHandler())
             .Build();
     }
 
