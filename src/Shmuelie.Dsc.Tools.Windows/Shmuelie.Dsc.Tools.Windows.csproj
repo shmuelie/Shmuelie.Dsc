@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <PackAsTool>true</PackAsTool>
+    <ToolCommandName>shmuelie-dsc-windows</ToolCommandName>
+    <RootNamespace>Shmuelie.Dsc.Tools.Windows</RootNamespace>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Description>Windows DSC v3 CLI and JSON-RPC 2.0 resource tool hosting Shmuelie.Dsc.Windows resources (RegistryJsonString, ScheduledTask, LocalGroupMember, VsSettings).</Description>
+    <PackageTags>$(PackageTags);Tool;Windows;Registry;ScheduledTask;LocalGroup;VisualStudio;JsonRpc</PackageTags>
+    <PublishAot>false</PublishAot>
+    <IsAotCompatible>true</IsAotCompatible>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <IncludeSymbols>false</IncludeSymbols>
+    <EnablePackageValidation>false</EnablePackageValidation>
+    <EnablePublicApiTracking>false</EnablePublicApiTracking>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Shmuelie.Dsc.Hosting\Shmuelie.Dsc.Hosting.csproj" />
+    <ProjectReference Include="..\Shmuelie.Dsc.Resources.Shmuelie.Windows\Shmuelie.Dsc.Resources.Shmuelie.Windows.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Shmuelie.Dsc.Windows.Tests" />
+  </ItemGroup>
+
+</Project>

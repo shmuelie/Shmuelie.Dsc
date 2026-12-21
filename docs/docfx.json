@@ -23,7 +23,8 @@
             "Shmuelie.Dsc.Resources.WindowsUpdate/Shmuelie.Dsc.Resources.WindowsUpdate.csproj",
             "Shmuelie.Dsc.Resources.WindowsDeveloper/Shmuelie.Dsc.Resources.WindowsDeveloper.csproj",
             "Shmuelie.Dsc.Resources.Shmuelie.FileSystem/Shmuelie.Dsc.Resources.Shmuelie.FileSystem.csproj",
-            "Shmuelie.Dsc.Resources.Shmuelie.DevTools/Shmuelie.Dsc.Resources.Shmuelie.DevTools.csproj"
+            "Shmuelie.Dsc.Resources.Shmuelie.DevTools/Shmuelie.Dsc.Resources.Shmuelie.DevTools.csproj",
+            "Shmuelie.Dsc.Resources.Shmuelie.Windows/Shmuelie.Dsc.Resources.Shmuelie.Windows.csproj"
           ]
         }
       ],

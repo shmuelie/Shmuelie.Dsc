@@ -42,6 +42,8 @@ All icons in `Shmuelie.Dsc` use **SVG as the master source format** and follow a
 | `Shmuelie.Dsc.Tools.FileSystem` | CLI Tool | Orange (`#C2410C`) | Checked folder |
 | `Shmuelie.Dsc.Resources.Shmuelie.DevTools` | Provider | Emerald (`#047857`) | Terminal prompt (`>_`) |
 | `Shmuelie.Dsc.Tools.DevTools` | CLI Tool | Teal (`#0F766E`) | Crossed developer tools |
+| `Shmuelie.Dsc.Resources.Shmuelie.Windows` | Provider | Blue (`#1D4ED8`) | Four-pane window grid |
+| `Shmuelie.Dsc.Tools.Windows` | CLI Tool | Indigo (`#4338CA`) | Checked window grid |
 
 ## Regenerating Icons or Adding a New Package Icon
 
