@@ -105,52 +105,31 @@ internal sealed partial class ClaudeMcpServersHandler(IDscToolProcessRunner proc
         return normalized;
     }
 
-    internal static HashSet<string> ParseListedServers(string output)
+    internal static string NormalizeServerName(string rawName)
     {
-        HashSet<string> names = new(StringComparer.Ordinal);
-        if (string.IsNullOrWhiteSpace(output))
+        if (string.IsNullOrWhiteSpace(rawName))
         {
-            return names;
+            throw new DscResourceInputException("MCP server name must not be empty.");
         }
 
-        string clean = DscToolProcessRunner.StripAnsiSequences(output);
-        foreach (string line in clean.Split(["\r\n", "\n"], StringSplitOptions.RemoveEmptyEntries))
-        {
-            if (string.IsNullOrWhiteSpace(line))
-            {
-                continue;
-            }
-
-            Match colonMatch = ListedColonRegex().Match(line);
-            if (colonMatch.Success)
-            {
-                names.Add(colonMatch.Groups[1].Value);
-                continue;
-            }
-
-            Match bareMatch = ListedBareRegex().Match(line);
-            if (bareMatch.Success)
-            {
-                names.Add(bareMatch.Groups[1].Value);
-            }
-        }
-
-        return names;
+        string normalized = WhitespaceRunRegex().Replace(rawName.Trim(), "-");
+        DscToolProcessRunner.ValidateShellSafeArgument(normalized, "serverName");
+        return normalized;
     }
 
-    protected override async Task<ClaudeMcpServersProperties> GetCoreAsync(
+    protected override Task<ClaudeMcpServersProperties> GetCoreAsync(
         ClaudeMcpServersProperties desired,
         DscResourceContext context,
         CancellationToken cancellationToken)
     {
         ValidateInput(desired);
-        bool inSync = await EvaluateInSyncAsync(desired, context, cancellationToken).ConfigureAwait(false);
-        return new ClaudeMcpServersProperties
+        bool inSync = EvaluateInSync(desired);
+        return Task.FromResult(new ClaudeMcpServersProperties
         {
             SourceFile = desired.SourceFile,
             ClaudeConfigPath = desired.ClaudeConfigPath,
             InSync = inSync,
-        };
+        });
     }
 
     protected override async Task<DscResourceTestResult<ClaudeMcpServersProperties>> TestCoreAsync(
@@ -200,21 +179,14 @@ internal sealed partial class ClaudeMcpServersHandler(IDscToolProcessRunner proc
         string claude = DevToolsHostFactory.ResolveWithRefresh(processRunner, "claude")
             ?? throw new InvalidOperationException("claude CLI is not installed or not found on PATH.");
 
-        HashSet<string> listed = await QueryListedServersAsync(claude, cancellationToken).ConfigureAwait(false);
         Dictionary<string, JsonObject> registered = LoadRegisteredServers(desired.ClaudeConfigPath);
 
         foreach ((string name, JsonObject config) in desiredServers)
         {
-            DscToolProcessRunner.ValidateShellSafeArgument(name, "serverName");
-            if (WhitespaceRegex().IsMatch(name))
-            {
-                throw new DscResourceInputException($"MCP server name '{name}' must not contain whitespace.");
-            }
-
-            bool isListed = listed.Contains(name);
+            bool isRegistered = registered.TryGetValue(name, out JsonObject? actualConfig);
             JsonObject expectedNormalized = NormalizeServerConfig(config);
-            bool isMatch = isListed
-                && registered.TryGetValue(name, out JsonObject? actualConfig)
+            bool isMatch = isRegistered
+                && actualConfig is not null
                 && DscFileUtilities.JsonNodeDeepEquals(expectedNormalized, NormalizeServerConfig(actualConfig));
 
             if (isMatch)
@@ -222,7 +194,7 @@ internal sealed partial class ClaudeMcpServersHandler(IDscToolProcessRunner proc
                 continue;
             }
 
-            if (isListed)
+            if (isRegistered)
             {
                 DscToolProcessResult removeResult = await processRunner.RunAsync(
                     claude,
@@ -254,10 +226,7 @@ internal sealed partial class ClaudeMcpServersHandler(IDscToolProcessRunner proc
         return new DscResourceSetResult<ClaudeMcpServersProperties>(before, after, ["inSync"]);
     }
 
-    private async Task<bool> EvaluateInSyncAsync(
-        ClaudeMcpServersProperties desired,
-        DscResourceContext context,
-        CancellationToken cancellationToken)
+    private static bool EvaluateInSync(ClaudeMcpServersProperties desired)
     {
         string resolvedSource = Path.GetFullPath(desired.SourceFile);
         List<(string Name, JsonObject Config)>? desiredServers = LoadDesiredServers(resolvedSource, desired.SourceFile);
@@ -266,23 +235,10 @@ internal sealed partial class ClaudeMcpServersHandler(IDscToolProcessRunner proc
             return false;
         }
 
-        string? claude = DevToolsHostFactory.ResolveWithRefresh(processRunner, "claude");
-        if (claude is null)
-        {
-            await context.TraceAsync(DscMessageLevel.Information, "claude CLI was not found on PATH; reporting inSync=false.", cancellationToken).ConfigureAwait(false);
-            return false;
-        }
-
-        HashSet<string> listed = await QueryListedServersAsync(claude, cancellationToken).ConfigureAwait(false);
         Dictionary<string, JsonObject> registered = LoadRegisteredServers(desired.ClaudeConfigPath);
 
         foreach ((string name, JsonObject config) in desiredServers)
         {
-            if (!listed.Contains(name))
-            {
-                return false;
-            }
-
             if (!registered.TryGetValue(name, out JsonObject? actualConfig))
             {
                 return false;
@@ -295,24 +251,6 @@ internal sealed partial class ClaudeMcpServersHandler(IDscToolProcessRunner proc
         }
 
         return true;
-    }
-
-    private async Task<HashSet<string>> QueryListedServersAsync(string claudePath, CancellationToken cancellationToken)
-    {
-        DscToolProcessResult result = await processRunner.RunAsync(
-            claudePath,
-            ["mcp", "list", "--scope", "user"],
-            timeout: null,
-            cancellationToken).ConfigureAwait(false);
-
-        string combined = DevToolsHostFactory.CombineOutput(result);
-        if (!result.Found || result.ExitCode != 0)
-        {
-            throw new InvalidOperationException(
-                $"Claude MCP server discovery failed (exit {result.ExitCode}): {combined.Trim()}");
-        }
-
-        return ParseListedServers(combined);
     }
 
     private static List<(string Name, JsonObject Config)>? LoadDesiredServers(string resolvedPath, string displayPath)
@@ -349,6 +287,7 @@ internal sealed partial class ClaudeMcpServersHandler(IDscToolProcessRunner proc
         }
 
         List<(string Name, JsonObject Config)> result = [];
+        HashSet<string> seenNames = new(StringComparer.Ordinal);
         foreach (KeyValuePair<string, JsonNode?> kvp in serversObj)
         {
             if (string.IsNullOrWhiteSpace(kvp.Key))
@@ -361,7 +300,14 @@ internal sealed partial class ClaudeMcpServersHandler(IDscToolProcessRunner proc
                 throw new FormatException($"MCP server '{kvp.Key}' in '{displayPath}' must be a JSON object.");
             }
 
-            result.Add((kvp.Key, serverObj));
+            string normalizedName = NormalizeServerName(kvp.Key);
+            if (!seenNames.Add(normalizedName))
+            {
+                throw new FormatException(
+                    $"MCP servers source file '{displayPath}' contains duplicate server entries after normalizing to '{normalizedName}'.");
+            }
+
+            result.Add((normalizedName, serverObj));
         }
 
         return result;
@@ -430,12 +376,6 @@ internal sealed partial class ClaudeMcpServersHandler(IDscToolProcessRunner proc
         }
     }
 
-    [GeneratedRegex(@"^\s*(?:[-*]\s+)?([^\s:]+)\s*:")]
-    private static partial Regex ListedColonRegex();
-
-    [GeneratedRegex(@"^\s*([^\s:]+)(?:\s{2,}|\s*$)")]
-    private static partial Regex ListedBareRegex();
-
-    [GeneratedRegex(@"\s")]
-    private static partial Regex WhitespaceRegex();
+    [GeneratedRegex(@"\s+")]
+    private static partial Regex WhitespaceRunRegex();
 }
