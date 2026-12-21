@@ -11,6 +11,8 @@
     <IsAotCompatible>true</IsAotCompatible>
     <GenerateDocumentationFile>false</GenerateDocumentationFile>
     <IncludeSymbols>false</IncludeSymbols>
+    <EnablePackageValidation>false</EnablePackageValidation>
+    <EnablePublicApiTracking>false</EnablePublicApiTracking>
   </PropertyGroup>
 
   <ItemGroup>
