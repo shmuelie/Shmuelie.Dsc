@@ -23,6 +23,7 @@
 
   <ItemGroup>
     <InternalsVisibleTo Include="Shmuelie.Dsc.Windows.Tests" />
+    <InternalsVisibleTo Include="Shmuelie.Dsc.SchemaConformance.Tests" />
   </ItemGroup>
 
 </Project>

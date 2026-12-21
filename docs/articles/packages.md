@@ -11,6 +11,7 @@
 | `Shmuelie.Dsc.Yaml` | Zero-dependency YAML 1.2 Core Schema serializer and deserializer (`DscYamlSerializer`) bridging YAML with `JsonTypeInfo<T>`. |
 | `Shmuelie.Dsc.JsonRpc.Server` | NativeAOT DSC v3 JSON-RPC 2.0 server (`DscJsonRpcServer`, `IDscResourceRpcHandler`) supporting `initialize`, `dsc_invoke`, `shutdown`, `exit`, and trace/progress notifications. |
 | `Shmuelie.Dsc.JsonRpc.Client` | NativeAOT DSC v3 JSON-RPC 2.0 client (`DscJsonRpcClient`) with correlated requests and notification callbacks. |
+| `Shmuelie.Dsc.Hosting` | Dual-transport (CLI and JSON-RPC 2.0) hosting framework (`DscResourceHandlerBase<T>`, `DscResourceHost`), manifest exporter, and process/file utilities. |
 | `Shmuelie.Dsc.ExportMatcher` | Ranks candidate exported DSC configurations against a target configuration (`DscExportMatcher.SelectBestMatch`) with per-resource property diffs. |
 | `Shmuelie.Dsc.Resources` | Strongly-typed models and `DscBuiltinResourcesJsonSerializerContext` for the 14 concrete-schema DSC 3.0 built-in resources (Windows Registry, Service, FirewallRuleList, FeatureOnDemandList, OptionalFeatureList, RebootPending, OSInfo, Echo, Apt, Brew, Assertion, RunCommandOnSet, PowerShellScript, WindowsPowerShellScript). |
 
@@ -33,3 +34,14 @@
 | `Shmuelie.Dsc.Resources.FileSystem` | `Microsoft.Filesystem.File/Content` |
 | `Shmuelie.Dsc.Resources.WindowsUpdate` | `Microsoft.Windows/UpdateList` |
 | `Shmuelie.Dsc.Resources.WindowsDeveloper` | `Microsoft.Windows.Developer/{DeveloperMode,EnableDarkMode,ShowSecondsInClock,WindowsExplorer}` |
+| `Shmuelie.Dsc.Resources.Shmuelie.FileSystem` | `Shmuelie.Dsc.FileSystem/{Directory,FileCopy,SymbolicLink}` |
+| `Shmuelie.Dsc.Resources.Shmuelie.DevTools` | `Shmuelie.Dsc.DevTools/{CopilotPlugin,CopilotMarketplace,UvTool,NuGetSource,PythonRuntime,ClaudeMcpServers,VsCodeUserProfile,EdgeLocalStateFlags,NpmUserConfig}` |
+| `Shmuelie.Dsc.Resources.Shmuelie.Windows` | `Shmuelie.Dsc.Windows/{RegistryJsonString,ScheduledTask,LocalGroupMember,VsSettings}` |
+
+## DSC v3 Resource `.NET` Tools (Dual CLI & JSON-RPC)
+
+| Package | Command | DSC Resource Type(s) |
+| --- | --- | --- |
+| `Shmuelie.Dsc.Tools.FileSystem` | `shmuelie-dsc-fs` | `Shmuelie.Dsc.FileSystem/{Directory,FileCopy,SymbolicLink}` |
+| `Shmuelie.Dsc.Tools.DevTools` | `shmuelie-dsc-devtools` | `Shmuelie.Dsc.DevTools/{CopilotPlugin,CopilotMarketplace,UvTool,NuGetSource,PythonRuntime,ClaudeMcpServers,VsCodeUserProfile,EdgeLocalStateFlags,NpmUserConfig}` |
+| `Shmuelie.Dsc.Tools.Windows` | `shmuelie-dsc-windows` | `Shmuelie.Dsc.Windows/{RegistryJsonString,ScheduledTask,LocalGroupMember,VsSettings}` |
