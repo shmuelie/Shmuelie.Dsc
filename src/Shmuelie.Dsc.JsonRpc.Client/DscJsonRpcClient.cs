@@ -13,6 +13,9 @@ namespace Shmuelie.Dsc.JsonRpc.Client;
 /// </summary>
 public sealed class DscJsonRpcClient : IAsyncDisposable
 {
+    private const string DocumentSchemaUri = "https://aka.ms/dsc/schemas/v3/bundled/config/document.json";
+    private static readonly JsonElement EmptyObjectElement = JsonDocument.Parse("{}").RootElement.Clone();
+
     private readonly TextReader _reader;
     private readonly TextWriter _writer;
     private readonly bool _ownsStreams;
@@ -163,18 +166,24 @@ public sealed class DscJsonRpcClient : IAsyncDisposable
     /// <summary>
     /// Invokes <c>dsc_invoke</c> for <paramref name="resourceType"/> with operation <c>get</c>.
     /// </summary>
-    public Task<DscGetResponse> ResourceGetAsync(
+    public async Task<DscGetResponse> ResourceGetAsync(
         string resourceType,
         JsonElement? properties,
         CancellationToken cancellationToken)
     {
-        return InvokeResourceAsync(
+        JsonElement result = await InvokeResourceRawAsync(
             "get",
             resourceType,
             properties,
             DscExecutionKind.Actual,
-            DscJsonSerializerContext.Default.DscGetResponse,
-            cancellationToken);
+            cancellationToken).ConfigureAwait(false);
+
+        if (IsSingleObjectProperty(result, "actualState", out JsonElement wrappedActual))
+        {
+            return new DscGetResponse { ActualState = wrappedActual.Clone() };
+        }
+
+        return new DscGetResponse { ActualState = result };
     }
 
     /// <summary>
@@ -229,18 +238,47 @@ public sealed class DscJsonRpcClient : IAsyncDisposable
     /// <summary>
     /// Invokes <c>dsc_invoke</c> for <paramref name="resourceType"/> with operation <c>test</c>.
     /// </summary>
-    public Task<DscTestResponse> ResourceTestAsync(
+    public async Task<DscTestResponse> ResourceTestAsync(
         string resourceType,
         JsonElement? properties,
         CancellationToken cancellationToken)
     {
-        return InvokeResourceAsync(
+        JsonElement result = await InvokeResourceRawAsync(
             "test",
             resourceType,
             properties,
             DscExecutionKind.Actual,
-            DscJsonSerializerContext.Default.DscTestResponse,
-            cancellationToken);
+            cancellationToken).ConfigureAwait(false);
+
+        if (TryReadStateAndDiff(result, out JsonElement actualState, out string[] diff))
+        {
+            return new DscTestResponse
+            {
+                DesiredState = properties ?? EmptyObjectElement,
+                ActualState = actualState,
+                InDesiredState = diff.Length == 0,
+                DifferingProperties = diff
+            };
+        }
+
+        if (result.ValueKind == JsonValueKind.Object
+            && (result.TryGetProperty("inDesiredState", out _) || result.TryGetProperty("differingProperties", out _)))
+        {
+            return JsonSerializer.Deserialize(result, DscJsonSerializerContext.Default.DscTestResponse)
+                ?? throw new DscJsonRpcClientException(-32603, "Method 'dsc_invoke' returned null for 'DscTestResponse'.");
+        }
+
+        bool inDesiredState = result.ValueKind == JsonValueKind.Object
+            && result.TryGetProperty("_inDesiredState", out JsonElement inDesiredEl)
+            && inDesiredEl.ValueKind == JsonValueKind.True;
+
+        return new DscTestResponse
+        {
+            DesiredState = properties ?? EmptyObjectElement,
+            ActualState = result,
+            InDesiredState = inDesiredState,
+            DifferingProperties = []
+        };
     }
 
     /// <summary>
@@ -287,19 +325,42 @@ public sealed class DscJsonRpcClient : IAsyncDisposable
     /// <summary>
     /// Invokes <c>dsc_invoke</c> for <paramref name="resourceType"/> with operation <c>set</c> (or <c>whatIf</c>).
     /// </summary>
-    public Task<DscSetResponse> ResourceSetAsync(
+    public async Task<DscSetResponse> ResourceSetAsync(
         string resourceType,
         JsonElement? properties,
         bool whatIf,
         CancellationToken cancellationToken)
     {
-        return InvokeResourceAsync(
-            whatIf ? "whatIf" : "set",
+        JsonElement result = await InvokeResourceRawAsync(
+            "set",
             resourceType,
             properties,
             whatIf ? DscExecutionKind.WhatIf : DscExecutionKind.Actual,
-            DscJsonSerializerContext.Default.DscSetResponse,
-            cancellationToken);
+            cancellationToken).ConfigureAwait(false);
+
+        if (TryReadStateAndDiff(result, out JsonElement actualState, out string[] diff))
+        {
+            return new DscSetResponse
+            {
+                BeforeState = EmptyObjectElement,
+                AfterState = actualState,
+                ChangedProperties = diff
+            };
+        }
+
+        if (result.ValueKind == JsonValueKind.Object
+            && (result.TryGetProperty("beforeState", out _) || result.TryGetProperty("afterState", out _)))
+        {
+            return JsonSerializer.Deserialize(result, DscJsonSerializerContext.Default.DscSetResponse)
+                ?? throw new DscJsonRpcClientException(-32603, "Method 'dsc_invoke' returned null for 'DscSetResponse'.");
+        }
+
+        return new DscSetResponse
+        {
+            BeforeState = EmptyObjectElement,
+            AfterState = result.ValueKind == JsonValueKind.Null ? EmptyObjectElement : result,
+            ChangedProperties = []
+        };
     }
 
     /// <summary>
@@ -364,18 +425,41 @@ public sealed class DscJsonRpcClient : IAsyncDisposable
     /// <summary>
     /// Invokes <c>dsc_invoke</c> for <paramref name="resourceType"/> with operation <c>export</c>.
     /// </summary>
-    public Task<DscConfigurationDocument> ResourceExportAsync(
+    public async Task<DscConfigurationDocument> ResourceExportAsync(
         string resourceType,
         JsonElement? properties = null,
         CancellationToken cancellationToken = default)
     {
-        return InvokeResourceAsync(
+        JsonElement result = await InvokeResourceRawAsync(
             "export",
             resourceType,
             properties,
             DscExecutionKind.Actual,
-            DscJsonSerializerContext.Default.DscConfigurationDocument,
-            cancellationToken);
+            cancellationToken).ConfigureAwait(false);
+
+        if (result.ValueKind == JsonValueKind.Array)
+        {
+            List<DscConfigurationResource> resources = [];
+            int index = 0;
+            foreach (JsonElement item in result.EnumerateArray())
+            {
+                resources.Add(new DscConfigurationResource
+                {
+                    Name = $"{resourceType}-{index++}",
+                    Type = resourceType,
+                    Properties = item.Clone()
+                });
+            }
+
+            return new DscConfigurationDocument
+            {
+                Schema = DocumentSchemaUri,
+                Resources = resources
+            };
+        }
+
+        return JsonSerializer.Deserialize(result, DscJsonSerializerContext.Default.DscConfigurationDocument)
+            ?? throw new DscJsonRpcClientException(-32603, "Method 'dsc_invoke' returned null for 'DscConfigurationDocument'.");
     }
 
     /// <summary>
@@ -510,6 +594,73 @@ public sealed class DscJsonRpcClient : IAsyncDisposable
             DscJsonRpcClientWireJsonContext.Default.ClientJsonRpcNotification);
 
         return WriteLineAsync(line, cancellationToken);
+    }
+
+    private Task<JsonElement> InvokeResourceRawAsync(
+        string operation,
+        string resourceType,
+        JsonElement? properties,
+        DscExecutionKind executionType,
+        CancellationToken cancellationToken)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(resourceType);
+        JsonElement payload = JsonSerializer.SerializeToElement(
+            new ClientInvokeParams
+            {
+                Operation = operation,
+                ExecutionType = executionType,
+                ResourceType = resourceType,
+                Properties = properties
+            },
+            DscJsonRpcClientWireJsonContext.Default.ClientInvokeParams);
+
+        return SendRawRequestAsync("dsc_invoke", payload, cancellationToken);
+    }
+
+    private static bool IsSingleObjectProperty(JsonElement element, string propertyName, out JsonElement value)
+    {
+        value = default;
+        if (element.ValueKind != JsonValueKind.Object)
+        {
+            return false;
+        }
+
+        int count = 0;
+        bool matched = false;
+        foreach (JsonProperty prop in element.EnumerateObject())
+        {
+            count++;
+            if (count > 1)
+            {
+                return false;
+            }
+
+            if (string.Equals(prop.Name, propertyName, StringComparison.Ordinal)
+                && prop.Value.ValueKind == JsonValueKind.Object)
+            {
+                value = prop.Value;
+                matched = true;
+            }
+        }
+
+        return matched;
+    }
+
+    private static bool TryReadStateAndDiff(JsonElement element, out JsonElement actualState, out string[] diff)
+    {
+        actualState = default;
+        diff = [];
+        if (element.ValueKind != JsonValueKind.Object
+            || !element.TryGetProperty("actualState", out JsonElement stateEl)
+            || !element.TryGetProperty("diff", out JsonElement diffEl)
+            || diffEl.ValueKind != JsonValueKind.Array)
+        {
+            return false;
+        }
+
+        actualState = stateEl.Clone();
+        diff = JsonSerializer.Deserialize(diffEl, DscJsonRpcClientWireJsonContext.Default.StringArray) ?? [];
+        return true;
     }
 
     private async Task<TResult> InvokeResourceAsync<TResult>(

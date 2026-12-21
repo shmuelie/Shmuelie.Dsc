@@ -72,8 +72,75 @@ public sealed class DscJsonRpcRoundTripTests
         await serverTask;
 
         DscJsonRpcNotification[] received = [.. notifications];
-        Assert.Contains(received, static n => n.Method == "notifications/trace" && n.Params!.Value.GetProperty("message").GetString() == "get invoked");
-        Assert.Contains(received, static n => n.Method == "notifications/progress" && n.Params!.Value.GetProperty("percentComplete").GetInt32() == 100);
+        Assert.Contains(received, static n => n.Method == "dsc_trace"
+            && n.Params!.Value.GetProperty("requestId").ValueKind == JsonValueKind.Number
+            && n.Params.Value.GetProperty("level").GetString() == "info"
+            && n.Params.Value.GetProperty("message").GetString() == "get invoked");
+        Assert.Contains(received, static n => n.Method == "dsc_progress"
+            && n.Params!.Value.GetProperty("requestId").ValueKind == JsonValueKind.Number
+            && n.Params.Value.GetProperty("message").GetString() == "applying widget"
+            && n.Params.Value.GetProperty("completed").GetInt32() == 100
+            && n.Params.Value.GetProperty("total").GetInt32() == 100);
+    }
+
+    [Fact]
+    public async Task ServerEmitsDsc34WirePayloadsForGetTestSetExportAndNotifications()
+    {
+        using StringReader reader = new(
+            """{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersions":[1]}}""" + "\n" +
+            """{"jsonrpc":"2.0","id":2,"method":"dsc_invoke","params":{"operation":"get","executionType":"actual","resourceType":"Contoso/Widget","properties":{"name":"alpha","enabled":true}}}""" + "\n" +
+            """{"jsonrpc":"2.0","id":3,"method":"dsc_invoke","params":{"operation":"test","executionType":"actual","resourceType":"Contoso/Widget","properties":{"name":"alpha","enabled":true}}}""" + "\n" +
+            """{"jsonrpc":"2.0","id":4,"method":"dsc_invoke","params":{"operation":"set","executionType":"whatIf","resourceType":"Contoso/Widget","properties":{"name":"alpha","enabled":true}}}""" + "\n" +
+            """{"jsonrpc":"2.0","id":5,"method":"dsc_invoke","params":{"operation":"export","executionType":"actual","resourceType":"Contoso/Widget"}}""" + "\n" +
+            """{"jsonrpc":"2.0","id":6,"method":"shutdown"}""" + "\n" +
+            """{"jsonrpc":"2.0","method":"exit"}""" + "\n");
+        using StringWriter writer = new();
+
+        DscJsonRpcServer server = new([new FakeWidgetHandler()]);
+        await server.ServeAsync(reader, writer, TestContext.Current.CancellationToken);
+
+        string[] lines = writer.ToString().Split('\n', StringSplitOptions.RemoveEmptyEntries);
+        // Expected: init(1), trace(req 2), get(2), test(3), progress(req 4), set(4), export(5), shutdown(6)
+        Assert.Equal(8, lines.Length);
+
+        using JsonDocument traceDoc = JsonDocument.Parse(lines[1]);
+        Assert.Equal("dsc_trace", traceDoc.RootElement.GetProperty("method").GetString());
+        Assert.Equal(2, traceDoc.RootElement.GetProperty("params").GetProperty("requestId").GetInt32());
+        Assert.Equal("info", traceDoc.RootElement.GetProperty("params").GetProperty("level").GetString());
+
+        // get returns raw actualState object (not {"actualState": ...})
+        using JsonDocument getDoc = JsonDocument.Parse(lines[2]);
+        JsonElement getResult = getDoc.RootElement.GetProperty("result");
+        Assert.Equal("alpha", getResult.GetProperty("name").GetString());
+        Assert.False(getResult.TryGetProperty("actualState", out _));
+
+        // test returns {"actualState": ..., "diff": [...]}
+        using JsonDocument testDoc = JsonDocument.Parse(lines[3]);
+        JsonElement testResult = testDoc.RootElement.GetProperty("result");
+        Assert.False(testResult.GetProperty("actualState").GetProperty("enabled").GetBoolean());
+        Assert.Equal("enabled", testResult.GetProperty("diff")[0].GetString());
+        Assert.False(testResult.TryGetProperty("differingProperties", out _));
+
+        // progress notification correlated to requestId 4
+        using JsonDocument progressDoc = JsonDocument.Parse(lines[4]);
+        Assert.Equal("dsc_progress", progressDoc.RootElement.GetProperty("method").GetString());
+        Assert.Equal(4, progressDoc.RootElement.GetProperty("params").GetProperty("requestId").GetInt32());
+        Assert.Equal(100, progressDoc.RootElement.GetProperty("params").GetProperty("completed").GetInt32());
+        Assert.Equal(100, progressDoc.RootElement.GetProperty("params").GetProperty("total").GetInt32());
+
+        // set/whatIf returns {"actualState": ..., "diff": [...]}
+        using JsonDocument setDoc = JsonDocument.Parse(lines[5]);
+        JsonElement setResult = setDoc.RootElement.GetProperty("result");
+        Assert.True(setResult.GetProperty("actualState").GetProperty("enabled").GetBoolean());
+        Assert.Equal("enabled", setResult.GetProperty("diff")[0].GetString());
+        Assert.False(setResult.TryGetProperty("changedProperties", out _));
+
+        // export returns JSON array of instance objects
+        using JsonDocument exportDoc = JsonDocument.Parse(lines[6]);
+        JsonElement exportResult = exportDoc.RootElement.GetProperty("result");
+        Assert.Equal(JsonValueKind.Array, exportResult.ValueKind);
+        Assert.Equal(1, exportResult.GetArrayLength());
+        Assert.Equal(JsonValueKind.Object, exportResult[0].ValueKind);
     }
 
     [Fact]

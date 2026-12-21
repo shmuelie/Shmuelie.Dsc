@@ -136,4 +136,5 @@ public sealed partial class DscJsonRpcClientJsonContext : JsonSerializerContext;
 [JsonSerializable(typeof(ClientInvokeParams))]
 [JsonSerializable(typeof(ClientJsonRpcRequest))]
 [JsonSerializable(typeof(ClientJsonRpcNotification))]
+[JsonSerializable(typeof(string[]))]
 internal sealed partial class DscJsonRpcClientWireJsonContext : JsonSerializerContext;
