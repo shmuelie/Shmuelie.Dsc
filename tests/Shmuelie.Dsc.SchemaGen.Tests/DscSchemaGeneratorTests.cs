@@ -157,18 +157,18 @@ public sealed class DscSchemaGeneratorTests
         using JsonDocument doc = JsonDocument.Parse(schemaJson);
         JsonElement root = doc.RootElement;
 
-        Assert.Equal("https://json-schema.org/draft/2020-12/schema", root.GetProperty("$schema").GetString());
-        Assert.Equal("DemoTool", root.GetProperty("title").GetString());
-        Assert.False(root.GetProperty("additionalProperties").GetBoolean());
+        Assert.Equal("https://json-schema.org/draft/2020-12/schema", root.GetProperty("$schema"u8).GetString());
+        Assert.Equal("DemoTool", root.GetProperty("title"u8).GetString());
+        Assert.False(root.GetProperty("additionalProperties"u8).GetBoolean());
 
-        JsonElement props = root.GetProperty("properties");
-        Assert.Equal("XML summary for name.", props.GetProperty("name").GetProperty("description").GetString());
-        Assert.Equal(1, props.GetProperty("name").GetProperty("minLength").GetInt32());
-        Assert.Equal("^[a-z0-9-]+$", props.GetProperty("name").GetProperty("pattern").GetString());
-        Assert.Equal(60, props.GetProperty("timeout").GetProperty("default").GetInt32());
-        Assert.Equal("Override description", props.GetProperty("mode").GetProperty("description").GetString());
-        Assert.True(props.GetProperty("installed").GetProperty("readOnly").GetBoolean());
-        Assert.False(props.TryGetProperty("IgnoredInternal", out _));
+        JsonElement props = root.GetProperty("properties"u8);
+        Assert.Equal("XML summary for name.", props.GetProperty("name"u8).GetProperty("description"u8).GetString());
+        Assert.Equal(1, props.GetProperty("name"u8).GetProperty("minLength"u8).GetInt32());
+        Assert.Equal("^[a-z0-9-]+$", props.GetProperty("name"u8).GetProperty("pattern"u8).GetString());
+        Assert.Equal(60, props.GetProperty("timeout"u8).GetProperty("default"u8).GetInt32());
+        Assert.Equal("Override description", props.GetProperty("mode"u8).GetProperty("description"u8).GetString());
+        Assert.True(props.GetProperty("installed"u8).GetProperty("readOnly"u8).GetBoolean());
+        Assert.False(props.TryGetProperty("IgnoredInternal"u8, out _));
 
         // Verify with Corvus.Text.Json.Validator
         JsonSchema schema = LoadSchemaFromText(schemaJson);
