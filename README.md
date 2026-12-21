@@ -35,6 +35,7 @@ Portable, trim-safe, NativeAOT-compatible .NET 10 libraries and tooling for Micr
 | [`Shmuelie.Dsc.Resources.WindowsDeveloper`](src/Shmuelie.Dsc.Resources.WindowsDeveloper/README.md) | `Microsoft.Windows.Developer/{DeveloperMode,EnableDarkMode,ShowSecondsInClock,WindowsExplorer}` |
 | [`Shmuelie.Dsc.Resources.Shmuelie.FileSystem`](src/Shmuelie.Dsc.Resources.Shmuelie.FileSystem/README.md) | `Shmuelie.Dsc.FileSystem/{Directory,FileCopy,SymbolicLink}` |
 | [`Shmuelie.Dsc.Resources.Shmuelie.DevTools`](src/Shmuelie.Dsc.Resources.Shmuelie.DevTools/README.md) | `Shmuelie.Dsc.DevTools/{CopilotPlugin,CopilotMarketplace,UvTool,NuGetSource,PythonRuntime,ClaudeMcpServers,VsCodeUserProfile,EdgeLocalStateFlags,NpmUserConfig}` |
+| [`Shmuelie.Dsc.Resources.Shmuelie.Windows`](src/Shmuelie.Dsc.Resources.Shmuelie.Windows/README.md) | `Shmuelie.Dsc.Windows/{RegistryJsonString,ScheduledTask,LocalGroupMember,VsSettings}` |
 
 ### DSC v3 Resource `.NET` Tools (Dual CLI & JSON-RPC)
 
@@ -42,6 +43,7 @@ Portable, trim-safe, NativeAOT-compatible .NET 10 libraries and tooling for Micr
 | --- | --- | --- |
 | [`Shmuelie.Dsc.Tools.FileSystem`](src/Shmuelie.Dsc.Tools.FileSystem/README.md) | `shmuelie-dsc-fs` | `Shmuelie.Dsc.FileSystem/{Directory,FileCopy,SymbolicLink}` |
 | [`Shmuelie.Dsc.Tools.DevTools`](src/Shmuelie.Dsc.Tools.DevTools/README.md) | `shmuelie-dsc-devtools` | `Shmuelie.Dsc.DevTools/{CopilotPlugin,CopilotMarketplace,UvTool,NuGetSource,PythonRuntime,ClaudeMcpServers,VsCodeUserProfile,EdgeLocalStateFlags,NpmUserConfig}` |
+| [`Shmuelie.Dsc.Tools.Windows`](src/Shmuelie.Dsc.Tools.Windows/README.md) | `shmuelie-dsc-windows` | `Shmuelie.Dsc.Windows/{RegistryJsonString,ScheduledTask,LocalGroupMember,VsSettings}` |
 
 Provider schema snapshots and provenance documentation live under [`schemas/providers/`](schemas/providers/README.md).
 
