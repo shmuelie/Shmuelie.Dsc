@@ -2,6 +2,10 @@
   href: getting-started.md
 - name: Packages Overview
   href: packages.md
+- name: Hosting DSC v3 Resources
+  href: hosting-resources.md
+- name: Shmuelie DSC Resource Tools
+  href: shmuelie-dsc-tools.md
 - name: Resource Generation (CLI & MSBuild)
   href: resourcegen.md
 - name: Schema Conformance & Snapshots

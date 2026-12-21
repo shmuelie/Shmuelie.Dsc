@@ -1,0 +1,59 @@
+# Shmuelie DSC v3 Resource Tools & Provider Packages
+
+`Shmuelie.Dsc` ships three domain-grouped `.NET` global tools — each supporting both **CLI** (`get`/`test`/`set`/`schema`/`--what-if`) and **JSON-RPC 2.0** (`rpc`) — paired with strongly-typed, NativeAOT-compatible provider model libraries for authoring DSC configuration documents in C#.
+
+## Installation & Manifest Discovery
+
+Install any tool globally with `dotnet tool install`, then export its DSC v3 manifests onto `DSC_RESOURCE_PATH` (or a directory scanned by `dsc`):
+
+```bash
+dotnet tool install --global Shmuelie.Dsc.Tools.FileSystem
+dotnet tool install --global Shmuelie.Dsc.Tools.DevTools
+dotnet tool install --global Shmuelie.Dsc.Tools.Windows
+
+shmuelie-dsc-fs manifest export --dir ./manifests
+shmuelie-dsc-devtools manifest export --dir ./manifests
+shmuelie-dsc-windows manifest export --dir ./manifests
+```
+
+Pass `--bundle` to emit a single `*.dsc.manifests.json` multi-resource manifest file per tool, or run `<tool> manifest print` to inspect the generated manifests on stdout.
+
+## FileSystem (`Shmuelie.Dsc.FileSystem/*`)
+
+- **Tool:** `Shmuelie.Dsc.Tools.FileSystem` (`shmuelie-dsc-fs`, cross-platform)
+- **Provider Models:** `Shmuelie.Dsc.Resources.Shmuelie.FileSystem`
+
+| Resource Type | Subcommand | Description |
+| --- | --- | --- |
+| `Shmuelie.Dsc.FileSystem/Directory` | `directory` | Ensure a directory exists or is absent (`path`, `ensure`). |
+| `Shmuelie.Dsc.FileSystem/FileCopy` | `file-copy` | Synchronize a destination file from a source using SHA-256 drift detection and optional backup (`destination`, `source`, `backupExisting`). |
+| `Shmuelie.Dsc.FileSystem/SymbolicLink` | `symbolic-link` | Ensure a file or directory symbolic link points to a desired target with parent-anchored immediate target verification (`path`, `target`). |
+
+## DevTools (`Shmuelie.Dsc.DevTools/*`)
+
+- **Tool:** `Shmuelie.Dsc.Tools.DevTools` (`shmuelie-dsc-devtools`, cross-platform)
+- **Provider Models:** `Shmuelie.Dsc.Resources.Shmuelie.DevTools`
+
+| Resource Type | Subcommand | Description |
+| --- | --- | --- |
+| `Shmuelie.Dsc.DevTools/CopilotPlugin` | `copilot-plugin` | Ensure a GitHub Copilot CLI plugin is installed (`source`, optional `name`). |
+| `Shmuelie.Dsc.DevTools/CopilotMarketplace` | `copilot-marketplace` | Ensure a GitHub Copilot CLI plugin marketplace is registered (`name`, `repository`). |
+| `Shmuelie.Dsc.DevTools/UvTool` | `uv-tool` | Ensure a Python CLI tool is installed via `uv tool` (`name`). |
+| `Shmuelie.Dsc.DevTools/NuGetSource` | `nuget-source` | Ensure a NuGet package source is registered and enabled/disabled via `dotnet nuget` (`name`, `source`, `urlPattern`, `enabled`). |
+| `Shmuelie.Dsc.DevTools/PythonRuntime` | `python-runtime` | Ensure a managed CPython `major.minor` runtime is installed via `pymanager` (`version`). |
+| `Shmuelie.Dsc.DevTools/ClaudeMcpServers` | `claude-mcp-servers` | Synchronize MCP servers into Claude Code user scope with canonical JSON normalization (`sourceFile`, `claudeConfigPath`). |
+| `Shmuelie.Dsc.DevTools/VsCodeUserProfile` | `vscode-user-profile` | Manage a named VS Code user data profile in `storage.json` and symlink its config files (`name`, `sourceDir`, `userDataDir`, `location`). |
+| `Shmuelie.Dsc.DevTools/EdgeLocalStateFlags` | `edge-local-state-flags` | Manage `browser.enabled_labs_experiments` flags in Microsoft Edge `Local State` (`localStatePath`, `flagsFile`). |
+| `Shmuelie.Dsc.DevTools/NpmUserConfig` | `npm-user-config` | Manage default `registry` and required `authLines` in `.npmrc` (`path`, `registry`, `authLines`). |
+
+## Windows (`Shmuelie.Dsc.Windows/*`)
+
+- **Tool:** `Shmuelie.Dsc.Tools.Windows` (`shmuelie-dsc-windows`, Windows runtime; builds/packs cross-platform and returns exit code `3` / `Unsupported` on non-Windows)
+- **Provider Models:** `Shmuelie.Dsc.Resources.Shmuelie.Windows` (cross-platform `net10.0`)
+
+| Resource Type | Subcommand | Description |
+| --- | --- | --- |
+| `Shmuelie.Dsc.Windows/RegistryJsonString` | `registry-json-string` | Minify a JSON file (preserving single-element arrays and deep nesting) and store it as a Windows `REG_SZ` value (`keyPath`, `valueName`, `jsonFile`). |
+| `Shmuelie.Dsc.Windows/ScheduledTask` | `scheduled-task` | Register and verify a Windows scheduled task from exported XML (`xmlPath`) or explicit properties (`execute`, `arguments`, `groupId`/`userId`, `runLevel`, triggers/settings). |
+| `Shmuelie.Dsc.Windows/LocalGroupMember` | `local-group-member` | Additively ensure principals belong to a local Windows group via native `netapi32.dll` (`groupName`, `members`). |
+| `Shmuelie.Dsc.Windows/VsSettings` | `vs-settings` | Idempotently import a `.vssettings` file into a Visual Studio instance discovered via `vswhere.exe` with running-`devenv.exe` protection, bounded timeout, and SHA-256 stamp tracking (`productId`, `channelId`, `settingsFile`). |

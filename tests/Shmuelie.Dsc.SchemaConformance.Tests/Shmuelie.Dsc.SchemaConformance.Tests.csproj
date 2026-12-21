@@ -19,6 +19,13 @@
     <ProjectReference Include="..\..\src\Shmuelie.Dsc.Resources.FileSystem\Shmuelie.Dsc.Resources.FileSystem.csproj" />
     <ProjectReference Include="..\..\src\Shmuelie.Dsc.Resources.WindowsUpdate\Shmuelie.Dsc.Resources.WindowsUpdate.csproj" />
     <ProjectReference Include="..\..\src\Shmuelie.Dsc.Resources.WindowsDeveloper\Shmuelie.Dsc.Resources.WindowsDeveloper.csproj" />
+    <ProjectReference Include="..\..\src\Shmuelie.Dsc.Hosting\Shmuelie.Dsc.Hosting.csproj" />
+    <ProjectReference Include="..\..\src\Shmuelie.Dsc.Resources.Shmuelie.FileSystem\Shmuelie.Dsc.Resources.Shmuelie.FileSystem.csproj" />
+    <ProjectReference Include="..\..\src\Shmuelie.Dsc.Resources.Shmuelie.DevTools\Shmuelie.Dsc.Resources.Shmuelie.DevTools.csproj" />
+    <ProjectReference Include="..\..\src\Shmuelie.Dsc.Resources.Shmuelie.Windows\Shmuelie.Dsc.Resources.Shmuelie.Windows.csproj" />
+    <ProjectReference Include="..\..\src\Shmuelie.Dsc.Tools.FileSystem\Shmuelie.Dsc.Tools.FileSystem.csproj" />
+    <ProjectReference Include="..\..\src\Shmuelie.Dsc.Tools.DevTools\Shmuelie.Dsc.Tools.DevTools.csproj" />
+    <ProjectReference Include="..\..\src\Shmuelie.Dsc.Tools.Windows\Shmuelie.Dsc.Tools.Windows.csproj" />
   </ItemGroup>
 
   <ItemGroup>

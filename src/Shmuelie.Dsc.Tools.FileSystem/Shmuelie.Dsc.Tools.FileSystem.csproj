@@ -15,6 +15,7 @@
 
   <ItemGroup>
     <InternalsVisibleTo Include="Shmuelie.Dsc.FileSystem.Tests" />
+    <InternalsVisibleTo Include="Shmuelie.Dsc.SchemaConformance.Tests" />
   </ItemGroup>
 
   <ItemGroup>

@@ -23,6 +23,23 @@ internal static class SchemaValidator
         return JsonSchema.FromFile(fullPath, StrictOfflineOptions);
     }
 
+    public static JsonSchema LoadSchemaFromText(string schemaJson)
+    {
+        string tempFile = Path.Combine(Path.GetTempPath(), $"shmuelie-dsc-schema-{Guid.NewGuid():N}.json");
+        try
+        {
+            File.WriteAllText(tempFile, schemaJson);
+            return JsonSchema.FromFile(tempFile, StrictOfflineOptions);
+        }
+        finally
+        {
+            if (File.Exists(tempFile))
+            {
+                File.Delete(tempFile);
+            }
+        }
+    }
+
     public static void AssertValid(JsonSchema schema, string json, string context)
     {
         using JsonSchemaResultsCollector collector = JsonSchemaResultsCollector.Create(JsonSchemaResultsLevel.Detailed);
