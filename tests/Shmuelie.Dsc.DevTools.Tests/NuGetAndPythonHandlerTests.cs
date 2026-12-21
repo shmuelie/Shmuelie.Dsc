@@ -3,7 +3,6 @@ using Shmuelie.Dsc.Hosting;
 using Shmuelie.Dsc.Json;
 using Shmuelie.Dsc.Resources.Shmuelie.DevTools;
 using Shmuelie.Dsc.Tools.DevTools;
-using Xunit;
 
 namespace Shmuelie.Dsc.DevTools.Tests;
 
