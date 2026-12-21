@@ -239,6 +239,7 @@ internal sealed class ScheduledTaskHandler(
     private static ScheduledTaskProperties ToProperties(ScheduledTaskProperties desired, ScheduledTaskInfo? task)
     {
         ScheduledTaskActionInfo? firstAction = task?.Actions.FirstOrDefault();
+        string normalizedRunLevel = task is null ? string.Empty : TryNormalizeRunLevel(task.RunLevel);
         return new ScheduledTaskProperties
         {
             Name = desired.Name,
@@ -247,7 +248,7 @@ internal sealed class ScheduledTaskHandler(
             Arguments = firstAction?.Arguments ?? string.Empty,
             GroupId = task?.GroupId ?? string.Empty,
             UserId = task?.UserId ?? string.Empty,
-            RunLevel = task is null ? string.Empty : TryNormalizeRunLevel(task.RunLevel),
+            RunLevel = string.IsNullOrEmpty(normalizedRunLevel) ? null : normalizedRunLevel,
             TriggerAtLogOn = desired.TriggerAtLogOn,
             AllowStartIfOnBatteries = desired.AllowStartIfOnBatteries,
             ExecutionTimeLimitHours = desired.ExecutionTimeLimitHours,

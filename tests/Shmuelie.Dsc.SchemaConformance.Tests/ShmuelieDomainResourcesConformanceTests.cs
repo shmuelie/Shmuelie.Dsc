@@ -211,4 +211,167 @@ public sealed class ShmuelieDomainResourcesConformanceTests
         JsonSchema docSchema = SchemaValidator.LoadSchema("bundled/config/document.json");
         SchemaValidator.AssertValid(docSchema, json, "ConfigurationDocument with all 16 Shmuelie.Dsc domain resources");
     }
+
+    [Fact]
+    public async Task AllSixteenResources_AbsentStateGetAndTest_ConformToEmittedSchemas()
+    {
+        string tempRoot = Path.Combine(Path.GetTempPath(), "shmuelie-dsc-absent-check-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(tempRoot);
+        try
+        {
+            string sampleText = Path.Combine(tempRoot, "sample.txt");
+            await File.WriteAllTextAsync(sampleText, "hello", TestContext.Current.CancellationToken);
+
+            string sampleJson = Path.Combine(tempRoot, "sample.json");
+            await File.WriteAllTextAsync(sampleJson, """{"a":1}""", TestContext.Current.CancellationToken);
+
+            string sampleMcpJson = Path.Combine(tempRoot, "mcp.json");
+            await File.WriteAllTextAsync(sampleMcpJson, """{"servers":{"demo":{"command":"echo"}}}""", TestContext.Current.CancellationToken);
+
+            string sampleFlagsJson = Path.Combine(tempRoot, "flags.json");
+            await File.WriteAllTextAsync(sampleFlagsJson, """{"flags":["sample-flag@1"]}""", TestContext.Current.CancellationToken);
+
+            string sampleVsSettings = Path.Combine(tempRoot, "vs.vssettings");
+            await File.WriteAllTextAsync(sampleVsSettings, "<UserSettings />", TestContext.Current.CancellationToken);
+
+            string sampleProfileDir = Path.Combine(tempRoot, "profile-src");
+            Directory.CreateDirectory(sampleProfileDir);
+
+            AbsentProcessRunner absentRunner = new();
+            DscResourceHost fsHost = FileSystemProgram.CreateHost();
+            DscResourceHost devHost = DevToolsHostFactory.Create(absentRunner);
+            DscResourceHost winHost = WindowsHostFactory.Create(
+                platform: new FakeWindowsPlatform(),
+                registryStore: new EmptyRegistryStore(),
+                localGroupStore: new EmptyLocalGroupStore(),
+                scheduledTaskStore: new EmptyScheduledTaskStore(),
+                processRunner: absentRunner,
+                vsEnvironment: new EmptyVsEnvironment(Path.Combine(tempRoot, "vs-localappdata")));
+
+            (DscResourceHost Host, string Command, string InputJson)[] cases =
+            [
+                // FileSystem (3)
+                (fsHost, "directory",
+                    JsonSerializer.Serialize(new DirectoryProperties { Path = Path.Combine(tempRoot, "missing-dir"), Ensure = true }, ShmuelieFileSystemResourcesJsonSerializerContext.Default.DirectoryProperties)),
+                (fsHost, "file-copy",
+                    JsonSerializer.Serialize(new FileCopyProperties { Destination = Path.Combine(tempRoot, "missing-dest.txt"), Source = sampleText }, ShmuelieFileSystemResourcesJsonSerializerContext.Default.FileCopyProperties)),
+                (fsHost, "symbolic-link",
+                    JsonSerializer.Serialize(new SymbolicLinkProperties { Path = Path.Combine(tempRoot, "missing-link"), Target = sampleText }, ShmuelieFileSystemResourcesJsonSerializerContext.Default.SymbolicLinkProperties)),
+
+                // DevTools (9)
+                (devHost, "copilot-plugin",
+                    JsonSerializer.Serialize(new CopilotPluginProperties { Source = "shmuelie/demo" }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.CopilotPluginProperties)),
+                (devHost, "copilot-marketplace",
+                    JsonSerializer.Serialize(new CopilotMarketplaceProperties { Name = "skills", Repository = "shmuelie/skills" }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.CopilotMarketplaceProperties)),
+                (devHost, "uv-tool",
+                    JsonSerializer.Serialize(new UvToolProperties { Name = "ruff" }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.UvToolProperties)),
+                (devHost, "nuget-source",
+                    JsonSerializer.Serialize(new NuGetSourceProperties { Name = "nuget.org", Source = "https://api.nuget.org/v3/index.json" }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.NuGetSourceProperties)),
+                (devHost, "python-runtime",
+                    JsonSerializer.Serialize(new PythonRuntimeProperties { Version = "3.14" }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.PythonRuntimeProperties)),
+                (devHost, "claude-mcp-servers",
+                    JsonSerializer.Serialize(new ClaudeMcpServersProperties { SourceFile = sampleMcpJson }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.ClaudeMcpServersProperties)),
+                (devHost, "vscode-user-profile",
+                    JsonSerializer.Serialize(new VsCodeUserProfileProperties { Name = "AbsentProfile-" + Guid.NewGuid().ToString("N"), SourceDir = sampleProfileDir }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.VsCodeUserProfileProperties)),
+                (devHost, "edge-local-state-flags",
+                    JsonSerializer.Serialize(new EdgeLocalStateFlagsProperties { LocalStatePath = Path.Combine(tempRoot, "missing-local-state"), FlagsFile = sampleFlagsJson }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.EdgeLocalStateFlagsProperties)),
+                (devHost, "npm-user-config",
+                    JsonSerializer.Serialize(new NpmUserConfigProperties { Path = Path.Combine(tempRoot, "missing.npmrc"), Registry = "https://registry.npmjs.org/" }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.NpmUserConfigProperties)),
+
+                // Windows (4)
+                (winHost, "registry-json-string",
+                    JsonSerializer.Serialize(new RegistryJsonStringProperties { KeyPath = @"HKCU:\Software\ShmuelieAbsentTest", ValueName = "Layout", JsonFile = sampleJson }, ShmuelieWindowsResourcesJsonSerializerContext.Default.RegistryJsonStringProperties)),
+                (winHost, "scheduled-task",
+                    JsonSerializer.Serialize(new ScheduledTaskProperties { Name = "ShmuelieAbsentTask", Execute = "cmd.exe" }, ShmuelieWindowsResourcesJsonSerializerContext.Default.ScheduledTaskProperties)),
+                (winHost, "local-group-member",
+                    JsonSerializer.Serialize(new LocalGroupMemberProperties { GroupName = "Hyper-V Administrators", Members = ["alice"] }, ShmuelieWindowsResourcesJsonSerializerContext.Default.LocalGroupMemberProperties)),
+                (winHost, "vs-settings",
+                    JsonSerializer.Serialize(new VsSettingsProperties { ProductId = "Microsoft.VisualStudio.Product.Enterprise", ChannelId = "18", SettingsFile = sampleVsSettings, LocalAppDataDir = Path.Combine(tempRoot, "vs-localappdata") }, ShmuelieWindowsResourcesJsonSerializerContext.Default.VsSettingsProperties)),
+            ];
+
+            Assert.Equal(16, cases.Length);
+
+            foreach ((DscResourceHost host, string command, string inputJson) in cases)
+            {
+                StringWriter schemaOut = new();
+                int schemaExit = await host.RunAsync([command, "schema"], TextReader.Null, schemaOut, new StringWriter(), TestContext.Current.CancellationToken);
+                Assert.Equal(DscHostExitCodes.Success, schemaExit);
+                JsonSchema schema = SchemaValidator.LoadSchemaFromText(schemaOut.ToString());
+
+                StringWriter getOut = new();
+                StringWriter getErr = new();
+                int getExit = await host.RunAsync([command, "get"], new StringReader(inputJson), getOut, getErr, TestContext.Current.CancellationToken);
+                Assert.True(getExit == DscHostExitCodes.Success, $"{host.ExecutableName}/{command} get failed ({getExit}): {getErr}");
+                SchemaValidator.AssertValid(schema, getOut.ToString().Trim(), $"{host.ExecutableName}/{command} absent get output");
+
+                StringWriter testOut = new();
+                StringWriter testErr = new();
+                int testExit = await host.RunAsync([command, "test"], new StringReader(inputJson), testOut, testErr, TestContext.Current.CancellationToken);
+                Assert.True(testExit == DscHostExitCodes.Success, $"{host.ExecutableName}/{command} test failed ({testExit}): {testErr}");
+                string[] lines = testOut.ToString().Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+                Assert.Equal(2, lines.Length);
+                SchemaValidator.AssertValid(schema, lines[0], $"{host.ExecutableName}/{command} absent test actualState");
+            }
+        }
+        finally
+        {
+            if (Directory.Exists(tempRoot))
+            {
+                Directory.Delete(tempRoot, recursive: true);
+            }
+        }
+    }
+
+    private sealed class AbsentProcessRunner : IDscToolProcessRunner
+    {
+        public void RefreshProcessPath()
+        {
+        }
+
+        public string? ResolveExecutable(string executableName) => "/fake/" + executableName;
+
+        public Task<DscToolProcessResult> RunAsync(string executablePath, IReadOnlyList<string> arguments, TimeSpan? timeout, CancellationToken cancellationToken)
+        {
+            return Task.FromResult(new DscToolProcessResult(0, string.Empty, string.Empty, true));
+        }
+    }
+
+    private sealed class FakeWindowsPlatform : IWindowsPlatform
+    {
+        public bool IsWindows => true;
+    }
+
+    private sealed class EmptyRegistryStore : IWindowsRegistryStore
+    {
+        public string? GetStringValue(string keyPath, string valueName) => null;
+
+        public void SetStringValue(string keyPath, string valueName, string value)
+        {
+        }
+    }
+
+    private sealed class EmptyLocalGroupStore : ILocalGroupStore
+    {
+        public IReadOnlyList<string> GetMembers(string groupName) => [];
+
+        public void AddMembers(string groupName, IReadOnlyList<string> members)
+        {
+        }
+    }
+
+    private sealed class EmptyScheduledTaskStore : IScheduledTaskStore
+    {
+        public Task<ScheduledTaskInfo?> GetTaskAsync(string name, CancellationToken cancellationToken) => Task.FromResult<ScheduledTaskInfo?>(null);
+
+        public Task RegisterTaskXmlAsync(string name, string xmlContent, CancellationToken cancellationToken) => Task.CompletedTask;
+    }
+
+    private sealed class EmptyVsEnvironment(string localAppData) : IVsEnvironment
+    {
+        public string? ResolveVsWherePath() => null;
+
+        public bool IsDevenvRunning(string devenvPath) => false;
+
+        public string GetDefaultLocalAppDataDir() => localAppData;
+    }
 }
