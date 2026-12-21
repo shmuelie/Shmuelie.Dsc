@@ -53,4 +53,4 @@ Shmuelie.Dsc.Json.DscSchemaPropertyAttribute.UniqueItems.set -> void
 Shmuelie.Dsc.Json.DscSchemaPropertyAttribute.WriteOnly.get -> bool
 Shmuelie.Dsc.Json.DscSchemaPropertyAttribute.WriteOnly.set -> void
 Shmuelie.Dsc.Json.IDscJsonSchemaProvider
-static abstract Shmuelie.Dsc.Json.IDscJsonSchemaProvider.JsonSchema.get -> string!
+Shmuelie.Dsc.Json.IDscJsonSchemaProvider.JsonSchema.get -> string!
