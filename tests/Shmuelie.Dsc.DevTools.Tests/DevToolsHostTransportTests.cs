@@ -30,10 +30,14 @@ public sealed class DevToolsHostTransportTests
         {
             Assert.NotNull(manifest.JsonRpc);
             Assert.Equal("shmuelie-dsc-devtools", manifest.JsonRpc.Executable);
+            Assert.Equal(5000UL, manifest.JsonRpc.InitializeTimeoutMs);
+            Assert.Equal(2000UL, manifest.JsonRpc.ShutdownTimeoutMs);
             Assert.NotNull(manifest.Get);
             Assert.NotNull(manifest.Test);
             Assert.NotNull(manifest.Set);
-            Assert.NotNull(manifest.WhatIf);
+            Assert.Contains(manifest.Set.Args!, static a => a is DscWhatIfCommandArgument { WhatIfArg: "--what-if" });
+            Assert.Equal(DscReturnKind.StateAndDiff, manifest.Set.WhatIfReturns);
+            Assert.Null(manifest.WhatIf);
         });
     }
 

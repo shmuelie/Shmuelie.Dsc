@@ -54,14 +54,18 @@ public sealed class ShmuelieDomainResourcesConformanceTests
                     Assert.False(string.IsNullOrWhiteSpace(manifest.Description));
                     Assert.Equal(DscResourceKind.Resource, manifest.Kind);
 
-                    // Dual transport: JSON-RPC + CLI
+                    // Dual transport: JSON-RPC + CLI (non-deprecated set.args whatIfArg)
                     Assert.NotNull(manifest.JsonRpc);
                     Assert.Equal(host.ExecutableName, manifest.JsonRpc.Executable);
                     Assert.Equal(["rpc"], manifest.JsonRpc.Args);
+                    Assert.Equal(5000UL, manifest.JsonRpc.InitializeTimeoutMs);
+                    Assert.Equal(2000UL, manifest.JsonRpc.ShutdownTimeoutMs);
                     Assert.NotNull(manifest.Get);
                     Assert.NotNull(manifest.Test);
                     Assert.NotNull(manifest.Set);
-                    Assert.NotNull(manifest.WhatIf);
+                    Assert.Contains(manifest.Set.Args!, static a => a is DscWhatIfCommandArgument { WhatIfArg: "--what-if" });
+                    Assert.Equal(DscReturnKind.StateAndDiff, manifest.Set.WhatIfReturns);
+                    Assert.Null(manifest.WhatIf);
                     Assert.NotNull(manifest.ResourceSchema?.Command);
                 }
 

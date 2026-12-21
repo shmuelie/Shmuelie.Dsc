@@ -1,1 +1,6 @@
 #nullable enable
+Shmuelie.Dsc.Json.DscResourceDeleteMethod.SupportsWhatIf.get -> bool?
+Shmuelie.Dsc.Json.DscResourceDeleteMethod.SupportsWhatIf.init -> void
+Shmuelie.Dsc.Json.DscResourceSetMethod.SupportsWhatIf.get -> bool?
+Shmuelie.Dsc.Json.DscResourceSetMethod.SupportsWhatIf.init -> void
+

@@ -16,7 +16,7 @@ shmuelie-dsc-devtools manifest export --dir ./manifests
 shmuelie-dsc-windows manifest export --dir ./manifests
 ```
 
-Pass `--bundle` to emit a single `*.dsc.manifests.json` multi-resource manifest file per tool, or run `<tool> manifest print` to inspect the generated manifests on stdout.
+Pass `--bundle` to emit a single `*.dsc.manifests.json` multi-resource manifest file per tool, `--transport <both|cli|jsonrpc>` (or `--cli-only`) to select the declared transport mode, or run `<tool> manifest print` to inspect the generated manifests on stdout.
 
 ## FileSystem (`Shmuelie.Dsc.FileSystem/*`)
 
