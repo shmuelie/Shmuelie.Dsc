@@ -133,10 +133,9 @@ public sealed partial record SymbolicLinkProperties
     public required string Path { get; init; }
 
     /// <summary>
-    /// Gets the target file or directory path for the symbolic link.
+    /// Gets the target file or directory path for the symbolic link (empty string when absent).
     /// </summary>
     [JsonPropertyName("target")]
-    [DscSchemaProperty(MinLength = 1)]
     public required string Target { get; init; }
 
     /// <inheritdoc/>
