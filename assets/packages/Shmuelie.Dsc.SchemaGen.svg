@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none">
+  <defs>
+    <linearGradient id="plate" x1="12" y1="8" x2="116" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E65A7" />
+      <stop offset="100%" stop-color="#0E3460" />
+    </linearGradient>
+    <linearGradient id="badge" x1="66" y1="64" x2="116" y2="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A855F7" />
+      <stop offset="100%" stop-color="#6B21A8" />
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="112" height="112" rx="26" fill="url(#plate)" />
+  <rect x="9" y="9" width="110" height="110" rx="25" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="2" />
+  <rect x="26" y="30" width="58" height="10" rx="5" fill="#FFFFFF" fill-opacity="0.96" />
+  <rect x="26" y="49" width="42" height="10" rx="5" fill="#BAE6FD" fill-opacity="0.92" />
+  <rect x="26" y="68" width="28" height="10" rx="5" fill="#7DD3FC" fill-opacity="0.88" />
+  <circle cx="90" cy="90" r="28" fill="url(#badge)" stroke="#0E3460" stroke-width="5" />
+  <path d="M80 78 H100 M80 86 H94 M80 94 H97 M80 102 H90" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" />
+  <circle cx="101" cy="100" r="4.5" fill="#E9D5FF" />
+</svg>

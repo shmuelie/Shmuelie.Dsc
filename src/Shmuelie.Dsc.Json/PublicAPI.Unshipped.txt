@@ -1,6 +1,60 @@
 #nullable enable
 Shmuelie.Dsc.Json.DscResourceDeleteMethod.SupportsWhatIf.get -> bool?
 Shmuelie.Dsc.Json.DscResourceDeleteMethod.SupportsWhatIf.init -> void
+Shmuelie.Dsc.Json.DscResourceSchemaAttribute
+Shmuelie.Dsc.Json.DscResourceSchemaAttribute.AdditionalProperties.get -> bool
+Shmuelie.Dsc.Json.DscResourceSchemaAttribute.AdditionalProperties.set -> void
+Shmuelie.Dsc.Json.DscResourceSchemaAttribute.Description.get -> string?
+Shmuelie.Dsc.Json.DscResourceSchemaAttribute.Description.set -> void
+Shmuelie.Dsc.Json.DscResourceSchemaAttribute.DscResourceSchemaAttribute() -> void
+Shmuelie.Dsc.Json.DscResourceSchemaAttribute.SchemaUri.get -> string!
+Shmuelie.Dsc.Json.DscResourceSchemaAttribute.SchemaUri.set -> void
+Shmuelie.Dsc.Json.DscResourceSchemaAttribute.Title.get -> string?
+Shmuelie.Dsc.Json.DscResourceSchemaAttribute.Title.set -> void
 Shmuelie.Dsc.Json.DscResourceSetMethod.SupportsWhatIf.get -> bool?
 Shmuelie.Dsc.Json.DscResourceSetMethod.SupportsWhatIf.init -> void
-
+Shmuelie.Dsc.Json.DscSchemaForAttribute
+Shmuelie.Dsc.Json.DscSchemaForAttribute.AdditionalProperties.get -> bool
+Shmuelie.Dsc.Json.DscSchemaForAttribute.AdditionalProperties.set -> void
+Shmuelie.Dsc.Json.DscSchemaForAttribute.Description.get -> string?
+Shmuelie.Dsc.Json.DscSchemaForAttribute.Description.set -> void
+Shmuelie.Dsc.Json.DscSchemaForAttribute.DscSchemaForAttribute(System.Type! targetType) -> void
+Shmuelie.Dsc.Json.DscSchemaForAttribute.PropertyName.get -> string?
+Shmuelie.Dsc.Json.DscSchemaForAttribute.PropertyName.set -> void
+Shmuelie.Dsc.Json.DscSchemaForAttribute.SchemaUri.get -> string!
+Shmuelie.Dsc.Json.DscSchemaForAttribute.SchemaUri.set -> void
+Shmuelie.Dsc.Json.DscSchemaForAttribute.TargetType.get -> System.Type!
+Shmuelie.Dsc.Json.DscSchemaForAttribute.Title.get -> string?
+Shmuelie.Dsc.Json.DscSchemaForAttribute.Title.set -> void
+Shmuelie.Dsc.Json.DscSchemaPropertyAttribute
+Shmuelie.Dsc.Json.DscSchemaPropertyAttribute.AllowedValues.get -> string![]?
+Shmuelie.Dsc.Json.DscSchemaPropertyAttribute.AllowedValues.set -> void
+Shmuelie.Dsc.Json.DscSchemaPropertyAttribute.DefaultJson.get -> string?
+Shmuelie.Dsc.Json.DscSchemaPropertyAttribute.DefaultJson.set -> void
+Shmuelie.Dsc.Json.DscSchemaPropertyAttribute.Description.get -> string?
+Shmuelie.Dsc.Json.DscSchemaPropertyAttribute.Description.set -> void
+Shmuelie.Dsc.Json.DscSchemaPropertyAttribute.DscSchemaPropertyAttribute() -> void
+Shmuelie.Dsc.Json.DscSchemaPropertyAttribute.Format.get -> string?
+Shmuelie.Dsc.Json.DscSchemaPropertyAttribute.Format.set -> void
+Shmuelie.Dsc.Json.DscSchemaPropertyAttribute.MaxItems.get -> int
+Shmuelie.Dsc.Json.DscSchemaPropertyAttribute.MaxItems.set -> void
+Shmuelie.Dsc.Json.DscSchemaPropertyAttribute.MaxLength.get -> int
+Shmuelie.Dsc.Json.DscSchemaPropertyAttribute.MaxLength.set -> void
+Shmuelie.Dsc.Json.DscSchemaPropertyAttribute.Maximum.get -> double
+Shmuelie.Dsc.Json.DscSchemaPropertyAttribute.Maximum.set -> void
+Shmuelie.Dsc.Json.DscSchemaPropertyAttribute.MinItems.get -> int
+Shmuelie.Dsc.Json.DscSchemaPropertyAttribute.MinItems.set -> void
+Shmuelie.Dsc.Json.DscSchemaPropertyAttribute.MinLength.get -> int
+Shmuelie.Dsc.Json.DscSchemaPropertyAttribute.MinLength.set -> void
+Shmuelie.Dsc.Json.DscSchemaPropertyAttribute.Minimum.get -> double
+Shmuelie.Dsc.Json.DscSchemaPropertyAttribute.Minimum.set -> void
+Shmuelie.Dsc.Json.DscSchemaPropertyAttribute.Pattern.get -> string?
+Shmuelie.Dsc.Json.DscSchemaPropertyAttribute.Pattern.set -> void
+Shmuelie.Dsc.Json.DscSchemaPropertyAttribute.ReadOnly.get -> bool
+Shmuelie.Dsc.Json.DscSchemaPropertyAttribute.ReadOnly.set -> void
+Shmuelie.Dsc.Json.DscSchemaPropertyAttribute.UniqueItems.get -> bool
+Shmuelie.Dsc.Json.DscSchemaPropertyAttribute.UniqueItems.set -> void
+Shmuelie.Dsc.Json.DscSchemaPropertyAttribute.WriteOnly.get -> bool
+Shmuelie.Dsc.Json.DscSchemaPropertyAttribute.WriteOnly.set -> void
+Shmuelie.Dsc.Json.IDscJsonSchemaProvider
+Shmuelie.Dsc.Json.IDscJsonSchemaProvider.JsonSchema.get -> string!

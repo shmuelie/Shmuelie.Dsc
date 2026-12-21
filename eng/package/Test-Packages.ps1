@@ -76,7 +76,7 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'Local-package consumer restore failed.' }
 
     $assets = Get-Content -LiteralPath $consumerAssetsPath -Raw | ConvertFrom-Json
-    $expectedLibraries = @($policies | Where-Object kind -CEQ 'library' | ForEach-Object { "$($_.packageId)/$Version" })
+    $expectedLibraries = @($policies | Where-Object { $_.kind -ceq 'library' -or $_.kind -ceq 'analyzer' } | ForEach-Object { "$($_.packageId)/$Version" })
     $actualLibraries = @($assets.libraries.PSObject.Properties.Name)
     if ((($actualLibraries | Sort-Object -CaseSensitive) -join "`n") -cne
         (($expectedLibraries | Sort-Object -CaseSensitive) -join "`n")) {

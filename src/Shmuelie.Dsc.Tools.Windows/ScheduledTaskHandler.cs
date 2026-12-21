@@ -7,69 +7,9 @@ namespace Shmuelie.Dsc.Tools.Windows;
 internal sealed class ScheduledTaskHandler(
     IWindowsPlatform platform,
     IScheduledTaskStore taskStore)
-    : DscResourceHandlerBase<ScheduledTaskProperties>(
+    : DscSchemaResourceHandlerBase<ScheduledTaskProperties>(
         ShmuelieWindowsResourcesJsonSerializerContext.Default.ScheduledTaskProperties)
 {
-    private const string SchemaJson = """
-        {
-          "$schema": "https://json-schema.org/draft/2020-12/schema",
-          "title": "ScheduledTask",
-          "type": "object",
-          "additionalProperties": false,
-          "required": ["name"],
-          "properties": {
-            "name": {
-              "type": "string",
-              "minLength": 1,
-              "description": "Scheduled task name."
-            },
-            "xmlPath": {
-              "type": "string",
-              "description": "Optional path to an exported scheduled task XML file (mutually exclusive with execute)."
-            },
-            "execute": {
-              "type": "string",
-              "description": "Executable path or command for the task action when not using xmlPath."
-            },
-            "arguments": {
-              "type": "string",
-              "description": "Optional arguments passed to execute."
-            },
-            "groupId": {
-              "type": "string",
-              "description": "Optional group SID or name for the task principal (mutually exclusive with userId)."
-            },
-            "userId": {
-              "type": "string",
-              "description": "Optional user account for the task principal (mutually exclusive with groupId)."
-            },
-            "runLevel": {
-              "type": "string",
-              "enum": ["Limited", "LeastPrivilege", "Highest", "HighestAvailable"],
-              "description": "Optional privilege level."
-            },
-            "triggerAtLogOn": {
-              "type": "boolean",
-              "description": "When true, configures/verifies a logon trigger."
-            },
-            "allowStartIfOnBatteries": {
-              "type": "boolean",
-              "description": "When true, allows starting on batteries and avoids stopping on battery switch."
-            },
-            "executionTimeLimitHours": {
-              "type": "integer",
-              "minimum": 0,
-              "description": "Optional execution time limit in hours."
-            },
-            "registered": {
-              "type": "boolean",
-              "readOnly": true,
-              "description": "Indicates whether the scheduled task is currently registered."
-            }
-          }
-        }
-        """;
-
     public override string ResourceType => ScheduledTaskResource.ResourceType;
 
     public override string CommandName => "scheduled-task";
@@ -80,8 +20,6 @@ internal sealed class ScheduledTaskHandler(
 
     public override DscResourceCapabilities Capabilities =>
         DscResourceCapabilities.Get | DscResourceCapabilities.Test | DscResourceCapabilities.Set | DscResourceCapabilities.WhatIf;
-
-    public override string JsonSchemaText => SchemaJson;
 
     internal static string NormalizeRunLevel(string? runLevel)
     {

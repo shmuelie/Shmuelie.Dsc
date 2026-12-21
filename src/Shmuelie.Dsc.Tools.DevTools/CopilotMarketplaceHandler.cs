@@ -5,36 +5,9 @@ using Shmuelie.Dsc.Resources.Shmuelie.DevTools;
 namespace Shmuelie.Dsc.Tools.DevTools;
 
 internal sealed class CopilotMarketplaceHandler(IDscToolProcessRunner processRunner)
-    : DscResourceHandlerBase<CopilotMarketplaceProperties>(
+    : DscSchemaResourceHandlerBase<CopilotMarketplaceProperties>(
         ShmuelieDevToolsResourcesJsonSerializerContext.Default.CopilotMarketplaceProperties)
 {
-    private const string SchemaJson = """
-        {
-          "$schema": "https://json-schema.org/draft/2020-12/schema",
-          "title": "CopilotMarketplace",
-          "type": "object",
-          "additionalProperties": false,
-          "required": ["name", "repository"],
-          "properties": {
-            "name": {
-              "type": "string",
-              "minLength": 1,
-              "description": "Marketplace name declared in its marketplace.json."
-            },
-            "repository": {
-              "type": "string",
-              "minLength": 1,
-              "description": "Marketplace source (owner/repo, URL, or local path)."
-            },
-            "installed": {
-              "type": "boolean",
-              "readOnly": true,
-              "description": "Indicates whether the marketplace is currently registered."
-            }
-          }
-        }
-        """;
-
     public override string ResourceType => CopilotMarketplaceResource.ResourceType;
 
     public override string CommandName => "copilot-marketplace";
@@ -45,8 +18,6 @@ internal sealed class CopilotMarketplaceHandler(IDscToolProcessRunner processRun
 
     public override DscResourceCapabilities Capabilities =>
         DscResourceCapabilities.Get | DscResourceCapabilities.Test | DscResourceCapabilities.Set | DscResourceCapabilities.WhatIf;
-
-    public override string JsonSchemaText => SchemaJson;
 
     protected override async Task<CopilotMarketplaceProperties> GetCoreAsync(
         CopilotMarketplaceProperties desired,

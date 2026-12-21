@@ -220,3 +220,23 @@ public abstract class DscResourceHandlerBase<TProperties> : IDscResourceHandler
         return JsonSerializer.SerializeToElement(properties, _propertiesTypeInfo);
     }
 }
+
+/// <summary>
+/// Convenience base class for <see cref="DscResourceHandlerBase{TProperties}"/> implementations whose properties type
+/// implements <see cref="IDscJsonSchemaProvider"/> (for example, via <c>Shmuelie.Dsc.SchemaGen</c>).
+/// </summary>
+/// <typeparam name="TProperties">The source-generated properties model type implementing <see cref="IDscJsonSchemaProvider"/>.</typeparam>
+public abstract class DscSchemaResourceHandlerBase<TProperties> : DscResourceHandlerBase<TProperties>
+    where TProperties : class, IDscJsonSchemaProvider
+{
+    /// <summary>
+    /// Initializes a new instance of the <see cref="DscSchemaResourceHandlerBase{TProperties}"/> class.
+    /// </summary>
+    protected DscSchemaResourceHandlerBase(JsonTypeInfo<TProperties> propertiesTypeInfo)
+        : base(propertiesTypeInfo)
+    {
+    }
+
+    /// <inheritdoc/>
+    public override string JsonSchemaText => TProperties.JsonSchema;
+}

@@ -219,6 +219,36 @@ if ($policy.kind -ceq 'msbuildTask') {
     return
 }
 
+if ($policy.kind -ceq 'analyzer') {
+    $symbols = @(Get-ChildItem -LiteralPath $ArtifactDirectory -File | Where-Object Name -CEQ "$PackageId.$ExpectedVersion.snupkg")
+    if ($symbols.Count -ne 0) {
+        throw "Analyzer package '$PackageId' must not emit a .snupkg archive."
+    }
+
+    $package = [IO.Compression.ZipFile]::OpenRead($packages[0].FullName)
+    try {
+        $metadata = Assert-CommonMetadata $package $policy $ExpectedVersion $Commit
+        $devDep = Get-RequiredMetadata $metadata 'developmentDependency'
+        if ($devDep -cne 'true') {
+            throw "Expected developmentDependency=true for '$PackageId'."
+        }
+
+        $analyzerEntry = "analyzers/dotnet/cs/$PackageId.dll"
+        if ($null -eq $package.GetEntry($analyzerEntry) -or $package.GetEntry($analyzerEntry).Length -eq 0) {
+            throw "Expected Roslyn analyzer asset '$analyzerEntry' in '$PackageId'."
+        }
+
+        if (@($package.Entries | Where-Object { $_.FullName.Replace('\', '/') -like 'lib/*' }).Count -gt 0) {
+            throw "Analyzer package '$PackageId' must not include runtime lib/ assets."
+        }
+
+        Write-Host "Analyzer package inspection passed: $PackageId $ExpectedVersion."
+    } finally {
+        $package.Dispose()
+    }
+    return
+}
+
 if ($policy.kind -cne 'library') {
     throw "Unsupported package kind '$($policy.kind)'."
 }

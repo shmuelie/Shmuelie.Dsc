@@ -1,8 +1,10 @@
 #nullable enable
+override Shmuelie.Dsc.Hosting.DscSchemaResourceHandlerBase<TProperties>.JsonSchemaText.get -> string!
 Shmuelie.Dsc.Hosting.DscManifestTransport
 Shmuelie.Dsc.Hosting.DscManifestTransport.Both = 0 -> Shmuelie.Dsc.Hosting.DscManifestTransport
 Shmuelie.Dsc.Hosting.DscManifestTransport.Cli = 1 -> Shmuelie.Dsc.Hosting.DscManifestTransport
 Shmuelie.Dsc.Hosting.DscManifestTransport.JsonRpc = 2 -> Shmuelie.Dsc.Hosting.DscManifestTransport
 Shmuelie.Dsc.Hosting.DscResourceHost.CreateManifest(Shmuelie.Dsc.Hosting.IDscResourceHandler! handler, Shmuelie.Dsc.Hosting.DscManifestTransport transport) -> Shmuelie.Dsc.Json.DscResourceManifest!
 Shmuelie.Dsc.Hosting.DscResourceHost.CreateManifestList(Shmuelie.Dsc.Hosting.DscManifestTransport transport) -> Shmuelie.Dsc.Json.DscResourceManifestList!
-
+Shmuelie.Dsc.Hosting.DscSchemaResourceHandlerBase<TProperties>
+Shmuelie.Dsc.Hosting.DscSchemaResourceHandlerBase<TProperties>.DscSchemaResourceHandlerBase(System.Text.Json.Serialization.Metadata.JsonTypeInfo<TProperties!>! propertiesTypeInfo) -> void
