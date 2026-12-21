@@ -9,43 +9,8 @@ using Shmuelie.Dsc.Resources.Shmuelie.DevTools;
 namespace Shmuelie.Dsc.Tools.DevTools;
 
 internal sealed class VsCodeUserProfileHandler
-    : DscResourceHandlerBase<VsCodeUserProfileProperties>
+    : DscSchemaResourceHandlerBase<VsCodeUserProfileProperties>
 {
-    private const string SchemaJson = """
-        {
-          "$schema": "https://json-schema.org/draft/2020-12/schema",
-          "title": "VsCodeUserProfile",
-          "type": "object",
-          "additionalProperties": false,
-          "required": ["name", "sourceDir"],
-          "properties": {
-            "name": {
-              "type": "string",
-              "minLength": 1,
-              "description": "Display name of the VS Code user data profile."
-            },
-            "sourceDir": {
-              "type": "string",
-              "minLength": 1,
-              "description": "Directory containing settings.json, keybindings.json, and extensions.json."
-            },
-            "userDataDir": {
-              "type": "string",
-              "description": "Optional override for the VS Code User data directory."
-            },
-            "location": {
-              "type": "string",
-              "description": "Optional profile folder name under <userDataDir>/profiles/."
-            },
-            "configured": {
-              "type": "boolean",
-              "readOnly": true,
-              "description": "Indicates whether the profile entry, subdirectories, and symlinks are in sync."
-            }
-          }
-        }
-        """;
-
     private static readonly string[] ProfileFiles = ["settings.json", "keybindings.json", "extensions.json"];
 
     private static readonly JsonSerializerOptions IndentedRelaxedJson = new()
@@ -69,8 +34,6 @@ internal sealed class VsCodeUserProfileHandler
 
     public override DscResourceCapabilities Capabilities =>
         DscResourceCapabilities.Get | DscResourceCapabilities.Test | DscResourceCapabilities.Set | DscResourceCapabilities.WhatIf;
-
-    public override string JsonSchemaText => SchemaJson;
 
     internal static bool IsValidLocation(string? location)
     {

@@ -6,39 +6,9 @@ using Shmuelie.Dsc.Resources.Shmuelie.DevTools;
 namespace Shmuelie.Dsc.Tools.DevTools;
 
 internal sealed partial class NuGetSourceHandler(IDscToolProcessRunner processRunner)
-    : DscResourceHandlerBase<NuGetSourceProperties>(
+    : DscSchemaResourceHandlerBase<NuGetSourceProperties>(
         ShmuelieDevToolsResourcesJsonSerializerContext.Default.NuGetSourceProperties)
 {
-    private const string SchemaJson = """
-        {
-          "$schema": "https://json-schema.org/draft/2020-12/schema",
-          "title": "NuGetSource",
-          "type": "object",
-          "additionalProperties": false,
-          "required": ["name"],
-          "properties": {
-            "name": {
-              "type": "string",
-              "minLength": 1,
-              "description": "NuGet package source name."
-            },
-            "source": {
-              "type": "string",
-              "description": "Package source URL or path (required when adding a missing source)."
-            },
-            "urlPattern": {
-              "type": "string",
-              "description": "Optional regular expression matched against registered source URLs."
-            },
-            "enabled": {
-              "type": "boolean",
-              "default": true,
-              "description": "Whether the NuGet package source should be enabled (true) or disabled (false)."
-            }
-          }
-        }
-        """;
-
     public override string ResourceType => NuGetSourceResource.ResourceType;
 
     public override string CommandName => "nuget-source";
@@ -49,8 +19,6 @@ internal sealed partial class NuGetSourceHandler(IDscToolProcessRunner processRu
 
     public override DscResourceCapabilities Capabilities =>
         DscResourceCapabilities.Get | DscResourceCapabilities.Test | DscResourceCapabilities.Set | DscResourceCapabilities.WhatIf;
-
-    public override string JsonSchemaText => SchemaJson;
 
     internal sealed record ParsedNuGetSource(string Name, string Url, bool Enabled);
 

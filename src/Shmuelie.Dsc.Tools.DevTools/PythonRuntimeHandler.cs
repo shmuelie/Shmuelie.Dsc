@@ -7,31 +7,9 @@ using Shmuelie.Dsc.Resources.Shmuelie.DevTools;
 namespace Shmuelie.Dsc.Tools.DevTools;
 
 internal sealed partial class PythonRuntimeHandler(IDscToolProcessRunner processRunner)
-    : DscResourceHandlerBase<PythonRuntimeProperties>(
+    : DscSchemaResourceHandlerBase<PythonRuntimeProperties>(
         ShmuelieDevToolsResourcesJsonSerializerContext.Default.PythonRuntimeProperties)
 {
-    private const string SchemaJson = """
-        {
-          "$schema": "https://json-schema.org/draft/2020-12/schema",
-          "title": "PythonRuntime",
-          "type": "object",
-          "additionalProperties": false,
-          "required": ["version"],
-          "properties": {
-            "version": {
-              "type": "string",
-              "pattern": "^\\d+\\.\\d+$",
-              "description": "Target Python major.minor version tag (for example, '3.14')."
-            },
-            "executable": {
-              "type": "string",
-              "readOnly": true,
-              "description": "Resolved path to the managed Python executable, or empty when absent."
-            }
-          }
-        }
-        """;
-
     public override string ResourceType => PythonRuntimeResource.ResourceType;
 
     public override string CommandName => "python-runtime";
@@ -42,8 +20,6 @@ internal sealed partial class PythonRuntimeHandler(IDscToolProcessRunner process
 
     public override DscResourceCapabilities Capabilities =>
         DscResourceCapabilities.Get | DscResourceCapabilities.Test | DscResourceCapabilities.Set | DscResourceCapabilities.WhatIf;
-
-    public override string JsonSchemaText => SchemaJson;
 
     internal static string? ParseManagedExecutable(string jsonLinesOutput, string version)
     {

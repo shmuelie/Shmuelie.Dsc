@@ -1,16 +1,20 @@
+using System.ComponentModel;
 using System.Text.Json.Serialization;
+using Shmuelie.Dsc.Json;
 
 namespace Shmuelie.Dsc.Resources.Shmuelie.DevTools;
 
 /// <summary>
 /// Represents the properties of a <c>Shmuelie.Dsc.DevTools/CopilotPlugin</c> resource instance.
 /// </summary>
-public sealed record CopilotPluginProperties
+[DscResourceSchema(Title = "CopilotPlugin")]
+public sealed partial record CopilotPluginProperties
 {
     /// <summary>
     /// Gets the plugin source (<c>owner/repo</c>, <c>plugin@marketplace</c>, <c>market:plugin@marketplace</c>, or URL).
     /// </summary>
     [JsonPropertyName("source")]
+    [DscSchemaProperty(MinLength = 1)]
     public required string Source { get; init; }
 
     /// <summary>
@@ -25,6 +29,7 @@ public sealed record CopilotPluginProperties
     /// </summary>
     [JsonPropertyName("installed")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [DscSchemaProperty(ReadOnly = true)]
     public bool? Installed { get; init; }
 
     /// <inheritdoc/>
@@ -54,18 +59,21 @@ public sealed record CopilotPluginProperties
 /// <summary>
 /// Represents the properties of a <c>Shmuelie.Dsc.DevTools/CopilotMarketplace</c> resource instance.
 /// </summary>
-public sealed record CopilotMarketplaceProperties
+[DscResourceSchema(Title = "CopilotMarketplace")]
+public sealed partial record CopilotMarketplaceProperties
 {
     /// <summary>
     /// Gets the marketplace name declared in its <c>marketplace.json</c>.
     /// </summary>
     [JsonPropertyName("name")]
+    [DscSchemaProperty(MinLength = 1)]
     public required string Name { get; init; }
 
     /// <summary>
     /// Gets the marketplace source (<c>owner/repo</c>, URL, or local path).
     /// </summary>
     [JsonPropertyName("repository")]
+    [DscSchemaProperty(MinLength = 1)]
     public required string Repository { get; init; }
 
     /// <summary>
@@ -73,6 +81,7 @@ public sealed record CopilotMarketplaceProperties
     /// </summary>
     [JsonPropertyName("installed")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [DscSchemaProperty(ReadOnly = true)]
     public bool? Installed { get; init; }
 
     /// <inheritdoc/>
@@ -102,12 +111,14 @@ public sealed record CopilotMarketplaceProperties
 /// <summary>
 /// Represents the properties of a <c>Shmuelie.Dsc.DevTools/UvTool</c> resource instance.
 /// </summary>
-public sealed record UvToolProperties
+[DscResourceSchema(Title = "UvTool")]
+public sealed partial record UvToolProperties
 {
     /// <summary>
     /// Gets the Python CLI tool package name managed via <c>uv tool install</c>.
     /// </summary>
     [JsonPropertyName("name")]
+    [DscSchemaProperty(MinLength = 1)]
     public required string Name { get; init; }
 
     /// <summary>
@@ -115,6 +126,7 @@ public sealed record UvToolProperties
     /// </summary>
     [JsonPropertyName("installed")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [DscSchemaProperty(ReadOnly = true)]
     public bool? Installed { get; init; }
 
     /// <inheritdoc/>
@@ -142,12 +154,14 @@ public sealed record UvToolProperties
 /// <summary>
 /// Represents the properties of a <c>Shmuelie.Dsc.DevTools/NuGetSource</c> resource instance.
 /// </summary>
-public sealed record NuGetSourceProperties
+[DscResourceSchema(Title = "NuGetSource")]
+public sealed partial record NuGetSourceProperties
 {
     /// <summary>
     /// Gets the NuGet package source name.
     /// </summary>
     [JsonPropertyName("name")]
+    [DscSchemaProperty(MinLength = 1)]
     public required string Name { get; init; }
 
     /// <summary>
@@ -169,6 +183,7 @@ public sealed record NuGetSourceProperties
     /// </summary>
     [JsonPropertyName("enabled")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [DefaultValue(true)]
     public bool? Enabled { get; init; }
 
     /// <inheritdoc/>
@@ -200,12 +215,14 @@ public sealed record NuGetSourceProperties
 /// <summary>
 /// Represents the properties of a <c>Shmuelie.Dsc.DevTools/PythonRuntime</c> resource instance.
 /// </summary>
-public sealed record PythonRuntimeProperties
+[DscResourceSchema(Title = "PythonRuntime")]
+public sealed partial record PythonRuntimeProperties
 {
     /// <summary>
     /// Gets the target Python <c>major.minor</c> version tag (for example, <c>3.14</c>).
     /// </summary>
     [JsonPropertyName("version")]
+    [DscSchemaProperty(Pattern = @"^\d+\.\d+$")]
     public required string Version { get; init; }
 
     /// <summary>
@@ -213,6 +230,7 @@ public sealed record PythonRuntimeProperties
     /// </summary>
     [JsonPropertyName("executable")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [DscSchemaProperty(ReadOnly = true)]
     public string? Executable { get; init; }
 
     /// <inheritdoc/>
@@ -240,12 +258,14 @@ public sealed record PythonRuntimeProperties
 /// <summary>
 /// Represents the properties of a <c>Shmuelie.Dsc.DevTools/ClaudeMcpServers</c> resource instance.
 /// </summary>
-public sealed record ClaudeMcpServersProperties
+[DscResourceSchema(Title = "ClaudeMcpServers")]
+public sealed partial record ClaudeMcpServersProperties
 {
     /// <summary>
     /// Gets the path to the shared MCP servers JSON file containing a top-level <c>servers</c> object.
     /// </summary>
     [JsonPropertyName("sourceFile")]
+    [DscSchemaProperty(MinLength = 1)]
     public required string SourceFile { get; init; }
 
     /// <summary>
@@ -260,6 +280,7 @@ public sealed record ClaudeMcpServersProperties
     /// </summary>
     [JsonPropertyName("inSync")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [DscSchemaProperty(ReadOnly = true)]
     public bool? InSync { get; init; }
 
     /// <inheritdoc/>
@@ -289,18 +310,21 @@ public sealed record ClaudeMcpServersProperties
 /// <summary>
 /// Represents the properties of a <c>Shmuelie.Dsc.DevTools/VsCodeUserProfile</c> resource instance.
 /// </summary>
-public sealed record VsCodeUserProfileProperties
+[DscResourceSchema(Title = "VsCodeUserProfile")]
+public sealed partial record VsCodeUserProfileProperties
 {
     /// <summary>
     /// Gets the display name of the VS Code user data profile.
     /// </summary>
     [JsonPropertyName("name")]
+    [DscSchemaProperty(MinLength = 1)]
     public required string Name { get; init; }
 
     /// <summary>
     /// Gets the directory containing <c>settings.json</c>, <c>keybindings.json</c>, and <c>extensions.json</c>.
     /// </summary>
     [JsonPropertyName("sourceDir")]
+    [DscSchemaProperty(MinLength = 1)]
     public required string SourceDir { get; init; }
 
     /// <summary>
@@ -322,6 +346,7 @@ public sealed record VsCodeUserProfileProperties
     /// </summary>
     [JsonPropertyName("configured")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [DscSchemaProperty(ReadOnly = true)]
     public bool? Configured { get; init; }
 
     /// <inheritdoc/>
@@ -355,18 +380,21 @@ public sealed record VsCodeUserProfileProperties
 /// <summary>
 /// Represents the properties of a <c>Shmuelie.Dsc.DevTools/EdgeLocalStateFlags</c> resource instance.
 /// </summary>
-public sealed record EdgeLocalStateFlagsProperties
+[DscResourceSchema(Title = "EdgeLocalStateFlags")]
+public sealed partial record EdgeLocalStateFlagsProperties
 {
     /// <summary>
     /// Gets the path to Microsoft Edge's <c>Local State</c> JSON file.
     /// </summary>
     [JsonPropertyName("localStatePath")]
+    [DscSchemaProperty(MinLength = 1)]
     public required string LocalStatePath { get; init; }
 
     /// <summary>
     /// Gets the path to a JSON file containing an array of expected experiment flag strings.
     /// </summary>
     [JsonPropertyName("flagsFile")]
+    [DscSchemaProperty(MinLength = 1)]
     public required string FlagsFile { get; init; }
 
     /// <summary>
@@ -374,6 +402,7 @@ public sealed record EdgeLocalStateFlagsProperties
     /// </summary>
     [JsonPropertyName("inSync")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [DscSchemaProperty(ReadOnly = true)]
     public bool? InSync { get; init; }
 
     /// <inheritdoc/>
@@ -403,18 +432,21 @@ public sealed record EdgeLocalStateFlagsProperties
 /// <summary>
 /// Represents the properties of a <c>Shmuelie.Dsc.DevTools/NpmUserConfig</c> resource instance.
 /// </summary>
-public sealed record NpmUserConfigProperties
+[DscResourceSchema(Title = "NpmUserConfig")]
+public sealed partial record NpmUserConfigProperties
 {
     /// <summary>
     /// Gets the path to the target <c>.npmrc</c> file.
     /// </summary>
     [JsonPropertyName("path")]
+    [DscSchemaProperty(MinLength = 1)]
     public required string Path { get; init; }
 
     /// <summary>
     /// Gets the default npm registry URL (written as <c>registry=&lt;registry&gt;</c>).
     /// </summary>
     [JsonPropertyName("registry")]
+    [DscSchemaProperty(MinLength = 1)]
     public required string Registry { get; init; }
 
     /// <summary>
@@ -429,6 +461,7 @@ public sealed record NpmUserConfigProperties
     /// </summary>
     [JsonPropertyName("inSync")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [DscSchemaProperty(ReadOnly = true)]
     public bool? InSync { get; init; }
 
     /// <inheritdoc/>

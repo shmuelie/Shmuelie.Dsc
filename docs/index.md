@@ -7,7 +7,7 @@ Every library disables reflection-based JSON serialization (`JsonSerializerIsRef
 ## Quick Links
 
 - [Getting Started](articles/getting-started.md) — Install packages, build `.dsc.json`/`.dsc.yaml` documents, and invoke `dsc` from .NET.
-- [Packages Overview](articles/packages.md) — Explore all 24 core, provider, CLI tool, and MSBuild task packages.
+- [Packages Overview](articles/packages.md) — Explore all 25 core, provider, CLI tool, source generator, and MSBuild task packages.
 - [Hosting DSC v3 Resources](articles/hosting-resources.md) — Build NativeAOT dual-transport (CLI and JSON-RPC 2.0) resources with `Shmuelie.Dsc.Hosting`.
 - [Shmuelie DSC Resource Tools](articles/shmuelie-dsc-tools.md) — Use `shmuelie-dsc-fs`, `shmuelie-dsc-devtools`, and `shmuelie-dsc-windows` with `dsc`.
 - [Resource Generation (`dsc-resourcegen`)](articles/resourcegen.md) — Generate strongly-typed NativeAOT models from JSON Schemas via CLI or MSBuild.

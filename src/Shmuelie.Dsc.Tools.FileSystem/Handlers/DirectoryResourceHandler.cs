@@ -4,36 +4,8 @@ using Shmuelie.Dsc.Resources.Shmuelie.FileSystem;
 
 namespace Shmuelie.Dsc.Tools.FileSystem.Handlers;
 
-internal sealed class DirectoryResourceHandler : DscResourceHandlerBase<DirectoryProperties>
+internal sealed class DirectoryResourceHandler : DscSchemaResourceHandlerBase<DirectoryProperties>
 {
-    private const string SchemaJson = """
-        {
-          "$schema": "https://json-schema.org/draft/2020-12/schema",
-          "title": "Directory",
-          "description": "Ensures a filesystem directory exists or is absent.",
-          "type": "object",
-          "required": ["path"],
-          "properties": {
-            "path": {
-              "type": "string",
-              "minLength": 1,
-              "description": "Filesystem path of the directory."
-            },
-            "ensure": {
-              "type": "boolean",
-              "default": true,
-              "description": "True to ensure the directory exists; false to ensure it is absent."
-            },
-            "exists": {
-              "type": "boolean",
-              "readOnly": true,
-              "description": "Reports whether the directory currently exists."
-            }
-          },
-          "additionalProperties": false
-        }
-        """;
-
     public DirectoryResourceHandler()
         : base(ShmuelieFileSystemResourcesJsonSerializerContext.Default.DirectoryProperties)
     {
@@ -49,8 +21,6 @@ internal sealed class DirectoryResourceHandler : DscResourceHandlerBase<Director
 
     public override DscResourceCapabilities Capabilities =>
         DscResourceCapabilities.Get | DscResourceCapabilities.Test | DscResourceCapabilities.Set | DscResourceCapabilities.WhatIf;
-
-    public override string JsonSchemaText => SchemaJson;
 
     protected override Task<DirectoryProperties> GetCoreAsync(
         DirectoryProperties desired,

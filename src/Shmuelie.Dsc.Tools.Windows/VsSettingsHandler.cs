@@ -10,51 +10,9 @@ internal sealed partial class VsSettingsHandler(
     IWindowsPlatform platform,
     IDscToolProcessRunner processRunner,
     IVsEnvironment vsEnvironment)
-    : DscResourceHandlerBase<VsSettingsProperties>(
+    : DscSchemaResourceHandlerBase<VsSettingsProperties>(
         ShmuelieWindowsResourcesJsonSerializerContext.Default.VsSettingsProperties)
 {
-    private const string SchemaJson = """
-        {
-          "$schema": "https://json-schema.org/draft/2020-12/schema",
-          "title": "VsSettings",
-          "type": "object",
-          "additionalProperties": false,
-          "required": ["productId", "channelId", "settingsFile"],
-          "properties": {
-            "productId": {
-              "type": "string",
-              "minLength": 1,
-              "description": "Visual Studio product ID passed to vswhere -products."
-            },
-            "channelId": {
-              "type": "string",
-              "minLength": 1,
-              "description": "Visual Studio channel ID (for example, VisualStudio.18.Release) or major-version prefix."
-            },
-            "settingsFile": {
-              "type": "string",
-              "minLength": 1,
-              "description": "Path to the source .vssettings file to import."
-            },
-            "timeoutSeconds": {
-              "type": "integer",
-              "minimum": 1,
-              "default": 180,
-              "description": "Maximum seconds to wait for devenv.exe to finish importing."
-            },
-            "localAppDataDir": {
-              "type": "string",
-              "description": "Optional override for LOCALAPPDATA to locate the target instance's Settings directory."
-            },
-            "inSync": {
-              "type": "boolean",
-              "readOnly": true,
-              "description": "Indicates whether CurrentSettings.vssettings and its SHA-256 stamp match settingsFile."
-            }
-          }
-        }
-        """;
-
     private const int DefaultTimeoutSeconds = 180;
 
     public override string ResourceType => VsSettingsResource.ResourceType;
@@ -67,8 +25,6 @@ internal sealed partial class VsSettingsHandler(
 
     public override DscResourceCapabilities Capabilities =>
         DscResourceCapabilities.Get | DscResourceCapabilities.Test | DscResourceCapabilities.Set | DscResourceCapabilities.WhatIf;
-
-    public override string JsonSchemaText => SchemaJson;
 
     internal sealed record VsInstanceInfo(
         string InstanceId,

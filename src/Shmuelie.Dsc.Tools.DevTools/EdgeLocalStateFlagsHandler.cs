@@ -8,35 +8,8 @@ using Shmuelie.Dsc.Resources.Shmuelie.DevTools;
 namespace Shmuelie.Dsc.Tools.DevTools;
 
 internal sealed class EdgeLocalStateFlagsHandler
-    : DscResourceHandlerBase<EdgeLocalStateFlagsProperties>
+    : DscSchemaResourceHandlerBase<EdgeLocalStateFlagsProperties>
 {
-    private const string SchemaJson = """
-        {
-          "$schema": "https://json-schema.org/draft/2020-12/schema",
-          "title": "EdgeLocalStateFlags",
-          "type": "object",
-          "additionalProperties": false,
-          "required": ["localStatePath", "flagsFile"],
-          "properties": {
-            "localStatePath": {
-              "type": "string",
-              "minLength": 1,
-              "description": "Path to Microsoft Edge's Local State JSON file."
-            },
-            "flagsFile": {
-              "type": "string",
-              "minLength": 1,
-              "description": "Path to a JSON file containing an array of expected experiment flag strings."
-            },
-            "inSync": {
-              "type": "boolean",
-              "readOnly": true,
-              "description": "Indicates whether browser.enabled_labs_experiments matches the expected flag set."
-            }
-          }
-        }
-        """;
-
     private static readonly JsonSerializerOptions CompactRelaxedJson = new()
     {
         WriteIndented = false,
@@ -58,8 +31,6 @@ internal sealed class EdgeLocalStateFlagsHandler
 
     public override DscResourceCapabilities Capabilities =>
         DscResourceCapabilities.Get | DscResourceCapabilities.Test | DscResourceCapabilities.Set | DscResourceCapabilities.WhatIf;
-
-    public override string JsonSchemaText => SchemaJson;
 
     internal static bool FlagSetsEqual(IReadOnlyList<string> actual, IReadOnlyList<string> expected)
     {

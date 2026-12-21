@@ -5,41 +5,8 @@ using Shmuelie.Dsc.Resources.Shmuelie.FileSystem;
 
 namespace Shmuelie.Dsc.Tools.FileSystem.Handlers;
 
-internal sealed class FileCopyResourceHandler : DscResourceHandlerBase<FileCopyProperties>
+internal sealed class FileCopyResourceHandler : DscSchemaResourceHandlerBase<FileCopyProperties>
 {
-    private const string SchemaJson = """
-        {
-          "$schema": "https://json-schema.org/draft/2020-12/schema",
-          "title": "FileCopy",
-          "description": "Copies a file when missing or when its SHA-256 hash differs from source.",
-          "type": "object",
-          "required": ["destination", "source"],
-          "properties": {
-            "destination": {
-              "type": "string",
-              "minLength": 1,
-              "description": "Target file path."
-            },
-            "source": {
-              "type": "string",
-              "minLength": 1,
-              "description": "Source file path to copy from."
-            },
-            "backupExisting": {
-              "type": "boolean",
-              "default": false,
-              "description": "Whether to move an existing drifted destination file to a timestamped backup before overwriting."
-            },
-            "inSync": {
-              "type": "boolean",
-              "readOnly": true,
-              "description": "Reports whether the destination exists and matches the source SHA-256 hash."
-            }
-          },
-          "additionalProperties": false
-        }
-        """;
-
     public FileCopyResourceHandler()
         : base(ShmuelieFileSystemResourcesJsonSerializerContext.Default.FileCopyProperties)
     {
@@ -55,8 +22,6 @@ internal sealed class FileCopyResourceHandler : DscResourceHandlerBase<FileCopyP
 
     public override DscResourceCapabilities Capabilities =>
         DscResourceCapabilities.Get | DscResourceCapabilities.Test | DscResourceCapabilities.Set | DscResourceCapabilities.WhatIf;
-
-    public override string JsonSchemaText => SchemaJson;
 
     protected override Task<FileCopyProperties> GetCoreAsync(
         FileCopyProperties desired,

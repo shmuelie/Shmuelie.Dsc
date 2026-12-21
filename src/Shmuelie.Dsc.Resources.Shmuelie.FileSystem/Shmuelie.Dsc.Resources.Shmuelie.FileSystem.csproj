@@ -8,6 +8,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Shmuelie.Dsc.Json\Shmuelie.Dsc.Json.csproj" />
+    <ProjectReference Include="..\Shmuelie.Dsc.SchemaGen\Shmuelie.Dsc.SchemaGen.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
   </ItemGroup>
 
 </Project>

@@ -10,41 +10,9 @@ namespace Shmuelie.Dsc.Tools.Windows;
 internal sealed class RegistryJsonStringHandler(
     IWindowsPlatform platform,
     IWindowsRegistryStore registryStore)
-    : DscResourceHandlerBase<RegistryJsonStringProperties>(
+    : DscSchemaResourceHandlerBase<RegistryJsonStringProperties>(
         ShmuelieWindowsResourcesJsonSerializerContext.Default.RegistryJsonStringProperties)
 {
-    private const string SchemaJson = """
-        {
-          "$schema": "https://json-schema.org/draft/2020-12/schema",
-          "title": "RegistryJsonString",
-          "type": "object",
-          "additionalProperties": false,
-          "required": ["keyPath", "valueName", "jsonFile"],
-          "properties": {
-            "keyPath": {
-              "type": "string",
-              "minLength": 1,
-              "description": "Windows registry key path (for example, HKCU:\\Software\\Example)."
-            },
-            "valueName": {
-              "type": "string",
-              "minLength": 1,
-              "description": "Registry value name under keyPath."
-            },
-            "jsonFile": {
-              "type": "string",
-              "minLength": 1,
-              "description": "Path to the source JSON file to minify and write as REG_SZ."
-            },
-            "inSync": {
-              "type": "boolean",
-              "readOnly": true,
-              "description": "Indicates whether the registry value currently equals the compressed JSON."
-            }
-          }
-        }
-        """;
-
     private static readonly JsonSerializerOptions CompactRelaxedJson = new()
     {
         WriteIndented = false,
@@ -61,8 +29,6 @@ internal sealed class RegistryJsonStringHandler(
 
     public override DscResourceCapabilities Capabilities =>
         DscResourceCapabilities.Get | DscResourceCapabilities.Test | DscResourceCapabilities.Set | DscResourceCapabilities.WhatIf;
-
-    public override string JsonSchemaText => SchemaJson;
 
     internal static string CompressJsonFile(string filePath)
     {
