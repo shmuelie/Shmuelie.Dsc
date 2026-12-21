@@ -8,7 +8,7 @@
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <TrimmerSingleWarn>false</TrimmerSingleWarn>
     <JsonSerializerIsReflectionEnabledByDefault>false</JsonSerializerIsReflectionEnabledByDefault>
-    <DscPackageVersion Condition="'$(DscPackageVersion)' == ''">1.0.0</DscPackageVersion>
+    <DscPackageVersion Condition="'$(DscPackageVersion)' == ''">1.1.0</DscPackageVersion>
   </PropertyGroup>
 
   <ItemGroup>
