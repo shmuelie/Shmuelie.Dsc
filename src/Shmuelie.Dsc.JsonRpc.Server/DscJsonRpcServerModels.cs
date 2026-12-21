@@ -152,6 +152,44 @@ public sealed record DscProgressNotificationParams
     public string? ResourceType { get; init; }
 }
 
+internal sealed record DscStateAndDiffWireResult
+{
+    [JsonPropertyName("actualState")]
+    public JsonElement ActualState { get; init; }
+
+    [JsonPropertyName("diff")]
+    public required IReadOnlyList<string> Diff { get; init; }
+}
+
+internal sealed record DscWireTraceNotificationParams
+{
+    [JsonPropertyName("requestId")]
+    public JsonElement RequestId { get; init; }
+
+    [JsonPropertyName("level")]
+    public required string Level { get; init; }
+
+    [JsonPropertyName("message")]
+    public required string Message { get; init; }
+}
+
+internal sealed record DscWireProgressNotificationParams
+{
+    [JsonPropertyName("requestId")]
+    public JsonElement RequestId { get; init; }
+
+    [JsonPropertyName("message")]
+    public required string Message { get; init; }
+
+    [JsonPropertyName("completed")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public int? Completed { get; init; }
+
+    [JsonPropertyName("total")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public int? Total { get; init; }
+}
+
 internal sealed record JsonRpcSuccessResponse
 {
     [JsonPropertyName("jsonrpc")]
@@ -208,6 +246,10 @@ public sealed partial class DscJsonRpcServerJsonContext : JsonSerializerContext;
     AllowTrailingCommas = false,
     ReadCommentHandling = JsonCommentHandling.Disallow,
     RespectNullableAnnotations = true)]
+[JsonSerializable(typeof(DscStateAndDiffWireResult))]
+[JsonSerializable(typeof(DscWireTraceNotificationParams))]
+[JsonSerializable(typeof(DscWireProgressNotificationParams))]
+[JsonSerializable(typeof(List<JsonElement>))]
 [JsonSerializable(typeof(JsonRpcSuccessResponse))]
 [JsonSerializable(typeof(JsonRpcErrorResponse))]
 [JsonSerializable(typeof(JsonRpcNotificationEnvelope))]

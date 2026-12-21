@@ -202,6 +202,13 @@ public sealed record DscResourceSetMethod
     public DscReturnKind? WhatIfReturns { get; init; }
 
     /// <summary>
+    /// Gets a value indicating whether JSON-RPC <c>set</c> supports native what-if execution.
+    /// </summary>
+    [JsonPropertyName("supportsWhatIf")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public bool? SupportsWhatIf { get; init; }
+
+    /// <summary>
     /// Gets the required security context for this operation, if specified.
     /// </summary>
     [JsonPropertyName("requireSecurityContext")]
@@ -230,6 +237,7 @@ public sealed record DscResourceSetMethod
             && HandlesExist == other.HandlesExist
             && Return == other.Return
             && WhatIfReturns == other.WhatIfReturns
+            && SupportsWhatIf == other.SupportsWhatIf
             && RequireSecurityContext == other.RequireSecurityContext
             && DscEquality.JsonDictionaryEquals(ExtensionData, other.ExtensionData);
     }
@@ -245,6 +253,7 @@ public sealed record DscResourceSetMethod
         hash.Add(HandlesExist);
         hash.Add(Return);
         hash.Add(WhatIfReturns);
+        hash.Add(SupportsWhatIf);
         hash.Add(RequireSecurityContext);
         hash.Add(DscEquality.GetJsonDictionaryHashCode(ExtensionData));
         return hash.ToHashCode();
@@ -354,6 +363,13 @@ public sealed record DscResourceDeleteMethod
     public DscInputKind? Input { get; init; }
 
     /// <summary>
+    /// Gets a value indicating whether JSON-RPC <c>delete</c> supports native what-if execution.
+    /// </summary>
+    [JsonPropertyName("supportsWhatIf")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public bool? SupportsWhatIf { get; init; }
+
+    /// <summary>
     /// Gets the required security context for this operation, if specified.
     /// </summary>
     [JsonPropertyName("requireSecurityContext")]
@@ -378,6 +394,7 @@ public sealed record DscResourceDeleteMethod
             && string.Equals(Executable, other.Executable, StringComparison.Ordinal)
             && DscEquality.SequenceEquals(Args, other.Args)
             && Input == other.Input
+            && SupportsWhatIf == other.SupportsWhatIf
             && RequireSecurityContext == other.RequireSecurityContext
             && DscEquality.JsonDictionaryEquals(ExtensionData, other.ExtensionData);
     }
@@ -389,6 +406,7 @@ public sealed record DscResourceDeleteMethod
             Executable is null ? 0 : StringComparer.Ordinal.GetHashCode(Executable),
             DscEquality.GetSequenceHashCode(Args),
             Input,
+            SupportsWhatIf,
             RequireSecurityContext,
             DscEquality.GetJsonDictionaryHashCode(ExtensionData));
     }

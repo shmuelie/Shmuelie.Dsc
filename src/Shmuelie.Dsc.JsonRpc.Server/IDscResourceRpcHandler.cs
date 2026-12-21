@@ -11,14 +11,17 @@ namespace Shmuelie.Dsc.JsonRpc.Server;
 public sealed class DscResourceRpcContext
 {
     private readonly Func<string, JsonElement?, CancellationToken, Task> _emitNotification;
+    private readonly JsonElement _requestId;
 
     internal DscResourceRpcContext(
         string resourceType,
         DscExecutionKind executionType,
+        JsonElement requestId,
         Func<string, JsonElement?, CancellationToken, Task> emitNotification)
     {
         ResourceType = resourceType;
         ExecutionType = executionType;
+        _requestId = requestId;
         _emitNotification = emitNotification;
     }
 
@@ -29,27 +32,37 @@ public sealed class DscResourceRpcContext
     public DscExecutionKind ExecutionType { get; }
 
     /// <summary>
-    /// Emits a structured <c>notifications/trace</c> JSON-RPC notification to the caller.
+    /// Emits a structured <c>dsc_trace</c> JSON-RPC notification correlated to the active <c>dsc_invoke</c> request.
     /// </summary>
     public Task EmitTraceAsync(DscMessageLevel level, string message, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(message);
+        string wireLevel = level switch
+        {
+            DscMessageLevel.Error => "error",
+            DscMessageLevel.Warning => "warn",
+            DscMessageLevel.Information => "info",
+            _ => "info"
+        };
+
         JsonElement payload = JsonSerializer.SerializeToElement(
-            new DscTraceNotificationParams { Level = level, Message = message, ResourceType = ResourceType },
-            DscJsonRpcServerJsonContext.Default.DscTraceNotificationParams);
-        return _emitNotification("notifications/trace", payload, cancellationToken);
+            new DscWireTraceNotificationParams { RequestId = _requestId, Level = wireLevel, Message = message },
+            DscJsonRpcServerWireJsonContext.Default.DscWireTraceNotificationParams);
+        return _emitNotification("dsc_trace", payload, cancellationToken);
     }
 
     /// <summary>
-    /// Emits a structured <c>notifications/progress</c> JSON-RPC notification to the caller.
+    /// Emits a structured <c>dsc_progress</c> JSON-RPC notification correlated to the active <c>dsc_invoke</c> request.
     /// </summary>
     public Task EmitProgressAsync(string activity, int? percentComplete = null, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(activity);
+        int? completed = percentComplete.HasValue ? Math.Clamp(percentComplete.Value, 0, 100) : null;
+        int? total = completed.HasValue ? 100 : null;
         JsonElement payload = JsonSerializer.SerializeToElement(
-            new DscProgressNotificationParams { Activity = activity, PercentComplete = percentComplete, ResourceType = ResourceType },
-            DscJsonRpcServerJsonContext.Default.DscProgressNotificationParams);
-        return _emitNotification("notifications/progress", payload, cancellationToken);
+            new DscWireProgressNotificationParams { RequestId = _requestId, Message = activity, Completed = completed, Total = total },
+            DscJsonRpcServerWireJsonContext.Default.DscWireProgressNotificationParams);
+        return _emitNotification("dsc_progress", payload, cancellationToken);
     }
 
     /// <summary>

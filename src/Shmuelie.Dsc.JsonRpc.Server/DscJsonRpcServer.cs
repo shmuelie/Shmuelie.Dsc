@@ -16,6 +16,7 @@ public sealed class DscJsonRpcServer
     public const int SupportedProtocolVersion = 1;
 
     private static readonly JsonElement NullElement = JsonDocument.Parse("null").RootElement.Clone();
+    private static readonly JsonElement EmptyObjectElement = JsonDocument.Parse("{}").RootElement.Clone();
     private readonly Dictionary<string, IDscResourceRpcHandler> _handlers = new(StringComparer.OrdinalIgnoreCase);
 
     /// <summary>
@@ -172,7 +173,7 @@ public sealed class DscJsonRpcServer
                 JsonElement requestId = idEl.Clone();
                 try
                 {
-                    (JsonElement result, state) = await DispatchAsync(method, paramsEl, state, EmitNotificationAsync, cancellationToken).ConfigureAwait(false);
+                    (JsonElement result, state) = await DispatchAsync(method, requestId, paramsEl, state, EmitNotificationAsync, cancellationToken).ConfigureAwait(false);
                     string responseJson = JsonSerializer.Serialize(
                         new JsonRpcSuccessResponse { Id = requestId, Result = result },
                         DscJsonRpcServerWireJsonContext.Default.JsonRpcSuccessResponse);
@@ -196,6 +197,7 @@ public sealed class DscJsonRpcServer
 
     private async Task<(JsonElement Result, ServerState NextState)> DispatchAsync(
         string method,
+        JsonElement requestId,
         JsonElement? paramsElement,
         ServerState state,
         Func<string, JsonElement?, CancellationToken, Task> emitNotification,
@@ -271,7 +273,7 @@ public sealed class DscJsonRpcServer
                 throw new DscJsonRpcHandlerException(DscJsonRpcErrorCodes.InvalidParams, "Invalid dsc_invoke params.");
             }
 
-            JsonElement result = await InvokeResourceAsync(invokeParams, emitNotification, cancellationToken).ConfigureAwait(false);
+            JsonElement result = await InvokeResourceAsync(invokeParams, requestId, emitNotification, cancellationToken).ConfigureAwait(false);
             return (result, state);
         }
 
@@ -280,6 +282,7 @@ public sealed class DscJsonRpcServer
 
     private async Task<JsonElement> InvokeResourceAsync(
         DscInvokeParams invokeParams,
+        JsonElement requestId,
         Func<string, JsonElement?, CancellationToken, Task> emitNotification,
         CancellationToken cancellationToken)
     {
@@ -295,27 +298,39 @@ public sealed class DscJsonRpcServer
             ? DscExecutionKind.WhatIf
             : invokeParams.ExecutionType ?? DscExecutionKind.Actual;
 
-        DscResourceRpcContext rpcContext = new(handler.ResourceType, executionType, emitNotification);
+        DscResourceRpcContext rpcContext = new(handler.ResourceType, executionType, requestId, emitNotification);
 
         switch (operation.ToLowerInvariant())
         {
             case "get":
                 {
                     DscGetResponse response = await handler.GetAsync(invokeParams.Properties, rpcContext, cancellationToken).ConfigureAwait(false);
-                    return JsonSerializer.SerializeToElement(response, DscJsonSerializerContext.Default.DscGetResponse);
+                    return response.ActualState;
                 }
 
             case "test":
                 {
                     DscTestResponse response = await handler.TestAsync(invokeParams.Properties, rpcContext, cancellationToken).ConfigureAwait(false);
-                    return JsonSerializer.SerializeToElement(response, DscJsonSerializerContext.Default.DscTestResponse);
+                    return JsonSerializer.SerializeToElement(
+                        new DscStateAndDiffWireResult
+                        {
+                            ActualState = response.ActualState,
+                            Diff = response.DifferingProperties
+                        },
+                        DscJsonRpcServerWireJsonContext.Default.DscStateAndDiffWireResult);
                 }
 
             case "set":
             case "whatif":
                 {
                     DscSetResponse response = await handler.SetAsync(invokeParams.Properties, rpcContext, cancellationToken).ConfigureAwait(false);
-                    return JsonSerializer.SerializeToElement(response, DscJsonSerializerContext.Default.DscSetResponse);
+                    return JsonSerializer.SerializeToElement(
+                        new DscStateAndDiffWireResult
+                        {
+                            ActualState = response.AfterState,
+                            Diff = response.ChangedProperties ?? []
+                        },
+                        DscJsonRpcServerWireJsonContext.Default.DscStateAndDiffWireResult);
                 }
 
             case "delete":
@@ -327,7 +342,13 @@ public sealed class DscJsonRpcServer
             case "export":
                 {
                     DscConfigurationDocument exported = await handler.ExportAsync(invokeParams.Properties, rpcContext, cancellationToken).ConfigureAwait(false);
-                    return JsonSerializer.SerializeToElement(exported, DscJsonSerializerContext.Default.DscConfigurationDocument);
+                    List<JsonElement> instances = new(exported.Resources.Count);
+                    foreach (DscConfigurationResource resource in exported.Resources)
+                    {
+                        instances.Add(resource.Properties is { ValueKind: JsonValueKind.Object } props ? props : EmptyObjectElement);
+                    }
+
+                    return JsonSerializer.SerializeToElement(instances, DscJsonRpcServerWireJsonContext.Default.ListJsonElement);
                 }
 
             case "resolve":

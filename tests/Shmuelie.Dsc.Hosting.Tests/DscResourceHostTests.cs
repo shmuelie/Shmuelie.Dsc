@@ -56,6 +56,38 @@ public sealed class DscResourceHostTests
         Assert.Equal("Shmuelie.Dsc.Test/Widget", list.Resources[0].Type);
         Assert.Equal("shmuelie-dsc-test", list.Resources[0].JsonRpc?.Executable);
         Assert.Equal(["rpc"], list.Resources[0].JsonRpc?.Args);
+        Assert.Equal(5000UL, list.Resources[0].JsonRpc?.InitializeTimeoutMs);
+        Assert.Equal(2000UL, list.Resources[0].JsonRpc?.ShutdownTimeoutMs);
+        Assert.Null(list.Resources[0].WhatIf);
+        Assert.Contains(list.Resources[0].Set!.Args!, static a => a is DscWhatIfCommandArgument { WhatIfArg: "--what-if" });
+        Assert.Equal(DscReturnKind.StateAndDiff, list.Resources[0].Set!.WhatIfReturns);
+        Assert.True(list.Resources[0].Set!.SupportsWhatIf);
+
+        // manifest print --cli-only omits jsonrpc and supportsWhatIf
+        StringWriter cliOnlyOut = new();
+        int cliOnlyExit = await host.RunAsync(["manifest", "print", "--cli-only"], new StringReader(string.Empty), cliOnlyOut, new StringWriter(), TestContext.Current.CancellationToken);
+        Assert.Equal(DscHostExitCodes.Success, cliOnlyExit);
+        DscResourceManifestList? cliOnlyList = JsonSerializer.Deserialize(cliOnlyOut.ToString(), DscJsonSerializerContext.Default.DscResourceManifestList);
+        Assert.NotNull(cliOnlyList);
+        Assert.Null(cliOnlyList.Resources[0].JsonRpc);
+        Assert.NotNull(cliOnlyList.Resources[0].Get?.Executable);
+        Assert.Null(cliOnlyList.Resources[0].Set?.SupportsWhatIf);
+
+        // manifest print --transport jsonrpc keeps jsonrpc and supportsWhatIf, omits CLI executables/args
+        StringWriter rpcOnlyOut = new();
+        int rpcOnlyExit = await host.RunAsync(["manifest", "print", "--transport", "jsonrpc"], new StringReader(string.Empty), rpcOnlyOut, new StringWriter(), TestContext.Current.CancellationToken);
+        Assert.Equal(DscHostExitCodes.Success, rpcOnlyExit);
+        DscResourceManifestList? rpcOnlyList = JsonSerializer.Deserialize(rpcOnlyOut.ToString(), DscJsonSerializerContext.Default.DscResourceManifestList);
+        Assert.NotNull(rpcOnlyList);
+        Assert.NotNull(rpcOnlyList.Resources[0].JsonRpc);
+        Assert.Null(rpcOnlyList.Resources[0].Get?.Executable);
+        Assert.Null(rpcOnlyList.Resources[0].Set?.Args);
+        Assert.True(rpcOnlyList.Resources[0].Set?.SupportsWhatIf);
+        Assert.Equal(DscReturnKind.StateAndDiff, rpcOnlyList.Resources[0].Set?.WhatIfReturns);
+
+        // invalid --transport fails with InvalidInput
+        int badTransportExit = await host.RunAsync(["manifest", "print", "--transport", "invalid"], new StringReader(string.Empty), new StringWriter(), new StringWriter(), TestContext.Current.CancellationToken);
+        Assert.Equal(DscHostExitCodes.InvalidInput, badTransportExit);
 
         string tempDir = Path.Combine(Path.GetTempPath(), "dsc-hosting-test-" + Guid.NewGuid().ToString("N"));
         try
@@ -156,6 +188,9 @@ public sealed class DscResourceHostTests
         public override string CommandName => "widget";
 
         public override string Description => "Test widget resource.";
+
+        public override DscResourceCapabilities Capabilities =>
+            DscResourceCapabilities.Get | DscResourceCapabilities.Test | DscResourceCapabilities.Set | DscResourceCapabilities.WhatIf;
 
         public override string JsonSchemaText => """{"$schema":"https://json-schema.org/draft/2020-12/schema","type":"object","required":["name"],"properties":{"name":{"type":"string"},"ensure":{"type":"boolean"},"exists":{"type":"boolean","readOnly":true}}}""";
 

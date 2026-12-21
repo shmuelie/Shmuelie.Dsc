@@ -1,4 +1,6 @@
 #nullable enable
+Shmuelie.Dsc.Json.DscResourceDeleteMethod.SupportsWhatIf.get -> bool?
+Shmuelie.Dsc.Json.DscResourceDeleteMethod.SupportsWhatIf.init -> void
 Shmuelie.Dsc.Json.DscResourceSchemaAttribute
 Shmuelie.Dsc.Json.DscResourceSchemaAttribute.AdditionalProperties.get -> bool
 Shmuelie.Dsc.Json.DscResourceSchemaAttribute.AdditionalProperties.set -> void
@@ -9,6 +11,8 @@ Shmuelie.Dsc.Json.DscResourceSchemaAttribute.SchemaUri.get -> string!
 Shmuelie.Dsc.Json.DscResourceSchemaAttribute.SchemaUri.set -> void
 Shmuelie.Dsc.Json.DscResourceSchemaAttribute.Title.get -> string?
 Shmuelie.Dsc.Json.DscResourceSchemaAttribute.Title.set -> void
+Shmuelie.Dsc.Json.DscResourceSetMethod.SupportsWhatIf.get -> bool?
+Shmuelie.Dsc.Json.DscResourceSetMethod.SupportsWhatIf.init -> void
 Shmuelie.Dsc.Json.DscSchemaForAttribute
 Shmuelie.Dsc.Json.DscSchemaForAttribute.AdditionalProperties.get -> bool
 Shmuelie.Dsc.Json.DscSchemaForAttribute.AdditionalProperties.set -> void
