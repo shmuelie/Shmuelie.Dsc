@@ -1,5 +1,1 @@
 #nullable enable
-static Shmuelie.Dsc.Resources.Shmuelie.Windows.LocalGroupMemberProperties.JsonSchema.get -> string!
-static Shmuelie.Dsc.Resources.Shmuelie.Windows.RegistryJsonStringProperties.JsonSchema.get -> string!
-static Shmuelie.Dsc.Resources.Shmuelie.Windows.ScheduledTaskProperties.JsonSchema.get -> string!
-static Shmuelie.Dsc.Resources.Shmuelie.Windows.VsSettingsProperties.JsonSchema.get -> string!

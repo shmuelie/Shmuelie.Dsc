@@ -1,4 +1,1 @@
 #nullable enable
-static Shmuelie.Dsc.Resources.Shmuelie.FileSystem.DirectoryProperties.JsonSchema.get -> string!
-static Shmuelie.Dsc.Resources.Shmuelie.FileSystem.FileCopyProperties.JsonSchema.get -> string!
-static Shmuelie.Dsc.Resources.Shmuelie.FileSystem.SymbolicLinkProperties.JsonSchema.get -> string!

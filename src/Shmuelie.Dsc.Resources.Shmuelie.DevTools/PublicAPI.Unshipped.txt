@@ -1,10 +1,1 @@
 #nullable enable
-static Shmuelie.Dsc.Resources.Shmuelie.DevTools.ClaudeMcpServersProperties.JsonSchema.get -> string!
-static Shmuelie.Dsc.Resources.Shmuelie.DevTools.CopilotMarketplaceProperties.JsonSchema.get -> string!
-static Shmuelie.Dsc.Resources.Shmuelie.DevTools.CopilotPluginProperties.JsonSchema.get -> string!
-static Shmuelie.Dsc.Resources.Shmuelie.DevTools.EdgeLocalStateFlagsProperties.JsonSchema.get -> string!
-static Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmUserConfigProperties.JsonSchema.get -> string!
-static Shmuelie.Dsc.Resources.Shmuelie.DevTools.NuGetSourceProperties.JsonSchema.get -> string!
-static Shmuelie.Dsc.Resources.Shmuelie.DevTools.PythonRuntimeProperties.JsonSchema.get -> string!
-static Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolProperties.JsonSchema.get -> string!
-static Shmuelie.Dsc.Resources.Shmuelie.DevTools.VsCodeUserProfileProperties.JsonSchema.get -> string!
