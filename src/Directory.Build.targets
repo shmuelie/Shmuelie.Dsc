@@ -1,6 +1,6 @@
 <Project>
   <PropertyGroup Condition="'$(EnablePackageValidation)' == 'true' and '$(HasShippedBaseline)' != 'false'">
-    <PackageValidationBaselineVersion Condition="'$(PackageValidationBaselineVersion)' == ''">1.0.0</PackageValidationBaselineVersion>
+    <PackageValidationBaselineVersion Condition="'$(PackageValidationBaselineVersion)' == ''">1.1.0</PackageValidationBaselineVersion>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(EnablePublicApiTracking)' == 'true'">

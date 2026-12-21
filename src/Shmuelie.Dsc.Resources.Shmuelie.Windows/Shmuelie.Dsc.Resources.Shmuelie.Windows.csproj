@@ -2,7 +2,6 @@
 
   <PropertyGroup>
     <RootNamespace>Shmuelie.Dsc.Resources.Shmuelie.Windows</RootNamespace>
-    <HasShippedBaseline>false</HasShippedBaseline>
     <Description>Strongly-typed, NativeAOT-compatible .NET 10 DSC v3 resource models and System.Text.Json serializer context for Shmuelie.Dsc.Windows resources.</Description>
     <PackageTags>$(PackageTags);Windows;Registry;ScheduledTask;LocalGroup;VisualStudio</PackageTags>
   </PropertyGroup>
