@@ -57,7 +57,9 @@ function Render-SvgsWithBrowser {
         $imgTags = foreach ($job in $Jobs) {
             $svgText = Get-Content -LiteralPath $job.InputSvg -Raw
             $b64 = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($svgText))
-            "<img class=`"job`" data-id=`"$($job.Id)`" data-size=`"$($job.Size)`" width=`"$($job.Size)`" height=`"$($job.Size)`" src=`"data:image/svg+xml;base64,$b64`" />"
+            $w = if ($job.ContainsKey('Width')) { [int]$job.Width } else { [int]$job.Size }
+            $h = if ($job.ContainsKey('Height')) { [int]$job.Height } else { [int]$job.Size }
+            "<img class=`"job`" data-id=`"$($job.Id)`" data-width=`"$w`" data-height=`"$h`" width=`"$w`" height=`"$h`" src=`"data:image/svg+xml;base64,$b64`" />"
         }
 
         $html = @"
@@ -71,13 +73,14 @@ $($imgTags -join "`n")
 window.addEventListener('load', () => {
   const results = {};
   for (const img of document.querySelectorAll('img.job')) {
-    const size = parseInt(img.dataset.size, 10);
+    const w = parseInt(img.dataset.width, 10);
+    const h = parseInt(img.dataset.height, 10);
     const canvas = document.createElement('canvas');
-    canvas.width = size;
-    canvas.height = size;
+    canvas.width = w;
+    canvas.height = h;
     const ctx = canvas.getContext('2d');
-    ctx.clearRect(0, 0, size, size);
-    ctx.drawImage(img, 0, 0, size, size);
+    ctx.clearRect(0, 0, w, h);
+    ctx.drawImage(img, 0, 0, w, h);
     results[img.dataset.id] = canvas.toDataURL('image/png').split(',')[1];
   }
   document.getElementById('out').textContent = 'ICON_RESULTS_START' + JSON.stringify(results) + 'ICON_RESULTS_END';
@@ -132,13 +135,14 @@ function Render-SvgWithCli {
         [string]$Tool,
         [string]$InputSvg,
         [string]$OutputPng,
-        [int]$Size
+        [int]$Width,
+        [int]$Height
     )
     switch ($Tool) {
-        'resvg'        { & resvg --width $Size --height $Size $InputSvg $OutputPng }
-        'rsvg-convert' { & rsvg-convert --width $Size --height $Size --output $OutputPng $InputSvg }
-        'inkscape'     { & inkscape $InputSvg --export-type=png --export-width=$Size --export-height=$Size --export-filename=$OutputPng }
-        'magick'       { & magick -background none -density 384 $InputSvg -resize "${Size}x${Size}" "PNG32:$OutputPng" }
+        'resvg'        { & resvg --width $Width --height $Height $InputSvg $OutputPng }
+        'rsvg-convert' { & rsvg-convert --width $Width --height $Height --output $OutputPng $InputSvg }
+        'inkscape'     { & inkscape $InputSvg --export-type=png --export-width=$Width --export-height=$Height --export-filename=$OutputPng }
+        'magick'       { & magick -background none -density 384 $InputSvg -resize "${Width}x${Height}!" "PNG32:$OutputPng" }
         default        { throw "Unsupported CLI renderer '$Tool'." }
     }
     if ($LASTEXITCODE -ne 0) {
@@ -210,6 +214,17 @@ try {
         Size      = 128
     })
 
+    $socialSvg = Join-Path $assetsDir 'social-preview.svg'
+    if (Test-Path -LiteralPath $socialSvg) {
+        $jobs.Add(@{
+            Id        = 'social_preview'
+            InputSvg  = $socialSvg
+            OutputPng = (Join-Path $assetsDir 'social-preview.png')
+            Width     = 1200
+            Height    = 630
+        })
+    }
+
     foreach ($size in @(16, 32, 48)) {
         $jobs.Add(@{
             Id        = "favicon_$size"
@@ -234,7 +249,9 @@ try {
         Render-SvgsWithBrowser -Jobs $jobs.ToArray()
     } else {
         foreach ($job in $jobs) {
-            Render-SvgWithCli -Tool $selectedRenderer -InputSvg $job.InputSvg -OutputPng $job.OutputPng -Size $job.Size
+            $w = if ($job.ContainsKey('Width')) { [int]$job.Width } else { [int]$job.Size }
+            $h = if ($job.ContainsKey('Height')) { [int]$job.Height } else { [int]$job.Size }
+            Render-SvgWithCli -Tool $selectedRenderer -InputSvg $job.InputSvg -OutputPng $job.OutputPng -Width $w -Height $h
         }
     }
 
@@ -245,7 +262,7 @@ try {
     )
     Write-MultiSizeIco -PngEntries $icoEntries -OutputIco (Join-Path $assetsDir 'favicon.ico')
 
-    Write-Host "Generated assets/logo.png, assets/favicon.ico (16/32/48), and $($packageSvgs.Count) package PNGs (128x128)."
+    Write-Host "Generated assets/logo.png, assets/social-preview.png (1200x630), assets/favicon.ico (16/32/48), and $($packageSvgs.Count) package PNGs (128x128)."
 } finally {
     if (Test-Path -LiteralPath $tempFaviconDir) {
         Remove-Item -LiteralPath $tempFaviconDir -Recurse -Force
