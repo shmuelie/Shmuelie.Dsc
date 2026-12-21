@@ -38,6 +38,8 @@ All icons in `Shmuelie.Dsc` use **SVG as the master source format** and follow a
 | `Shmuelie.Dsc.Resources.FileSystem` | Provider | Gold (`#D97706`) | Local folder silhouette |
 | `Shmuelie.Dsc.Resources.WindowsUpdate` | Provider | Green (`#15803D`) | Circular refresh arrow |
 | `Shmuelie.Dsc.Resources.WindowsDeveloper` | Provider | Purple (`#6D28D9`) | Developer code chevrons (`</>`) |
+| `Shmuelie.Dsc.Resources.Shmuelie.FileSystem` | Provider | Amber (`#B45309`) | Outlined folder bar |
+| `Shmuelie.Dsc.Tools.FileSystem` | CLI Tool | Orange (`#C2410C`) | Checked folder |
 
 ## Regenerating Icons or Adding a New Package Icon
 

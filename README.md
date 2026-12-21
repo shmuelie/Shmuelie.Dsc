@@ -33,6 +33,13 @@ Portable, trim-safe, NativeAOT-compatible .NET 10 libraries and tooling for Micr
 | [`Shmuelie.Dsc.Resources.FileSystem`](src/Shmuelie.Dsc.Resources.FileSystem/README.md) | `Microsoft.Filesystem.File/Content` |
 | [`Shmuelie.Dsc.Resources.WindowsUpdate`](src/Shmuelie.Dsc.Resources.WindowsUpdate/README.md) | `Microsoft.Windows/UpdateList` |
 | [`Shmuelie.Dsc.Resources.WindowsDeveloper`](src/Shmuelie.Dsc.Resources.WindowsDeveloper/README.md) | `Microsoft.Windows.Developer/{DeveloperMode,EnableDarkMode,ShowSecondsInClock,WindowsExplorer}` |
+| [`Shmuelie.Dsc.Resources.Shmuelie.FileSystem`](src/Shmuelie.Dsc.Resources.Shmuelie.FileSystem/README.md) | `Shmuelie.Dsc.FileSystem/{Directory,FileCopy,SymbolicLink}` |
+
+### DSC v3 Resource `.NET` Tools (Dual CLI & JSON-RPC)
+
+| Package | Command | DSC Resource Type(s) |
+| --- | --- | --- |
+| [`Shmuelie.Dsc.Tools.FileSystem`](src/Shmuelie.Dsc.Tools.FileSystem/README.md) | `shmuelie-dsc-fs` | `Shmuelie.Dsc.FileSystem/{Directory,FileCopy,SymbolicLink}` |
 
 Provider schema snapshots and provenance documentation live under [`schemas/providers/`](schemas/providers/README.md).
 

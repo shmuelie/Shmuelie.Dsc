@@ -28,6 +28,7 @@
     <PackageReference Include="Shmuelie.Dsc.Resources.FileSystem" Version="$(DscPackageVersion)" />
     <PackageReference Include="Shmuelie.Dsc.Resources.WindowsUpdate" Version="$(DscPackageVersion)" />
     <PackageReference Include="Shmuelie.Dsc.Resources.WindowsDeveloper" Version="$(DscPackageVersion)" />
+    <PackageReference Include="Shmuelie.Dsc.Resources.Shmuelie.FileSystem" Version="$(DscPackageVersion)" />
   </ItemGroup>
 
 </Project>
