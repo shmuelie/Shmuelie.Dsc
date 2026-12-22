@@ -12,7 +12,7 @@ namespace Shmuelie.Dsc.DevTools.Tests;
 public sealed class DevToolsHostTransportTests
 {
     [Fact]
-    public async Task ManifestPrint_IncludesAllNineDevToolsResourcesWithCliAndJsonRpc()
+    public async Task ManifestPrint_DefaultsToCliAndSupportsDualTransportForAllNineDevToolsResources()
     {
         DscResourceHost host = DevToolsHostFactory.Create(new FakeProcessRunner());
         StringWriter stdout = new();
@@ -28,16 +28,32 @@ public sealed class DevToolsHostTransportTests
         Assert.Equal(9, list.Resources.Count);
         Assert.All(list.Resources, manifest =>
         {
-            Assert.NotNull(manifest.JsonRpc);
-            Assert.Equal("shmuelie-dsc-devtools", manifest.JsonRpc.Executable);
-            Assert.Equal(5000UL, manifest.JsonRpc.InitializeTimeoutMs);
-            Assert.Equal(2000UL, manifest.JsonRpc.ShutdownTimeoutMs);
+            Assert.Null(manifest.JsonRpc);
             Assert.NotNull(manifest.Get);
             Assert.NotNull(manifest.Test);
             Assert.NotNull(manifest.Set);
             Assert.Contains(manifest.Set.Args!, static a => a is DscWhatIfCommandArgument { WhatIfArg: "--what-if" });
             Assert.Equal(DscReturnKind.StateAndDiff, manifest.Set.WhatIfReturns);
+            Assert.Null(manifest.Set.SupportsWhatIf);
             Assert.Null(manifest.WhatIf);
+        });
+
+        StringWriter bothOut = new();
+        int bothExit = await host.RunAsync(["manifest", "print", "--transport", "both"], TextReader.Null, bothOut, new StringWriter(), TestContext.Current.CancellationToken);
+        Assert.Equal(DscHostExitCodes.Success, bothExit);
+
+        DscResourceManifestList? bothList = JsonSerializer.Deserialize(
+            bothOut.ToString(),
+            DscJsonSerializerContext.Default.DscResourceManifestList);
+        Assert.NotNull(bothList);
+        Assert.Equal(9, bothList.Resources.Count);
+        Assert.All(bothList.Resources, manifest =>
+        {
+            Assert.NotNull(manifest.JsonRpc);
+            Assert.Equal("shmuelie-dsc-devtools", manifest.JsonRpc.Executable);
+            Assert.Equal(5000UL, manifest.JsonRpc.InitializeTimeoutMs);
+            Assert.Equal(2000UL, manifest.JsonRpc.ShutdownTimeoutMs);
+            Assert.True(manifest.Set?.SupportsWhatIf);
         });
     }
 

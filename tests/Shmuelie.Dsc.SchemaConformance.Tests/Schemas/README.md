@@ -10,6 +10,7 @@ All schema conformance tests execute **strictly offline** using these local file
 - `bundled/config/document.json` — Bundled DSC v3 configuration document schema (`schemas/v3/bundled/config/document.json`).
 - `bundled/outputs/config/{get,set,test}.json` — Bundled DSC v3 configuration operation-result schemas (`schemas/v3/bundled/outputs/config/*.json`).
 - `bundled/outputs/resource/{get,set,test}.json` — Bundled DSC v3 resource operation-result schemas (`schemas/v3/bundled/outputs/resource/*.json`).
+- `bundled/resource/manifest.json` — Official DSC v3 resource manifest schema (`dsc schema --type resource-manifest -o pretty-json`).
 - `resources/*.schema.json` — Official built-in resource property schemas (`schema.embedded` extracted from upstream `*.dsc.resource.json` manifests, plus `dsc resource schema` output for command-schema built-in resources `Microsoft.DSC.Debug/Echo` and `Microsoft.Windows/Registry`).
 
 ## Refreshing Pinned Schemas for a New DSC v3 Release

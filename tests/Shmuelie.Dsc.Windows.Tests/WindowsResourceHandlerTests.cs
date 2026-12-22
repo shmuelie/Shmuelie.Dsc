@@ -369,6 +369,21 @@ public sealed class WindowsResourceHandlerTests : IDisposable
         Assert.Equal(4, list.Resources.Count);
         Assert.All(list.Resources, m =>
         {
+            Assert.Null(m.JsonRpc);
+            Assert.Equal("shmuelie-dsc-windows", m.Get?.Executable);
+        });
+
+        StringWriter bothManifestOut = new();
+        int bothExit = await host.RunAsync(["manifest", "print", "--transport", "both"], TextReader.Null, bothManifestOut, new StringWriter(), TestContext.Current.CancellationToken);
+        Assert.Equal(DscHostExitCodes.Success, bothExit);
+
+        DscResourceManifestList? bothList = JsonSerializer.Deserialize(
+            bothManifestOut.ToString(),
+            DscJsonSerializerContext.Default.DscResourceManifestList);
+        Assert.NotNull(bothList);
+        Assert.Equal(4, bothList.Resources.Count);
+        Assert.All(bothList.Resources, m =>
+        {
             Assert.NotNull(m.JsonRpc);
             Assert.Equal("shmuelie-dsc-windows", m.JsonRpc.Executable);
         });

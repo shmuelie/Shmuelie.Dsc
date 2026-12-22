@@ -11,6 +11,7 @@ dotnet tool install --global Shmuelie.Dsc.Tools.Windows
 ## Export DSC v3 Manifests
 
 ```bash
+# Default emits DSC 3.3-compatible CLI manifests; pass --transport both for DSC 3.4+ JSON-RPC
 shmuelie-dsc-windows manifest export --dir ./manifests
 ```
 

@@ -10,17 +10,17 @@ namespace Shmuelie.Dsc.Hosting;
 public enum DscManifestTransport
 {
     /// <summary>
-    /// Emits both CLI command methods and the persistent JSON-RPC 2.0 transport declaration (default).
+    /// Emits both CLI command methods and the persistent JSON-RPC 2.0 transport declaration (requires DSC 3.4+).
     /// </summary>
     Both = 0,
 
     /// <summary>
-    /// Emits only CLI command methods (omitting <c>jsonrpc</c>).
+    /// Emits only CLI command methods (omitting <c>jsonrpc</c> and <c>supportsWhatIf</c>; default, compatible with DSC 3.3+).
     /// </summary>
     Cli = 1,
 
     /// <summary>
-    /// Emits the persistent JSON-RPC 2.0 transport declaration with capability metadata (omitting CLI command lines).
+    /// Emits the persistent JSON-RPC 2.0 transport declaration with capability metadata (omitting CLI command lines; requires DSC 3.4+).
     /// </summary>
     JsonRpc = 2
 }
@@ -148,11 +148,12 @@ public sealed class DscResourceHost
     public IReadOnlyList<IDscResourceHandler> Resources => _handlers;
 
     /// <summary>
-    /// Generates a DSC v3 <see cref="DscResourceManifest"/> for <paramref name="handler"/> declaring both CLI commands and JSON-RPC transport.
+    /// Generates a DSC v3 <see cref="DscResourceManifest"/> for <paramref name="handler"/> using the default CLI transport (<see cref="DscManifestTransport.Cli"/>, compatible with DSC 3.3+).
+    /// Pass <see cref="DscManifestTransport.Both"/> or <see cref="DscManifestTransport.JsonRpc"/> to opt into DSC 3.4+ JSON-RPC transport declarations.
     /// </summary>
     public DscResourceManifest CreateManifest(IDscResourceHandler handler)
     {
-        return CreateManifest(handler, DscManifestTransport.Both);
+        return CreateManifest(handler, DscManifestTransport.Cli);
     }
 
     /// <summary>
@@ -253,11 +254,11 @@ public sealed class DscResourceHost
     }
 
     /// <summary>
-    /// Generates a <see cref="DscResourceManifestList"/> containing manifests for all registered resources.
+    /// Generates a <see cref="DscResourceManifestList"/> containing manifests for all registered resources using the default CLI transport (<see cref="DscManifestTransport.Cli"/>, compatible with DSC 3.3+).
     /// </summary>
     public DscResourceManifestList CreateManifestList()
     {
-        return CreateManifestList(DscManifestTransport.Both);
+        return CreateManifestList(DscManifestTransport.Cli);
     }
 
     /// <summary>
@@ -455,7 +456,7 @@ public sealed class DscResourceHost
     {
         if (args.Length < 2 || IsHelpArg(args[1]))
         {
-            await stdout.WriteLineAsync($"Usage: {ExecutableName} manifest <list|print [--resource <name>] [--transport <both|cli|jsonrpc>|--cli-only]|export --dir <path> [--bundle] [--transport <both|cli|jsonrpc>|--cli-only]>").ConfigureAwait(false);
+            await stdout.WriteLineAsync($"Usage: {ExecutableName} manifest <list|print [--resource <name>] [--transport <cli|both|jsonrpc>|--cli-only]|export --dir <path> [--bundle] [--transport <cli|both|jsonrpc>|--cli-only]>").ConfigureAwait(false);
             return DscHostExitCodes.Success;
         }
 
@@ -473,7 +474,7 @@ public sealed class DscResourceHost
         if (string.Equals(sub, "print", StringComparison.OrdinalIgnoreCase))
         {
             string? resourceFilter = null;
-            DscManifestTransport transport = DscManifestTransport.Both;
+            DscManifestTransport transport = DscManifestTransport.Cli;
             for (int i = 2; i < args.Length; i++)
             {
                 if (string.Equals(args[i], "--resource", StringComparison.OrdinalIgnoreCase) && i + 1 < args.Length)
@@ -488,7 +489,7 @@ public sealed class DscResourceHost
                 {
                     if (!TryParseManifestTransport(args[++i], out transport))
                     {
-                        await stderr.WriteLineAsync($"Invalid transport '{args[i]}'. Expected 'both', 'cli', or 'jsonrpc'.").ConfigureAwait(false);
+                        await stderr.WriteLineAsync($"Invalid transport '{args[i]}'. Expected 'cli', 'both', or 'jsonrpc'.").ConfigureAwait(false);
                         return DscHostExitCodes.InvalidInput;
                     }
                 }
@@ -522,7 +523,7 @@ public sealed class DscResourceHost
         {
             string? dir = null;
             bool bundle = false;
-            DscManifestTransport transport = DscManifestTransport.Both;
+            DscManifestTransport transport = DscManifestTransport.Cli;
             for (int i = 2; i < args.Length; i++)
             {
                 if (string.Equals(args[i], "--dir", StringComparison.OrdinalIgnoreCase) && i + 1 < args.Length)
@@ -541,7 +542,7 @@ public sealed class DscResourceHost
                 {
                     if (!TryParseManifestTransport(args[++i], out transport))
                     {
-                        await stderr.WriteLineAsync($"Invalid transport '{args[i]}'. Expected 'both', 'cli', or 'jsonrpc'.").ConfigureAwait(false);
+                        await stderr.WriteLineAsync($"Invalid transport '{args[i]}'. Expected 'cli', 'both', or 'jsonrpc'.").ConfigureAwait(false);
                         return DscHostExitCodes.InvalidInput;
                     }
                 }
@@ -604,7 +605,7 @@ public sealed class DscResourceHost
             return true;
         }
 
-        transport = DscManifestTransport.Both;
+        transport = DscManifestTransport.Cli;
         return false;
     }
 
@@ -620,7 +621,7 @@ public sealed class DscResourceHost
         await stdout.WriteLineAsync("Usage:").ConfigureAwait(false);
         await stdout.WriteLineAsync($"  {ExecutableName} <resource> <get|test|set [--what-if]|delete|export|schema>").ConfigureAwait(false);
         await stdout.WriteLineAsync($"  {ExecutableName} rpc").ConfigureAwait(false);
-        await stdout.WriteLineAsync($"  {ExecutableName} manifest <list|print [--resource <name>] [--transport <both|cli|jsonrpc>|--cli-only]|export --dir <path> [--bundle] [--transport <both|cli|jsonrpc>|--cli-only]>").ConfigureAwait(false);
+        await stdout.WriteLineAsync($"  {ExecutableName} manifest <list|print [--resource <name>] [--transport <cli|both|jsonrpc>|--cli-only]|export --dir <path> [--bundle] [--transport <cli|both|jsonrpc>|--cli-only]>").ConfigureAwait(false);
         await stdout.WriteLineAsync().ConfigureAwait(false);
         await stdout.WriteLineAsync("Resources:").ConfigureAwait(false);
         foreach (IDscResourceHandler h in _handlers)
