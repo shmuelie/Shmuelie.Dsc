@@ -6,5 +6,5 @@ Portable, trim-safe, NativeAOT-compatible .NET 10 hosting library for building D
 
 - Single `DscResourceHandlerBase<TProperties>` abstraction backed by source-generated `JsonTypeInfo<TProperties>` (`JsonSerializerIsReflectionEnabledByDefault=false`).
 - Zero-dependency CLI dispatcher supporting `<resource> get|test|set|schema [--what-if]`, `rpc` (powered by `Shmuelie.Dsc.JsonRpc.Server`), and `manifest list|print|export --dir <path>`.
-- Generates schema-conformant `*.dsc.resource.json` and `*.dsc.manifests.json` manifests declaring both CLI commands and `jsonrpc` transport.
+- Generates schema-conformant `*.dsc.resource.json` and `*.dsc.manifests.json` manifests defaulting to CLI transport (compatible with DSC 3.3+), with `--transport both` or `--transport jsonrpc` to opt into DSC 3.4+ `jsonrpc` transport declarations.
 - Reusable `DscToolProcessRunner` (Windows Machine+User `PATH` refresh, ANSI stripping, whole-token matching, `.cmd`/`.bat` shell-safety validation) and `DscFileUtilities` (atomic UTF-8 no-BOM writes, SHA-256 hashing, canonical `JsonNode` equality).

@@ -16,8 +16,9 @@ public sealed class ShmuelieDomainResourcesConformanceTests
     private const string DocumentSchemaUri = "https://aka.ms/dsc/schemas/v3/bundled/config/document.json";
 
     [Fact]
-    public async Task AllSixteenResources_ManifestsAndSchemas_AreCompleteAndDualTransport()
+    public async Task AllSixteenResources_ManifestsAndSchemas_AreCompleteAndDsc33Conformant()
     {
+        JsonSchema dsc33ManifestSchema = SchemaValidator.LoadSchema("bundled/resource/manifest.json");
         DscResourceHost[] hosts =
         [
             FileSystemProgram.CreateHost(),
@@ -31,6 +32,7 @@ public sealed class ShmuelieDomainResourcesConformanceTests
         {
             foreach (DscResourceHost host in hosts)
             {
+                // Default manifest print emits DSC 3.3-compatible CLI-only manifests
                 StringWriter printOut = new();
                 int printExit = await host.RunAsync(
                     ["manifest", "print"],
@@ -54,22 +56,47 @@ public sealed class ShmuelieDomainResourcesConformanceTests
                     Assert.False(string.IsNullOrWhiteSpace(manifest.Description));
                     Assert.Equal(DscResourceKind.Resource, manifest.Kind);
 
-                    // Dual transport: JSON-RPC + CLI (non-deprecated set.args whatIfArg)
-                    Assert.NotNull(manifest.JsonRpc);
-                    Assert.Equal(host.ExecutableName, manifest.JsonRpc.Executable);
-                    Assert.Equal(["rpc"], manifest.JsonRpc.Args);
-                    Assert.Equal(5000UL, manifest.JsonRpc.InitializeTimeoutMs);
-                    Assert.Equal(2000UL, manifest.JsonRpc.ShutdownTimeoutMs);
+                    // Default transport is CLI-only (DSC 3.3 compatible: no jsonrpc or supportsWhatIf)
+                    Assert.Null(manifest.JsonRpc);
                     Assert.NotNull(manifest.Get);
                     Assert.NotNull(manifest.Test);
                     Assert.NotNull(manifest.Set);
                     Assert.Contains(manifest.Set.Args!, static a => a is DscWhatIfCommandArgument { WhatIfArg: "--what-if" });
                     Assert.Equal(DscReturnKind.StateAndDiff, manifest.Set.WhatIfReturns);
+                    Assert.Null(manifest.Set.SupportsWhatIf);
                     Assert.Null(manifest.WhatIf);
                     Assert.NotNull(manifest.ResourceSchema?.Command);
                 }
 
-                // Verify manifest export (individual + bundle)
+                // Opt-in dual transport (--transport both) emits JSON-RPC + CLI for DSC 3.4+
+                StringWriter bothOut = new();
+                int bothExit = await host.RunAsync(
+                    ["manifest", "print", "--transport", "both"],
+                    TextReader.Null,
+                    bothOut,
+                    new StringWriter(),
+                    TestContext.Current.CancellationToken);
+                Assert.Equal(DscHostExitCodes.Success, bothExit);
+
+                DscResourceManifestList? bothList = JsonSerializer.Deserialize(
+                    bothOut.ToString(),
+                    DscJsonSerializerContext.Default.DscResourceManifestList);
+                Assert.NotNull(bothList);
+                Assert.Equal(list.Resources.Count, bothList.Resources.Count);
+                foreach (DscResourceManifest manifest in bothList.Resources)
+                {
+                    Assert.NotNull(manifest.JsonRpc);
+                    Assert.Equal(host.ExecutableName, manifest.JsonRpc.Executable);
+                    Assert.Equal(["rpc"], manifest.JsonRpc.Args);
+                    Assert.Equal(5000UL, manifest.JsonRpc.InitializeTimeoutMs);
+                    Assert.Equal(2000UL, manifest.JsonRpc.ShutdownTimeoutMs);
+                    Assert.True(manifest.Set?.SupportsWhatIf);
+
+                    string bothJson = JsonSerializer.Serialize(manifest, DscJsonSerializerContext.Default.DscResourceManifest);
+                    SchemaValidator.AssertInvalid(dsc33ManifestSchema, bothJson, $"{manifest.Type} (--transport both vs DSC 3.3 manifest schema)");
+                }
+
+                // Verify default manifest export (individual + bundle) and validate each exported file against DSC 3.3 manifest schema
                 string toolExportDir = Path.Combine(exportRoot, host.ExecutableName);
                 int exportExit = await host.RunAsync(
                     ["manifest", "export", "--dir", toolExportDir],
@@ -78,7 +105,13 @@ public sealed class ShmuelieDomainResourcesConformanceTests
                     new StringWriter(),
                     TestContext.Current.CancellationToken);
                 Assert.Equal(DscHostExitCodes.Success, exportExit);
-                Assert.Equal(list.Resources.Count, Directory.GetFiles(toolExportDir, "*.dsc.resource.json").Length);
+                string[] exportedManifestFiles = Directory.GetFiles(toolExportDir, "*.dsc.resource.json");
+                Assert.Equal(list.Resources.Count, exportedManifestFiles.Length);
+                foreach (string manifestFile in exportedManifestFiles)
+                {
+                    string manifestJson = File.ReadAllText(manifestFile);
+                    SchemaValidator.AssertValid(dsc33ManifestSchema, manifestJson, Path.GetFileName(manifestFile));
+                }
 
                 int bundleExit = await host.RunAsync(
                     ["manifest", "export", "--dir", toolExportDir, "--bundle"],

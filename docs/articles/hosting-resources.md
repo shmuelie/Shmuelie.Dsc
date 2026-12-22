@@ -4,7 +4,7 @@
 
 1. **CLI mode** (`<tool> <resource> get|test|set|schema [--what-if]`) using stdin/stdout JSON, structured stderr trace lines, and standardized DSC exit codes (`DscHostExitCodes`).
 2. **JSON-RPC 2.0 mode** (`<tool> rpc`) hosting all registered resources over newline-delimited JSON-RPC 2.0 stdio via `Shmuelie.Dsc.JsonRpc.Server`.
-3. **Manifest generation** (`<tool> manifest list|print|export --dir <path> [--bundle]`) emitting schema-valid `*.dsc.resource.json` and `*.dsc.manifests.json` manifests declaring both CLI and JSON-RPC transports.
+3. **Manifest generation** (`<tool> manifest list|print|export --dir <path> [--bundle] [--transport <cli|both|jsonrpc>]`) emitting schema-valid `*.dsc.resource.json` and `*.dsc.manifests.json` manifests (defaulting to CLI-only for DSC 3.3+ compatibility, with `--transport both` or `--transport jsonrpc` to opt into DSC 3.4+ JSON-RPC transport declarations).
 
 ## Implementing a Resource Handler
 

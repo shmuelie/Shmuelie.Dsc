@@ -46,7 +46,7 @@ public sealed class DscResourceHostTests
         Assert.Contains("\"exists\":true", setOut.ToString(), StringComparison.Ordinal);
         Assert.Contains("\"level\":\"information\"", setErr.ToString(), StringComparison.Ordinal);
 
-        // manifest print & export
+        // manifest print (default CLI transport, compatible with DSC 3.3+)
         StringWriter manifestOut = new();
         int manifestExit = await host.RunAsync(["manifest", "print"], new StringReader(string.Empty), manifestOut, new StringWriter(), TestContext.Current.CancellationToken);
         Assert.Equal(DscHostExitCodes.Success, manifestExit);
@@ -54,16 +54,21 @@ public sealed class DscResourceHostTests
         Assert.NotNull(list);
         Assert.Single(list.Resources);
         Assert.Equal("Shmuelie.Dsc.Test/Widget", list.Resources[0].Type);
-        Assert.Equal("shmuelie-dsc-test", list.Resources[0].JsonRpc?.Executable);
-        Assert.Equal(["rpc"], list.Resources[0].JsonRpc?.Args);
-        Assert.Equal(5000UL, list.Resources[0].JsonRpc?.InitializeTimeoutMs);
-        Assert.Equal(2000UL, list.Resources[0].JsonRpc?.ShutdownTimeoutMs);
+        Assert.Null(list.Resources[0].JsonRpc);
+        Assert.NotNull(list.Resources[0].Get?.Executable);
         Assert.Null(list.Resources[0].WhatIf);
         Assert.Contains(list.Resources[0].Set!.Args!, static a => a is DscWhatIfCommandArgument { WhatIfArg: "--what-if" });
         Assert.Equal(DscReturnKind.StateAndDiff, list.Resources[0].Set!.WhatIfReturns);
-        Assert.True(list.Resources[0].Set!.SupportsWhatIf);
+        Assert.Null(list.Resources[0].Set!.SupportsWhatIf);
 
-        // manifest print --cli-only omits jsonrpc and supportsWhatIf
+        // C# CreateManifest / CreateManifestList defaults match CLI default
+        DscResourceManifest defaultManifest = host.CreateManifest(handler);
+        Assert.Null(defaultManifest.JsonRpc);
+        Assert.Null(defaultManifest.Set?.SupportsWhatIf);
+        DscResourceManifestList defaultList = host.CreateManifestList();
+        Assert.Null(defaultList.Resources[0].JsonRpc);
+
+        // manifest print --cli-only remains a supported alias for --transport cli
         StringWriter cliOnlyOut = new();
         int cliOnlyExit = await host.RunAsync(["manifest", "print", "--cli-only"], new StringReader(string.Empty), cliOnlyOut, new StringWriter(), TestContext.Current.CancellationToken);
         Assert.Equal(DscHostExitCodes.Success, cliOnlyExit);
@@ -72,6 +77,21 @@ public sealed class DscResourceHostTests
         Assert.Null(cliOnlyList.Resources[0].JsonRpc);
         Assert.NotNull(cliOnlyList.Resources[0].Get?.Executable);
         Assert.Null(cliOnlyList.Resources[0].Set?.SupportsWhatIf);
+
+        // manifest print --transport both emits CLI commands + jsonrpc and supportsWhatIf (DSC 3.4+)
+        StringWriter bothOut = new();
+        int bothExit = await host.RunAsync(["manifest", "print", "--transport", "both"], new StringReader(string.Empty), bothOut, new StringWriter(), TestContext.Current.CancellationToken);
+        Assert.Equal(DscHostExitCodes.Success, bothExit);
+        DscResourceManifestList? bothList = JsonSerializer.Deserialize(bothOut.ToString(), DscJsonSerializerContext.Default.DscResourceManifestList);
+        Assert.NotNull(bothList);
+        Assert.Equal("shmuelie-dsc-test", bothList.Resources[0].JsonRpc?.Executable);
+        Assert.Equal(["rpc"], bothList.Resources[0].JsonRpc?.Args);
+        Assert.Equal(5000UL, bothList.Resources[0].JsonRpc?.InitializeTimeoutMs);
+        Assert.Equal(2000UL, bothList.Resources[0].JsonRpc?.ShutdownTimeoutMs);
+        Assert.NotNull(bothList.Resources[0].Get?.Executable);
+        Assert.Contains(bothList.Resources[0].Set!.Args!, static a => a is DscWhatIfCommandArgument { WhatIfArg: "--what-if" });
+        Assert.Equal(DscReturnKind.StateAndDiff, bothList.Resources[0].Set!.WhatIfReturns);
+        Assert.True(bothList.Resources[0].Set!.SupportsWhatIf);
 
         // manifest print --transport jsonrpc keeps jsonrpc and supportsWhatIf, omits CLI executables/args
         StringWriter rpcOnlyOut = new();
@@ -94,7 +114,12 @@ public sealed class DscResourceHostTests
         {
             int exportExit = await host.RunAsync(["manifest", "export", "--dir", tempDir, "--bundle"], new StringReader(string.Empty), new StringWriter(), new StringWriter(), TestContext.Current.CancellationToken);
             Assert.Equal(DscHostExitCodes.Success, exportExit);
-            Assert.True(File.Exists(Path.Combine(tempDir, "shmuelie-dsc-test.dsc.manifests.json")));
+            string bundlePath = Path.Combine(tempDir, "shmuelie-dsc-test.dsc.manifests.json");
+            Assert.True(File.Exists(bundlePath));
+            DscResourceManifestList? exportedList = JsonSerializer.Deserialize(File.ReadAllText(bundlePath), DscJsonSerializerContext.Default.DscResourceManifestList);
+            Assert.NotNull(exportedList);
+            Assert.Null(exportedList.Resources[0].JsonRpc);
+            Assert.Null(exportedList.Resources[0].Set?.SupportsWhatIf);
         }
         finally
         {
