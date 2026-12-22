@@ -61,6 +61,8 @@ public interface IDscProcessRunner
 /// </summary>
 public sealed class ProcessDscProcessRunner : IDscProcessRunner
 {
+    private static readonly Encoding Utf8NoBom = new UTF8Encoding(encoderShouldEmitUTF8Identifier: false);
+
     /// <summary>
     /// Gets a shared default <see cref="ProcessDscProcessRunner"/> instance.
     /// </summary>
@@ -84,6 +86,11 @@ public sealed class ProcessDscProcessRunner : IDscProcessRunner
             StandardErrorEncoding = Encoding.UTF8,
             CreateNoWindow = true
         };
+
+        if (request.StandardInput is not null)
+        {
+            startInfo.StandardInputEncoding = Utf8NoBom;
+        }
 
         if (!string.IsNullOrWhiteSpace(request.WorkingDirectory))
         {
