@@ -174,6 +174,9 @@ public sealed class DscCliClient
     /// <summary>
     /// Executes <c>dsc resource schema</c> for <paramref name="resourceType"/> and returns the parsed JSON Schema.
     /// </summary>
+    /// <param name="resourceType">The fully qualified DSC resource type name.</param>
+    /// <param name="version">Optional version requirement passed to <c>--required-version</c> (for example, <c>1.0.0</c> or <c>^1.2</c>).</param>
+    /// <param name="cancellationToken">A token to cancel the operation.</param>
     public async Task<DscCliResult<JsonElement>> ResourceSchemaAsync(
         string resourceType,
         string? version = null,
@@ -183,7 +186,7 @@ public sealed class DscCliClient
         List<string> args = ["resource", "schema", "--resource", resourceType];
         if (!string.IsNullOrWhiteSpace(version))
         {
-            args.Add("--version");
+            args.Add("--required-version");
             args.Add(version);
         }
 
