@@ -101,7 +101,15 @@ public sealed class DscCliClientTests
         runner.Enqueue(new DscProcessResult(0, """{"type":"object","properties":{"output":{"type":"string"}}}""", string.Empty));
         DscCliResult<JsonElement> schemaResult = await client.ResourceSchemaAsync("Microsoft.DSC.Debug/Echo", "1.0.0", TestContext.Current.CancellationToken);
         Assert.Equal("object", schemaResult.Value.GetProperty("type").GetString());
-        Assert.Equal(["resource", "schema", "--resource", "Microsoft.DSC.Debug/Echo", "--version", "1.0.0", "--output-format", "json"], runner.Requests[^1].Arguments);
+        Assert.Equal(["resource", "schema", "--resource", "Microsoft.DSC.Debug/Echo", "--required-version", "1.0.0", "--output-format", "json"], runner.Requests[^1].Arguments);
+
+        runner.Enqueue(new DscProcessResult(0, """{"type":"object"}""", string.Empty));
+        await client.ResourceSchemaAsync("Microsoft.DSC.Debug/Echo", "^1.0", TestContext.Current.CancellationToken);
+        Assert.Equal(["resource", "schema", "--resource", "Microsoft.DSC.Debug/Echo", "--required-version", "^1.0", "--output-format", "json"], runner.Requests[^1].Arguments);
+
+        runner.Enqueue(new DscProcessResult(0, """{"type":"object"}""", string.Empty));
+        await client.ResourceSchemaAsync("Microsoft.DSC.Debug/Echo", cancellationToken: TestContext.Current.CancellationToken);
+        Assert.Equal(["resource", "schema", "--resource", "Microsoft.DSC.Debug/Echo", "--output-format", "json"], runner.Requests[^1].Arguments);
 
         DscEchoProperties echoProps = new() { Output = JsonDocument.Parse("\"hi\"").RootElement.Clone() };
 
