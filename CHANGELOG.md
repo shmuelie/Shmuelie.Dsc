@@ -7,10 +7,39 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.1] - 2026-12-22
+
+### Fixed
+- `Shmuelie.Dsc.Cli`: Pass `--file -` whenever `DscCliClient` pipes JSON input on standard input across all `config` and input-bearing `resource` operations, and configure BOM-less UTF-8 `StandardInputEncoding` in `ProcessDscProcessRunner` (#92, #95).
+- `Shmuelie.Dsc.Hosting` / `Shmuelie.Dsc.Tools.*`: Default `manifest export`, `manifest print`, `CreateManifest(handler)`, and `CreateManifestList()` to `DscManifestTransport.Cli` so emitted manifests are accepted by stable DSC 3.3.0 without rejecting the DSC 3.4+ `jsonrpc` / `set.supportsWhatIf` fields (`--transport both` and `--transport jsonrpc` remain available for DSC 3.4+; `--cli-only` remains a supported alias) (#93, #97).
+- `Shmuelie.Dsc.Cli`: Pass the canonical documented `--required-version` option in `DscCliClient.ResourceSchemaAsync` instead of the hidden `--version` alias (#94, #98).
+
+## [1.2.0] - 2026-12-21
+
+### Added
+- `Shmuelie.Dsc.SchemaGen`: Roslyn incremental source generator for compile-time DSC v3 JSON Schema documents (`#86`).
+- `Shmuelie.Dsc.Hosting`: `DscManifestTransport` and `--transport` / `--cli-only` manifest options (`#88`).
+
+### Fixed
+- Aligned JSON-RPC wire protocol and manifest generation with DSC 3.4 (`#88`) and ensured absent-state resource outputs conform to emitted JSON Schemas (`#89`).
+
+## [1.1.0] - 2026-12-21
+
+### Added
+- `Shmuelie.Dsc.Hosting` and the three dual-transport DSC v3 `.NET` tools and provider model packages (`FileSystem`, `DevTools`, and `Windows`).
+
+## [1.0.0] - 2026-12-21
+
 ### Added
 - `Shmuelie.Dsc.Json`: DSC v3 configuration document and operation-result schema models with source-generated `System.Text.Json` serialization and structural equality.
 - `Shmuelie.Dsc.ExportMatcher`: In-memory export similarity matcher and ranking engine.
 - `Shmuelie.Dsc.Resources`: Strongly-typed models for the 14 concrete-schema DSC 3.0 built-in resources.
 - Per-provider resource packages: `Shmuelie.Dsc.Resources.WinGet`, `Shmuelie.Dsc.Resources.PSResourceGet`, `Shmuelie.Dsc.Resources.VisualStudio`, `Shmuelie.Dsc.Resources.Appx`, and `Shmuelie.Dsc.Resources.Git`.
 - `Shmuelie.Dsc.ResourceGen`: `.NET` tool (`dsc-resourcegen`) generating NativeAOT-compatible C# resource models from DSC v3 JSON Schemas.
-- CI validation, NuGet packaging verification harness, and OIDC Trusted Publishing release workflow (disabled by default until enabled).
+- CI validation, NuGet packaging verification harness, and OIDC Trusted Publishing release workflow.
+
+[Unreleased]: https://github.com/shmuelie/Shmuelie.Dsc/compare/v1.2.1...HEAD
+[1.2.1]: https://github.com/shmuelie/Shmuelie.Dsc/releases/tag/v1.2.1
+[1.2.0]: https://github.com/shmuelie/Shmuelie.Dsc/releases/tag/v1.2.0
+[1.1.0]: https://github.com/shmuelie/Shmuelie.Dsc/releases/tag/v1.1.0
+[1.0.0]: https://github.com/shmuelie/Shmuelie.Dsc/releases/tag/v1.0.0
