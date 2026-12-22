@@ -44,7 +44,7 @@ public sealed class DscCliClientTests
         Assert.False(getResult.Value.HadErrors);
         Assert.Equal(["DEBUG line 1", "DEBUG line 2"], getResult.TraceLines);
         Assert.Equal("/opt/dsc/dsc", runner.Requests[^1].ExecutablePath);
-        Assert.Equal(["--trace-level", "debug", "config", "get", "--output-format", "json"], runner.Requests[^1].Arguments);
+        Assert.Equal(["--trace-level", "debug", "config", "get", "--output-format", "json", "--file", "-"], runner.Requests[^1].Arguments);
         Assert.Contains("\"Microsoft.DSC.Debug/Echo\"", runner.Requests[^1].StandardInput, StringComparison.Ordinal);
 
         runner.Enqueue(new DscProcessResult(
@@ -53,7 +53,7 @@ public sealed class DscCliClientTests
             string.Empty));
         DscCliResult<DscConfigurationTestResult> testResult = await client.ConfigTestAsync(SampleDocument, TestContext.Current.CancellationToken);
         Assert.False(testResult.Value.HadErrors);
-        Assert.Equal(["--trace-level", "debug", "config", "test", "--output-format", "json"], runner.Requests[^1].Arguments);
+        Assert.Equal(["--trace-level", "debug", "config", "test", "--output-format", "json", "--file", "-"], runner.Requests[^1].Arguments);
 
         runner.Enqueue(new DscProcessResult(
             0,
@@ -61,7 +61,7 @@ public sealed class DscCliClientTests
             string.Empty));
         DscCliResult<DscConfigurationSetResult> setResult = await client.ConfigSetAsync(SampleDocument, whatIf: true, TestContext.Current.CancellationToken);
         Assert.False(setResult.Value.HadErrors);
-        Assert.Equal(["--trace-level", "debug", "config", "set", "--what-if", "--output-format", "json"], runner.Requests[^1].Arguments);
+        Assert.Equal(["--trace-level", "debug", "config", "set", "--what-if", "--output-format", "json", "--file", "-"], runner.Requests[^1].Arguments);
 
         runner.Enqueue(new DscProcessResult(
             0,
@@ -69,7 +69,7 @@ public sealed class DscCliClientTests
             string.Empty));
         DscCliResult<DscConfigurationDocument> exportResult = await client.ConfigExportAsync(SampleDocument, TestContext.Current.CancellationToken);
         Assert.Equal(SampleDocument, exportResult.Value);
-        Assert.Equal(["--trace-level", "debug", "config", "export", "--output-format", "json"], runner.Requests[^1].Arguments);
+        Assert.Equal(["--trace-level", "debug", "config", "export", "--output-format", "json", "--file", "-"], runner.Requests[^1].Arguments);
 
         string sampleDocJson = JsonSerializer.Serialize(SampleDocument, DscJsonSerializerContext.Default.DscConfigurationDocument);
         runner.Enqueue(new DscProcessResult(
@@ -79,7 +79,7 @@ public sealed class DscCliClientTests
         DscCliResult<DscResolveResult> resolveResult = await client.ConfigResolveAsync(SampleDocument, TestContext.Current.CancellationToken);
         Assert.Equal(SampleDocument, resolveResult.Value.Configuration);
         Assert.Equal("prod", resolveResult.Value.Parameters!["env"].GetString());
-        Assert.Equal(["--trace-level", "debug", "config", "resolve", "--output-format", "json"], runner.Requests[^1].Arguments);
+        Assert.Equal(["--trace-level", "debug", "config", "resolve", "--output-format", "json", "--file", "-"], runner.Requests[^1].Arguments);
     }
 
     [Fact]
@@ -112,7 +112,7 @@ public sealed class DscCliClientTests
             DscBuiltinResourcesJsonSerializerContext.Default.DscEchoProperties,
             TestContext.Current.CancellationToken);
         Assert.Equal("hi", getResult.Value.ActualState.GetProperty("output").GetString());
-        Assert.Equal(["resource", "get", "--resource", "Microsoft.DSC.Debug/Echo", "--output-format", "json"], runner.Requests[^1].Arguments);
+        Assert.Equal(["resource", "get", "--resource", "Microsoft.DSC.Debug/Echo", "--output-format", "json", "--file", "-"], runner.Requests[^1].Arguments);
         Assert.Equal("""{"output":"hi"}""", runner.Requests[^1].StandardInput);
 
         runner.Enqueue(new DscProcessResult(0, """{"desiredState":{"output":"hi"},"actualState":{"output":"hi"},"inDesiredState":true,"differingProperties":[]}""", string.Empty));
@@ -122,6 +122,8 @@ public sealed class DscCliClientTests
             DscBuiltinResourcesJsonSerializerContext.Default.DscEchoProperties,
             TestContext.Current.CancellationToken);
         Assert.True(testResult.Value.InDesiredState);
+        Assert.Equal(["resource", "test", "--resource", "Microsoft.DSC.Debug/Echo", "--output-format", "json", "--file", "-"], runner.Requests[^1].Arguments);
+        Assert.Equal("""{"output":"hi"}""", runner.Requests[^1].StandardInput);
 
         runner.Enqueue(new DscProcessResult(0, """{"beforeState":{"output":"old"},"afterState":{"output":"hi"},"changedProperties":["output"]}""", string.Empty));
         DscCliResult<DscSetResponse> setResult = await client.ResourceSetAsync(
@@ -131,7 +133,7 @@ public sealed class DscCliClientTests
             whatIf: true,
             TestContext.Current.CancellationToken);
         Assert.Equal(["output"], setResult.Value.ChangedProperties);
-        Assert.Equal(["resource", "set", "--resource", "Microsoft.DSC.Debug/Echo", "--what-if", "--output-format", "json"], runner.Requests[^1].Arguments);
+        Assert.Equal(["resource", "set", "--resource", "Microsoft.DSC.Debug/Echo", "--what-if", "--output-format", "json", "--file", "-"], runner.Requests[^1].Arguments);
 
         runner.Enqueue(new DscProcessResult(0, string.Empty, "WARN deleting"));
         DscCliResult deleteResult = await client.ResourceDeleteAsync(
@@ -141,13 +143,53 @@ public sealed class DscCliClientTests
             TestContext.Current.CancellationToken);
         Assert.Equal(0, deleteResult.ExitCode);
         Assert.Equal(["WARN deleting"], deleteResult.TraceLines);
-        Assert.Equal(["resource", "delete", "--resource", "Microsoft.DSC.Debug/Echo"], runner.Requests[^1].Arguments);
+        Assert.Equal(["resource", "delete", "--resource", "Microsoft.DSC.Debug/Echo", "--file", "-"], runner.Requests[^1].Arguments);
 
-        runner.Enqueue(new DscProcessResult(0, JsonSerializer.Serialize(SampleDocument, DscJsonSerializerContext.Default.DscConfigurationDocument), string.Empty));
+        string exportedJson = JsonSerializer.Serialize(SampleDocument, DscJsonSerializerContext.Default.DscConfigurationDocument);
+        runner.Enqueue(new DscProcessResult(0, exportedJson, string.Empty));
         DscCliResult<DscConfigurationDocument> exportResult = await client.ResourceExportAsync(
             DscEchoResource.ResourceType,
             cancellationToken: TestContext.Current.CancellationToken);
         Assert.Equal(SampleDocument, exportResult.Value);
+        Assert.Equal(["resource", "export", "--resource", "Microsoft.DSC.Debug/Echo", "--output-format", "json"], runner.Requests[^1].Arguments);
+        Assert.Null(runner.Requests[^1].StandardInput);
+
+        runner.Enqueue(new DscProcessResult(0, exportedJson, string.Empty));
+        DscCliResult<DscConfigurationDocument> filteredExportResult = await client.ResourceExportAsync(
+            DscEchoResource.ResourceType,
+            echoProps,
+            DscBuiltinResourcesJsonSerializerContext.Default.DscEchoProperties,
+            TestContext.Current.CancellationToken);
+        Assert.Equal(SampleDocument, filteredExportResult.Value);
+        Assert.Equal(["resource", "export", "--resource", "Microsoft.DSC.Debug/Echo", "--output-format", "json", "--file", "-"], runner.Requests[^1].Arguments);
+        Assert.Equal("""{"output":"hi"}""", runner.Requests[^1].StandardInput);
+    }
+
+    [Fact]
+    public async Task ResourceOperationsWithoutInputOmitFileFlag()
+    {
+        RecordingProcessRunner runner = new();
+        DscCliClient client = new(new DscCliOptions(), runner);
+
+        runner.Enqueue(new DscProcessResult(0, """{"actualState":{}}""", string.Empty));
+        await client.ResourceGetAsync("Microsoft/OSInfo", TestContext.Current.CancellationToken);
+        Assert.Equal(["resource", "get", "--resource", "Microsoft/OSInfo", "--output-format", "json"], runner.Requests[^1].Arguments);
+        Assert.Null(runner.Requests[^1].StandardInput);
+
+        runner.Enqueue(new DscProcessResult(0, """{"desiredState":{},"actualState":{},"inDesiredState":true,"differingProperties":[]}""", string.Empty));
+        await client.ResourceTestAsync("Microsoft/OSInfo", TestContext.Current.CancellationToken);
+        Assert.Equal(["resource", "test", "--resource", "Microsoft/OSInfo", "--output-format", "json"], runner.Requests[^1].Arguments);
+        Assert.Null(runner.Requests[^1].StandardInput);
+
+        runner.Enqueue(new DscProcessResult(0, """{"beforeState":{},"afterState":{},"changedProperties":[]}""", string.Empty));
+        await client.ResourceSetAsync("Microsoft/OSInfo", input: null, whatIf: false, TestContext.Current.CancellationToken);
+        Assert.Equal(["resource", "set", "--resource", "Microsoft/OSInfo", "--output-format", "json"], runner.Requests[^1].Arguments);
+        Assert.Null(runner.Requests[^1].StandardInput);
+
+        runner.Enqueue(new DscProcessResult(0, string.Empty, string.Empty));
+        await client.ResourceDeleteAsync("Microsoft/OSInfo", TestContext.Current.CancellationToken);
+        Assert.Equal(["resource", "delete", "--resource", "Microsoft/OSInfo"], runner.Requests[^1].Arguments);
+        Assert.Null(runner.Requests[^1].StandardInput);
     }
 
     [Fact]
