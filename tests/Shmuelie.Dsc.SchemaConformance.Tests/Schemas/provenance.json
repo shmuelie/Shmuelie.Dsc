@@ -39,6 +39,11 @@
       "sourcePath": "schemas/v3/bundled/outputs/resource/test.json"
     },
     {
+      "localPath": "bundled/resource/manifest.json",
+      "sourceKind": "dsc-cli-command",
+      "command": "dsc schema --type resource-manifest -o pretty-json"
+    },
+    {
       "localPath": "resources/Microsoft.OSInfo.schema.json",
       "resourceType": "Microsoft/OSInfo",
       "sourceKind": "github-manifest-embedded",

@@ -13,7 +13,7 @@ Cross-platform, trim-safe, NativeAOT-compatible `.NET` tool hosting the `Shmueli
 ```powershell
 dotnet tool install -g Shmuelie.Dsc.Tools.FileSystem
 
-# Print combined DSC v3 manifest bundle (declares both CLI and JSON-RPC transports)
+# Print combined DSC v3 manifest bundle (defaults to CLI transport for DSC 3.3+ compatibility; pass --transport both for DSC 3.4+ JSON-RPC)
 shmuelie-dsc-fs manifest print
 
 # Export manifests into a DSC_RESOURCE_PATH directory

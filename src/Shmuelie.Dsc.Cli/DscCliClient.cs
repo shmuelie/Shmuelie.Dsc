@@ -629,6 +629,12 @@ public sealed class DscCliClient
             fullArgs.Add(arg);
         }
 
+        if (standardInput is not null)
+        {
+            fullArgs.Add("--file");
+            fullArgs.Add("-");
+        }
+
         DscProcessRequest request = new()
         {
             ExecutablePath = _options.ExecutablePath,
