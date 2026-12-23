@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- `Shmuelie.Dsc.Tools.Windows`: Resolve Windows account names and SIDs canonically when comparing `ScheduledTask` `userId` and `groupId` principals (in both property-driven and `xmlPath` modes) so tasks registered with account names such as `SYSTEM`, `NT AUTHORITY\SYSTEM`, `DOMAIN\user`, or `BUILTIN\Administrators` test compliant and are idempotent on `set` (#101).
+
 ## [1.2.1] - 2026-12-22
 
 ### Fixed

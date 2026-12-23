@@ -47,6 +47,11 @@ internal interface IScheduledTaskStore
     Task RegisterTaskXmlAsync(string name, string xmlContent, CancellationToken cancellationToken);
 }
 
+internal interface IWindowsPrincipalResolver
+{
+    string? TryResolveToSid(string principal);
+}
+
 internal interface IVsEnvironment
 {
     string? ResolveVsWherePath();
@@ -66,7 +71,8 @@ internal static class WindowsHostFactory
         ILocalGroupStore? localGroupStore = null,
         IScheduledTaskStore? scheduledTaskStore = null,
         IDscToolProcessRunner? processRunner = null,
-        IVsEnvironment? vsEnvironment = null)
+        IVsEnvironment? vsEnvironment = null,
+        IWindowsPrincipalResolver? principalResolver = null)
     {
         IWindowsPlatform effectivePlatform = platform ?? DefaultWindowsPlatform.Shared;
         IDscToolProcessRunner effectiveRunner = processRunner ?? DscToolProcessRunner.Shared;
@@ -74,12 +80,13 @@ internal static class WindowsHostFactory
         ILocalGroupStore effectiveGroups = localGroupStore ?? NativeLocalGroupStore.Shared;
         IScheduledTaskStore effectiveTasks = scheduledTaskStore ?? new SchtasksScheduledTaskStore(effectiveRunner);
         IVsEnvironment effectiveVsEnv = vsEnvironment ?? new DefaultVsEnvironment(effectiveRunner);
+        IWindowsPrincipalResolver effectivePrincipals = principalResolver ?? NativeWindowsPrincipalResolver.Shared;
 
         string version = typeof(WindowsHostFactory).Assembly.GetName().Version?.ToString(3) ?? "1.0.0";
 
         return new DscResourceHostBuilder(ExecutableName, version)
             .AddResource(new RegistryJsonStringHandler(effectivePlatform, effectiveRegistry))
-            .AddResource(new ScheduledTaskHandler(effectivePlatform, effectiveTasks))
+            .AddResource(new ScheduledTaskHandler(effectivePlatform, effectiveTasks, effectivePrincipals))
             .AddResource(new LocalGroupMemberHandler(effectivePlatform, effectiveGroups))
             .AddResource(new VsSettingsHandler(effectivePlatform, effectiveRunner, effectiveVsEnv))
             .Build();
