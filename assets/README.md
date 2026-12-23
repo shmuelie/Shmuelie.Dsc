@@ -13,6 +13,7 @@ All icons in `Shmuelie.Dsc` use **SVG as the master source format** and follow a
 | `assets/logo.png` | 128×128 rasterized website logo (optional fallback). |
 | `assets/favicon.svg` | Simplified high-contrast favicon optimized for `16×16` clarity (modern browsers). |
 | `assets/favicon.ico` | Multi-size ICO container (`16×16`, `32×32`, `48×48`) for legacy browsers (`_appFaviconPath`). |
+| `assets/apple-touch-icon.png` | Generated `180×180` PNG served at `images/apple-touch-icon.png` for iOS home-screen bookmarks. |
 | `assets/social-preview.svg` | Master SVG source for the `1200×630` Open Graph / Twitter Card social preview image. |
 | `assets/social-preview.png` | Generated `1200×630` PNG served at `images/social-preview.png` on the DocFX site. |
 | `assets/packages/<PackageId>.svg` | Master SVG source for each NuGet package icon. |

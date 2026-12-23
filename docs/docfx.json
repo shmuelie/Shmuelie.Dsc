@@ -49,10 +49,16 @@
       },
       {
         "files": [
-          "articles/**.md",
-          "articles/**/toc.yml",
+          "guides/**.md",
+          "guides/**/toc.yml",
           "toc.yml",
           "index.md"
+        ]
+      },
+      {
+        "src": "..",
+        "files": [
+          "CHANGELOG.md"
         ]
       }
     ],
@@ -63,24 +69,35 @@
           "logo.svg",
           "favicon.ico",
           "favicon.svg",
+          "apple-touch-icon.png",
           "social-preview.png"
         ],
         "dest": "images"
+      },
+      {
+        "files": [
+          "robots.txt"
+        ]
       }
     ],
     "output": "_site",
     "template": [
       "default",
       "modern",
-      "templates/custom"
+      "template"
     ],
+    "sitemap": {
+      "baseUrl": "https://shmuelie.github.io/Shmuelie.Dsc/",
+      "priority": 0.5,
+      "changefreq": "weekly"
+    },
     "globalMetadata": {
       "_appName": "Shmuelie.Dsc",
       "_appTitle": "Shmuelie.Dsc",
-      "_description": "Portable, trim-safe, NativeAOT-compatible .NET 10 libraries and dual-transport CLI + JSON-RPC 2.0 tooling for Microsoft Desired State Configuration (DSC) v3.",
+      "_defaultDescription": "Portable, trim-safe, NativeAOT-compatible .NET 10 libraries and dual-transport CLI + JSON-RPC 2.0 tooling for Microsoft Desired State Configuration (DSC) v3.",
       "_siteBaseUrl": "https://shmuelie.github.io/Shmuelie.Dsc/",
-      "_ogImage": "https://shmuelie.github.io/Shmuelie.Dsc/images/social-preview.png",
-      "_ogImageAlt": "Shmuelie.Dsc — NativeAOT .NET 10 Libraries and Tooling for Microsoft DSC v3",
+      "_socialImagePath": "images/social-preview.png",
+      "_socialImageAlt": "Shmuelie.Dsc — NativeAOT .NET 10 Libraries and Tooling for Microsoft DSC v3",
       "_appLogoPath": "images/logo.svg",
       "_appFaviconPath": "images/favicon.ico",
       "_appFooter": "MIT License · Shmueli Englard · <a href=\"https://github.com/shmuelie/Shmuelie.Dsc\" target=\"_blank\" rel=\"noopener noreferrer\">GitHub</a> · <a href=\"https://www.nuget.org/profiles/shmuelie\" target=\"_blank\" rel=\"noopener noreferrer\">NuGet</a>",
@@ -90,7 +107,8 @@
       "_gitContribute": {
         "repo": "https://github.com/shmuelie/Shmuelie.Dsc",
         "branch": "main"
-      }
+      },
+      "_gitUrlPattern": "github"
     }
   }
 }

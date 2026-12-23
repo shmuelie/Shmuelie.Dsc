@@ -1,3 +1,8 @@
+---
+title: Schema Conformance & Snapshots
+description: Offline validation of Shmuelie.Dsc C# models against pinned Microsoft DSC v3 JSON Schemas and provider snapshots.
+---
+
 # Schema Conformance & Provider Snapshots
 
 `Shmuelie.Dsc` validates serialized C# models strictly offline against pinned official DSC v3 JSON Schemas using `Corvus.Text.Json.Validator` (Apache-2.0) with `allowFileSystemAndHttpResolution: false` and `alwaysAssertFormat: true`.

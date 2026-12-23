@@ -1,3 +1,8 @@
+---
+title: Packages Overview
+description: Overview of all Shmuelie.Dsc core libraries, resource provider packages, CLI tools, Roslyn source generators, and MSBuild tasks.
+---
+
 # Packages Overview
 
 `Shmuelie.Dsc` is split into focused NuGet packages so NativeAOT applications only take what they need.

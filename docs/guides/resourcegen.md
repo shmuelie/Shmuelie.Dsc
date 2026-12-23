@@ -1,3 +1,8 @@
+---
+title: Resource Generation
+description: Generate strongly-typed, NativeAOT-compatible C# DSC v3 resource models from JSON Schemas using dsc-resourcegen or MSBuild.
+---
+
 # Resource Generation (`dsc-resourcegen` & MSBuild)
 
 `Shmuelie.Dsc` provides two ways to generate strongly-typed, NativeAOT-compatible C# resource models from DSC v3 JSON Schemas:

@@ -214,6 +214,13 @@ try {
         Size      = 128
     })
 
+    $jobs.Add(@{
+        Id        = 'apple_touch_icon'
+        InputSvg  = (Join-Path $assetsDir 'logo.svg')
+        OutputPng = (Join-Path $assetsDir 'apple-touch-icon.png')
+        Size      = 180
+    })
+
     $socialSvg = Join-Path $assetsDir 'social-preview.svg'
     if (Test-Path -LiteralPath $socialSvg) {
         $jobs.Add(@{
@@ -262,7 +269,7 @@ try {
     )
     Write-MultiSizeIco -PngEntries $icoEntries -OutputIco (Join-Path $assetsDir 'favicon.ico')
 
-    Write-Host "Generated assets/logo.png, assets/social-preview.png (1200x630), assets/favicon.ico (16/32/48), and $($packageSvgs.Count) package PNGs (128x128)."
+    Write-Host "Generated assets/logo.png, assets/apple-touch-icon.png (180x180), assets/social-preview.png (1200x630), assets/favicon.ico (16/32/48), and $($packageSvgs.Count) package PNGs (128x128)."
 } finally {
     if (Test-Path -LiteralPath $tempFaviconDir) {
         Remove-Item -LiteralPath $tempFaviconDir -Recurse -Force

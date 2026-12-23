@@ -1,3 +1,8 @@
+---
+title: Hosting DSC v3 Resources
+description: Build NativeAOT dual-transport CLI and JSON-RPC 2.0 Microsoft DSC v3 resources with Shmuelie.Dsc.Hosting.
+---
+
 # Hosting Dual-Transport DSC v3 Resources (`Shmuelie.Dsc.Hosting`)
 
 `Shmuelie.Dsc.Hosting` lets you implement a DSC v3 resource once as a strongly-typed, NativeAOT-compatible C# handler and expose it automatically over:
