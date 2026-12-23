@@ -9,7 +9,7 @@
     <IsPackable>false</IsPackable>
     <JsonSerializerIsReflectionEnabledByDefault>false</JsonSerializerIsReflectionEnabledByDefault>
     <TrimmerSingleWarn>false</TrimmerSingleWarn>
-    <Version>1.2.1</Version>
+    <Version>1.2.2</Version>
     <ContinuousIntegrationBuild Condition="'$(GITHUB_ACTIONS)' == 'true'">true</ContinuousIntegrationBuild>
   </PropertyGroup>
 </Project>

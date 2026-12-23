@@ -7,8 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.2] - 2026-12-23
+
 ### Fixed
-- `Shmuelie.Dsc.Tools.Windows`: Resolve Windows account names and SIDs canonically when comparing `ScheduledTask` `userId` and `groupId` principals (in both property-driven and `xmlPath` modes) so tasks registered with account names such as `SYSTEM`, `NT AUTHORITY\SYSTEM`, `DOMAIN\user`, or `BUILTIN\Administrators` test compliant and are idempotent on `set` (#101).
+- `Shmuelie.Dsc.Tools.Windows`: Resolve Windows account names and SIDs canonically when comparing `ScheduledTask` `userId` and `groupId` principals (in both property-driven and `xmlPath` modes) so tasks registered with account names such as `SYSTEM`, `NT AUTHORITY\SYSTEM`, `DOMAIN\user`, or `BUILTIN\Administrators` test compliant and are idempotent on `set` (#101, #102).
 
 ## [1.2.1] - 2026-12-22
 
@@ -41,7 +43,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Shmuelie.Dsc.ResourceGen`: `.NET` tool (`dsc-resourcegen`) generating NativeAOT-compatible C# resource models from DSC v3 JSON Schemas.
 - CI validation, NuGet packaging verification harness, and OIDC Trusted Publishing release workflow.
 
-[Unreleased]: https://github.com/shmuelie/Shmuelie.Dsc/compare/v1.2.1...HEAD
+[Unreleased]: https://github.com/shmuelie/Shmuelie.Dsc/compare/v1.2.2...HEAD
+[1.2.2]: https://github.com/shmuelie/Shmuelie.Dsc/releases/tag/v1.2.2
 [1.2.1]: https://github.com/shmuelie/Shmuelie.Dsc/releases/tag/v1.2.1
 [1.2.0]: https://github.com/shmuelie/Shmuelie.Dsc/releases/tag/v1.2.0
 [1.1.0]: https://github.com/shmuelie/Shmuelie.Dsc/releases/tag/v1.1.0
