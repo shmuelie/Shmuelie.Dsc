@@ -1,3 +1,8 @@
+---
+title: Shmuelie DSC Resource Tools
+description: Install and configure shmuelie-dsc-fs, shmuelie-dsc-devtools, and shmuelie-dsc-windows DSC v3 CLI and JSON-RPC 2.0 resource tools.
+---
+
 # Shmuelie DSC v3 Resource Tools & Provider Packages
 
 `Shmuelie.Dsc` ships three domain-grouped `.NET` global tools — each supporting both **CLI** (`get`/`test`/`set`/`schema`/`--what-if`) and **JSON-RPC 2.0** (`rpc`) — paired with strongly-typed, NativeAOT-compatible provider model libraries for authoring DSC configuration documents in C#.

@@ -1,3 +1,9 @@
+---
+_layout: landing
+title: Shmuelie.Dsc
+description: Portable, trim-safe, NativeAOT-compatible .NET 10 libraries and dual-transport CLI + JSON-RPC 2.0 tooling for Microsoft Desired State Configuration (DSC) v3.
+---
+
 # Shmuelie.Dsc
 
 Portable, trim-safe, NativeAOT-compatible .NET 10 libraries and tooling for **Microsoft Desired State Configuration (DSC) v3**.
@@ -6,12 +12,12 @@ Every library disables reflection-based JSON serialization (`JsonSerializerIsRef
 
 ## Quick Links
 
-- [Getting Started](articles/getting-started.md) — Install packages, build `.dsc.json`/`.dsc.yaml` documents, and invoke `dsc` from .NET.
-- [Packages Overview](articles/packages.md) — Explore all 25 core, provider, CLI tool, source generator, and MSBuild task packages.
-- [Hosting DSC v3 Resources](articles/hosting-resources.md) — Build NativeAOT dual-transport (CLI and JSON-RPC 2.0) resources with `Shmuelie.Dsc.Hosting`.
-- [Shmuelie DSC Resource Tools](articles/shmuelie-dsc-tools.md) — Use `shmuelie-dsc-fs`, `shmuelie-dsc-devtools`, and `shmuelie-dsc-windows` with `dsc`.
-- [Resource Generation (`dsc-resourcegen`)](articles/resourcegen.md) — Generate strongly-typed NativeAOT models from JSON Schemas via CLI or MSBuild.
-- [Schema Conformance & Snapshots](articles/schema-conformance.md) — Offline schema validation against pinned `PowerShell/DSC` releases.
+- [Getting Started](guides/getting-started.md) — Install packages, build `.dsc.json`/`.dsc.yaml` documents, and invoke `dsc` from .NET.
+- [Packages Overview](guides/packages.md) — Explore all 25 core, provider, CLI tool, source generator, and MSBuild task packages.
+- [Hosting DSC v3 Resources](guides/hosting-resources.md) — Build NativeAOT dual-transport (CLI and JSON-RPC 2.0) resources with `Shmuelie.Dsc.Hosting`.
+- [Shmuelie DSC Resource Tools](guides/shmuelie-dsc-tools.md) — Use `shmuelie-dsc-fs`, `shmuelie-dsc-devtools`, and `shmuelie-dsc-windows` with `dsc`.
+- [Resource Generation (`dsc-resourcegen`)](guides/resourcegen.md) — Generate strongly-typed NativeAOT models from JSON Schemas via CLI or MSBuild.
+- [Schema Conformance & Snapshots](guides/schema-conformance.md) — Offline schema validation against pinned `PowerShell/DSC` releases.
 - [API Reference](api/index.md) — Full XML-documented .NET API reference for all 19 libraries.
 
 ## Design Guarantees

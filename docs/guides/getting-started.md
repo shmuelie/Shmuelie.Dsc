@@ -1,3 +1,8 @@
+---
+title: Getting Started
+description: Install Shmuelie.Dsc packages, build .dsc.json and .dsc.yaml configuration documents, and invoke Microsoft DSC v3 from .NET 10.
+---
+
 # Getting Started
 
 ## Prerequisites
