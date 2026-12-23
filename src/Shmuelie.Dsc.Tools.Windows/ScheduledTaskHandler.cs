@@ -6,10 +6,13 @@ namespace Shmuelie.Dsc.Tools.Windows;
 
 internal sealed class ScheduledTaskHandler(
     IWindowsPlatform platform,
-    IScheduledTaskStore taskStore)
+    IScheduledTaskStore taskStore,
+    IWindowsPrincipalResolver? principalResolver = null)
     : DscSchemaResourceHandlerBase<ScheduledTaskProperties>(
         ShmuelieWindowsResourcesJsonSerializerContext.Default.ScheduledTaskProperties)
 {
+    private readonly IWindowsPrincipalResolver _principalResolver = principalResolver ?? NativeWindowsPrincipalResolver.Shared;
+
     public override string ResourceType => ScheduledTaskResource.ResourceType;
 
     public override string CommandName => "scheduled-task";
@@ -133,7 +136,7 @@ internal sealed class ScheduledTaskHandler(
         return new DscResourceSetResult<ScheduledTaskProperties>(before, after, ["registered"]);
     }
 
-    private static bool MatchesDesired(ScheduledTaskProperties desired, ScheduledTaskInfo actual)
+    private bool MatchesDesired(ScheduledTaskProperties desired, ScheduledTaskInfo actual)
     {
         if (!string.IsNullOrWhiteSpace(desired.XmlPath))
         {
@@ -160,13 +163,13 @@ internal sealed class ScheduledTaskHandler(
             }
 
             if (!string.IsNullOrEmpty(expectedFromXml.UserId)
-                && !string.Equals(actual.UserId, expectedFromXml.UserId, StringComparison.OrdinalIgnoreCase))
+                && !PrincipalsMatch(expectedFromXml.UserId, actual.UserId))
             {
                 return false;
             }
 
             if (!string.IsNullOrEmpty(expectedFromXml.GroupId)
-                && !string.Equals(actual.GroupId, expectedFromXml.GroupId, StringComparison.OrdinalIgnoreCase))
+                && !PrincipalsMatch(expectedFromXml.GroupId, actual.GroupId))
             {
                 return false;
             }
@@ -194,13 +197,13 @@ internal sealed class ScheduledTaskHandler(
         }
 
         if (!string.IsNullOrWhiteSpace(desired.GroupId)
-            && !string.Equals(actual.GroupId, desired.GroupId, StringComparison.OrdinalIgnoreCase))
+            && !PrincipalsMatch(desired.GroupId, actual.GroupId))
         {
             return false;
         }
 
         if (!string.IsNullOrWhiteSpace(desired.UserId)
-            && !string.Equals(actual.UserId, desired.UserId, StringComparison.OrdinalIgnoreCase))
+            && !PrincipalsMatch(desired.UserId, actual.UserId))
         {
             return false;
         }
@@ -234,6 +237,36 @@ internal sealed class ScheduledTaskHandler(
         }
 
         return true;
+    }
+
+    private bool PrincipalsMatch(string expected, string actual)
+    {
+        string trimmedExpected = expected.Trim();
+        string trimmedActual = actual.Trim();
+
+        if (string.Equals(trimmedExpected, trimmedActual, StringComparison.OrdinalIgnoreCase))
+        {
+            return true;
+        }
+
+        if (trimmedExpected.Length == 0 || trimmedActual.Length == 0)
+        {
+            return false;
+        }
+
+        string? expectedSid = _principalResolver.TryResolveToSid(trimmedExpected);
+        if (string.IsNullOrEmpty(expectedSid))
+        {
+            return false;
+        }
+
+        string? actualSid = _principalResolver.TryResolveToSid(trimmedActual);
+        if (string.IsNullOrEmpty(actualSid))
+        {
+            return false;
+        }
+
+        return string.Equals(expectedSid, actualSid, StringComparison.OrdinalIgnoreCase);
     }
 
     private static ScheduledTaskProperties ToProperties(ScheduledTaskProperties desired, ScheduledTaskInfo? task)

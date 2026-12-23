@@ -530,6 +530,127 @@ internal sealed class SchtasksScheduledTaskStore(IDscToolProcessRunner processRu
     }
 }
 
+internal sealed partial class NativeWindowsPrincipalResolver : IWindowsPrincipalResolver
+{
+    private const int ErrorInsufficientBuffer = 122;
+    private const string LocalSystemSid = "S-1-5-18";
+
+    public static NativeWindowsPrincipalResolver Shared { get; } = new();
+
+    public unsafe string? TryResolveToSid(string principal)
+    {
+        if (!OperatingSystem.IsWindows() || string.IsNullOrWhiteSpace(principal))
+        {
+            return null;
+        }
+
+        string trimmed = principal.Trim();
+        if (trimmed.StartsWith("S-", StringComparison.OrdinalIgnoreCase)
+            && TryCanonicalizeSidString(trimmed) is { } canonicalSid)
+        {
+            return canonicalSid;
+        }
+
+        // LookupAccountNameW does not accept LocalSystem even though Windows service/task configs use it for S-1-5-18.
+        if (string.Equals(trimmed, "LocalSystem", StringComparison.OrdinalIgnoreCase)
+            || string.Equals(trimmed, @"NT AUTHORITY\LocalSystem", StringComparison.OrdinalIgnoreCase))
+        {
+            return LocalSystemSid;
+        }
+
+        // LookupAccountNameW rejects the ".\" local-machine shorthand; expand it to the machine name.
+        string lookupName = trimmed.StartsWith(@".\", StringComparison.Ordinal) && trimmed.Length > 2
+            ? string.Concat(Environment.MachineName, @"\", trimmed[2..])
+            : trimmed;
+
+        uint sidLength = 0;
+        uint domainLength = 0;
+        bool initial = LookupAccountNameW(null, lookupName, null, ref sidLength, null, ref domainLength, out _);
+        if (!initial && (Marshal.GetLastPInvokeError() != ErrorInsufficientBuffer || sidLength == 0))
+        {
+            return null;
+        }
+
+        if (sidLength == 0)
+        {
+            return null;
+        }
+
+        byte[] sidBuffer = new byte[sidLength];
+        ushort[] domainBuffer = new ushort[Math.Max(domainLength, 1u)];
+        fixed (byte* pSid = sidBuffer)
+        fixed (ushort* pDomain = domainBuffer)
+        {
+            if (!LookupAccountNameW(null, lookupName, pSid, ref sidLength, pDomain, ref domainLength, out _))
+            {
+                return null;
+            }
+
+            return ConvertSidPointerToString((nint)pSid);
+        }
+    }
+
+    private static string? TryCanonicalizeSidString(string sidString)
+    {
+        if (!ConvertStringSidToSidW(sidString, out nint pSid))
+        {
+            return null;
+        }
+
+        try
+        {
+            return ConvertSidPointerToString(pSid);
+        }
+        finally
+        {
+            _ = LocalFree(pSid);
+        }
+    }
+
+    private static string? ConvertSidPointerToString(nint pSid)
+    {
+        if (!ConvertSidToStringSidW(pSid, out nint pStringSid))
+        {
+            return null;
+        }
+
+        try
+        {
+            return Marshal.PtrToStringUni(pStringSid);
+        }
+        finally
+        {
+            _ = LocalFree(pStringSid);
+        }
+    }
+
+    [LibraryImport("advapi32.dll", EntryPoint = "LookupAccountNameW", SetLastError = true, StringMarshalling = StringMarshalling.Utf16)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static unsafe partial bool LookupAccountNameW(
+        string? lpSystemName,
+        string lpAccountName,
+        byte* sid,
+        ref uint cbSid,
+        ushort* referencedDomainName,
+        ref uint cchReferencedDomainName,
+        out uint peUse);
+
+    [LibraryImport("advapi32.dll", EntryPoint = "ConvertStringSidToSidW", SetLastError = true, StringMarshalling = StringMarshalling.Utf16)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static partial bool ConvertStringSidToSidW(
+        string stringSid,
+        out nint sid);
+
+    [LibraryImport("advapi32.dll", EntryPoint = "ConvertSidToStringSidW", SetLastError = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static partial bool ConvertSidToStringSidW(
+        nint sid,
+        out nint stringSid);
+
+    [LibraryImport("kernel32.dll")]
+    private static partial nint LocalFree(nint hMem);
+}
+
 internal sealed class DefaultVsEnvironment(IDscToolProcessRunner processRunner) : IVsEnvironment
 {
     public string? ResolveVsWherePath()

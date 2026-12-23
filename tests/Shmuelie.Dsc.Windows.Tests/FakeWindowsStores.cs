@@ -47,11 +47,23 @@ internal sealed class FakeLocalGroupStore : ILocalGroupStore
     }
 }
 
+internal sealed class FakeWindowsPrincipalResolver : IWindowsPrincipalResolver
+{
+    public Dictionary<string, string> Sids { get; } = new(StringComparer.OrdinalIgnoreCase);
+
+    public string? TryResolveToSid(string principal)
+    {
+        return Sids.TryGetValue(principal.Trim(), out string? sid) ? sid : null;
+    }
+}
+
 internal sealed class FakeScheduledTaskStore : IScheduledTaskStore
 {
     public Dictionary<string, ScheduledTaskInfo> Tasks { get; } = new(StringComparer.OrdinalIgnoreCase);
 
     public List<(string Name, string Xml)> RegisteredXml { get; } = [];
+
+    public IWindowsPrincipalResolver? StoredPrincipalNormalizer { get; init; }
 
     public Task<ScheduledTaskInfo?> GetTaskAsync(string name, CancellationToken cancellationToken)
     {
@@ -61,7 +73,21 @@ internal sealed class FakeScheduledTaskStore : IScheduledTaskStore
     public Task RegisterTaskXmlAsync(string name, string xmlContent, CancellationToken cancellationToken)
     {
         RegisteredXml.Add((name, xmlContent));
-        Tasks[name] = SchtasksScheduledTaskStore.ParseTaskXml(name, xmlContent);
+        ScheduledTaskInfo parsed = SchtasksScheduledTaskStore.ParseTaskXml(name, xmlContent);
+        if (StoredPrincipalNormalizer is not null)
+        {
+            parsed = parsed with
+            {
+                UserId = string.IsNullOrWhiteSpace(parsed.UserId)
+                    ? parsed.UserId
+                    : StoredPrincipalNormalizer.TryResolveToSid(parsed.UserId) ?? parsed.UserId,
+                GroupId = string.IsNullOrWhiteSpace(parsed.GroupId)
+                    ? parsed.GroupId
+                    : StoredPrincipalNormalizer.TryResolveToSid(parsed.GroupId) ?? parsed.GroupId,
+            };
+        }
+
+        Tasks[name] = parsed;
         return Task.CompletedTask;
     }
 }
