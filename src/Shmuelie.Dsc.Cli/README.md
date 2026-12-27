@@ -1,6 +1,6 @@
 # Shmuelie.Dsc.Cli
 
-Portable, trim-safe, NativeAOT-compatible .NET 10 client wrapper for invoking the Microsoft Desired State Configuration (`dsc`) v3 CLI executable using strongly-typed [`Shmuelie.Dsc.Json`](../Shmuelie.Dsc.Json/README.md) models.
+Portable, trim-safe, NativeAOT-compatible .NET 10 & .NET 11 client wrapper for invoking the Microsoft Desired State Configuration (`dsc`) v3 CLI executable using strongly-typed [`Shmuelie.Dsc.Json`](../Shmuelie.Dsc.Json/README.md) models.
 
 ## Features
 

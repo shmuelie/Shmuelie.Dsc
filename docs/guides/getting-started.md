@@ -1,13 +1,13 @@
 ---
 title: Getting Started
-description: Install Shmuelie.Dsc packages, build .dsc.json and .dsc.yaml configuration documents, and invoke Microsoft DSC v3 from .NET 10.
+description: Install Shmuelie.Dsc packages, build .dsc.json and .dsc.yaml configuration documents, and invoke Microsoft DSC v3 from .NET 10 or .NET 11.
 ---
 
 # Getting Started
 
 ## Prerequisites
 
-- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)
+- [.NET 11 SDK](https://dotnet.microsoft.com/download/dotnet/11.0) (libraries also target [.NET 10](https://dotnet.microsoft.com/download/dotnet/10.0))
 - Optional: [Microsoft DSC v3 CLI (`dsc`)](https://github.com/PowerShell/DSC) if invoking `Shmuelie.Dsc.Cli` against a live host or running `dsc-resourcegen --from-dsc`.
 
 ## Installing Packages

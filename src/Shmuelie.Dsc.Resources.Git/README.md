@@ -1,6 +1,6 @@
 # Shmuelie.Dsc.Resources.Git
 
-Strongly-typed, NativeAOT-compatible .NET 10 DSC v3 resource models and
+Strongly-typed, NativeAOT-compatible .NET 10 & .NET 11 DSC v3 resource models and
 `System.Text.Json` serializer context (`GitResourcesJsonSerializerContext`)
 for `Microsoft.Git/Clone`.
 

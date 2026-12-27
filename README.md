@@ -1,6 +1,6 @@
 # Shmuelie.Dsc
 
-Portable, trim-safe, NativeAOT-compatible .NET 10 libraries and tooling for Microsoft Desired State Configuration (DSC) v3. All packages disable reflection-based JSON serialization (`JsonSerializerIsReflectionEnabledByDefault=false`) and implement structural equality across models.
+Portable, trim-safe, NativeAOT-compatible .NET 10 & .NET 11 libraries and .NET 11 tooling for Microsoft Desired State Configuration (DSC) v3. All packages disable reflection-based JSON serialization (`JsonSerializerIsReflectionEnabledByDefault=false`) and implement structural equality across models.
 
 **Documentation:** [https://shmuelie.github.io/Shmuelie.Dsc/](https://shmuelie.github.io/Shmuelie.Dsc/)
 

@@ -2,7 +2,7 @@
 
   <PropertyGroup>
     <RootNamespace>Shmuelie.Dsc.Resources.WindowsDeveloper</RootNamespace>
-    <Description>Strongly-typed, NativeAOT-compatible .NET 10 DSC v3 resource models and System.Text.Json serializer context for Microsoft.Windows.Developer resources (DeveloperMode, EnableDarkMode, ShowSecondsInClock, WindowsExplorer).</Description>
+    <Description>Strongly-typed, NativeAOT-compatible .NET 10 &amp; .NET 11 DSC v3 resource models and System.Text.Json serializer context for Microsoft.Windows.Developer resources (DeveloperMode, EnableDarkMode, ShowSecondsInClock, WindowsExplorer).</Description>
     <PackageTags>$(PackageTags);WindowsDeveloper;WinGet;Windows</PackageTags>
   </PropertyGroup>
 

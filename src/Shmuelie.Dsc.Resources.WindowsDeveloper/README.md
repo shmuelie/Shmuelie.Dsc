@@ -1,6 +1,6 @@
 # Shmuelie.Dsc.Resources.WindowsDeveloper
 
-Strongly-typed, NativeAOT-compatible .NET 10 DSC v3 resource models and a source-generated `System.Text.Json` serializer context for the `Microsoft.Windows.Developer` WinGet Configuration / Dev Home resources.
+Strongly-typed, NativeAOT-compatible .NET 10 & .NET 11 DSC v3 resource models and a source-generated `System.Text.Json` serializer context for the `Microsoft.Windows.Developer` WinGet Configuration / Dev Home resources.
 
 ## Resource Types
 

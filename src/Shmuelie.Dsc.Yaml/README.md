@@ -1,6 +1,6 @@
 # Shmuelie.Dsc.Yaml
 
-Portable, trim-safe, NativeAOT-compatible .NET 10 library for reading and writing `.dsc.yaml` configuration documents, resource manifests, and DSC v3 operation results using [`Shmuelie.Dsc.Json`](../Shmuelie.Dsc.Json/README.md) models and `System.Text.Json` source-generated `JsonTypeInfo<T>` metadata with `JsonSerializerIsReflectionEnabledByDefault=false`.
+Portable, trim-safe, NativeAOT-compatible .NET 10 & .NET 11 library for reading and writing `.dsc.yaml` configuration documents, resource manifests, and DSC v3 operation results using [`Shmuelie.Dsc.Json`](../Shmuelie.Dsc.Json/README.md) models and `System.Text.Json` source-generated `JsonTypeInfo<T>` metadata with `JsonSerializerIsReflectionEnabledByDefault=false`.
 
 ## Features
 

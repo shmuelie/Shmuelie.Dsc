@@ -1,6 +1,6 @@
 # Shmuelie.Dsc.JsonRpc.Client
 
-Portable, trim-safe, NativeAOT-compatible .NET 10 JSON-RPC 2.0 client for communicating with DSC v3 JSON-RPC resource hosts and tooling endpoints over stdio or streams using [`Shmuelie.Dsc.Json`](../Shmuelie.Dsc.Json/README.md) models.
+Portable, trim-safe, NativeAOT-compatible .NET 10 & .NET 11 JSON-RPC 2.0 client for communicating with DSC v3 JSON-RPC resource hosts and tooling endpoints over stdio or streams using [`Shmuelie.Dsc.Json`](../Shmuelie.Dsc.Json/README.md) models.
 
 ## Features
 

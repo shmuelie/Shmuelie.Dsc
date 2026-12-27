@@ -1,6 +1,6 @@
 # Shmuelie.Dsc.Resources
 
-Strongly-typed .NET 10 resource models and a `System.Text.Json` source-generated
+Strongly-typed .NET 10 & .NET 11 resource models and a `System.Text.Json` source-generated
 serializer context (`DscBuiltinResourcesJsonSerializerContext`) for the 14
 concrete-schema DSC 3.0 built-in resources. All types are trim-safe,
 NativeAOT-compatible (`IsAotCompatible=true`), and implement structural

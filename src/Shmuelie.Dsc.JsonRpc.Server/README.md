@@ -1,6 +1,6 @@
 # Shmuelie.Dsc.JsonRpc.Server
 
-Portable, trim-safe, NativeAOT-compatible .NET 10 library for implementing persistent DSC v3 JSON-RPC 2.0 resource hosts over stdio or arbitrary streams using [`Shmuelie.Dsc.Json`](../Shmuelie.Dsc.Json/README.md) models.
+Portable, trim-safe, NativeAOT-compatible .NET 10 & .NET 11 library for implementing persistent DSC v3 JSON-RPC 2.0 resource hosts over stdio or arbitrary streams using [`Shmuelie.Dsc.Json`](../Shmuelie.Dsc.Json/README.md) models.
 
 ## Features
 
