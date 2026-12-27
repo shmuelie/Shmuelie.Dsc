@@ -131,6 +131,7 @@ try {
             --configuration $Configuration `
             --runtime $rid `
             --no-restore `
+            --disable-build-servers `
             '-p:PublishAot=true' `
             '-p:TreatWarningsAsErrors=true' `
             '-p:TrimmerSingleWarn=false' `
@@ -218,7 +219,7 @@ try {
         & dotnet restore $msbuildConsumer --configfile $consumerNuGetConfig --packages $msbuildCache "-p:DscPackageVersion=$Version"
         if ($LASTEXITCODE -ne 0) { throw 'Local-package MSBuild consumer restore failed.' }
 
-        & dotnet run --project $msbuildConsumer --configuration $Configuration --no-restore "-p:DscPackageVersion=$Version"
+        & dotnet run --project $msbuildConsumer --configuration $Configuration --no-restore --disable-build-servers "-p:DscPackageVersion=$Version"
         if ($LASTEXITCODE -ne 0) { throw 'Local-package MSBuild consumer execution failed.' }
     } finally {
         if (Test-Path -LiteralPath $msbuildCache) {
