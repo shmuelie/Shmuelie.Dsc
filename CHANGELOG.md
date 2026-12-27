@@ -7,11 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-26
+
 ### Added
-- Multi-target all 19 library packages for `net10.0` and `net11.0` (#73).
+- Multi-target all 19 library packages for `net10.0` and `net11.0` (#73, #110).
 
 ### Changed
-- Upgrade the repository SDK to .NET 11 (`11.0.101`) and target `net11.0` for `.NET` tools (`Shmuelie.Dsc.ResourceGen`, `Shmuelie.Dsc.Tools.*`) and the `Shmuelie.Dsc.ResourceGen.Build` MSBuild task (#73).
+- Upgrade the repository SDK to .NET 11 (`11.0.101`) and target `net11.0` for `.NET` tools (`Shmuelie.Dsc.ResourceGen`, `Shmuelie.Dsc.Tools.*`) and the `Shmuelie.Dsc.ResourceGen.Build` MSBuild task (#73, #110).
+- `Shmuelie.Dsc.ResourceGen.Build`: Update `Microsoft.Build.Framework` and `Microsoft.Build.Utilities.Core` references to `18.13.1` (#108).
 
 ## [1.2.2] - 2026-12-23
 
@@ -49,7 +52,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Shmuelie.Dsc.ResourceGen`: `.NET` tool (`dsc-resourcegen`) generating NativeAOT-compatible C# resource models from DSC v3 JSON Schemas.
 - CI validation, NuGet packaging verification harness, and OIDC Trusted Publishing release workflow.
 
-[Unreleased]: https://github.com/shmuelie/Shmuelie.Dsc/compare/v1.2.2...HEAD
+[Unreleased]: https://github.com/shmuelie/Shmuelie.Dsc/compare/v1.3.0...HEAD
+[1.3.0]: https://github.com/shmuelie/Shmuelie.Dsc/releases/tag/v1.3.0
 [1.2.2]: https://github.com/shmuelie/Shmuelie.Dsc/releases/tag/v1.2.2
 [1.2.1]: https://github.com/shmuelie/Shmuelie.Dsc/releases/tag/v1.2.1
 [1.2.0]: https://github.com/shmuelie/Shmuelie.Dsc/releases/tag/v1.2.0
