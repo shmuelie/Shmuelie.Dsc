@@ -54,7 +54,7 @@ Pass `--bundle` to emit a single `*.dsc.manifests.json` multi-resource manifest 
 ## Windows (`Shmuelie.Dsc.Windows/*`)
 
 - **Tool:** `Shmuelie.Dsc.Tools.Windows` (`shmuelie-dsc-windows`, Windows runtime; builds/packs cross-platform and returns exit code `3` / `Unsupported` on non-Windows)
-- **Provider Models:** `Shmuelie.Dsc.Resources.Shmuelie.Windows` (cross-platform `net10.0`)
+- **Provider Models:** `Shmuelie.Dsc.Resources.Shmuelie.Windows` (cross-platform `net10.0` / `net11.0`)
 
 | Resource Type | Subcommand | Description |
 | --- | --- | --- |

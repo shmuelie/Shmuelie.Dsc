@@ -2,7 +2,7 @@
 
   <PropertyGroup>
     <RootNamespace>Shmuelie.Dsc.Resources.PSResourceGet</RootNamespace>
-    <Description>Strongly-typed, NativeAOT-compatible .NET 10 DSC v3 resource models and System.Text.Json serializer context for Microsoft.PowerShell.PSResourceGet/PSResourceList.</Description>
+    <Description>Strongly-typed, NativeAOT-compatible .NET 10 &amp; .NET 11 DSC v3 resource models and System.Text.Json serializer context for Microsoft.PowerShell.PSResourceGet/PSResourceList.</Description>
     <PackageTags>$(PackageTags);PowerShell;PSResourceGet</PackageTags>
   </PropertyGroup>
 

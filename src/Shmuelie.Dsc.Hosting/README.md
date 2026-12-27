@@ -1,6 +1,6 @@
 # Shmuelie.Dsc.Hosting
 
-Portable, trim-safe, NativeAOT-compatible .NET 10 hosting library for building DSC v3 resource `.NET` tools and native executables that expose every resource over **both** the DSC v3 CLI (`get` / `test` / `set` / `schema`) and persistent newline-delimited **JSON-RPC 2.0** (`rpc`) transports from a single handler implementation.
+Portable, trim-safe, NativeAOT-compatible .NET 10 & .NET 11 hosting library for building DSC v3 resource `.NET` tools and native executables that expose every resource over **both** the DSC v3 CLI (`get` / `test` / `set` / `schema`) and persistent newline-delimited **JSON-RPC 2.0** (`rpc`) transports from a single handler implementation.
 
 ## Features
 

@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Multi-target all 19 library packages for `net10.0` and `net11.0` (#73).
+
+### Changed
+- Upgrade the repository SDK to .NET 11 (`11.0.101`) and target `net11.0` for `.NET` tools (`Shmuelie.Dsc.ResourceGen`, `Shmuelie.Dsc.Tools.*`) and the `Shmuelie.Dsc.ResourceGen.Build` MSBuild task (#73).
+
 ## [1.2.2] - 2026-12-23
 
 ### Fixed

@@ -1,12 +1,12 @@
 ---
 _layout: landing
 title: Shmuelie.Dsc
-description: Portable, trim-safe, NativeAOT-compatible .NET 10 libraries and dual-transport CLI + JSON-RPC 2.0 tooling for Microsoft Desired State Configuration (DSC) v3.
+description: Portable, trim-safe, NativeAOT-compatible .NET 10 & .NET 11 libraries and dual-transport CLI + JSON-RPC 2.0 tooling for Microsoft Desired State Configuration (DSC) v3.
 ---
 
 # Shmuelie.Dsc
 
-Portable, trim-safe, NativeAOT-compatible .NET 10 libraries and tooling for **Microsoft Desired State Configuration (DSC) v3**.
+Portable, trim-safe, NativeAOT-compatible .NET 10 & .NET 11 libraries and .NET 11 tooling for **Microsoft Desired State Configuration (DSC) v3**.
 
 Every library disables reflection-based JSON serialization (`JsonSerializerIsReflectionEnabledByDefault=false`), ships source-generated `System.Text.Json` contexts, and implements structural value equality across all models.
 
@@ -23,6 +23,6 @@ Every library disables reflection-based JSON serialization (`JsonSerializerIsRef
 ## Design Guarantees
 
 - **Zero runtime reflection**: All serialization uses `System.Text.Json` source generation (`JsonSerializerContext`) and passes `PublishAot=true` smoke tests with zero `IL2xxx`/`IL3xxx` warnings.
-- **Zero third-party runtime dependencies**: Core and resource provider libraries depend only on `Shmuelie.Dsc.Json` and the .NET 10 BCL.
+- **Zero third-party runtime dependencies**: Core and resource provider libraries depend only on `Shmuelie.Dsc.Json` and the .NET BCL (`net10.0` and `net11.0`).
 - **Structural equality**: Collections, dictionaries, and `JsonElement` properties compare by value for deterministic diffing and testing.
 - **Public API tracking**: All 19 library assemblies are tracked with `PublicApiAnalyzers` and `EnablePackageValidation=true`.

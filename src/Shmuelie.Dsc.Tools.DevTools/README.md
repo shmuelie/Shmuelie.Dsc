@@ -1,6 +1,6 @@
 # Shmuelie.Dsc.Tools.DevTools (`shmuelie-dsc-devtools`)
 
-Cross-platform .NET 10 DSC v3 tool hosting the `Shmuelie.Dsc.DevTools/*` resources over both CLI (`get`/`test`/`set`/`schema`) and persistent JSON-RPC 2.0 (`rpc`).
+Cross-platform .NET 11 DSC v3 tool hosting the `Shmuelie.Dsc.DevTools/*` resources over both CLI (`get`/`test`/`set`/`schema`) and persistent JSON-RPC 2.0 (`rpc`).
 
 ## Install
 

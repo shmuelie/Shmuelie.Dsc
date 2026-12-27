@@ -4,7 +4,7 @@ Thank you for your interest in contributing to `Shmuelie.Dsc`!
 
 ## Prerequisites
 
-- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) (pinned via `global.json`)
+- [.NET 11 SDK](https://dotnet.microsoft.com/download/dotnet/11.0) (pinned via `global.json`) and the [.NET 10 runtime](https://dotnet.microsoft.com/download/dotnet/10.0) for executing multi-targeted `net10.0` tests
 - PowerShell 7.4+ (`pwsh`) for running the packaging verification harness
 
 ## Building, Testing, and Validating Locally

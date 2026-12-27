@@ -1,6 +1,6 @@
 # Shmuelie.Dsc.Json
 
-A portable .NET 10 library defining strongly-typed C# models and a
+A portable .NET 10 & .NET 11 library defining strongly-typed C# models and a
 `System.Text.Json` source-generated serializer context (`DscJsonSerializerContext`)
 mirroring the DSC v3 configuration document and operation result JSON schemas.
 It has no external package dependencies, declares `IsAotCompatible=true`, and

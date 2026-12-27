@@ -1,6 +1,6 @@
 # Shmuelie.Dsc.Resources.FileSystem
 
-Strongly-typed, NativeAOT-compatible .NET 10 DSC v3 resource models and a source-generated `System.Text.Json` serializer context for the official `Microsoft.Filesystem.File/Content` resource.
+Strongly-typed, NativeAOT-compatible .NET 10 & .NET 11 DSC v3 resource models and a source-generated `System.Text.Json` serializer context for the official `Microsoft.Filesystem.File/Content` resource.
 
 ## Resource Types
 

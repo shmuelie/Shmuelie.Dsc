@@ -1,6 +1,6 @@
 # Shmuelie.Dsc.ExportMatcher
 
-A portable .NET 10 in-memory library that ranks candidate DSC v3 export
+A portable .NET 10 & .NET 11 in-memory library that ranks candidate DSC v3 export
 configurations against a target resolved configuration using resource and
 property similarity. It depends only on `Shmuelie.Dsc.Json`, declares
 `IsAotCompatible=true`, and never invokes DSC or modifies host state.

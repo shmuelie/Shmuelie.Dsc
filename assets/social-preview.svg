@@ -38,7 +38,7 @@
 
   <!-- Right typography -->
   <text x="410" y="232" fill="#FFFFFF" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="76" font-weight="700" letter-spacing="-1.5">Shmuelie.Dsc</text>
-  <text x="410" y="298" fill="#E0F2FE" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="31" font-weight="400">NativeAOT .NET 10 Libraries &amp; Tooling</text>
+  <text x="410" y="298" fill="#E0F2FE" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="31" font-weight="400">NativeAOT .NET 10 &amp; 11 Libraries &amp; Tooling</text>
   <text x="410" y="340" fill="#BAE6FD" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="31" font-weight="400">for Microsoft DSC v3</text>
 
   <!-- Feature pills -->

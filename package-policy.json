@@ -8,7 +8,8 @@
     "icon": "icon.png",
     "requirePublicApi": true,
     "frameworks": [
-      { "tfm": "net10.0", "assemblies": ["Shmuelie.Dsc.Json"], "dependencies": [] }
+      { "tfm": "net10.0", "assemblies": ["Shmuelie.Dsc.Json"], "dependencies": [] },
+      { "tfm": "net11.0", "assemblies": ["Shmuelie.Dsc.Json"], "dependencies": [] }
     ]
   },
   {
@@ -22,6 +23,13 @@
     "frameworks": [
       {
         "tfm": "net10.0",
+        "assemblies": ["Shmuelie.Dsc.Cli"],
+        "dependencies": [
+          { "id": "Shmuelie.Dsc.Json", "version": "{{version}}", "include": "", "exclude": "Build,Analyzers" }
+        ]
+      },
+      {
+        "tfm": "net11.0",
         "assemblies": ["Shmuelie.Dsc.Cli"],
         "dependencies": [
           { "id": "Shmuelie.Dsc.Json", "version": "{{version}}", "include": "", "exclude": "Build,Analyzers" }
@@ -44,6 +52,13 @@
         "dependencies": [
           { "id": "Shmuelie.Dsc.Json", "version": "{{version}}", "include": "", "exclude": "Build,Analyzers" }
         ]
+      },
+      {
+        "tfm": "net11.0",
+        "assemblies": ["Shmuelie.Dsc.Yaml"],
+        "dependencies": [
+          { "id": "Shmuelie.Dsc.Json", "version": "{{version}}", "include": "", "exclude": "Build,Analyzers" }
+        ]
       }
     ]
   },
@@ -62,6 +77,13 @@
         "dependencies": [
           { "id": "Shmuelie.Dsc.Json", "version": "{{version}}", "include": "", "exclude": "Build,Analyzers" }
         ]
+      },
+      {
+        "tfm": "net11.0",
+        "assemblies": ["Shmuelie.Dsc.JsonRpc.Server"],
+        "dependencies": [
+          { "id": "Shmuelie.Dsc.Json", "version": "{{version}}", "include": "", "exclude": "Build,Analyzers" }
+        ]
       }
     ]
   },
@@ -76,6 +98,13 @@
     "frameworks": [
       {
         "tfm": "net10.0",
+        "assemblies": ["Shmuelie.Dsc.JsonRpc.Client"],
+        "dependencies": [
+          { "id": "Shmuelie.Dsc.Json", "version": "{{version}}", "include": "", "exclude": "Build,Analyzers" }
+        ]
+      },
+      {
+        "tfm": "net11.0",
         "assemblies": ["Shmuelie.Dsc.JsonRpc.Client"],
         "dependencies": [
           { "id": "Shmuelie.Dsc.Json", "version": "{{version}}", "include": "", "exclude": "Build,Analyzers" }
@@ -99,6 +128,14 @@
           { "id": "Shmuelie.Dsc.Json", "version": "{{version}}", "include": "", "exclude": "Build,Analyzers" },
           { "id": "Shmuelie.Dsc.JsonRpc.Server", "version": "{{version}}", "include": "", "exclude": "Build,Analyzers" }
         ]
+      },
+      {
+        "tfm": "net11.0",
+        "assemblies": ["Shmuelie.Dsc.Hosting"],
+        "dependencies": [
+          { "id": "Shmuelie.Dsc.Json", "version": "{{version}}", "include": "", "exclude": "Build,Analyzers" },
+          { "id": "Shmuelie.Dsc.JsonRpc.Server", "version": "{{version}}", "include": "", "exclude": "Build,Analyzers" }
+        ]
       }
     ]
   },
@@ -113,6 +150,13 @@
     "frameworks": [
       {
         "tfm": "net10.0",
+        "assemblies": ["Shmuelie.Dsc.ExportMatcher"],
+        "dependencies": [
+          { "id": "Shmuelie.Dsc.Json", "version": "{{version}}", "include": "", "exclude": "Build,Analyzers" }
+        ]
+      },
+      {
+        "tfm": "net11.0",
         "assemblies": ["Shmuelie.Dsc.ExportMatcher"],
         "dependencies": [
           { "id": "Shmuelie.Dsc.Json", "version": "{{version}}", "include": "", "exclude": "Build,Analyzers" }
@@ -135,6 +179,13 @@
         "dependencies": [
           { "id": "Shmuelie.Dsc.Json", "version": "{{version}}", "include": "", "exclude": "Build,Analyzers" }
         ]
+      },
+      {
+        "tfm": "net11.0",
+        "assemblies": ["Shmuelie.Dsc.Resources"],
+        "dependencies": [
+          { "id": "Shmuelie.Dsc.Json", "version": "{{version}}", "include": "", "exclude": "Build,Analyzers" }
+        ]
       }
     ]
   },
@@ -149,6 +200,13 @@
     "frameworks": [
       {
         "tfm": "net10.0",
+        "assemblies": ["Shmuelie.Dsc.Resources.WinGet"],
+        "dependencies": [
+          { "id": "Shmuelie.Dsc.Json", "version": "{{version}}", "include": "", "exclude": "Build,Analyzers" }
+        ]
+      },
+      {
+        "tfm": "net11.0",
         "assemblies": ["Shmuelie.Dsc.Resources.WinGet"],
         "dependencies": [
           { "id": "Shmuelie.Dsc.Json", "version": "{{version}}", "include": "", "exclude": "Build,Analyzers" }
@@ -171,6 +229,13 @@
         "dependencies": [
           { "id": "Shmuelie.Dsc.Json", "version": "{{version}}", "include": "", "exclude": "Build,Analyzers" }
         ]
+      },
+      {
+        "tfm": "net11.0",
+        "assemblies": ["Shmuelie.Dsc.Resources.PSResourceGet"],
+        "dependencies": [
+          { "id": "Shmuelie.Dsc.Json", "version": "{{version}}", "include": "", "exclude": "Build,Analyzers" }
+        ]
       }
     ]
   },
@@ -185,6 +250,13 @@
     "frameworks": [
       {
         "tfm": "net10.0",
+        "assemblies": ["Shmuelie.Dsc.Resources.VisualStudio"],
+        "dependencies": [
+          { "id": "Shmuelie.Dsc.Json", "version": "{{version}}", "include": "", "exclude": "Build,Analyzers" }
+        ]
+      },
+      {
+        "tfm": "net11.0",
         "assemblies": ["Shmuelie.Dsc.Resources.VisualStudio"],
         "dependencies": [
           { "id": "Shmuelie.Dsc.Json", "version": "{{version}}", "include": "", "exclude": "Build,Analyzers" }
@@ -207,6 +279,13 @@
         "dependencies": [
           { "id": "Shmuelie.Dsc.Json", "version": "{{version}}", "include": "", "exclude": "Build,Analyzers" }
         ]
+      },
+      {
+        "tfm": "net11.0",
+        "assemblies": ["Shmuelie.Dsc.Resources.Appx"],
+        "dependencies": [
+          { "id": "Shmuelie.Dsc.Json", "version": "{{version}}", "include": "", "exclude": "Build,Analyzers" }
+        ]
       }
     ]
   },
@@ -221,6 +300,13 @@
     "frameworks": [
       {
         "tfm": "net10.0",
+        "assemblies": ["Shmuelie.Dsc.Resources.Git"],
+        "dependencies": [
+          { "id": "Shmuelie.Dsc.Json", "version": "{{version}}", "include": "", "exclude": "Build,Analyzers" }
+        ]
+      },
+      {
+        "tfm": "net11.0",
         "assemblies": ["Shmuelie.Dsc.Resources.Git"],
         "dependencies": [
           { "id": "Shmuelie.Dsc.Json", "version": "{{version}}", "include": "", "exclude": "Build,Analyzers" }
@@ -243,6 +329,13 @@
         "dependencies": [
           { "id": "Shmuelie.Dsc.Json", "version": "{{version}}", "include": "", "exclude": "Build,Analyzers" }
         ]
+      },
+      {
+        "tfm": "net11.0",
+        "assemblies": ["Shmuelie.Dsc.Resources.FileSystem"],
+        "dependencies": [
+          { "id": "Shmuelie.Dsc.Json", "version": "{{version}}", "include": "", "exclude": "Build,Analyzers" }
+        ]
       }
     ]
   },
@@ -257,6 +350,13 @@
     "frameworks": [
       {
         "tfm": "net10.0",
+        "assemblies": ["Shmuelie.Dsc.Resources.WindowsUpdate"],
+        "dependencies": [
+          { "id": "Shmuelie.Dsc.Json", "version": "{{version}}", "include": "", "exclude": "Build,Analyzers" }
+        ]
+      },
+      {
+        "tfm": "net11.0",
         "assemblies": ["Shmuelie.Dsc.Resources.WindowsUpdate"],
         "dependencies": [
           { "id": "Shmuelie.Dsc.Json", "version": "{{version}}", "include": "", "exclude": "Build,Analyzers" }
@@ -279,6 +379,13 @@
         "dependencies": [
           { "id": "Shmuelie.Dsc.Json", "version": "{{version}}", "include": "", "exclude": "Build,Analyzers" }
         ]
+      },
+      {
+        "tfm": "net11.0",
+        "assemblies": ["Shmuelie.Dsc.Resources.WindowsDeveloper"],
+        "dependencies": [
+          { "id": "Shmuelie.Dsc.Json", "version": "{{version}}", "include": "", "exclude": "Build,Analyzers" }
+        ]
       }
     ]
   },
@@ -297,6 +404,13 @@
         "dependencies": [
           { "id": "Shmuelie.Dsc.Json", "version": "{{version}}", "include": "", "exclude": "Build,Analyzers" }
         ]
+      },
+      {
+        "tfm": "net11.0",
+        "assemblies": ["Shmuelie.Dsc.Resources.Shmuelie.FileSystem"],
+        "dependencies": [
+          { "id": "Shmuelie.Dsc.Json", "version": "{{version}}", "include": "", "exclude": "Build,Analyzers" }
+        ]
       }
     ]
   },
@@ -308,7 +422,7 @@
     "license": { "type": "expression", "value": "MIT" },
     "icon": "icon.png",
     "toolCommandName": "shmuelie-dsc-fs",
-    "tfm": "net10.0"
+    "tfm": "net11.0"
   },
   {
     "packageId": "Shmuelie.Dsc.Resources.Shmuelie.DevTools",
@@ -325,6 +439,13 @@
         "dependencies": [
           { "id": "Shmuelie.Dsc.Json", "version": "{{version}}", "include": "", "exclude": "Build,Analyzers" }
         ]
+      },
+      {
+        "tfm": "net11.0",
+        "assemblies": ["Shmuelie.Dsc.Resources.Shmuelie.DevTools"],
+        "dependencies": [
+          { "id": "Shmuelie.Dsc.Json", "version": "{{version}}", "include": "", "exclude": "Build,Analyzers" }
+        ]
       }
     ]
   },
@@ -336,7 +457,7 @@
     "license": { "type": "expression", "value": "MIT" },
     "icon": "icon.png",
     "toolCommandName": "shmuelie-dsc-devtools",
-    "tfm": "net10.0"
+    "tfm": "net11.0"
   },
   {
     "packageId": "Shmuelie.Dsc.Resources.Shmuelie.Windows",
@@ -353,6 +474,13 @@
         "dependencies": [
           { "id": "Shmuelie.Dsc.Json", "version": "{{version}}", "include": "", "exclude": "Build,Analyzers" }
         ]
+      },
+      {
+        "tfm": "net11.0",
+        "assemblies": ["Shmuelie.Dsc.Resources.Shmuelie.Windows"],
+        "dependencies": [
+          { "id": "Shmuelie.Dsc.Json", "version": "{{version}}", "include": "", "exclude": "Build,Analyzers" }
+        ]
       }
     ]
   },
@@ -364,7 +492,7 @@
     "license": { "type": "expression", "value": "MIT" },
     "icon": "icon.png",
     "toolCommandName": "shmuelie-dsc-windows",
-    "tfm": "net10.0"
+    "tfm": "net11.0"
   },
   {
     "packageId": "Shmuelie.Dsc.ResourceGen",
@@ -374,7 +502,7 @@
     "license": { "type": "expression", "value": "MIT" },
     "icon": "icon.png",
     "toolCommandName": "dsc-resourcegen",
-    "tfm": "net10.0"
+    "tfm": "net11.0"
   },
   {
     "packageId": "Shmuelie.Dsc.ResourceGen.Build",
@@ -383,7 +511,7 @@
     "authors": "Shmueli Englard",
     "license": { "type": "expression", "value": "MIT" },
     "icon": "icon.png",
-    "tfm": "net10.0"
+    "tfm": "net11.0"
   },
   {
     "packageId": "Shmuelie.Dsc.SchemaGen",

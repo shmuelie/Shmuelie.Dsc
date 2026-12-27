@@ -1,6 +1,6 @@
 # Shmuelie.Dsc.Tools.Windows (`shmuelie-dsc-windows`)
 
-.NET 10 DSC v3 tool hosting the `Shmuelie.Dsc.Windows/*` Windows-focused resources over both CLI (`get`/`test`/`set`/`schema`) and persistent JSON-RPC 2.0 (`rpc`).
+.NET 11 DSC v3 tool hosting the `Shmuelie.Dsc.Windows/*` Windows-focused resources over both CLI (`get`/`test`/`set`/`schema`) and persistent JSON-RPC 2.0 (`rpc`).
 
 ## Install
 
