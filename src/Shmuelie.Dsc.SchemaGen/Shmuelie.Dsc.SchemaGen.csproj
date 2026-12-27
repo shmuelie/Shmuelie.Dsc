@@ -1,6 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
+    <TargetFrameworks />
     <TargetFramework>netstandard2.0</TargetFramework>
     <RootNamespace>Shmuelie.Dsc.SchemaGen</RootNamespace>
     <AssemblyName>Shmuelie.Dsc.SchemaGen</AssemblyName>

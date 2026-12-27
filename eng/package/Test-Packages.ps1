@@ -88,8 +88,10 @@ try {
         }
     }
 
-    & dotnet run --project $consumer --configuration $Configuration --no-restore "-p:DscPackageVersion=$Version"
-    if ($LASTEXITCODE -ne 0) { throw 'Local-package consumer execution failed.' }
+    foreach ($consumerTfm in @('net10.0', 'net11.0')) {
+        & dotnet run --project $consumer --framework $consumerTfm --configuration $Configuration --no-restore "-p:DscPackageVersion=$Version"
+        if ($LASTEXITCODE -ne 0) { throw "Local-package consumer execution failed for '$consumerTfm'." }
+    }
 
     if (-not $SkipAot) {
         # Real NativeAOT publish & native binary execution smoke test
@@ -99,6 +101,7 @@ try {
             '--configfile', $aotNuGetConfig,
             '--packages', $aotCache,
             '--runtime', $rid,
+            '-p:TargetFramework=net11.0',
             '-p:PublishAot=true',
             "-p:DscPackageVersion=$Version"
         )
@@ -124,6 +127,7 @@ try {
         }
 
         & dotnet publish $consumer `
+            --framework net11.0 `
             --configuration $Configuration `
             --runtime $rid `
             --no-restore `
