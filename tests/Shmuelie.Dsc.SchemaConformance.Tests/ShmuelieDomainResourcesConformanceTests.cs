@@ -4,8 +4,10 @@ using Shmuelie.Dsc.Hosting;
 using Shmuelie.Dsc.Json;
 using Shmuelie.Dsc.Resources.Shmuelie.DevTools;
 using Shmuelie.Dsc.Resources.Shmuelie.FileSystem;
+using Shmuelie.Dsc.Resources.Shmuelie.Store;
 using Shmuelie.Dsc.Resources.Shmuelie.Windows;
 using Shmuelie.Dsc.Tools.DevTools;
+using Shmuelie.Dsc.Tools.Store;
 using Shmuelie.Dsc.Tools.Windows;
 using FileSystemProgram = Shmuelie.Dsc.Tools.FileSystem.Program;
 
@@ -16,7 +18,7 @@ public sealed class ShmuelieDomainResourcesConformanceTests
     private const string DocumentSchemaUri = "https://aka.ms/dsc/schemas/v3/bundled/config/document.json";
 
     [Fact]
-    public async Task AllSixteenResources_ManifestsAndSchemas_AreCompleteAndDsc33Conformant()
+    public async Task AllEighteenResources_ManifestsAndSchemas_AreCompleteAndDsc33Conformant()
     {
         JsonSchema dsc33ManifestSchema = SchemaValidator.LoadSchema("bundled/resource/manifest.json");
         DscResourceHost[] hosts =
@@ -24,6 +26,7 @@ public sealed class ShmuelieDomainResourcesConformanceTests
             FileSystemProgram.CreateHost(),
             DevToolsHostFactory.Create(),
             WindowsHostFactory.Create(),
+            StoreHostFactory.Create(),
         ];
 
         HashSet<string> resourceTypes = new(StringComparer.Ordinal);
@@ -131,15 +134,16 @@ public sealed class ShmuelieDomainResourcesConformanceTests
             }
         }
 
-        Assert.Equal(16, resourceTypes.Count);
+        Assert.Equal(18, resourceTypes.Count);
     }
 
     [Fact]
-    public async Task AllSixteenProviderModels_ConformToEmittedResourceSchemas_AndRejectUnknownProperties()
+    public async Task AllEighteenProviderModels_ConformToEmittedResourceSchemas_AndRejectUnknownProperties()
     {
         DscResourceHost fsHost = FileSystemProgram.CreateHost();
         DscResourceHost devHost = DevToolsHostFactory.Create();
         DscResourceHost winHost = WindowsHostFactory.Create();
+        DscResourceHost storeHost = StoreHostFactory.Create();
 
         (DscResourceHost Host, string Command, string ValidJson, string InvalidJson)[] cases =
         [
@@ -196,9 +200,17 @@ public sealed class ShmuelieDomainResourcesConformanceTests
             (winHost, "vs-settings",
                 JsonSerializer.Serialize(new VsSettingsProperties { ProductId = "Microsoft.VisualStudio.Product.Enterprise", ChannelId = "18", SettingsFile = "vs.vssettings", TimeoutSeconds = 180, LocalAppDataDir = @"C:\Temp", InSync = true }, ShmuelieWindowsResourcesJsonSerializerContext.Default.VsSettingsProperties),
                 """{"productId":"P","channelId":"18","settingsFile":"vs.vssettings","timeoutSeconds":0}"""),
+
+            // Store (2)
+            (storeHost, "app",
+                JsonSerializer.Serialize(new StoreAppProperties { Product = "9N0DX20HK701", PackageId = "Microsoft.WindowsTerminal_8wekyb3d8bbwe", EnsureLatest = true, Installed = true, Version = "1.22.10352.0", UpdateAvailable = false }, ShmuelieStoreResourcesJsonSerializerContext.Default.StoreAppProperties),
+                """{"product":""}"""),
+            (storeHost, "app-updates",
+                JsonSerializer.Serialize(new StoreAppUpdatesProperties { Filter = "Microsoft", Apply = true, UpToDate = true, PendingCount = 0, PendingApps = [] }, ShmuelieStoreResourcesJsonSerializerContext.Default.StoreAppUpdatesProperties),
+                """{"filter":""}"""),
         ];
 
-        Assert.Equal(16, cases.Length);
+        Assert.Equal(18, cases.Length);
 
         foreach ((DscResourceHost host, string command, string validJson, string invalidJson) in cases)
         {
@@ -218,7 +230,7 @@ public sealed class ShmuelieDomainResourcesConformanceTests
     }
 
     [Fact]
-    public void ConfigurationDocumentWithAllSixteenResources_ConformsToDscDocumentSchema()
+    public void ConfigurationDocumentWithAllEighteenResources_ConformsToDscDocumentSchema()
     {
         DscConfigurationDocument doc = new()
         {
@@ -241,16 +253,18 @@ public sealed class ShmuelieDomainResourcesConformanceTests
                 DscConfigurationResource.FromResource(new ScheduledTaskResource { Name = "r14", Properties = new ScheduledTaskProperties { Name = "Task1", Execute = "cmd.exe" } }, ShmuelieWindowsResourcesJsonSerializerContext.Default.ScheduledTaskResource),
                 DscConfigurationResource.FromResource(new LocalGroupMemberResource { Name = "r15", Properties = new LocalGroupMemberProperties { GroupName = "Administrators", Members = ["alice"] } }, ShmuelieWindowsResourcesJsonSerializerContext.Default.LocalGroupMemberResource),
                 DscConfigurationResource.FromResource(new VsSettingsResource { Name = "r16", Properties = new VsSettingsProperties { ProductId = "Microsoft.VisualStudio.Product.Enterprise", ChannelId = "18", SettingsFile = "vs.vssettings" } }, ShmuelieWindowsResourcesJsonSerializerContext.Default.VsSettingsResource),
+                DscConfigurationResource.FromResource(new StoreAppResource { Name = "r17", Properties = new StoreAppProperties { Product = "9N0DX20HK701" } }, ShmuelieStoreResourcesJsonSerializerContext.Default.StoreAppResource),
+                DscConfigurationResource.FromResource(new StoreAppUpdatesResource { Name = "r18", Properties = new StoreAppUpdatesProperties { Filter = "Microsoft" } }, ShmuelieStoreResourcesJsonSerializerContext.Default.StoreAppUpdatesResource),
             ],
         };
 
         string json = JsonSerializer.Serialize(doc, DscJsonSerializerContext.Default.DscConfigurationDocument);
         JsonSchema docSchema = SchemaValidator.LoadSchema("bundled/config/document.json");
-        SchemaValidator.AssertValid(docSchema, json, "ConfigurationDocument with all 16 Shmuelie.Dsc domain resources");
+        SchemaValidator.AssertValid(docSchema, json, "ConfigurationDocument with all 18 Shmuelie.Dsc domain resources");
     }
 
     [Fact]
-    public async Task AllSixteenResources_AbsentStateGetAndTest_ConformToEmittedSchemas()
+    public async Task AllEighteenResources_AbsentStateGetAndTest_ConformToEmittedSchemas()
     {
         string tempRoot = Path.Combine(Path.GetTempPath(), "shmuelie-dsc-absent-check-" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(tempRoot);
@@ -284,6 +298,9 @@ public sealed class ShmuelieDomainResourcesConformanceTests
                 scheduledTaskStore: new EmptyScheduledTaskStore(),
                 processRunner: absentRunner,
                 vsEnvironment: new EmptyVsEnvironment(Path.Combine(tempRoot, "vs-localappdata")));
+            DscResourceHost storeHost = StoreHostFactory.Create(
+                platform: new FakeStorePlatform(),
+                processRunner: absentRunner);
 
             (DscResourceHost Host, string Command, string InputJson)[] cases =
             [
@@ -324,9 +341,15 @@ public sealed class ShmuelieDomainResourcesConformanceTests
                     JsonSerializer.Serialize(new LocalGroupMemberProperties { GroupName = "Hyper-V Administrators", Members = ["alice"] }, ShmuelieWindowsResourcesJsonSerializerContext.Default.LocalGroupMemberProperties)),
                 (winHost, "vs-settings",
                     JsonSerializer.Serialize(new VsSettingsProperties { ProductId = "Microsoft.VisualStudio.Product.Enterprise", ChannelId = "18", SettingsFile = sampleVsSettings, LocalAppDataDir = Path.Combine(tempRoot, "vs-localappdata") }, ShmuelieWindowsResourcesJsonSerializerContext.Default.VsSettingsProperties)),
+
+                // Store (2)
+                (storeHost, "app",
+                    JsonSerializer.Serialize(new StoreAppProperties { Product = "9N0DX20HK701" }, ShmuelieStoreResourcesJsonSerializerContext.Default.StoreAppProperties)),
+                (storeHost, "app-updates",
+                    JsonSerializer.Serialize(new StoreAppUpdatesProperties(), ShmuelieStoreResourcesJsonSerializerContext.Default.StoreAppUpdatesProperties)),
             ];
 
-            Assert.Equal(16, cases.Length);
+            Assert.Equal(18, cases.Length);
 
             foreach ((DscResourceHost host, string command, string inputJson) in cases)
             {
@@ -374,6 +397,11 @@ public sealed class ShmuelieDomainResourcesConformanceTests
     }
 
     private sealed class FakeWindowsPlatform : IWindowsPlatform
+    {
+        public bool IsWindows => true;
+    }
+
+    private sealed class FakeStorePlatform : IStorePlatform
     {
         public bool IsWindows => true;
     }
