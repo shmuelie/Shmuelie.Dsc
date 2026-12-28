@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-28
+
+### Added
+- `Shmuelie.Dsc.Resources.Shmuelie.DevTools` / `Shmuelie.Dsc.Tools.DevTools`: Add four cross-platform GitHub CLI (`gh`) DSC v3 resources — `Shmuelie.Dsc.DevTools/GitHubCliConfig` (`github-cli-config`), `Shmuelie.Dsc.DevTools/GitHubCliExtension` (`github-cli-extension`), `Shmuelie.Dsc.DevTools/GitHubCliAlias` (`github-cli-alias`), and `Shmuelie.Dsc.DevTools/GitHubCliGitCredential` (`github-cli-git-credential`) — supporting `get`, `test`, `set`, `delete`, `export`, `--what-if`, and `_exist` over both CLI and JSON-RPC 2.0 (#113, #114, #115, #116, #119).
+- `Shmuelie.Dsc.Resources.Shmuelie.Store` / `Shmuelie.Dsc.Tools.Store`: Add a dedicated Microsoft Store CLI (`store.exe`) provider models library (`net10.0`/`net11.0`) and dual-transport `.NET 11` tool (`shmuelie-dsc-store`) hosting `Shmuelie.Dsc.Store/App` (`app`) and `Shmuelie.Dsc.Store/AppUpdates` (`app-updates`) over `store.exe --format jsonl` (#117, #118, #120).
+
 ## [1.3.0] - 2026-12-26
 
 ### Added
@@ -52,7 +58,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Shmuelie.Dsc.ResourceGen`: `.NET` tool (`dsc-resourcegen`) generating NativeAOT-compatible C# resource models from DSC v3 JSON Schemas.
 - CI validation, NuGet packaging verification harness, and OIDC Trusted Publishing release workflow.
 
-[Unreleased]: https://github.com/shmuelie/Shmuelie.Dsc/compare/v1.3.0...HEAD
+[Unreleased]: https://github.com/shmuelie/Shmuelie.Dsc/compare/v1.4.0...HEAD
+[1.4.0]: https://github.com/shmuelie/Shmuelie.Dsc/releases/tag/v1.4.0
 [1.3.0]: https://github.com/shmuelie/Shmuelie.Dsc/releases/tag/v1.3.0
 [1.2.2]: https://github.com/shmuelie/Shmuelie.Dsc/releases/tag/v1.2.2
 [1.2.1]: https://github.com/shmuelie/Shmuelie.Dsc/releases/tag/v1.2.1
