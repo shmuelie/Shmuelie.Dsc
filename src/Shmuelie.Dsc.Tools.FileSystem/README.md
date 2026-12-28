@@ -10,6 +10,8 @@ Cross-platform, trim-safe, NativeAOT-compatible `.NET` tool hosting the `Shmueli
 
 ## Usage
 
+Install as a `.NET` global tool, or download a standalone NativeAOT archive (`shmuelie-dsc-fs-<rid>.zip` / `.tar.gz`, including pre-exported `*.dsc.resource.json` manifests and `SHA256SUMS.txt`) from [GitHub Releases](https://github.com/shmuelie/Shmuelie.Dsc/releases) — no `.NET` runtime required.
+
 ```powershell
 dotnet tool install -g Shmuelie.Dsc.Tools.FileSystem
 

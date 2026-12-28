@@ -25,6 +25,27 @@ shmuelie-dsc-store manifest export --dir ./manifests
 
 Pass `--bundle` to emit a single `*.dsc.manifests.json` multi-resource manifest file per tool, `--transport <cli|both|jsonrpc>` (default `cli`, compatible with DSC 3.3+; pass `--transport both` or `--transport jsonrpc` to opt into DSC 3.4+ JSON-RPC transport declarations; `--cli-only` remains a supported alias for `cli`), or run `<tool> manifest print` to inspect the generated manifests on stdout.
 
+## Standalone NativeAOT Executables (No .NET Required)
+
+Every GitHub Release also publishes self-contained **NativeAOT** archives alongside the `.nupkg` packages so clean machines can run `dsc` bootstrap configurations before any `.NET` runtime or SDK is installed:
+
+| Tool | Archives |
+| --- | --- |
+| `shmuelie-dsc-fs` | `win-x64.zip`, `win-arm64.zip`, `linux-x64.tar.gz`, `linux-arm64.tar.gz`, `osx-arm64.tar.gz` |
+| `shmuelie-dsc-devtools` | `win-x64.zip`, `win-arm64.zip`, `linux-x64.tar.gz`, `linux-arm64.tar.gz`, `osx-arm64.tar.gz` |
+| `shmuelie-dsc-windows` | `win-x64.zip`, `win-arm64.zip` |
+| `shmuelie-dsc-store` | `win-x64.zip`, `win-arm64.zip` |
+
+Each archive contains the native executable plus pre-exported individual DSC 3.3-compatible `*.dsc.resource.json` manifests (as well as `README.md` and `LICENSE`). Verify downloads against the release `SHA256SUMS.txt` file, extract into a directory on `PATH` (or configured in `dsc.settings.json` `resourcePath`), and `dsc` discovers the resources immediately:
+
+```powershell
+# Verify checksum and extract on Windows (PowerShell)
+$expected = (Select-String -Path .\SHA256SUMS.txt -Pattern 'shmuelie-dsc-fs-win-x64\.zip$').Line.Split()[0]
+$actual = (Get-FileHash .\shmuelie-dsc-fs-win-x64.zip -Algorithm SHA256).Hash.ToLowerInvariant()
+if ($actual -cne $expected) { throw 'Checksum mismatch!' }
+Expand-Archive .\shmuelie-dsc-fs-win-x64.zip -DestinationPath C:\Tools\DscResources -Force
+```
+
 ## FileSystem (`Shmuelie.Dsc.FileSystem/*`)
 
 - **Tool:** `Shmuelie.Dsc.Tools.FileSystem` (`shmuelie-dsc-fs`, cross-platform)

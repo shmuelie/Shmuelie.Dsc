@@ -48,6 +48,8 @@ Portable, trim-safe, NativeAOT-compatible .NET 10 & .NET 11 libraries and .NET 1
 | [`Shmuelie.Dsc.Tools.Windows`](src/Shmuelie.Dsc.Tools.Windows/README.md) | `shmuelie-dsc-windows` | `Shmuelie.Dsc.Windows/{RegistryJsonString,ScheduledTask,LocalGroupMember,VsSettings}` |
 | [`Shmuelie.Dsc.Tools.Store`](src/Shmuelie.Dsc.Tools.Store/README.md) | `shmuelie-dsc-store` | `Shmuelie.Dsc.Store/{App,AppUpdates}` |
 
+Standalone NativeAOT archives (`.zip` for `win-x64`/`win-arm64`, `.tar.gz` for `linux-x64`/`linux-arm64`/`osx-arm64` on cross-platform tools) with pre-exported `*.dsc.resource.json` manifests and `SHA256SUMS.txt` are also attached to each [GitHub Release](https://github.com/shmuelie/Shmuelie.Dsc/releases) for clean-machine bootstrap without a pre-installed `.NET` runtime.
+
 Provider schema snapshots and provenance documentation live under [`schemas/providers/`](schemas/providers/README.md).
 
 ## Build and Test

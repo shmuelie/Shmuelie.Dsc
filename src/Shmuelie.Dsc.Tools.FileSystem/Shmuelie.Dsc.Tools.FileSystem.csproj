@@ -5,9 +5,14 @@
     <TargetFramework>net11.0</TargetFramework>
     <OutputType>Exe</OutputType>
     <RootNamespace>Shmuelie.Dsc.Tools.FileSystem</RootNamespace>
-    <AssemblyName>Shmuelie.Dsc.Tools.FileSystem</AssemblyName>
-    <PackAsTool>true</PackAsTool>
     <ToolCommandName>shmuelie-dsc-fs</ToolCommandName>
+    <PublishAot Condition="'$(StandaloneAot)' == 'true'">true</PublishAot>
+    <PublishAot Condition="'$(StandaloneAot)' != 'true'">false</PublishAot>
+    <PackAsTool Condition="'$(StandaloneAot)' != 'true'">true</PackAsTool>
+    <PackAsTool Condition="'$(StandaloneAot)' == 'true'">false</PackAsTool>
+    <AssemblyName Condition="'$(StandaloneAot)' != 'true'">Shmuelie.Dsc.Tools.FileSystem</AssemblyName>
+    <AssemblyName Condition="'$(StandaloneAot)' == 'true'">$(ToolCommandName)</AssemblyName>
+    <IsAotCompatible>true</IsAotCompatible>
     <IncludeSymbols>false</IncludeSymbols>
     <EnablePackageValidation>false</EnablePackageValidation>
     <EnablePublicApiTracking>false</EnablePublicApiTracking>

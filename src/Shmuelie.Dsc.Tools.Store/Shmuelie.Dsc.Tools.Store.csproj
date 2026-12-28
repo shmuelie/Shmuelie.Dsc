@@ -4,12 +4,15 @@
     <TargetFrameworks />
     <TargetFramework>net11.0</TargetFramework>
     <OutputType>Exe</OutputType>
-    <PackAsTool>true</PackAsTool>
     <ToolCommandName>shmuelie-dsc-store</ToolCommandName>
     <RootNamespace>Shmuelie.Dsc.Tools.Store</RootNamespace>
     <Description>Windows DSC v3 CLI and JSON-RPC 2.0 resource tool hosting Shmuelie.Dsc.Store resources (App, AppUpdates) via the Microsoft Store CLI (store.exe).</Description>
     <PackageTags>$(PackageTags);Tool;Windows;MicrosoftStore;Store;Apps;JsonRpc</PackageTags>
-    <PublishAot>false</PublishAot>
+    <PublishAot Condition="'$(StandaloneAot)' == 'true'">true</PublishAot>
+    <PublishAot Condition="'$(StandaloneAot)' != 'true'">false</PublishAot>
+    <PackAsTool Condition="'$(StandaloneAot)' != 'true'">true</PackAsTool>
+    <PackAsTool Condition="'$(StandaloneAot)' == 'true'">false</PackAsTool>
+    <AssemblyName Condition="'$(StandaloneAot)' == 'true'">$(ToolCommandName)</AssemblyName>
     <IsAotCompatible>true</IsAotCompatible>
     <GenerateDocumentationFile>false</GenerateDocumentationFile>
     <IncludeSymbols>false</IncludeSymbols>

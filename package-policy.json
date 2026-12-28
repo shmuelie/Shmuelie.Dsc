@@ -422,7 +422,8 @@
     "license": { "type": "expression", "value": "MIT" },
     "icon": "icon.png",
     "toolCommandName": "shmuelie-dsc-fs",
-    "tfm": "net11.0"
+    "tfm": "net11.0",
+    "standaloneRids": ["win-x64", "win-arm64", "linux-x64", "linux-arm64", "osx-arm64"]
   },
   {
     "packageId": "Shmuelie.Dsc.Resources.Shmuelie.DevTools",
@@ -457,7 +458,8 @@
     "license": { "type": "expression", "value": "MIT" },
     "icon": "icon.png",
     "toolCommandName": "shmuelie-dsc-devtools",
-    "tfm": "net11.0"
+    "tfm": "net11.0",
+    "standaloneRids": ["win-x64", "win-arm64", "linux-x64", "linux-arm64", "osx-arm64"]
   },
   {
     "packageId": "Shmuelie.Dsc.Resources.Shmuelie.Windows",
@@ -492,7 +494,8 @@
     "license": { "type": "expression", "value": "MIT" },
     "icon": "icon.png",
     "toolCommandName": "shmuelie-dsc-windows",
-    "tfm": "net11.0"
+    "tfm": "net11.0",
+    "standaloneRids": ["win-x64", "win-arm64"]
   },
   {
     "packageId": "Shmuelie.Dsc.Resources.Shmuelie.Store",
@@ -527,7 +530,8 @@
     "license": { "type": "expression", "value": "MIT" },
     "icon": "icon.png",
     "toolCommandName": "shmuelie-dsc-store",
-    "tfm": "net11.0"
+    "tfm": "net11.0",
+    "standaloneRids": ["win-x64", "win-arm64"]
   },
   {
     "packageId": "Shmuelie.Dsc.ResourceGen",
