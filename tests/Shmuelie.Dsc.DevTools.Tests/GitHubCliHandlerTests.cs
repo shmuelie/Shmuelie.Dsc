@@ -381,14 +381,14 @@ public sealed class GitHubCliHandlerTests
     [Fact]
     public async Task GitHubCliGitCredential_Export_DeduplicatesGistAndIgnoresNonGhHelpers()
     {
-        const string regexpOutput = """
-            credential.https://github.com.helper 
-            credential.https://github.com.helper !'C:\Program Files\GitHub CLI\gh.exe' auth git-credential
-            credential.https://gist.github.com.helper 
-            credential.https://gist.github.com.helper !'C:\Program Files\GitHub CLI\gh.exe' auth git-credential
-            credential.https://ghe.example.com.helper !/usr/bin/gh auth git-credential
-            credential.https://dev.azure.com.helper manager
-            """;
+        string regexpOutput = string.Join(
+            '\n',
+            "credential.https://github.com.helper ",
+            @"credential.https://github.com.helper !'C:\Program Files\GitHub CLI\gh.exe' auth git-credential",
+            "credential.https://gist.github.com.helper ",
+            @"credential.https://gist.github.com.helper !'C:\Program Files\GitHub CLI\gh.exe' auth git-credential",
+            "credential.https://ghe.example.com.helper !/usr/bin/gh auth git-credential",
+            "credential.https://dev.azure.com.helper manager");
 
         FakeProcessRunner runner = new FakeProcessRunner()
             .WithCommand("git", "/usr/bin/git")
