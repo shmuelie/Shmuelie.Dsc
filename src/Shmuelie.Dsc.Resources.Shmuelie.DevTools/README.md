@@ -13,3 +13,7 @@ Strongly-typed, NativeAOT-compatible .NET 10 & .NET 11 DSC v3 resource models an
 - `VsCodeUserProfileResource` / `VsCodeUserProfileProperties` (`Shmuelie.Dsc.DevTools/VsCodeUserProfile`)
 - `EdgeLocalStateFlagsResource` / `EdgeLocalStateFlagsProperties` (`Shmuelie.Dsc.DevTools/EdgeLocalStateFlags`)
 - `NpmUserConfigResource` / `NpmUserConfigProperties` (`Shmuelie.Dsc.DevTools/NpmUserConfig`)
+- `GitHubCliConfigResource` / `GitHubCliConfigProperties` (`Shmuelie.Dsc.DevTools/GitHubCliConfig`)
+- `GitHubCliExtensionResource` / `GitHubCliExtensionProperties` (`Shmuelie.Dsc.DevTools/GitHubCliExtension`)
+- `GitHubCliAliasResource` / `GitHubCliAliasProperties` (`Shmuelie.Dsc.DevTools/GitHubCliAlias`)
+- `GitHubCliGitCredentialResource` / `GitHubCliGitCredentialProperties` (`Shmuelie.Dsc.DevTools/GitHubCliGitCredential`)

@@ -12,7 +12,7 @@ namespace Shmuelie.Dsc.DevTools.Tests;
 public sealed class DevToolsHostTransportTests
 {
     [Fact]
-    public async Task ManifestPrint_DefaultsToCliAndSupportsDualTransportForAllNineDevToolsResources()
+    public async Task ManifestPrint_DefaultsToCliAndSupportsDualTransportForAllThirteenDevToolsResources()
     {
         DscResourceHost host = DevToolsHostFactory.Create(new FakeProcessRunner());
         StringWriter stdout = new();
@@ -25,7 +25,7 @@ public sealed class DevToolsHostTransportTests
             stdout.ToString(),
             DscJsonSerializerContext.Default.DscResourceManifestList);
         Assert.NotNull(list);
-        Assert.Equal(9, list.Resources.Count);
+        Assert.Equal(13, list.Resources.Count);
         Assert.All(list.Resources, manifest =>
         {
             Assert.Null(manifest.JsonRpc);
@@ -46,7 +46,7 @@ public sealed class DevToolsHostTransportTests
             bothOut.ToString(),
             DscJsonSerializerContext.Default.DscResourceManifestList);
         Assert.NotNull(bothList);
-        Assert.Equal(9, bothList.Resources.Count);
+        Assert.Equal(13, bothList.Resources.Count);
         Assert.All(bothList.Resources, manifest =>
         {
             Assert.NotNull(manifest.JsonRpc);
@@ -121,6 +121,10 @@ public sealed class DevToolsHostTransportTests
         VsCodeUserProfileResource vsc = new() { Name = "vs", Properties = new VsCodeUserProfileProperties { Name = "Work", SourceDir = "/tmp/vsc", UserDataDir = "/tmp/user", Location = "work0001", Configured = true } };
         EdgeLocalStateFlagsResource edge = new() { Name = "ed", Properties = new EdgeLocalStateFlagsProperties { LocalStatePath = "/tmp/Local State", FlagsFile = "/tmp/flags.json", InSync = true } };
         NpmUserConfigResource npm = new() { Name = "np", Properties = new NpmUserConfigProperties { Path = "/tmp/.npmrc", Registry = "https://registry.npmjs.org/", AuthLines = ["@scope:registry=https://example.org/"], InSync = true } };
+        GitHubCliConfigResource ghConfig = new() { Name = "ghc", Properties = new GitHubCliConfigProperties { Key = "git_protocol", Value = "ssh", Host = "github.com", Exist = true } };
+        GitHubCliExtensionResource ghExt = new() { Name = "ghe", Properties = new GitHubCliExtensionProperties { Repository = "github/gh-copilot", Name = "copilot", Pin = "v1.1.1", Exist = true, Version = "v1.1.1" } };
+        GitHubCliAliasResource ghAlias = new() { Name = "gha", Properties = new GitHubCliAliasProperties { Name = "co", Expansion = "pr checkout", Shell = false, Exist = true } };
+        GitHubCliGitCredentialResource ghCred = new() { Name = "ghg", Properties = new GitHubCliGitCredentialProperties { Hostname = "github.com", Force = false, Exist = true } };
 
         Assert.Equal(plugin, JsonSerializer.Deserialize(JsonSerializer.Serialize(plugin, ShmuelieDevToolsResourcesJsonSerializerContext.Default.CopilotPluginResource), ShmuelieDevToolsResourcesJsonSerializerContext.Default.CopilotPluginResource));
         Assert.Equal(market, JsonSerializer.Deserialize(JsonSerializer.Serialize(market, ShmuelieDevToolsResourcesJsonSerializerContext.Default.CopilotMarketplaceResource), ShmuelieDevToolsResourcesJsonSerializerContext.Default.CopilotMarketplaceResource));
@@ -131,10 +135,78 @@ public sealed class DevToolsHostTransportTests
         Assert.Equal(vsc, JsonSerializer.Deserialize(JsonSerializer.Serialize(vsc, ShmuelieDevToolsResourcesJsonSerializerContext.Default.VsCodeUserProfileResource), ShmuelieDevToolsResourcesJsonSerializerContext.Default.VsCodeUserProfileResource));
         Assert.Equal(edge, JsonSerializer.Deserialize(JsonSerializer.Serialize(edge, ShmuelieDevToolsResourcesJsonSerializerContext.Default.EdgeLocalStateFlagsResource), ShmuelieDevToolsResourcesJsonSerializerContext.Default.EdgeLocalStateFlagsResource));
         Assert.Equal(npm, JsonSerializer.Deserialize(JsonSerializer.Serialize(npm, ShmuelieDevToolsResourcesJsonSerializerContext.Default.NpmUserConfigResource), ShmuelieDevToolsResourcesJsonSerializerContext.Default.NpmUserConfigResource));
+        Assert.Equal(ghConfig, JsonSerializer.Deserialize(JsonSerializer.Serialize(ghConfig, ShmuelieDevToolsResourcesJsonSerializerContext.Default.GitHubCliConfigResource), ShmuelieDevToolsResourcesJsonSerializerContext.Default.GitHubCliConfigResource));
+        Assert.Equal(ghExt, JsonSerializer.Deserialize(JsonSerializer.Serialize(ghExt, ShmuelieDevToolsResourcesJsonSerializerContext.Default.GitHubCliExtensionResource), ShmuelieDevToolsResourcesJsonSerializerContext.Default.GitHubCliExtensionResource));
+        Assert.Equal(ghAlias, JsonSerializer.Deserialize(JsonSerializer.Serialize(ghAlias, ShmuelieDevToolsResourcesJsonSerializerContext.Default.GitHubCliAliasResource), ShmuelieDevToolsResourcesJsonSerializerContext.Default.GitHubCliAliasResource));
+        Assert.Equal(ghCred, JsonSerializer.Deserialize(JsonSerializer.Serialize(ghCred, ShmuelieDevToolsResourcesJsonSerializerContext.Default.GitHubCliGitCredentialResource), ShmuelieDevToolsResourcesJsonSerializerContext.Default.GitHubCliGitCredentialResource));
 
         DscConfigurationResource untyped = DscConfigurationResource.FromResource(
             nuget,
             ShmuelieDevToolsResourcesJsonSerializerContext.Default.NuGetSourceResource);
         Assert.Equal(NuGetSourceResource.ResourceType, untyped.Type);
+    }
+
+    [Fact]
+    public async Task CliAndJsonRpc_AgreeOnGitHubCliExportAndDelete()
+    {
+        FakeProcessRunner runner = new FakeProcessRunner()
+            .WithCommand("gh", "/usr/bin/gh")
+            // CLI export
+            .EnqueueResult(0, "co: pr checkout\n")
+            // CLI delete
+            .EnqueueResult(0, "co: pr checkout\n")
+            .EnqueueResult(0, "")
+            // JSON-RPC export
+            .EnqueueResult(0, "co: pr checkout\n")
+            // JSON-RPC delete
+            .EnqueueResult(0, "co: pr checkout\n")
+            .EnqueueResult(0, "");
+
+        DscResourceHost host = DevToolsHostFactory.Create(runner);
+
+        StringWriter exportOut = new();
+        int exportExit = await host.RunAsync(["github-cli-alias", "export"], TextReader.Null, exportOut, new StringWriter(), TestContext.Current.CancellationToken);
+        Assert.Equal(DscHostExitCodes.Success, exportExit);
+        using JsonDocument cliExported = JsonDocument.Parse(exportOut.ToString().Trim());
+        Assert.Equal("co", cliExported.RootElement.GetProperty("name").GetString());
+
+        int deleteExit = await host.RunAsync(
+            ["github-cli-alias", "delete"],
+            new StringReader("""{"name":"co"}"""),
+            new StringWriter(),
+            new StringWriter(),
+            TestContext.Current.CancellationToken);
+        Assert.Equal(DscHostExitCodes.Success, deleteExit);
+
+        using AnonymousPipeServerStream clientToServerOut = new(PipeDirection.Out);
+        using AnonymousPipeClientStream clientToServerIn = new(PipeDirection.In, clientToServerOut.ClientSafePipeHandle);
+        using AnonymousPipeServerStream serverToClientOut = new(PipeDirection.Out);
+        using AnonymousPipeClientStream serverToClientIn = new(PipeDirection.In, serverToClientOut.ClientSafePipeHandle);
+
+        DscJsonRpcServer server = host.CreateJsonRpcServer();
+        Task serverTask = server.ServeAsync(clientToServerIn, serverToClientOut, TestContext.Current.CancellationToken);
+
+        await using (DscJsonRpcClient client = new(serverToClientIn, clientToServerOut))
+        {
+            await client.InitializeAsync(cancellationToken: TestContext.Current.CancellationToken);
+            DscConfigurationDocument rpcExport = await client.ResourceExportAsync(
+                GitHubCliAliasResource.ResourceType,
+                properties: null,
+                TestContext.Current.CancellationToken);
+            Assert.Single(rpcExport.Resources);
+            Assert.Equal("co", rpcExport.Resources[0].Properties!.Value.GetProperty("name").GetString());
+
+            await client.ResourceDeleteAsync(
+                GitHubCliAliasResource.ResourceType,
+                JsonSerializer.SerializeToElement(
+                    new GitHubCliAliasProperties { Name = "co" },
+                    ShmuelieDevToolsResourcesJsonSerializerContext.Default.GitHubCliAliasProperties),
+                TestContext.Current.CancellationToken);
+
+            await client.ShutdownAsync(TestContext.Current.CancellationToken);
+            await client.ExitAsync(TestContext.Current.CancellationToken);
+        }
+
+        await serverTask;
     }
 }
