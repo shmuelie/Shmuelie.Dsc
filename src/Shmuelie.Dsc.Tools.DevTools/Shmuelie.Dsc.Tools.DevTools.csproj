@@ -4,12 +4,15 @@
     <TargetFrameworks />
     <TargetFramework>net11.0</TargetFramework>
     <OutputType>Exe</OutputType>
-    <PackAsTool>true</PackAsTool>
     <ToolCommandName>shmuelie-dsc-devtools</ToolCommandName>
     <RootNamespace>Shmuelie.Dsc.Tools.DevTools</RootNamespace>
     <Description>Cross-platform DSC v3 CLI and JSON-RPC 2.0 resource tool hosting Shmuelie.Dsc.DevTools resources (CopilotPlugin, CopilotMarketplace, UvTool, NuGetSource, PythonRuntime, ClaudeMcpServers, VsCodeUserProfile, EdgeLocalStateFlags, NpmUserConfig, GitHubCliConfig, GitHubCliExtension, GitHubCliAlias, GitHubCliGitCredential).</Description>
     <PackageTags>$(PackageTags);Tool;DevTools;Copilot;Uv;NuGet;Python;Claude;VsCode;Edge;Npm;GitHub;GitHubCli;JsonRpc</PackageTags>
-    <PublishAot>false</PublishAot>
+    <PublishAot Condition="'$(StandaloneAot)' == 'true'">true</PublishAot>
+    <PublishAot Condition="'$(StandaloneAot)' != 'true'">false</PublishAot>
+    <PackAsTool Condition="'$(StandaloneAot)' != 'true'">true</PackAsTool>
+    <PackAsTool Condition="'$(StandaloneAot)' == 'true'">false</PackAsTool>
+    <AssemblyName Condition="'$(StandaloneAot)' == 'true'">$(ToolCommandName)</AssemblyName>
     <IsAotCompatible>true</IsAotCompatible>
     <GenerateDocumentationFile>false</GenerateDocumentationFile>
     <IncludeSymbols>false</IncludeSymbols>

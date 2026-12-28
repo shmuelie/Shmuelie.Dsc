@@ -4,13 +4,16 @@
     <TargetFrameworks />
     <TargetFramework>net11.0</TargetFramework>
     <OutputType>Exe</OutputType>
-    <PackAsTool>true</PackAsTool>
     <ToolCommandName>shmuelie-dsc-windows</ToolCommandName>
     <RootNamespace>Shmuelie.Dsc.Tools.Windows</RootNamespace>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <Description>Windows DSC v3 CLI and JSON-RPC 2.0 resource tool hosting Shmuelie.Dsc.Windows resources (RegistryJsonString, ScheduledTask, LocalGroupMember, VsSettings).</Description>
     <PackageTags>$(PackageTags);Tool;Windows;Registry;ScheduledTask;LocalGroup;VisualStudio;JsonRpc</PackageTags>
-    <PublishAot>false</PublishAot>
+    <PublishAot Condition="'$(StandaloneAot)' == 'true'">true</PublishAot>
+    <PublishAot Condition="'$(StandaloneAot)' != 'true'">false</PublishAot>
+    <PackAsTool Condition="'$(StandaloneAot)' != 'true'">true</PackAsTool>
+    <PackAsTool Condition="'$(StandaloneAot)' == 'true'">false</PackAsTool>
+    <AssemblyName Condition="'$(StandaloneAot)' == 'true'">$(ToolCommandName)</AssemblyName>
     <IsAotCompatible>true</IsAotCompatible>
     <GenerateDocumentationFile>false</GenerateDocumentationFile>
     <IncludeSymbols>false</IncludeSymbols>

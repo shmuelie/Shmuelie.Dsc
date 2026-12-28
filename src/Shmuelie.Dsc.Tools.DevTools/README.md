@@ -8,6 +8,8 @@ Cross-platform .NET 11 DSC v3 tool hosting the `Shmuelie.Dsc.DevTools/*` resourc
 dotnet tool install --global Shmuelie.Dsc.Tools.DevTools
 ```
 
+Or download a standalone NativeAOT archive (`shmuelie-dsc-devtools-<rid>.zip` / `.tar.gz`, including pre-exported `*.dsc.resource.json` manifests and `SHA256SUMS.txt`) from [GitHub Releases](https://github.com/shmuelie/Shmuelie.Dsc/releases) — no `.NET` runtime required.
+
 ## Export DSC v3 Manifests
 
 ```bash

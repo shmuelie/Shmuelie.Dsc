@@ -86,8 +86,52 @@ jobs:
           path: artifacts/packages/*
           if-no-files-found: error
 
-  github-release:
+  publish-standalone:
     needs: [pack]
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            rid: win-x64
+          - os: windows-11-arm
+            rid: win-arm64
+          - os: ubuntu-latest
+            rid: linux-x64
+          - os: ubuntu-24.04-arm
+            rid: linux-arm64
+          - os: macos-latest
+            rid: osx-arm64
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: '10.0.x'
+
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+
+      - name: Install NativeAOT prerequisites (Linux)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y clang zlib1g-dev
+
+      - name: Publish and smoke-test standalone NativeAOT tools (${{ matrix.rid }})
+        shell: pwsh
+        run: ./eng/package/Publish-StandaloneTools.ps1 -Runtime ${{ matrix.rid }} -Version ${{ needs.pack.outputs.version }} -OutputDirectory artifacts/standalone
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: standalone-${{ matrix.rid }}-${{ needs.pack.outputs.version }}
+          path: artifacts/standalone/*
+          if-no-files-found: error
+
+  github-release:
+    needs: [pack, publish-standalone]
     if: (github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')) || (github.event_name == 'workflow_dispatch' && inputs.create_release == true)
     runs-on: ubuntu-latest
     permissions:
@@ -96,7 +140,27 @@ jobs:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: release-packages-${{ needs.pack.outputs.version }}
-          path: artifacts/packages
+          path: artifacts/release
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: standalone-*-${{ needs.pack.outputs.version }}
+          merge-multiple: true
+          path: artifacts/release
+
+      - name: Generate SHA256SUMS.txt
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          cd artifacts/release
+          FILES=(*.nupkg *.snupkg *.zip *.tar.gz)
+          if [[ ${#FILES[@]} -eq 0 ]]; then
+            echo "No release assets found in artifacts/release." >&2
+            exit 1
+          fi
+          LC_ALL=C printf '%s\n' "${FILES[@]}" | LC_ALL=C sort | xargs sha256sum > SHA256SUMS.txt
+          cat SHA256SUMS.txt
 
       - name: Create or update GitHub Release
         shell: bash
@@ -121,9 +185,9 @@ jobs:
           fi
 
           shopt -s nullglob
-          ASSETS=(artifacts/packages/*.nupkg artifacts/packages/*.snupkg)
+          ASSETS=(artifacts/release/*.nupkg artifacts/release/*.snupkg artifacts/release/*.zip artifacts/release/*.tar.gz artifacts/release/SHA256SUMS.txt)
           if [[ ${#ASSETS[@]} -eq 0 ]]; then
-            echo "No .nupkg or .snupkg artifacts found in artifacts/packages." >&2
+            echo "No release assets found in artifacts/release." >&2
             exit 1
           fi
 
