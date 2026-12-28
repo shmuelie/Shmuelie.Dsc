@@ -21,6 +21,10 @@ internal static class DevToolsHostFactory
             .AddResource(new VsCodeUserProfileHandler())
             .AddResource(new EdgeLocalStateFlagsHandler())
             .AddResource(new NpmUserConfigHandler())
+            .AddResource(new GitHubCliConfigHandler(runner))
+            .AddResource(new GitHubCliExtensionHandler(runner))
+            .AddResource(new GitHubCliAliasHandler(runner))
+            .AddResource(new GitHubCliGitCredentialHandler(runner))
             .Build();
     }
 

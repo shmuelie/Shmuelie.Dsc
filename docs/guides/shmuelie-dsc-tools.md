@@ -52,6 +52,10 @@ Pass `--bundle` to emit a single `*.dsc.manifests.json` multi-resource manifest 
 | `Shmuelie.Dsc.DevTools/VsCodeUserProfile` | `vscode-user-profile` | Manage a named VS Code user data profile in `storage.json` and symlink its config files (`name`, `sourceDir`, `userDataDir`, `location`). |
 | `Shmuelie.Dsc.DevTools/EdgeLocalStateFlags` | `edge-local-state-flags` | Manage `browser.enabled_labs_experiments` flags in Microsoft Edge `Local State` (`localStatePath`, `flagsFile`). |
 | `Shmuelie.Dsc.DevTools/NpmUserConfig` | `npm-user-config` | Manage default `registry` and required `authLines` in `.npmrc` (`path`, `registry`, `authLines`). |
+| `Shmuelie.Dsc.DevTools/GitHubCliConfig` | `github-cli-config` | Manage a GitHub CLI (`gh config`) setting globally or per `--host` (`key`, `value`, `host`, `_exist`; supports `delete` & `export`). |
+| `Shmuelie.Dsc.DevTools/GitHubCliExtension` | `github-cli-extension` | Install, pin, remove, and export GitHub CLI (`gh extension`) extensions (`repository`, `name`, `pin`, `_exist`; supports `delete` & `export`). |
+| `Shmuelie.Dsc.DevTools/GitHubCliAlias` | `github-cli-alias` | Manage GitHub CLI (`gh alias`) command and shell aliases (`name`, `expansion`, `shell`, `_exist`; supports `delete` & `export`). |
+| `Shmuelie.Dsc.DevTools/GitHubCliGitCredential` | `github-cli-git-credential` | Configure Git to use `gh auth git-credential` per host via `gh auth setup-git` (`hostname`, `force`, `_exist`; supports `delete` & `export`). |
 
 ## Windows (`Shmuelie.Dsc.Windows/*`)
 
