@@ -7,8 +7,8 @@
     <PackAsTool>true</PackAsTool>
     <ToolCommandName>shmuelie-dsc-devtools</ToolCommandName>
     <RootNamespace>Shmuelie.Dsc.Tools.DevTools</RootNamespace>
-    <Description>Cross-platform DSC v3 CLI and JSON-RPC 2.0 resource tool hosting Shmuelie.Dsc.DevTools resources (CopilotPlugin, CopilotMarketplace, UvTool, NuGetSource, PythonRuntime, ClaudeMcpServers, VsCodeUserProfile, EdgeLocalStateFlags, NpmUserConfig).</Description>
-    <PackageTags>$(PackageTags);Tool;DevTools;Copilot;Uv;NuGet;Python;Claude;VsCode;Edge;Npm;JsonRpc</PackageTags>
+    <Description>Cross-platform DSC v3 CLI and JSON-RPC 2.0 resource tool hosting Shmuelie.Dsc.DevTools resources (CopilotPlugin, CopilotMarketplace, UvTool, NuGetSource, PythonRuntime, ClaudeMcpServers, VsCodeUserProfile, EdgeLocalStateFlags, NpmUserConfig, GitHubCliConfig, GitHubCliExtension, GitHubCliAlias, GitHubCliGitCredential).</Description>
+    <PackageTags>$(PackageTags);Tool;DevTools;Copilot;Uv;NuGet;Python;Claude;VsCode;Edge;Npm;GitHub;GitHubCli;JsonRpc</PackageTags>
     <PublishAot>false</PublishAot>
     <IsAotCompatible>true</IsAotCompatible>
     <GenerateDocumentationFile>false</GenerateDocumentationFile>
@@ -20,6 +20,7 @@
   <ItemGroup>
     <ProjectReference Include="..\Shmuelie.Dsc.Hosting\Shmuelie.Dsc.Hosting.csproj" />
     <ProjectReference Include="..\Shmuelie.Dsc.Resources.Shmuelie.DevTools\Shmuelie.Dsc.Resources.Shmuelie.DevTools.csproj" />
+    <ProjectReference Include="..\Shmuelie.Dsc.Yaml\Shmuelie.Dsc.Yaml.csproj" />
   </ItemGroup>
 
   <ItemGroup>

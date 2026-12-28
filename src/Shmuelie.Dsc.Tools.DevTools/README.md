@@ -26,3 +26,7 @@ shmuelie-dsc-devtools manifest export --dir ./manifests
 - `Shmuelie.Dsc.DevTools/VsCodeUserProfile` (`vscode-user-profile`)
 - `Shmuelie.Dsc.DevTools/EdgeLocalStateFlags` (`edge-local-state-flags`)
 - `Shmuelie.Dsc.DevTools/NpmUserConfig` (`npm-user-config`)
+- `Shmuelie.Dsc.DevTools/GitHubCliConfig` (`github-cli-config`)
+- `Shmuelie.Dsc.DevTools/GitHubCliExtension` (`github-cli-extension`)
+- `Shmuelie.Dsc.DevTools/GitHubCliAlias` (`github-cli-alias`)
+- `Shmuelie.Dsc.DevTools/GitHubCliGitCredential` (`github-cli-git-credential`)

@@ -16,7 +16,7 @@ public sealed class ShmuelieDomainResourcesConformanceTests
     private const string DocumentSchemaUri = "https://aka.ms/dsc/schemas/v3/bundled/config/document.json";
 
     [Fact]
-    public async Task AllSixteenResources_ManifestsAndSchemas_AreCompleteAndDsc33Conformant()
+    public async Task AllTwentyResources_ManifestsAndSchemas_AreCompleteAndDsc33Conformant()
     {
         JsonSchema dsc33ManifestSchema = SchemaValidator.LoadSchema("bundled/resource/manifest.json");
         DscResourceHost[] hosts =
@@ -131,11 +131,11 @@ public sealed class ShmuelieDomainResourcesConformanceTests
             }
         }
 
-        Assert.Equal(16, resourceTypes.Count);
+        Assert.Equal(20, resourceTypes.Count);
     }
 
     [Fact]
-    public async Task AllSixteenProviderModels_ConformToEmittedResourceSchemas_AndRejectUnknownProperties()
+    public async Task AllTwentyProviderModels_ConformToEmittedResourceSchemas_AndRejectUnknownProperties()
     {
         DscResourceHost fsHost = FileSystemProgram.CreateHost();
         DscResourceHost devHost = DevToolsHostFactory.Create();
@@ -182,6 +182,18 @@ public sealed class ShmuelieDomainResourcesConformanceTests
             (devHost, "npm-user-config",
                 JsonSerializer.Serialize(new NpmUserConfigProperties { Path = "/tmp/.npmrc", Registry = "https://registry.npmjs.org/", AuthLines = ["@scope:registry=https://example.org/"], InSync = true }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.NpmUserConfigProperties),
                 """{"path":"/tmp/.npmrc"}"""),
+            (devHost, "github-cli-config",
+                JsonSerializer.Serialize(new GitHubCliConfigProperties { Key = "git_protocol", Value = "ssh", Host = "github.com", Exist = true }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.GitHubCliConfigProperties),
+                """{"key":""}"""),
+            (devHost, "github-cli-extension",
+                JsonSerializer.Serialize(new GitHubCliExtensionProperties { Repository = "github/gh-copilot", Name = "copilot", Pin = "v1.1.1", Exist = true, Version = "v1.1.1" }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.GitHubCliExtensionProperties),
+                """{"name":"missing-repo"}"""),
+            (devHost, "github-cli-alias",
+                JsonSerializer.Serialize(new GitHubCliAliasProperties { Name = "co", Expansion = "pr checkout", Shell = false, Exist = true }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.GitHubCliAliasProperties),
+                """{"name":""}"""),
+            (devHost, "github-cli-git-credential",
+                JsonSerializer.Serialize(new GitHubCliGitCredentialProperties { Hostname = "github.com", Force = false, Exist = true }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.GitHubCliGitCredentialProperties),
+                """{"hostname":""}"""),
 
             // Windows (4)
             (winHost, "registry-json-string",
@@ -198,7 +210,7 @@ public sealed class ShmuelieDomainResourcesConformanceTests
                 """{"productId":"P","channelId":"18","settingsFile":"vs.vssettings","timeoutSeconds":0}"""),
         ];
 
-        Assert.Equal(16, cases.Length);
+        Assert.Equal(20, cases.Length);
 
         foreach ((DscResourceHost host, string command, string validJson, string invalidJson) in cases)
         {
@@ -218,7 +230,7 @@ public sealed class ShmuelieDomainResourcesConformanceTests
     }
 
     [Fact]
-    public void ConfigurationDocumentWithAllSixteenResources_ConformsToDscDocumentSchema()
+    public void ConfigurationDocumentWithAllTwentyResources_ConformsToDscDocumentSchema()
     {
         DscConfigurationDocument doc = new()
         {
@@ -237,20 +249,24 @@ public sealed class ShmuelieDomainResourcesConformanceTests
                 DscConfigurationResource.FromResource(new VsCodeUserProfileResource { Name = "r10", Properties = new VsCodeUserProfileProperties { Name = "Work", SourceDir = "/tmp/vsc" } }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.VsCodeUserProfileResource),
                 DscConfigurationResource.FromResource(new EdgeLocalStateFlagsResource { Name = "r11", Properties = new EdgeLocalStateFlagsProperties { LocalStatePath = "/tmp/Local State", FlagsFile = "/tmp/flags.json" } }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.EdgeLocalStateFlagsResource),
                 DscConfigurationResource.FromResource(new NpmUserConfigResource { Name = "r12", Properties = new NpmUserConfigProperties { Path = "/tmp/.npmrc", Registry = "https://registry.npmjs.org/" } }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.NpmUserConfigResource),
-                DscConfigurationResource.FromResource(new RegistryJsonStringResource { Name = "r13", Properties = new RegistryJsonStringProperties { KeyPath = @"HKCU:\Software\Example", ValueName = "V", JsonFile = "a.json" } }, ShmuelieWindowsResourcesJsonSerializerContext.Default.RegistryJsonStringResource),
-                DscConfigurationResource.FromResource(new ScheduledTaskResource { Name = "r14", Properties = new ScheduledTaskProperties { Name = "Task1", Execute = "cmd.exe" } }, ShmuelieWindowsResourcesJsonSerializerContext.Default.ScheduledTaskResource),
-                DscConfigurationResource.FromResource(new LocalGroupMemberResource { Name = "r15", Properties = new LocalGroupMemberProperties { GroupName = "Administrators", Members = ["alice"] } }, ShmuelieWindowsResourcesJsonSerializerContext.Default.LocalGroupMemberResource),
-                DscConfigurationResource.FromResource(new VsSettingsResource { Name = "r16", Properties = new VsSettingsProperties { ProductId = "Microsoft.VisualStudio.Product.Enterprise", ChannelId = "18", SettingsFile = "vs.vssettings" } }, ShmuelieWindowsResourcesJsonSerializerContext.Default.VsSettingsResource),
+                DscConfigurationResource.FromResource(new GitHubCliConfigResource { Name = "r13", Properties = new GitHubCliConfigProperties { Key = "git_protocol", Value = "ssh" } }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.GitHubCliConfigResource),
+                DscConfigurationResource.FromResource(new GitHubCliExtensionResource { Name = "r14", Properties = new GitHubCliExtensionProperties { Repository = "github/gh-copilot" } }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.GitHubCliExtensionResource),
+                DscConfigurationResource.FromResource(new GitHubCliAliasResource { Name = "r15", Properties = new GitHubCliAliasProperties { Name = "co", Expansion = "pr checkout" } }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.GitHubCliAliasResource),
+                DscConfigurationResource.FromResource(new GitHubCliGitCredentialResource { Name = "r16", Properties = new GitHubCliGitCredentialProperties { Hostname = "github.com" } }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.GitHubCliGitCredentialResource),
+                DscConfigurationResource.FromResource(new RegistryJsonStringResource { Name = "r17", Properties = new RegistryJsonStringProperties { KeyPath = @"HKCU:\Software\Example", ValueName = "V", JsonFile = "a.json" } }, ShmuelieWindowsResourcesJsonSerializerContext.Default.RegistryJsonStringResource),
+                DscConfigurationResource.FromResource(new ScheduledTaskResource { Name = "r18", Properties = new ScheduledTaskProperties { Name = "Task1", Execute = "cmd.exe" } }, ShmuelieWindowsResourcesJsonSerializerContext.Default.ScheduledTaskResource),
+                DscConfigurationResource.FromResource(new LocalGroupMemberResource { Name = "r19", Properties = new LocalGroupMemberProperties { GroupName = "Administrators", Members = ["alice"] } }, ShmuelieWindowsResourcesJsonSerializerContext.Default.LocalGroupMemberResource),
+                DscConfigurationResource.FromResource(new VsSettingsResource { Name = "r20", Properties = new VsSettingsProperties { ProductId = "Microsoft.VisualStudio.Product.Enterprise", ChannelId = "18", SettingsFile = "vs.vssettings" } }, ShmuelieWindowsResourcesJsonSerializerContext.Default.VsSettingsResource),
             ],
         };
 
         string json = JsonSerializer.Serialize(doc, DscJsonSerializerContext.Default.DscConfigurationDocument);
         JsonSchema docSchema = SchemaValidator.LoadSchema("bundled/config/document.json");
-        SchemaValidator.AssertValid(docSchema, json, "ConfigurationDocument with all 16 Shmuelie.Dsc domain resources");
+        SchemaValidator.AssertValid(docSchema, json, "ConfigurationDocument with all 20 Shmuelie.Dsc domain resources");
     }
 
     [Fact]
-    public async Task AllSixteenResources_AbsentStateGetAndTest_ConformToEmittedSchemas()
+    public async Task AllTwentyResources_AbsentStateGetAndTest_ConformToEmittedSchemas()
     {
         string tempRoot = Path.Combine(Path.GetTempPath(), "shmuelie-dsc-absent-check-" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(tempRoot);
@@ -314,6 +330,14 @@ public sealed class ShmuelieDomainResourcesConformanceTests
                     JsonSerializer.Serialize(new EdgeLocalStateFlagsProperties { LocalStatePath = Path.Combine(tempRoot, "missing-local-state"), FlagsFile = sampleFlagsJson }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.EdgeLocalStateFlagsProperties)),
                 (devHost, "npm-user-config",
                     JsonSerializer.Serialize(new NpmUserConfigProperties { Path = Path.Combine(tempRoot, "missing.npmrc"), Registry = "https://registry.npmjs.org/" }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.NpmUserConfigProperties)),
+                (devHost, "github-cli-config",
+                    JsonSerializer.Serialize(new GitHubCliConfigProperties { Key = "editor", Value = "vim" }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.GitHubCliConfigProperties)),
+                (devHost, "github-cli-extension",
+                    JsonSerializer.Serialize(new GitHubCliExtensionProperties { Repository = "github/gh-copilot" }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.GitHubCliExtensionProperties)),
+                (devHost, "github-cli-alias",
+                    JsonSerializer.Serialize(new GitHubCliAliasProperties { Name = "co", Expansion = "pr checkout" }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.GitHubCliAliasProperties)),
+                (devHost, "github-cli-git-credential",
+                    JsonSerializer.Serialize(new GitHubCliGitCredentialProperties { Hostname = "github.com" }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.GitHubCliGitCredentialProperties)),
 
                 // Windows (4)
                 (winHost, "registry-json-string",
@@ -326,7 +350,7 @@ public sealed class ShmuelieDomainResourcesConformanceTests
                     JsonSerializer.Serialize(new VsSettingsProperties { ProductId = "Microsoft.VisualStudio.Product.Enterprise", ChannelId = "18", SettingsFile = sampleVsSettings, LocalAppDataDir = Path.Combine(tempRoot, "vs-localappdata") }, ShmuelieWindowsResourcesJsonSerializerContext.Default.VsSettingsProperties)),
             ];
 
-            Assert.Equal(16, cases.Length);
+            Assert.Equal(20, cases.Length);
 
             foreach ((DscResourceHost host, string command, string inputJson) in cases)
             {

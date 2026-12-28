@@ -310,3 +310,139 @@ public sealed record NpmUserConfigResource : DscConfigurationResourceBase
             : JsonSerializer.SerializeToElement(Properties, ShmuelieDevToolsResourcesJsonSerializerContext.Default.NpmUserConfigProperties);
     }
 }
+
+/// <summary>
+/// Represents a <c>Shmuelie.Dsc.DevTools/GitHubCliConfig</c> resource instance.
+/// </summary>
+public sealed record GitHubCliConfigResource : DscConfigurationResourceBase
+{
+    /// <summary>The canonical DSC resource type identifier for GitHub CLI configuration settings.</summary>
+    public const string ResourceType = "Shmuelie.Dsc.DevTools/GitHubCliConfig";
+
+    /// <summary>Initializes a new instance of the <see cref="GitHubCliConfigResource"/> record.</summary>
+    [SetsRequiredMembers]
+    public GitHubCliConfigResource()
+    {
+        Type = ResourceType;
+    }
+
+    /// <summary>Gets the GitHub CLI config properties, if present.</summary>
+    [JsonPropertyName("properties")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public GitHubCliConfigProperties? Properties { get; init; }
+
+    /// <summary>Gets the metadata object attached to this resource, if present.</summary>
+    [JsonPropertyName("metadata")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public DscMetadata? Metadata { get; init; }
+
+    /// <inheritdoc/>
+    protected override JsonElement? GetProperties()
+    {
+        return Properties is null
+            ? null
+            : JsonSerializer.SerializeToElement(Properties, ShmuelieDevToolsResourcesJsonSerializerContext.Default.GitHubCliConfigProperties);
+    }
+}
+
+/// <summary>
+/// Represents a <c>Shmuelie.Dsc.DevTools/GitHubCliExtension</c> resource instance.
+/// </summary>
+public sealed record GitHubCliExtensionResource : DscConfigurationResourceBase
+{
+    /// <summary>The canonical DSC resource type identifier for GitHub CLI extensions.</summary>
+    public const string ResourceType = "Shmuelie.Dsc.DevTools/GitHubCliExtension";
+
+    /// <summary>Initializes a new instance of the <see cref="GitHubCliExtensionResource"/> record.</summary>
+    [SetsRequiredMembers]
+    public GitHubCliExtensionResource()
+    {
+        Type = ResourceType;
+    }
+
+    /// <summary>Gets the GitHub CLI extension properties, if present.</summary>
+    [JsonPropertyName("properties")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public GitHubCliExtensionProperties? Properties { get; init; }
+
+    /// <summary>Gets the metadata object attached to this resource, if present.</summary>
+    [JsonPropertyName("metadata")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public DscMetadata? Metadata { get; init; }
+
+    /// <inheritdoc/>
+    protected override JsonElement? GetProperties()
+    {
+        return Properties is null
+            ? null
+            : JsonSerializer.SerializeToElement(Properties, ShmuelieDevToolsResourcesJsonSerializerContext.Default.GitHubCliExtensionProperties);
+    }
+}
+
+/// <summary>
+/// Represents a <c>Shmuelie.Dsc.DevTools/GitHubCliAlias</c> resource instance.
+/// </summary>
+public sealed record GitHubCliAliasResource : DscConfigurationResourceBase
+{
+    /// <summary>The canonical DSC resource type identifier for GitHub CLI aliases.</summary>
+    public const string ResourceType = "Shmuelie.Dsc.DevTools/GitHubCliAlias";
+
+    /// <summary>Initializes a new instance of the <see cref="GitHubCliAliasResource"/> record.</summary>
+    [SetsRequiredMembers]
+    public GitHubCliAliasResource()
+    {
+        Type = ResourceType;
+    }
+
+    /// <summary>Gets the GitHub CLI alias properties, if present.</summary>
+    [JsonPropertyName("properties")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public GitHubCliAliasProperties? Properties { get; init; }
+
+    /// <summary>Gets the metadata object attached to this resource, if present.</summary>
+    [JsonPropertyName("metadata")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public DscMetadata? Metadata { get; init; }
+
+    /// <inheritdoc/>
+    protected override JsonElement? GetProperties()
+    {
+        return Properties is null
+            ? null
+            : JsonSerializer.SerializeToElement(Properties, ShmuelieDevToolsResourcesJsonSerializerContext.Default.GitHubCliAliasProperties);
+    }
+}
+
+/// <summary>
+/// Represents a <c>Shmuelie.Dsc.DevTools/GitHubCliGitCredential</c> resource instance.
+/// </summary>
+public sealed record GitHubCliGitCredentialResource : DscConfigurationResourceBase
+{
+    /// <summary>The canonical DSC resource type identifier for GitHub CLI Git credential helper configuration.</summary>
+    public const string ResourceType = "Shmuelie.Dsc.DevTools/GitHubCliGitCredential";
+
+    /// <summary>Initializes a new instance of the <see cref="GitHubCliGitCredentialResource"/> record.</summary>
+    [SetsRequiredMembers]
+    public GitHubCliGitCredentialResource()
+    {
+        Type = ResourceType;
+    }
+
+    /// <summary>Gets the GitHub CLI Git credential properties, if present.</summary>
+    [JsonPropertyName("properties")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public GitHubCliGitCredentialProperties? Properties { get; init; }
+
+    /// <summary>Gets the metadata object attached to this resource, if present.</summary>
+    [JsonPropertyName("metadata")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public DscMetadata? Metadata { get; init; }
+
+    /// <inheritdoc/>
+    protected override JsonElement? GetProperties()
+    {
+        return Properties is null
+            ? null
+            : JsonSerializer.SerializeToElement(Properties, ShmuelieDevToolsResourcesJsonSerializerContext.Default.GitHubCliGitCredentialProperties);
+    }
+}
