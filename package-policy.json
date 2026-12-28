@@ -495,6 +495,41 @@
     "tfm": "net11.0"
   },
   {
+    "packageId": "Shmuelie.Dsc.Resources.Shmuelie.Store",
+    "kind": "library",
+    "repository": "shmuelie/Shmuelie.Dsc",
+    "authors": "Shmueli Englard",
+    "license": { "type": "expression", "value": "MIT" },
+    "icon": "icon.png",
+    "requirePublicApi": true,
+    "frameworks": [
+      {
+        "tfm": "net10.0",
+        "assemblies": ["Shmuelie.Dsc.Resources.Shmuelie.Store"],
+        "dependencies": [
+          { "id": "Shmuelie.Dsc.Json", "version": "{{version}}", "include": "", "exclude": "Build,Analyzers" }
+        ]
+      },
+      {
+        "tfm": "net11.0",
+        "assemblies": ["Shmuelie.Dsc.Resources.Shmuelie.Store"],
+        "dependencies": [
+          { "id": "Shmuelie.Dsc.Json", "version": "{{version}}", "include": "", "exclude": "Build,Analyzers" }
+        ]
+      }
+    ]
+  },
+  {
+    "packageId": "Shmuelie.Dsc.Tools.Store",
+    "kind": "dotnetTool",
+    "repository": "shmuelie/Shmuelie.Dsc",
+    "authors": "Shmueli Englard",
+    "license": { "type": "expression", "value": "MIT" },
+    "icon": "icon.png",
+    "toolCommandName": "shmuelie-dsc-store",
+    "tfm": "net11.0"
+  },
+  {
     "packageId": "Shmuelie.Dsc.ResourceGen",
     "kind": "dotnetTool",
     "repository": "shmuelie/Shmuelie.Dsc",

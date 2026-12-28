@@ -1,11 +1,11 @@
 ---
 title: Shmuelie DSC Resource Tools
-description: Install and configure shmuelie-dsc-fs, shmuelie-dsc-devtools, and shmuelie-dsc-windows DSC v3 CLI and JSON-RPC 2.0 resource tools.
+description: Install and configure shmuelie-dsc-fs, shmuelie-dsc-devtools, shmuelie-dsc-windows, and shmuelie-dsc-store DSC v3 CLI and JSON-RPC 2.0 resource tools.
 ---
 
 # Shmuelie DSC v3 Resource Tools & Provider Packages
 
-`Shmuelie.Dsc` ships three domain-grouped `.NET` global tools — each supporting both **CLI** (`get`/`test`/`set`/`schema`/`--what-if`) and **JSON-RPC 2.0** (`rpc`) — paired with strongly-typed, NativeAOT-compatible provider model libraries for authoring DSC configuration documents in C#.
+`Shmuelie.Dsc` ships four domain-grouped `.NET` global tools — each supporting both **CLI** (`get`/`test`/`set`/`schema`/`--what-if`) and **JSON-RPC 2.0** (`rpc`) — paired with strongly-typed, NativeAOT-compatible provider model libraries for authoring DSC configuration documents in C#.
 
 ## Installation & Manifest Discovery
 
@@ -15,10 +15,12 @@ Install any tool globally with `dotnet tool install`, then export its DSC v3 man
 dotnet tool install --global Shmuelie.Dsc.Tools.FileSystem
 dotnet tool install --global Shmuelie.Dsc.Tools.DevTools
 dotnet tool install --global Shmuelie.Dsc.Tools.Windows
+dotnet tool install --global Shmuelie.Dsc.Tools.Store
 
 shmuelie-dsc-fs manifest export --dir ./manifests
 shmuelie-dsc-devtools manifest export --dir ./manifests
 shmuelie-dsc-windows manifest export --dir ./manifests
+shmuelie-dsc-store manifest export --dir ./manifests
 ```
 
 Pass `--bundle` to emit a single `*.dsc.manifests.json` multi-resource manifest file per tool, `--transport <cli|both|jsonrpc>` (default `cli`, compatible with DSC 3.3+; pass `--transport both` or `--transport jsonrpc` to opt into DSC 3.4+ JSON-RPC transport declarations; `--cli-only` remains a supported alias for `cli`), or run `<tool> manifest print` to inspect the generated manifests on stdout.
@@ -66,3 +68,13 @@ Pass `--bundle` to emit a single `*.dsc.manifests.json` multi-resource manifest 
 | `Shmuelie.Dsc.Windows/ScheduledTask` | `scheduled-task` | Register and verify a Windows scheduled task from exported XML (`xmlPath`) or explicit properties (`execute`, `arguments`, `groupId`/`userId`, `runLevel`, triggers/settings). |
 | `Shmuelie.Dsc.Windows/LocalGroupMember` | `local-group-member` | Additively ensure principals belong to a local Windows group via native `netapi32.dll` (`groupName`, `members`). |
 | `Shmuelie.Dsc.Windows/VsSettings` | `vs-settings` | Idempotently import a `.vssettings` file into a Visual Studio instance discovered via `vswhere.exe` with running-`devenv.exe` protection, bounded timeout, and SHA-256 stamp tracking (`productId`, `channelId`, `settingsFile`). |
+
+## Store (`Shmuelie.Dsc.Store/*`)
+
+- **Tool:** `Shmuelie.Dsc.Tools.Store` (`shmuelie-dsc-store`, Windows runtime using Microsoft Store CLI `store.exe`; builds/packs cross-platform and returns exit code `3` / `Unsupported` on non-Windows)
+- **Provider Models:** `Shmuelie.Dsc.Resources.Shmuelie.Store` (cross-platform `net10.0` / `net11.0`)
+
+| Resource Type | Subcommand | Description |
+| --- | --- | --- |
+| `Shmuelie.Dsc.Store/App` | `app` | Ensure a Microsoft Store app is installed (and optionally up to date) via `store install` / `store installed` / `store update` (`product`, `packageId`, `ensureLatest`; supports `export`). |
+| `Shmuelie.Dsc.Store/AppUpdates` | `app-updates` | Check and apply pending updates across installed Microsoft Store apps via `store updates [--filter] [--apply]` (`filter`, `apply`). |
