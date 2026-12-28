@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.4.1] - 2026-12-28
+
+### Added
+- Publish standalone NativeAOT executables for all four `Shmuelie.Dsc.Tools.*` DSC v3 resource tools (`shmuelie-dsc-fs`, `shmuelie-dsc-devtools`, `shmuelie-dsc-windows`, `shmuelie-dsc-store`) on GitHub Releases (`.zip` for `win-x64`/`win-arm64`, `.tar.gz` for `linux-x64`/`linux-arm64`/`osx-arm64` on cross-platform tools) with pre-exported DSC 3.3-compatible `*.dsc.resource.json` manifests and `SHA256SUMS.txt` checksums covering all release assets (#96, #123).
+
 ## [1.4.0] - 2026-12-28
 
 ### Added
