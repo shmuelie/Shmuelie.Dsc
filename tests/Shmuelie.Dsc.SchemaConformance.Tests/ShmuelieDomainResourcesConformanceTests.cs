@@ -134,11 +134,11 @@ public sealed class ShmuelieDomainResourcesConformanceTests
             }
         }
 
-        Assert.Equal(22, resourceTypes.Count);
+        Assert.Equal(25, resourceTypes.Count);
     }
 
     [Fact]
-    public async Task AllTwentyTwoProviderModels_ConformToEmittedResourceSchemas_AndRejectUnknownProperties()
+    public async Task AllTwentyFiveProviderModels_ConformToEmittedResourceSchemas_AndRejectUnknownProperties()
     {
         DscResourceHost fsHost = FileSystemProgram.CreateHost();
         DscResourceHost devHost = DevToolsHostFactory.Create();
@@ -198,6 +198,15 @@ public sealed class ShmuelieDomainResourcesConformanceTests
             (devHost, "github-cli-git-credential",
                 JsonSerializer.Serialize(new GitHubCliGitCredentialProperties { Hostname = "github.com", Force = false, Exist = true }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.GitHubCliGitCredentialProperties),
                 """{"hostname":""}"""),
+            (devHost, "npm-package",
+                JsonSerializer.Serialize(new NpmPackageProperties { Name = "@scope/tool", Version = "1.2.3", Registry = "https://registry.npmjs.org/", Exist = true, InstalledVersion = "1.2.3" }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.NpmPackageProperties),
+                """{"name":""}"""),
+            (devHost, "pip-package",
+                JsonSerializer.Serialize(new PipPackageProperties { Name = "requests", Version = "2.32.0", IndexUrl = "https://pypi.org/simple", PythonExecutable = "/usr/bin/python3", Exist = true, InstalledVersion = "2.32.0" }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.PipPackageProperties),
+                """{"name":""}"""),
+            (devHost, "copilot-config",
+                JsonSerializer.Serialize(new CopilotConfigProperties { Key = "dynamicRetrieval.skills", Value = "on", Exist = true }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.CopilotConfigProperties),
+                """{"key":""}"""),
 
             // Windows (4)
             (winHost, "registry-json-string",
@@ -222,7 +231,7 @@ public sealed class ShmuelieDomainResourcesConformanceTests
                 """{"filter":""}"""),
         ];
 
-        Assert.Equal(22, cases.Length);
+        Assert.Equal(25, cases.Length);
 
         foreach ((DscResourceHost host, string command, string validJson, string invalidJson) in cases)
         {
@@ -265,22 +274,25 @@ public sealed class ShmuelieDomainResourcesConformanceTests
                 DscConfigurationResource.FromResource(new GitHubCliExtensionResource { Name = "r14", Properties = new GitHubCliExtensionProperties { Repository = "github/gh-copilot" } }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.GitHubCliExtensionResource),
                 DscConfigurationResource.FromResource(new GitHubCliAliasResource { Name = "r15", Properties = new GitHubCliAliasProperties { Name = "co", Expansion = "pr checkout" } }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.GitHubCliAliasResource),
                 DscConfigurationResource.FromResource(new GitHubCliGitCredentialResource { Name = "r16", Properties = new GitHubCliGitCredentialProperties { Hostname = "github.com" } }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.GitHubCliGitCredentialResource),
-                DscConfigurationResource.FromResource(new RegistryJsonStringResource { Name = "r17", Properties = new RegistryJsonStringProperties { KeyPath = @"HKCU:\Software\Example", ValueName = "V", JsonFile = "a.json" } }, ShmuelieWindowsResourcesJsonSerializerContext.Default.RegistryJsonStringResource),
-                DscConfigurationResource.FromResource(new ScheduledTaskResource { Name = "r18", Properties = new ScheduledTaskProperties { Name = "Task1", Execute = "cmd.exe" } }, ShmuelieWindowsResourcesJsonSerializerContext.Default.ScheduledTaskResource),
-                DscConfigurationResource.FromResource(new LocalGroupMemberResource { Name = "r19", Properties = new LocalGroupMemberProperties { GroupName = "Administrators", Members = ["alice"] } }, ShmuelieWindowsResourcesJsonSerializerContext.Default.LocalGroupMemberResource),
-                DscConfigurationResource.FromResource(new VsSettingsResource { Name = "r20", Properties = new VsSettingsProperties { ProductId = "Microsoft.VisualStudio.Product.Enterprise", ChannelId = "18", SettingsFile = "vs.vssettings" } }, ShmuelieWindowsResourcesJsonSerializerContext.Default.VsSettingsResource),
-                DscConfigurationResource.FromResource(new StoreAppResource { Name = "r21", Properties = new StoreAppProperties { Product = "9N0DX20HK701" } }, ShmuelieStoreResourcesJsonSerializerContext.Default.StoreAppResource),
-                DscConfigurationResource.FromResource(new StoreAppUpdatesResource { Name = "r22", Properties = new StoreAppUpdatesProperties { Filter = "Microsoft" } }, ShmuelieStoreResourcesJsonSerializerContext.Default.StoreAppUpdatesResource),
+                DscConfigurationResource.FromResource(new NpmPackageResource { Name = "r17", Properties = new NpmPackageProperties { Name = "@scope/tool", Version = "1.0.0" } }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.NpmPackageResource),
+                DscConfigurationResource.FromResource(new PipPackageResource { Name = "r18", Properties = new PipPackageProperties { Name = "requests", Version = "2.32.0" } }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.PipPackageResource),
+                DscConfigurationResource.FromResource(new CopilotConfigResource { Name = "r19", Properties = new CopilotConfigProperties { Key = "theme", Value = "dark" } }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.CopilotConfigResource),
+                DscConfigurationResource.FromResource(new RegistryJsonStringResource { Name = "r20", Properties = new RegistryJsonStringProperties { KeyPath = @"HKCU:\Software\Example", ValueName = "V", JsonFile = "a.json" } }, ShmuelieWindowsResourcesJsonSerializerContext.Default.RegistryJsonStringResource),
+                DscConfigurationResource.FromResource(new ScheduledTaskResource { Name = "r21", Properties = new ScheduledTaskProperties { Name = "Task1", Execute = "cmd.exe" } }, ShmuelieWindowsResourcesJsonSerializerContext.Default.ScheduledTaskResource),
+                DscConfigurationResource.FromResource(new LocalGroupMemberResource { Name = "r22", Properties = new LocalGroupMemberProperties { GroupName = "Administrators", Members = ["alice"] } }, ShmuelieWindowsResourcesJsonSerializerContext.Default.LocalGroupMemberResource),
+                DscConfigurationResource.FromResource(new VsSettingsResource { Name = "r23", Properties = new VsSettingsProperties { ProductId = "Microsoft.VisualStudio.Product.Enterprise", ChannelId = "18", SettingsFile = "vs.vssettings" } }, ShmuelieWindowsResourcesJsonSerializerContext.Default.VsSettingsResource),
+                DscConfigurationResource.FromResource(new StoreAppResource { Name = "r24", Properties = new StoreAppProperties { Product = "9N0DX20HK701" } }, ShmuelieStoreResourcesJsonSerializerContext.Default.StoreAppResource),
+                DscConfigurationResource.FromResource(new StoreAppUpdatesResource { Name = "r25", Properties = new StoreAppUpdatesProperties { Filter = "Microsoft" } }, ShmuelieStoreResourcesJsonSerializerContext.Default.StoreAppUpdatesResource),
             ],
         };
 
         string json = JsonSerializer.Serialize(doc, DscJsonSerializerContext.Default.DscConfigurationDocument);
         JsonSchema docSchema = SchemaValidator.LoadSchema("bundled/config/document.json");
-        SchemaValidator.AssertValid(docSchema, json, "ConfigurationDocument with all 22 Shmuelie.Dsc domain resources");
+        SchemaValidator.AssertValid(docSchema, json, "ConfigurationDocument with all 25 Shmuelie.Dsc domain resources");
     }
 
     [Fact]
-    public async Task AllTwentyTwoResources_AbsentStateGetAndTest_ConformToEmittedSchemas()
+    public async Task AllTwentyFiveResources_AbsentStateGetAndTest_ConformToEmittedSchemas()
     {
         string tempRoot = Path.Combine(Path.GetTempPath(), "shmuelie-dsc-absent-check-" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(tempRoot);
@@ -355,6 +367,12 @@ public sealed class ShmuelieDomainResourcesConformanceTests
                     JsonSerializer.Serialize(new GitHubCliAliasProperties { Name = "co", Expansion = "pr checkout" }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.GitHubCliAliasProperties)),
                 (devHost, "github-cli-git-credential",
                     JsonSerializer.Serialize(new GitHubCliGitCredentialProperties { Hostname = "github.com" }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.GitHubCliGitCredentialProperties)),
+                (devHost, "npm-package",
+                    JsonSerializer.Serialize(new NpmPackageProperties { Name = "@scope/tool" }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.NpmPackageProperties)),
+                (devHost, "pip-package",
+                    JsonSerializer.Serialize(new PipPackageProperties { Name = "requests" }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.PipPackageProperties)),
+                (devHost, "copilot-config",
+                    JsonSerializer.Serialize(new CopilotConfigProperties { Key = "theme", Value = "dark" }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.CopilotConfigProperties)),
 
                 // Windows (4)
                 (winHost, "registry-json-string",
@@ -373,7 +391,7 @@ public sealed class ShmuelieDomainResourcesConformanceTests
                     JsonSerializer.Serialize(new StoreAppUpdatesProperties(), ShmuelieStoreResourcesJsonSerializerContext.Default.StoreAppUpdatesProperties)),
             ];
 
-            Assert.Equal(22, cases.Length);
+            Assert.Equal(25, cases.Length);
 
             foreach ((DscResourceHost host, string command, string inputJson) in cases)
             {

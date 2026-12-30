@@ -446,3 +446,105 @@ public sealed record GitHubCliGitCredentialResource : DscConfigurationResourceBa
             : JsonSerializer.SerializeToElement(Properties, ShmuelieDevToolsResourcesJsonSerializerContext.Default.GitHubCliGitCredentialProperties);
     }
 }
+
+/// <summary>
+/// Represents a <c>Shmuelie.Dsc.DevTools/NpmPackage</c> resource instance.
+/// </summary>
+public sealed record NpmPackageResource : DscConfigurationResourceBase
+{
+    /// <summary>The canonical DSC resource type identifier for globally installed npm packages.</summary>
+    public const string ResourceType = "Shmuelie.Dsc.DevTools/NpmPackage";
+
+    /// <summary>Initializes a new instance of the <see cref="NpmPackageResource"/> record.</summary>
+    [SetsRequiredMembers]
+    public NpmPackageResource()
+    {
+        Type = ResourceType;
+    }
+
+    /// <summary>Gets the npm package properties, if present.</summary>
+    [JsonPropertyName("properties")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public NpmPackageProperties? Properties { get; init; }
+
+    /// <summary>Gets the metadata object attached to this resource, if present.</summary>
+    [JsonPropertyName("metadata")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public DscMetadata? Metadata { get; init; }
+
+    /// <inheritdoc/>
+    protected override JsonElement? GetProperties()
+    {
+        return Properties is null
+            ? null
+            : JsonSerializer.SerializeToElement(Properties, ShmuelieDevToolsResourcesJsonSerializerContext.Default.NpmPackageProperties);
+    }
+}
+
+/// <summary>
+/// Represents a <c>Shmuelie.Dsc.DevTools/PipPackage</c> resource instance.
+/// </summary>
+public sealed record PipPackageResource : DscConfigurationResourceBase
+{
+    /// <summary>The canonical DSC resource type identifier for Python pip packages.</summary>
+    public const string ResourceType = "Shmuelie.Dsc.DevTools/PipPackage";
+
+    /// <summary>Initializes a new instance of the <see cref="PipPackageResource"/> record.</summary>
+    [SetsRequiredMembers]
+    public PipPackageResource()
+    {
+        Type = ResourceType;
+    }
+
+    /// <summary>Gets the pip package properties, if present.</summary>
+    [JsonPropertyName("properties")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public PipPackageProperties? Properties { get; init; }
+
+    /// <summary>Gets the metadata object attached to this resource, if present.</summary>
+    [JsonPropertyName("metadata")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public DscMetadata? Metadata { get; init; }
+
+    /// <inheritdoc/>
+    protected override JsonElement? GetProperties()
+    {
+        return Properties is null
+            ? null
+            : JsonSerializer.SerializeToElement(Properties, ShmuelieDevToolsResourcesJsonSerializerContext.Default.PipPackageProperties);
+    }
+}
+
+/// <summary>
+/// Represents a <c>Shmuelie.Dsc.DevTools/CopilotConfig</c> resource instance.
+/// </summary>
+public sealed record CopilotConfigResource : DscConfigurationResourceBase
+{
+    /// <summary>The canonical DSC resource type identifier for GitHub Copilot CLI configuration settings.</summary>
+    public const string ResourceType = "Shmuelie.Dsc.DevTools/CopilotConfig";
+
+    /// <summary>Initializes a new instance of the <see cref="CopilotConfigResource"/> record.</summary>
+    [SetsRequiredMembers]
+    public CopilotConfigResource()
+    {
+        Type = ResourceType;
+    }
+
+    /// <summary>Gets the Copilot CLI config properties, if present.</summary>
+    [JsonPropertyName("properties")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public CopilotConfigProperties? Properties { get; init; }
+
+    /// <summary>Gets the metadata object attached to this resource, if present.</summary>
+    [JsonPropertyName("metadata")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public DscMetadata? Metadata { get; init; }
+
+    /// <inheritdoc/>
+    protected override JsonElement? GetProperties()
+    {
+        return Properties is null
+            ? null
+            : JsonSerializer.SerializeToElement(Properties, ShmuelieDevToolsResourcesJsonSerializerContext.Default.CopilotConfigProperties);
+    }
+}

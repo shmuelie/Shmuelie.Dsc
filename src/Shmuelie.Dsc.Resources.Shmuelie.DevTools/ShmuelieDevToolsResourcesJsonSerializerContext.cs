@@ -51,4 +51,13 @@ namespace Shmuelie.Dsc.Resources.Shmuelie.DevTools;
 [JsonSerializable(typeof(GitHubCliGitCredentialResource))]
 [JsonSerializable(typeof(GitHubCliGitCredentialProperties))]
 [JsonSerializable(typeof(DscTypedConfigurationDocument<GitHubCliGitCredentialResource>))]
+[JsonSerializable(typeof(NpmPackageResource))]
+[JsonSerializable(typeof(NpmPackageProperties))]
+[JsonSerializable(typeof(DscTypedConfigurationDocument<NpmPackageResource>))]
+[JsonSerializable(typeof(PipPackageResource))]
+[JsonSerializable(typeof(PipPackageProperties))]
+[JsonSerializable(typeof(DscTypedConfigurationDocument<PipPackageResource>))]
+[JsonSerializable(typeof(CopilotConfigResource))]
+[JsonSerializable(typeof(CopilotConfigProperties))]
+[JsonSerializable(typeof(DscTypedConfigurationDocument<CopilotConfigResource>))]
 public sealed partial class ShmuelieDevToolsResourcesJsonSerializerContext : JsonSerializerContext;

@@ -12,7 +12,7 @@ namespace Shmuelie.Dsc.DevTools.Tests;
 public sealed class DevToolsHostTransportTests
 {
     [Fact]
-    public async Task ManifestPrint_DefaultsToCliAndSupportsDualTransportForAllThirteenDevToolsResources()
+    public async Task ManifestPrint_DefaultsToCliAndSupportsDualTransportForAllSixteenDevToolsResources()
     {
         DscResourceHost host = DevToolsHostFactory.Create(new FakeProcessRunner());
         StringWriter stdout = new();
@@ -25,7 +25,7 @@ public sealed class DevToolsHostTransportTests
             stdout.ToString(),
             DscJsonSerializerContext.Default.DscResourceManifestList);
         Assert.NotNull(list);
-        Assert.Equal(13, list.Resources.Count);
+        Assert.Equal(16, list.Resources.Count);
         Assert.All(list.Resources, manifest =>
         {
             Assert.Null(manifest.JsonRpc);
@@ -46,7 +46,7 @@ public sealed class DevToolsHostTransportTests
             bothOut.ToString(),
             DscJsonSerializerContext.Default.DscResourceManifestList);
         Assert.NotNull(bothList);
-        Assert.Equal(13, bothList.Resources.Count);
+        Assert.Equal(16, bothList.Resources.Count);
         Assert.All(bothList.Resources, manifest =>
         {
             Assert.NotNull(manifest.JsonRpc);
@@ -125,6 +125,9 @@ public sealed class DevToolsHostTransportTests
         GitHubCliExtensionResource ghExt = new() { Name = "ghe", Properties = new GitHubCliExtensionProperties { Repository = "github/gh-copilot", Name = "copilot", Pin = "v1.1.1", Exist = true, Version = "v1.1.1" } };
         GitHubCliAliasResource ghAlias = new() { Name = "gha", Properties = new GitHubCliAliasProperties { Name = "co", Expansion = "pr checkout", Shell = false, Exist = true } };
         GitHubCliGitCredentialResource ghCred = new() { Name = "ghg", Properties = new GitHubCliGitCredentialProperties { Hostname = "github.com", Force = false, Exist = true } };
+        NpmPackageResource npmPkg = new() { Name = "npmp", Properties = new NpmPackageProperties { Name = "@scope/tool", Version = "1.2.3", Registry = "https://registry.npmjs.org/", Exist = true, InstalledVersion = "1.2.3" } };
+        PipPackageResource pipPkg = new() { Name = "pipp", Properties = new PipPackageProperties { Name = "requests", Version = "2.32.0", IndexUrl = "https://pypi.org/simple", PythonExecutable = "/usr/bin/python3", Exist = true, InstalledVersion = "2.32.0" } };
+        CopilotConfigResource copilotCfg = new() { Name = "ccfg", Properties = new CopilotConfigProperties { Key = "dynamicRetrieval.skills", Value = "on", Exist = true } };
 
         Assert.Equal(plugin, JsonSerializer.Deserialize(JsonSerializer.Serialize(plugin, ShmuelieDevToolsResourcesJsonSerializerContext.Default.CopilotPluginResource), ShmuelieDevToolsResourcesJsonSerializerContext.Default.CopilotPluginResource));
         Assert.Equal(market, JsonSerializer.Deserialize(JsonSerializer.Serialize(market, ShmuelieDevToolsResourcesJsonSerializerContext.Default.CopilotMarketplaceResource), ShmuelieDevToolsResourcesJsonSerializerContext.Default.CopilotMarketplaceResource));
@@ -139,6 +142,9 @@ public sealed class DevToolsHostTransportTests
         Assert.Equal(ghExt, JsonSerializer.Deserialize(JsonSerializer.Serialize(ghExt, ShmuelieDevToolsResourcesJsonSerializerContext.Default.GitHubCliExtensionResource), ShmuelieDevToolsResourcesJsonSerializerContext.Default.GitHubCliExtensionResource));
         Assert.Equal(ghAlias, JsonSerializer.Deserialize(JsonSerializer.Serialize(ghAlias, ShmuelieDevToolsResourcesJsonSerializerContext.Default.GitHubCliAliasResource), ShmuelieDevToolsResourcesJsonSerializerContext.Default.GitHubCliAliasResource));
         Assert.Equal(ghCred, JsonSerializer.Deserialize(JsonSerializer.Serialize(ghCred, ShmuelieDevToolsResourcesJsonSerializerContext.Default.GitHubCliGitCredentialResource), ShmuelieDevToolsResourcesJsonSerializerContext.Default.GitHubCliGitCredentialResource));
+        Assert.Equal(npmPkg, JsonSerializer.Deserialize(JsonSerializer.Serialize(npmPkg, ShmuelieDevToolsResourcesJsonSerializerContext.Default.NpmPackageResource), ShmuelieDevToolsResourcesJsonSerializerContext.Default.NpmPackageResource));
+        Assert.Equal(pipPkg, JsonSerializer.Deserialize(JsonSerializer.Serialize(pipPkg, ShmuelieDevToolsResourcesJsonSerializerContext.Default.PipPackageResource), ShmuelieDevToolsResourcesJsonSerializerContext.Default.PipPackageResource));
+        Assert.Equal(copilotCfg, JsonSerializer.Deserialize(JsonSerializer.Serialize(copilotCfg, ShmuelieDevToolsResourcesJsonSerializerContext.Default.CopilotConfigResource), ShmuelieDevToolsResourcesJsonSerializerContext.Default.CopilotConfigResource));
 
         DscConfigurationResource untyped = DscConfigurationResource.FromResource(
             nuget,

@@ -773,3 +773,211 @@ public sealed partial record GitHubCliGitCredentialProperties
             Exist);
     }
 }
+
+/// <summary>
+/// Represents the properties of a <c>Shmuelie.Dsc.DevTools/NpmPackage</c> resource instance.
+/// </summary>
+[DscResourceSchema(Title = "NpmPackage", Description = "Manages a globally installed npm package.")]
+public sealed partial record NpmPackageProperties
+{
+    /// <summary>
+    /// Gets the npm package name (supports scoped names such as <c>@scope/pkg</c>).
+    /// </summary>
+    [JsonPropertyName("name")]
+    [DscSchemaProperty(MinLength = 1)]
+    public required string Name { get; init; }
+
+    /// <summary>
+    /// Gets an optional desired exact version or semver range. When omitted, any installed version satisfies presence.
+    /// </summary>
+    [JsonPropertyName("version")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [DscSchemaProperty(MinLength = 1)]
+    public string? Version { get; init; }
+
+    /// <summary>
+    /// Gets an optional registry URL override passed to <c>npm install --registry</c>.
+    /// </summary>
+    [JsonPropertyName("registry")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [DscSchemaProperty(MinLength = 1)]
+    public string? Registry { get; init; }
+
+    /// <summary>
+    /// Gets a value indicating whether the global package should be installed (<see langword="true"/>, default) or uninstalled (<see langword="false"/>).
+    /// </summary>
+    [JsonPropertyName("_exist")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [DefaultValue(true)]
+    public bool? Exist { get; init; }
+
+    /// <summary>
+    /// Gets a read-only value reporting the currently installed package version when present.
+    /// </summary>
+    [JsonPropertyName("installedVersion")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [DscSchemaProperty(ReadOnly = true)]
+    public string? InstalledVersion { get; init; }
+
+    /// <inheritdoc/>
+    public bool Equals(NpmPackageProperties? other)
+    {
+        if (ReferenceEquals(this, other))
+        {
+            return true;
+        }
+
+        return other is not null
+            && StringComparer.Ordinal.Equals(Name, other.Name)
+            && StringComparer.Ordinal.Equals(Version, other.Version)
+            && StringComparer.Ordinal.Equals(Registry, other.Registry)
+            && Exist == other.Exist
+            && StringComparer.Ordinal.Equals(InstalledVersion, other.InstalledVersion);
+    }
+
+    /// <inheritdoc/>
+    public override int GetHashCode()
+    {
+        return HashCode.Combine(
+            Name is null ? 0 : StringComparer.Ordinal.GetHashCode(Name),
+            Version is null ? 0 : StringComparer.Ordinal.GetHashCode(Version),
+            Registry is null ? 0 : StringComparer.Ordinal.GetHashCode(Registry),
+            Exist,
+            InstalledVersion is null ? 0 : StringComparer.Ordinal.GetHashCode(InstalledVersion));
+    }
+}
+
+/// <summary>
+/// Represents the properties of a <c>Shmuelie.Dsc.DevTools/PipPackage</c> resource instance.
+/// </summary>
+[DscResourceSchema(Title = "PipPackage", Description = "Manages a Python package installed via pip.")]
+public sealed partial record PipPackageProperties
+{
+    /// <summary>
+    /// Gets the Python distribution package name (matched using PEP 503 normalization).
+    /// </summary>
+    [JsonPropertyName("name")]
+    [DscSchemaProperty(MinLength = 1)]
+    public required string Name { get; init; }
+
+    /// <summary>
+    /// Gets an optional desired exact package version (for example <c>1.2.3</c>). When omitted, any installed version satisfies presence.
+    /// </summary>
+    [JsonPropertyName("version")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [DscSchemaProperty(MinLength = 1)]
+    public string? Version { get; init; }
+
+    /// <summary>
+    /// Gets an optional PyPI index URL passed via <c>--index-url</c>.
+    /// </summary>
+    [JsonPropertyName("indexUrl")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [DscSchemaProperty(MinLength = 1)]
+    public string? IndexUrl { get; init; }
+
+    /// <summary>
+    /// Gets an optional explicit Python executable path (defaults to resolving <c>python</c>, <c>python3</c>, or <c>py</c> on <c>PATH</c>).
+    /// </summary>
+    [JsonPropertyName("pythonExecutable")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [DscSchemaProperty(MinLength = 1)]
+    public string? PythonExecutable { get; init; }
+
+    /// <summary>
+    /// Gets a value indicating whether the package should be installed (<see langword="true"/>, default) or uninstalled (<see langword="false"/>).
+    /// </summary>
+    [JsonPropertyName("_exist")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [DefaultValue(true)]
+    public bool? Exist { get; init; }
+
+    /// <summary>
+    /// Gets a read-only value reporting the currently installed package version when present.
+    /// </summary>
+    [JsonPropertyName("installedVersion")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [DscSchemaProperty(ReadOnly = true)]
+    public string? InstalledVersion { get; init; }
+
+    /// <inheritdoc/>
+    public bool Equals(PipPackageProperties? other)
+    {
+        if (ReferenceEquals(this, other))
+        {
+            return true;
+        }
+
+        return other is not null
+            && StringComparer.Ordinal.Equals(Name, other.Name)
+            && StringComparer.Ordinal.Equals(Version, other.Version)
+            && StringComparer.Ordinal.Equals(IndexUrl, other.IndexUrl)
+            && StringComparer.Ordinal.Equals(PythonExecutable, other.PythonExecutable)
+            && Exist == other.Exist
+            && StringComparer.Ordinal.Equals(InstalledVersion, other.InstalledVersion);
+    }
+
+    /// <inheritdoc/>
+    public override int GetHashCode()
+    {
+        return HashCode.Combine(
+            Name is null ? 0 : StringComparer.Ordinal.GetHashCode(Name),
+            Version is null ? 0 : StringComparer.Ordinal.GetHashCode(Version),
+            IndexUrl is null ? 0 : StringComparer.Ordinal.GetHashCode(IndexUrl),
+            PythonExecutable is null ? 0 : StringComparer.Ordinal.GetHashCode(PythonExecutable),
+            Exist,
+            InstalledVersion is null ? 0 : StringComparer.Ordinal.GetHashCode(InstalledVersion));
+    }
+}
+
+/// <summary>
+/// Represents the properties of a <c>Shmuelie.Dsc.DevTools/CopilotConfig</c> resource instance.
+/// </summary>
+[DscResourceSchema(Title = "CopilotConfig", Description = "Manages a GitHub Copilot CLI configuration setting.")]
+public sealed partial record CopilotConfigProperties
+{
+    /// <summary>
+    /// Gets the dot-notation Copilot CLI setting key (for example <c>dynamicRetrieval.skills</c>, <c>theme</c>, or <c>footer.showQuota</c>).
+    /// </summary>
+    [JsonPropertyName("key")]
+    [DscSchemaProperty(MinLength = 1)]
+    public required string Key { get; init; }
+
+    /// <summary>
+    /// Gets the desired or observed setting value, if set.
+    /// </summary>
+    [JsonPropertyName("value")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Value { get; init; }
+
+    /// <summary>
+    /// Gets a value indicating whether the setting should be configured (<see langword="true"/>, default) or removed (<see langword="false"/>).
+    /// </summary>
+    [JsonPropertyName("_exist")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [DefaultValue(true)]
+    public bool? Exist { get; init; }
+
+    /// <inheritdoc/>
+    public bool Equals(CopilotConfigProperties? other)
+    {
+        if (ReferenceEquals(this, other))
+        {
+            return true;
+        }
+
+        return other is not null
+            && StringComparer.Ordinal.Equals(Key, other.Key)
+            && StringComparer.Ordinal.Equals(Value, other.Value)
+            && Exist == other.Exist;
+    }
+
+    /// <inheritdoc/>
+    public override int GetHashCode()
+    {
+        return HashCode.Combine(
+            Key is null ? 0 : StringComparer.Ordinal.GetHashCode(Key),
+            Value is null ? 0 : StringComparer.Ordinal.GetHashCode(Value),
+            Exist);
+    }
+}
