@@ -95,6 +95,8 @@ Expand-Archive .\shmuelie-dsc-fs-win-x64.zip -DestinationPath C:\Tools\DscResour
 | `Shmuelie.Dsc.Windows/ScheduledTask` | `scheduled-task` | Register and verify a Windows scheduled task from exported XML (`xmlPath`) or explicit properties (`execute`, `arguments`, `groupId`/`userId`, `runLevel`, triggers/settings). |
 | `Shmuelie.Dsc.Windows/LocalGroupMember` | `local-group-member` | Additively ensure principals belong to a local Windows group via native `netapi32.dll` (`groupName`, `members`). |
 | `Shmuelie.Dsc.Windows/VsSettings` | `vs-settings` | Idempotently import a `.vssettings` file into a Visual Studio instance discovered via `vswhere.exe` with running-`devenv.exe` protection, bounded timeout, and SHA-256 stamp tracking (`productId`, `channelId`, `settingsFile`). |
+| `Shmuelie.Dsc.Windows/EnvironmentPath` | `environment-path` | Manage individual entries in the Windows Machine or User `PATH` while preserving `REG_EXPAND_SZ` tokens and broadcasting `WM_SETTINGCHANGE` (`entry`, `scope`, `position`, `_exist`; supports `delete` & `export`). |
+| `Shmuelie.Dsc.Windows/DevDriveFilters` | `dev-drive-filters` | Manage Windows Dev Drive allowed filesystem minifilters via `fsutil devdrv` (`driveLetter`, `filters`, `mode`, `allowedFilters`). |
 
 ## Store (`Shmuelie.Dsc.Store/*`)
 

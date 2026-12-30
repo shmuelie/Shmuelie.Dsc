@@ -61,9 +61,19 @@ internal interface IVsEnvironment
     string GetDefaultLocalAppDataDir();
 }
 
+internal interface IEnvironmentPathStore
+{
+    string? GetRawPath(string scope);
+
+    void SetRawExpandPath(string scope, string rawPath);
+
+    void BroadcastEnvironmentChange();
+}
+
 internal static class WindowsHostFactory
 {
     public const string ExecutableName = "shmuelie-dsc-windows";
+    public const string ExportDocumentSchemaUri = "https://aka.ms/dsc/schemas/v3/bundled/config/document.json";
 
     public static DscResourceHost Create(
         IWindowsPlatform? platform = null,
@@ -72,7 +82,8 @@ internal static class WindowsHostFactory
         IScheduledTaskStore? scheduledTaskStore = null,
         IDscToolProcessRunner? processRunner = null,
         IVsEnvironment? vsEnvironment = null,
-        IWindowsPrincipalResolver? principalResolver = null)
+        IWindowsPrincipalResolver? principalResolver = null,
+        IEnvironmentPathStore? environmentPathStore = null)
     {
         IWindowsPlatform effectivePlatform = platform ?? DefaultWindowsPlatform.Shared;
         IDscToolProcessRunner effectiveRunner = processRunner ?? DscToolProcessRunner.Shared;
@@ -81,6 +92,7 @@ internal static class WindowsHostFactory
         IScheduledTaskStore effectiveTasks = scheduledTaskStore ?? new SchtasksScheduledTaskStore(effectiveRunner);
         IVsEnvironment effectiveVsEnv = vsEnvironment ?? new DefaultVsEnvironment(effectiveRunner);
         IWindowsPrincipalResolver effectivePrincipals = principalResolver ?? NativeWindowsPrincipalResolver.Shared;
+        IEnvironmentPathStore effectiveEnvPath = environmentPathStore ?? NativeEnvironmentPathStore.Shared;
 
         string version = typeof(WindowsHostFactory).Assembly.GetName().Version?.ToString(3) ?? "1.0.0";
 
@@ -89,6 +101,8 @@ internal static class WindowsHostFactory
             .AddResource(new ScheduledTaskHandler(effectivePlatform, effectiveTasks, effectivePrincipals))
             .AddResource(new LocalGroupMemberHandler(effectivePlatform, effectiveGroups))
             .AddResource(new VsSettingsHandler(effectivePlatform, effectiveRunner, effectiveVsEnv))
+            .AddResource(new EnvironmentPathHandler(effectivePlatform, effectiveEnvPath))
+            .AddResource(new DevDriveFiltersHandler(effectivePlatform, effectiveRunner))
             .Build();
     }
 

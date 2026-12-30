@@ -140,3 +140,71 @@ public sealed record VsSettingsResource : DscConfigurationResourceBase
             : JsonSerializer.SerializeToElement(Properties, ShmuelieWindowsResourcesJsonSerializerContext.Default.VsSettingsProperties);
     }
 }
+
+/// <summary>
+/// Represents a <c>Shmuelie.Dsc.Windows/EnvironmentPath</c> resource instance.
+/// </summary>
+public sealed record EnvironmentPathResource : DscConfigurationResourceBase
+{
+    /// <summary>The canonical DSC resource type identifier for Windows Machine/User PATH entries.</summary>
+    public const string ResourceType = "Shmuelie.Dsc.Windows/EnvironmentPath";
+
+    /// <summary>Initializes a new instance of the <see cref="EnvironmentPathResource"/> record.</summary>
+    [SetsRequiredMembers]
+    public EnvironmentPathResource()
+    {
+        Type = ResourceType;
+    }
+
+    /// <summary>Gets the environment PATH entry properties, if present.</summary>
+    [JsonPropertyName("properties")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public EnvironmentPathProperties? Properties { get; init; }
+
+    /// <summary>Gets the metadata object attached to this resource, if present.</summary>
+    [JsonPropertyName("metadata")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public DscMetadata? Metadata { get; init; }
+
+    /// <inheritdoc/>
+    protected override JsonElement? GetProperties()
+    {
+        return Properties is null
+            ? null
+            : JsonSerializer.SerializeToElement(Properties, ShmuelieWindowsResourcesJsonSerializerContext.Default.EnvironmentPathProperties);
+    }
+}
+
+/// <summary>
+/// Represents a <c>Shmuelie.Dsc.Windows/DevDriveFilters</c> resource instance.
+/// </summary>
+public sealed record DevDriveFiltersResource : DscConfigurationResourceBase
+{
+    /// <summary>The canonical DSC resource type identifier for Windows Dev Drive filesystem filters.</summary>
+    public const string ResourceType = "Shmuelie.Dsc.Windows/DevDriveFilters";
+
+    /// <summary>Initializes a new instance of the <see cref="DevDriveFiltersResource"/> record.</summary>
+    [SetsRequiredMembers]
+    public DevDriveFiltersResource()
+    {
+        Type = ResourceType;
+    }
+
+    /// <summary>Gets the Dev Drive filter properties, if present.</summary>
+    [JsonPropertyName("properties")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public DevDriveFiltersProperties? Properties { get; init; }
+
+    /// <summary>Gets the metadata object attached to this resource, if present.</summary>
+    [JsonPropertyName("metadata")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public DscMetadata? Metadata { get; init; }
+
+    /// <inheritdoc/>
+    protected override JsonElement? GetProperties()
+    {
+        return Properties is null
+            ? null
+            : JsonSerializer.SerializeToElement(Properties, ShmuelieWindowsResourcesJsonSerializerContext.Default.DevDriveFiltersProperties);
+    }
+}

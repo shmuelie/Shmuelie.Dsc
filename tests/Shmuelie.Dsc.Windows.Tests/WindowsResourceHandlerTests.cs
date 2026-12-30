@@ -589,7 +589,7 @@ public sealed class WindowsResourceHandlerTests : IDisposable
             manifestOut.ToString(),
             DscJsonSerializerContext.Default.DscResourceManifestList);
         Assert.NotNull(list);
-        Assert.Equal(4, list.Resources.Count);
+        Assert.Equal(6, list.Resources.Count);
         Assert.All(list.Resources, m =>
         {
             Assert.Null(m.JsonRpc);
@@ -604,7 +604,7 @@ public sealed class WindowsResourceHandlerTests : IDisposable
             bothManifestOut.ToString(),
             DscJsonSerializerContext.Default.DscResourceManifestList);
         Assert.NotNull(bothList);
-        Assert.Equal(4, bothList.Resources.Count);
+        Assert.Equal(6, bothList.Resources.Count);
         Assert.All(bothList.Resources, m =>
         {
             Assert.NotNull(m.JsonRpc);
