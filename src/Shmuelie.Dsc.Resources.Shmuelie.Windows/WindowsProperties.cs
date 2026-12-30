@@ -362,3 +362,171 @@ public sealed partial record VsSettingsProperties
             InSync);
     }
 }
+
+/// <summary>
+/// Represents the properties of a <c>Shmuelie.Dsc.Windows/EnvironmentPath</c> resource instance.
+/// </summary>
+[DscResourceSchema(Title = "EnvironmentPath", Description = "Manages individual entries in the Windows Machine or User PATH environment variable while preserving REG_EXPAND_SZ tokens.")]
+public sealed partial record EnvironmentPathProperties
+{
+    /// <summary>
+    /// Gets the directory path entry to ensure in <c>PATH</c> (for example <c>C:\ProgramData\MyTools\bin</c> or <c>%LOCALAPPDATA%\MyTools</c>).
+    /// </summary>
+    [JsonPropertyName("entry")]
+    [DscSchemaProperty(MinLength = 1)]
+    public required string Entry { get; init; }
+
+    /// <summary>
+    /// Gets the target Windows environment scope (<c>Machine</c> or <c>User</c>; defaults to <c>User</c>).
+    /// </summary>
+    [JsonPropertyName("scope")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [DscSchemaProperty(AllowedValues = ["Machine", "User"])]
+    [DefaultValue("User")]
+    public string? Scope { get; init; }
+
+    /// <summary>
+    /// Gets where to insert <see cref="Entry"/> when adding it (<c>Append</c> or <c>Prepend</c>; defaults to <c>Append</c>).
+    /// </summary>
+    [JsonPropertyName("position")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [DscSchemaProperty(AllowedValues = ["Append", "Prepend"])]
+    [DefaultValue("Append")]
+    public string? Position { get; init; }
+
+    /// <summary>
+    /// Gets a value indicating whether <see cref="Entry"/> should be present (<see langword="true"/>, default) or removed (<see langword="false"/>).
+    /// </summary>
+    [JsonPropertyName("_exist")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [DefaultValue(true)]
+    public bool? Exist { get; init; }
+
+    /// <inheritdoc/>
+    public bool Equals(EnvironmentPathProperties? other)
+    {
+        if (ReferenceEquals(this, other))
+        {
+            return true;
+        }
+
+        return other is not null
+            && StringComparer.Ordinal.Equals(Entry, other.Entry)
+            && StringComparer.Ordinal.Equals(Scope, other.Scope)
+            && StringComparer.Ordinal.Equals(Position, other.Position)
+            && Exist == other.Exist;
+    }
+
+    /// <inheritdoc/>
+    public override int GetHashCode()
+    {
+        return HashCode.Combine(
+            Entry is null ? 0 : StringComparer.Ordinal.GetHashCode(Entry),
+            Scope is null ? 0 : StringComparer.Ordinal.GetHashCode(Scope),
+            Position is null ? 0 : StringComparer.Ordinal.GetHashCode(Position),
+            Exist);
+    }
+}
+
+/// <summary>
+/// Represents the properties of a <c>Shmuelie.Dsc.Windows/DevDriveFilters</c> resource instance.
+/// </summary>
+[DscResourceSchema(Title = "DevDriveFilters", Description = "Manages filesystem minifilters allowed on Windows Dev Drives via fsutil devdrv.")]
+public sealed partial record DevDriveFiltersProperties
+{
+    /// <summary>
+    /// Gets the drive letter (for example <c>D</c> or <c>D:</c>; defaults to <c>D</c>) queried via <c>fsutil devdrv query</c>.
+    /// </summary>
+    [JsonPropertyName("driveLetter")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [DscSchemaProperty(MinLength = 1)]
+    [DefaultValue("D")]
+    public string? DriveLetter { get; init; }
+
+    /// <summary>
+    /// Gets the filesystem minifilter names to ensure are allowed (for example <c>PrjFlt</c>, <c>DfmFlt</c>, <c>ProjFS</c>).
+    /// </summary>
+    [JsonPropertyName("filters")]
+    [DscSchemaProperty(MinItems = 1)]
+    public required IReadOnlyList<string> Filters { get; init; }
+
+    /// <summary>
+    /// Gets the reconciliation mode (<c>Merge</c> preserves additional already-allowed filters, default; <c>Exact</c> sets the allowlist to match <see cref="Filters"/>).
+    /// </summary>
+    [JsonPropertyName("mode")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [DscSchemaProperty(AllowedValues = ["Merge", "Exact"])]
+    [DefaultValue("Merge")]
+    public string? Mode { get; init; }
+
+    /// <summary>
+    /// Gets the read-only list of currently allowed Dev Drive filesystem filters reported by <c>fsutil devdrv query</c>.
+    /// </summary>
+    [JsonPropertyName("allowedFilters")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [DscSchemaProperty(ReadOnly = true)]
+    public IReadOnlyList<string>? AllowedFilters { get; init; }
+
+    /// <inheritdoc/>
+    public bool Equals(DevDriveFiltersProperties? other)
+    {
+        if (ReferenceEquals(this, other))
+        {
+            return true;
+        }
+
+        return other is not null
+            && StringComparer.Ordinal.Equals(DriveLetter, other.DriveLetter)
+            && ListsEqual(Filters, other.Filters)
+            && StringComparer.Ordinal.Equals(Mode, other.Mode)
+            && ListsEqual(AllowedFilters, other.AllowedFilters);
+    }
+
+    /// <inheritdoc/>
+    public override int GetHashCode()
+    {
+        HashCode hash = new();
+        hash.Add(DriveLetter, StringComparer.Ordinal);
+        AddList(ref hash, Filters);
+        hash.Add(Mode, StringComparer.Ordinal);
+        AddList(ref hash, AllowedFilters);
+        return hash.ToHashCode();
+    }
+
+    private static bool ListsEqual(IReadOnlyList<string>? left, IReadOnlyList<string>? right)
+    {
+        if (ReferenceEquals(left, right))
+        {
+            return true;
+        }
+
+        if (left is null || right is null || left.Count != right.Count)
+        {
+            return false;
+        }
+
+        for (int i = 0; i < left.Count; i++)
+        {
+            if (!StringComparer.Ordinal.Equals(left[i], right[i]))
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    private static void AddList(ref HashCode hash, IReadOnlyList<string>? list)
+    {
+        if (list is null)
+        {
+            return;
+        }
+
+        hash.Add(list.Count);
+        foreach (string item in list)
+        {
+            hash.Add(item, StringComparer.Ordinal);
+        }
+    }
+}
