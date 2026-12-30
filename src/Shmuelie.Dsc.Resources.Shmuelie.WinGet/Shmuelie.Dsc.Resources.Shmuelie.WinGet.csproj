@@ -4,7 +4,6 @@
     <RootNamespace>Shmuelie.Dsc.Resources.Shmuelie.WinGet</RootNamespace>
     <Description>Strongly-typed, NativeAOT-compatible .NET 10 &amp; .NET 11 DSC v3 resource models and System.Text.Json serializer context for Shmuelie.Dsc.WinGet resources.</Description>
     <PackageTags>$(PackageTags);Windows;WinGet;Pin;Packages</PackageTags>
-    <HasShippedBaseline>false</HasShippedBaseline>
   </PropertyGroup>
 
   <ItemGroup>
