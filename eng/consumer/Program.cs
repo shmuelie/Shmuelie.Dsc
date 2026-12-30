@@ -13,6 +13,7 @@ using Shmuelie.Dsc.Resources.Git;
 using Shmuelie.Dsc.Resources.PSResourceGet;
 using Shmuelie.Dsc.Resources.Shmuelie.DevTools;
 using Shmuelie.Dsc.Resources.Shmuelie.FileSystem;
+using Shmuelie.Dsc.Resources.Shmuelie.Git;
 using Shmuelie.Dsc.Resources.Shmuelie.Store;
 using Shmuelie.Dsc.Resources.Shmuelie.Windows;
 using Shmuelie.Dsc.Resources.VisualStudio;
@@ -114,6 +115,12 @@ StoreAppResource storeApp = new()
     Properties = new StoreAppProperties { Product = "9N0DX20HK701", PackageId = "Microsoft.WindowsTerminal_8wekyb3d8bbwe" }
 };
 
+GitRepositoryResource shmuelieGit = new()
+{
+    Name = "DotfilesRepo",
+    Properties = new GitRepositoryProperties { Path = "/tmp/dotfiles", Url = "https://github.com/example/dotfiles.git", Branch = "main" }
+};
+
 DscConfigurationDocument doc = new()
 {
     Schema = schema,
@@ -131,7 +138,8 @@ DscConfigurationDocument doc = new()
         DscConfigurationResource.FromResource(shmuelieDir, ShmuelieFileSystemResourcesJsonSerializerContext.Default.DirectoryResource),
         DscConfigurationResource.FromResource(uvTool, ShmuelieDevToolsResourcesJsonSerializerContext.Default.UvToolResource),
         DscConfigurationResource.FromResource(regJson, ShmuelieWindowsResourcesJsonSerializerContext.Default.RegistryJsonStringResource),
-        DscConfigurationResource.FromResource(storeApp, ShmuelieStoreResourcesJsonSerializerContext.Default.StoreAppResource)
+        DscConfigurationResource.FromResource(storeApp, ShmuelieStoreResourcesJsonSerializerContext.Default.StoreAppResource),
+        DscConfigurationResource.FromResource(shmuelieGit, ShmuelieGitResourcesJsonSerializerContext.Default.GitRepositoryResource)
     ]
 };
 
@@ -142,12 +150,12 @@ DscExportSelectionResult match = DscExportMatcher.SelectBestMatch(
     doc,
     [new DscExportCandidate("self", reparsed)]);
 
-if (match.BestMatch.Score < 0.999 || match.BestMatch.MatchedResourceCount != 13)
+if (match.BestMatch.Score < 0.999 || match.BestMatch.MatchedResourceCount != 14)
 {
-    throw new InvalidOperationException($"Expected perfect 13-resource match, got score={match.BestMatch.Score}, matched={match.BestMatch.MatchedResourceCount}.");
+    throw new InvalidOperationException($"Expected perfect 14-resource match, got score={match.BestMatch.Score}, matched={match.BestMatch.MatchedResourceCount}.");
 }
 
-Console.WriteLine($"Package smoke passed: {match.BestMatch.MatchedResourceCount}/13 resources matched (score {match.BestMatch.Score:F4}).");
+Console.WriteLine($"Package smoke passed: {match.BestMatch.MatchedResourceCount}/14 resources matched (score {match.BestMatch.Score:F4}).");
 
 DscCliClient cli = new(
     new DscCliOptions { ExecutablePath = "dsc", TraceLevel = DscTraceLevel.Warn },

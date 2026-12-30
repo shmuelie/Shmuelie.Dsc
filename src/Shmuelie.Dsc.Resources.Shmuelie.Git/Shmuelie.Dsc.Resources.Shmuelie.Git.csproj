@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>Shmuelie.Dsc.Resources.Shmuelie.Git</RootNamespace>
+    <Description>Strongly-typed, NativeAOT-compatible .NET 10 &amp; .NET 11 DSC v3 resource models and System.Text.Json serializer context for Shmuelie.Dsc.Git resources.</Description>
+    <PackageTags>$(PackageTags);Git;Repository;Clone;VCS</PackageTags>
+    <HasShippedBaseline>false</HasShippedBaseline>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Shmuelie.Dsc.Json\Shmuelie.Dsc.Json.csproj" />
+    <ProjectReference Include="..\Shmuelie.Dsc.SchemaGen\Shmuelie.Dsc.SchemaGen.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+
+</Project>

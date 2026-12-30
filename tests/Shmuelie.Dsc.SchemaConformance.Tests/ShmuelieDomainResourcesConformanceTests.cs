@@ -4,9 +4,11 @@ using Shmuelie.Dsc.Hosting;
 using Shmuelie.Dsc.Json;
 using Shmuelie.Dsc.Resources.Shmuelie.DevTools;
 using Shmuelie.Dsc.Resources.Shmuelie.FileSystem;
+using Shmuelie.Dsc.Resources.Shmuelie.Git;
 using Shmuelie.Dsc.Resources.Shmuelie.Store;
 using Shmuelie.Dsc.Resources.Shmuelie.Windows;
 using Shmuelie.Dsc.Tools.DevTools;
+using Shmuelie.Dsc.Tools.Git;
 using Shmuelie.Dsc.Tools.Store;
 using Shmuelie.Dsc.Tools.Windows;
 using FileSystemProgram = Shmuelie.Dsc.Tools.FileSystem.Program;
@@ -27,6 +29,7 @@ public sealed class ShmuelieDomainResourcesConformanceTests
             DevToolsHostFactory.Create(),
             WindowsHostFactory.Create(),
             StoreHostFactory.Create(),
+            GitHostFactory.Create(),
         ];
 
         HashSet<string> resourceTypes = new(StringComparer.Ordinal);
@@ -134,16 +137,17 @@ public sealed class ShmuelieDomainResourcesConformanceTests
             }
         }
 
-        Assert.Equal(26, resourceTypes.Count);
+        Assert.Equal(27, resourceTypes.Count);
     }
 
     [Fact]
-    public async Task AllTwentySixProviderModels_ConformToEmittedResourceSchemas_AndRejectUnknownProperties()
+    public async Task AllTwentySevenProviderModels_ConformToEmittedResourceSchemas_AndRejectUnknownProperties()
     {
         DscResourceHost fsHost = FileSystemProgram.CreateHost();
         DscResourceHost devHost = DevToolsHostFactory.Create();
         DscResourceHost winHost = WindowsHostFactory.Create();
         DscResourceHost storeHost = StoreHostFactory.Create();
+        DscResourceHost gitHost = GitHostFactory.Create();
 
         (DscResourceHost Host, string Command, string ValidJson, string InvalidJson)[] cases =
         [
@@ -232,9 +236,14 @@ public sealed class ShmuelieDomainResourcesConformanceTests
             (storeHost, "app-updates",
                 JsonSerializer.Serialize(new StoreAppUpdatesProperties { Filter = "Microsoft", Apply = true, UpToDate = true, PendingCount = 0, PendingApps = [] }, ShmuelieStoreResourcesJsonSerializerContext.Default.StoreAppUpdatesProperties),
                 """{"filter":""}"""),
+
+            // Git (1)
+            (gitHost, "git-repository",
+                JsonSerializer.Serialize(new GitRepositoryProperties { Path = "/tmp/repo", Url = "https://github.com/shmuelie/demo.git", Branch = "main", Symlinks = true, Depth = 1, Present = true }, ShmuelieGitResourcesJsonSerializerContext.Default.GitRepositoryProperties),
+                """{"path":"","url":"https://github.com/shmuelie/demo.git"}"""),
         ];
 
-        Assert.Equal(26, cases.Length);
+        Assert.Equal(27, cases.Length);
 
         foreach ((DscResourceHost host, string command, string validJson, string invalidJson) in cases)
         {
@@ -287,16 +296,17 @@ public sealed class ShmuelieDomainResourcesConformanceTests
                 DscConfigurationResource.FromResource(new VsSettingsResource { Name = "r24", Properties = new VsSettingsProperties { ProductId = "Microsoft.VisualStudio.Product.Enterprise", ChannelId = "18", SettingsFile = "vs.vssettings" } }, ShmuelieWindowsResourcesJsonSerializerContext.Default.VsSettingsResource),
                 DscConfigurationResource.FromResource(new StoreAppResource { Name = "r25", Properties = new StoreAppProperties { Product = "9N0DX20HK701" } }, ShmuelieStoreResourcesJsonSerializerContext.Default.StoreAppResource),
                 DscConfigurationResource.FromResource(new StoreAppUpdatesResource { Name = "r26", Properties = new StoreAppUpdatesProperties { Filter = "Microsoft" } }, ShmuelieStoreResourcesJsonSerializerContext.Default.StoreAppUpdatesResource),
+                DscConfigurationResource.FromResource(new GitRepositoryResource { Name = "r27", Properties = new GitRepositoryProperties { Path = "/tmp/repo", Url = "https://github.com/shmuelie/demo.git" } }, ShmuelieGitResourcesJsonSerializerContext.Default.GitRepositoryResource),
             ],
         };
 
         string json = JsonSerializer.Serialize(doc, DscJsonSerializerContext.Default.DscConfigurationDocument);
         JsonSchema docSchema = SchemaValidator.LoadSchema("bundled/config/document.json");
-        SchemaValidator.AssertValid(docSchema, json, "ConfigurationDocument with all 26 Shmuelie.Dsc domain resources");
+        SchemaValidator.AssertValid(docSchema, json, "ConfigurationDocument with all 27 Shmuelie.Dsc domain resources");
     }
 
     [Fact]
-    public async Task AllTwentySixResources_AbsentStateGetAndTest_ConformToEmittedSchemas()
+    public async Task AllTwentySevenResources_AbsentStateGetAndTest_ConformToEmittedSchemas()
     {
         string tempRoot = Path.Combine(Path.GetTempPath(), "shmuelie-dsc-absent-check-" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(tempRoot);
@@ -333,6 +343,7 @@ public sealed class ShmuelieDomainResourcesConformanceTests
             DscResourceHost storeHost = StoreHostFactory.Create(
                 platform: new FakeStorePlatform(),
                 processRunner: absentRunner);
+            DscResourceHost gitHost = GitHostFactory.Create(absentRunner);
 
             (DscResourceHost Host, string Command, string InputJson)[] cases =
             [
@@ -395,9 +406,13 @@ public sealed class ShmuelieDomainResourcesConformanceTests
                     JsonSerializer.Serialize(new StoreAppProperties { Product = "9N0DX20HK701" }, ShmuelieStoreResourcesJsonSerializerContext.Default.StoreAppProperties)),
                 (storeHost, "app-updates",
                     JsonSerializer.Serialize(new StoreAppUpdatesProperties(), ShmuelieStoreResourcesJsonSerializerContext.Default.StoreAppUpdatesProperties)),
+
+                // Git (1)
+                (gitHost, "git-repository",
+                    JsonSerializer.Serialize(new GitRepositoryProperties { Path = Path.Combine(tempRoot, "missing-git-repo"), Url = "https://github.com/shmuelie/demo.git" }, ShmuelieGitResourcesJsonSerializerContext.Default.GitRepositoryProperties)),
             ];
 
-            Assert.Equal(26, cases.Length);
+            Assert.Equal(27, cases.Length);
 
             foreach ((DscResourceHost host, string command, string inputJson) in cases)
             {

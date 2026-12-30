@@ -32,6 +32,7 @@
     <PackageReference Include="Shmuelie.Dsc.Resources.Shmuelie.DevTools" Version="$(DscPackageVersion)" />
     <PackageReference Include="Shmuelie.Dsc.Resources.Shmuelie.Windows" Version="$(DscPackageVersion)" />
     <PackageReference Include="Shmuelie.Dsc.Resources.Shmuelie.Store" Version="$(DscPackageVersion)" />
+    <PackageReference Include="Shmuelie.Dsc.Resources.Shmuelie.Git" Version="$(DscPackageVersion)" />
     <PackageReference Include="Shmuelie.Dsc.SchemaGen" Version="$(DscPackageVersion)" PrivateAssets="all" />
   </ItemGroup>
 
