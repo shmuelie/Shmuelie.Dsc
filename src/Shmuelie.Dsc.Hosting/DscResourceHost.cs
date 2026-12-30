@@ -374,7 +374,7 @@ public sealed class DscResourceHost
             }
             else
             {
-                await stderr.WriteLineAsync($"Unknown option '{args[i]}'.").ConfigureAwait(false);
+                await WriteCliTraceLineAsync(stderr, DscMessageLevel.Error, FormatResourceMessage(handler.ResourceType, $"Unknown option '{args[i]}'.")).ConfigureAwait(false);
                 return DscHostExitCodes.InvalidInput;
             }
         }
@@ -432,22 +432,22 @@ public sealed class DscResourceHost
                 return DscHostExitCodes.Success;
             }
 
-            await stderr.WriteLineAsync($"Unknown operation '{operation}' for resource '{handler.ResourceType}'.").ConfigureAwait(false);
+            await WriteCliTraceLineAsync(stderr, DscMessageLevel.Error, FormatResourceMessage(handler.ResourceType, $"Unknown operation '{operation}' for resource '{handler.ResourceType}'.")).ConfigureAwait(false);
             return DscHostExitCodes.InvalidInput;
         }
         catch (DscResourceInputException ex)
         {
-            await stderr.WriteLineAsync(ex.Message).ConfigureAwait(false);
+            await WriteCliTraceLineAsync(stderr, DscMessageLevel.Error, FormatResourceMessage(handler.ResourceType, ex.Message)).ConfigureAwait(false);
             return DscHostExitCodes.InvalidInput;
         }
         catch (DscResourceUnsupportedException ex)
         {
-            await stderr.WriteLineAsync(ex.Message).ConfigureAwait(false);
+            await WriteCliTraceLineAsync(stderr, DscMessageLevel.Error, FormatResourceMessage(handler.ResourceType, ex.Message)).ConfigureAwait(false);
             return DscHostExitCodes.Unsupported;
         }
         catch (Exception ex) when (ex is not OperationCanceledException)
         {
-            await stderr.WriteLineAsync(ex.Message).ConfigureAwait(false);
+            await WriteCliTraceLineAsync(stderr, DscMessageLevel.Error, FormatResourceMessage(handler.ResourceType, ex.Message)).ConfigureAwait(false);
             return DscHostExitCodes.Error;
         }
     }
@@ -635,21 +635,23 @@ public sealed class DscResourceHost
         return new DscResourceContext(
             resourceType,
             executionKind,
-            (level, message, _) =>
-            {
-                string line = JsonSerializer.Serialize(
-                    new DscCliTraceLine(level, message, resourceType),
-                    DscHostingInternalJsonContext.Default.DscCliTraceLine);
-                return stderr.WriteLineAsync(line);
-            },
+            (level, message, _) => WriteCliTraceLineAsync(stderr, level, FormatResourceMessage(resourceType, message)),
             (activity, percent, _) =>
             {
                 string msg = percent.HasValue ? $"{activity} ({percent.Value}%)" : activity;
-                string line = JsonSerializer.Serialize(
-                    new DscCliTraceLine(DscMessageLevel.Information, msg, resourceType),
-                    DscHostingInternalJsonContext.Default.DscCliTraceLine);
-                return stderr.WriteLineAsync(line);
+                return WriteCliTraceLineAsync(stderr, DscMessageLevel.Information, FormatResourceMessage(resourceType, msg));
             });
+    }
+
+    private static string FormatResourceMessage(string resourceType, string message) =>
+        $"[{resourceType}] {message}";
+
+    private static Task WriteCliTraceLineAsync(TextWriter stderr, DscMessageLevel level, string message)
+    {
+        string line = JsonSerializer.Serialize(
+            DscCliTraceLine.FromLevel(level, message),
+            DscHostingInternalJsonContext.Default.DscCliTraceLine);
+        return stderr.WriteLineAsync(line);
     }
 
     private static async Task<JsonElement?> ReadInputJsonAsync(TextReader stdin, CancellationToken cancellationToken)
