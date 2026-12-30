@@ -45,6 +45,7 @@ description: Overview of all Shmuelie.Dsc core libraries, resource provider pack
 | `Shmuelie.Dsc.Resources.Shmuelie.Windows` | `Shmuelie.Dsc.Windows/{RegistryJsonString,ScheduledTask,LocalGroupMember,VsSettings}` |
 | `Shmuelie.Dsc.Resources.Shmuelie.Store` | `Shmuelie.Dsc.Store/{App,AppUpdates}` |
 | `Shmuelie.Dsc.Resources.Shmuelie.Git` | `Shmuelie.Dsc.Git/{GitRepository}` |
+| `Shmuelie.Dsc.Resources.Shmuelie.PowerShell` | `Shmuelie.Dsc.PowerShell/{PSResourceRepository,SavePSResource}` |
 
 ## DSC v3 Resource `.NET` Tools (Dual CLI & JSON-RPC)
 
@@ -55,3 +56,4 @@ description: Overview of all Shmuelie.Dsc core libraries, resource provider pack
 | `Shmuelie.Dsc.Tools.Windows` | `shmuelie-dsc-windows` | `Shmuelie.Dsc.Windows/{RegistryJsonString,ScheduledTask,LocalGroupMember,VsSettings}` |
 | `Shmuelie.Dsc.Tools.Store` | `shmuelie-dsc-store` | `Shmuelie.Dsc.Store/{App,AppUpdates}` |
 | `Shmuelie.Dsc.Tools.Git` | `shmuelie-dsc-git` | `Shmuelie.Dsc.Git/{GitRepository}` |
+| `Shmuelie.Dsc.Tools.PowerShell` | `shmuelie-dsc-powershell` | `Shmuelie.Dsc.PowerShell/{PSResourceRepository,SavePSResource}` |

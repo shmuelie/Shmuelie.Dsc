@@ -36,6 +36,7 @@ Every GitHub Release also publishes self-contained **NativeAOT** archives alongs
 | `shmuelie-dsc-windows` | `win-x64.zip`, `win-arm64.zip` |
 | `shmuelie-dsc-store` | `win-x64.zip`, `win-arm64.zip` |
 | `shmuelie-dsc-git` | `win-x64.zip`, `win-arm64.zip`, `linux-x64.tar.gz`, `linux-arm64.tar.gz`, `osx-arm64.tar.gz` |
+| `shmuelie-dsc-powershell` | `win-x64.zip`, `win-arm64.zip`, `linux-x64.tar.gz`, `linux-arm64.tar.gz`, `osx-arm64.tar.gz` |
 
 Each archive contains the native executable plus pre-exported individual DSC 3.3-compatible `*.dsc.resource.json` manifests (as well as `README.md` and `LICENSE`). Verify downloads against the release `SHA256SUMS.txt` file, extract into a directory on `PATH` (or configured in `dsc.settings.json` `resourcePath`), and `dsc` discovers the resources immediately:
 
@@ -113,3 +114,13 @@ Expand-Archive .\shmuelie-dsc-fs-win-x64.zip -DestinationPath C:\Tools\DscResour
 | Resource Type | Subcommand | Description |
 | --- | --- | --- |
 | `Shmuelie.Dsc.Git/GitRepository` | `git-repository` | Declaratively clone and verify a local Git repository checkout with optional symlink support, strict branch check, clean fast-forward sync, and unauthenticated bootstrap skip (`path`, `url`, `branch`, `strictBranch`, `syncToRemote`, `symlinks`, `depth`, `skipIfUnauthenticated`, `gitHubAuthUser`). |
+
+## PowerShell (`Shmuelie.Dsc.PowerShell/*`)
+
+- **Tool:** `Shmuelie.Dsc.Tools.PowerShell` (`shmuelie-dsc-powershell`, cross-platform)
+- **Provider Models:** `Shmuelie.Dsc.Resources.Shmuelie.PowerShell`
+
+| Resource Type | Subcommand | Description |
+| --- | --- | --- |
+| `Shmuelie.Dsc.PowerShell/PSResourceRepository` | `ps-resource-repository` | Manage `Microsoft.PowerShell.PSResourceGet` repository registrations in `PSResourceRepository.xml` (`name`, `uri`, `trusted`, `priority`, `apiVersion`, `credentialProvider`, `preserveExistingOptions`, `_exist`; supports `delete` & `export`). |
+| `Shmuelie.Dsc.PowerShell/SavePSResource` | `save-ps-resource` | Save one or more PowerShell modules into a target directory via `Save-PSResource` with fast filesystem `test`, optional `gh auth token` credentials, and offline/unauthenticated skip guards (`path`, `names`, `repository`, `minimumVersion`, `prerelease`, `gitHubAuthUser`, `skipIfUnauthenticated`, `skipIfUnreachable`). |
