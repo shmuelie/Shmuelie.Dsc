@@ -6,7 +6,7 @@ Cross-platform, trim-safe, NativeAOT-compatible `.NET` tool hosting the `Shmueli
 
 - `Shmuelie.Dsc.FileSystem/Directory` (`directory`) — Ensure a directory exists or is absent.
 - `Shmuelie.Dsc.FileSystem/FileCopy` (`file-copy`) — Copy a file when missing or when its SHA-256 hash differs from source (with optional timestamped backup).
-- `Shmuelie.Dsc.FileSystem/SymbolicLink` (`symbolic-link`) — Create and verify filesystem symbolic links with anchored immediate-target comparison and fail-closed case verification.
+- `Shmuelie.Dsc.FileSystem/SymbolicLink` (`symbolic-link`) — Create and verify filesystem symbolic links with anchored immediate-target comparison, fail-closed case verification, and optional timestamped backup of drifted regular files (`backupExisting`).
 
 ## Usage
 

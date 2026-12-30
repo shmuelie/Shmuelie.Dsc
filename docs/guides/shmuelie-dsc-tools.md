@@ -55,7 +55,7 @@ Expand-Archive .\shmuelie-dsc-fs-win-x64.zip -DestinationPath C:\Tools\DscResour
 | --- | --- | --- |
 | `Shmuelie.Dsc.FileSystem/Directory` | `directory` | Ensure a directory exists or is absent (`path`, `ensure`). |
 | `Shmuelie.Dsc.FileSystem/FileCopy` | `file-copy` | Synchronize a destination file from a source using SHA-256 drift detection and optional backup (`destination`, `source`, `backupExisting`). |
-| `Shmuelie.Dsc.FileSystem/SymbolicLink` | `symbolic-link` | Ensure a file or directory symbolic link points to a desired target with parent-anchored immediate target verification (`path`, `target`). |
+| `Shmuelie.Dsc.FileSystem/SymbolicLink` | `symbolic-link` | Ensure a file or directory symbolic link points to a desired target with parent-anchored immediate target verification and optional backup of drifted regular files (`path`, `target`, `backupExisting`). |
 
 ## DevTools (`Shmuelie.Dsc.DevTools/*`)
 

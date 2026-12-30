@@ -206,11 +206,118 @@ public sealed class FileSystemResourceTests : IDisposable
     }
 
     [Fact]
+    public void SymbolicLink_ResolveDriftBackupPath_FormatsTimestampAndAvoidsCollisions()
+    {
+        DateTimeOffset fixedTime = new(2026, 12, 30, 14, 5, 9, TimeSpan.Zero);
+        string linkPath = Path.Combine(_root, "settings.json");
+        string expectedBase = $"{linkPath}.drift-backup-20261230-140509";
+
+        Assert.Equal(expectedBase, SymbolicLinkResourceHandler.ResolveDriftBackupPath(linkPath, fixedTime));
+
+        File.WriteAllText(expectedBase, "first");
+        Assert.Equal($"{expectedBase}.1", SymbolicLinkResourceHandler.ResolveDriftBackupPath(linkPath, fixedTime));
+
+        File.WriteAllText($"{expectedBase}.1", "second");
+        Assert.Equal($"{expectedBase}.2", SymbolicLinkResourceHandler.ResolveDriftBackupPath(linkPath, fixedTime));
+
+        File.WriteAllText(linkPath, "regular");
+        Assert.True(SymbolicLinkResourceHandler.IsRegularFile(linkPath));
+        Assert.False(SymbolicLinkResourceHandler.IsRegularFile(_root));
+        Assert.False(SymbolicLinkResourceHandler.IsRegularFile(Path.Combine(_root, "missing.json")));
+    }
+
+    [Fact]
+    public async Task SymbolicLink_BackupExisting_WhatIfDoesNotMoveRegularFile()
+    {
+        DateTimeOffset fixedTime = new(2026, 12, 30, 14, 5, 9, TimeSpan.Zero);
+        DscResourceHost host = CreateSymbolicLinkTestHost(() => fixedTime);
+
+        string targetFile = Path.Combine(_root, "source-whatif.txt");
+        string linkPath = Path.Combine(_root, "drifted-whatif.txt");
+        File.WriteAllText(targetFile, "canonical");
+        File.WriteAllText(linkPath, "local-edits");
+
+        SymbolicLinkProperties props = new() { Path = linkPath, Target = targetFile, BackupExisting = true };
+        string payload = JsonSerializer.Serialize(props, ShmuelieFileSystemResourcesJsonSerializerContext.Default.SymbolicLinkProperties);
+
+        StringWriter stdout = new();
+        StringWriter stderr = new();
+        int exit = await host.RunAsync(["symbolic-link", "set", "--what-if"], new StringReader(payload), stdout, stderr, TestContext.Current.CancellationToken);
+        Assert.Equal(DscHostExitCodes.Success, exit);
+        Assert.True(SymbolicLinkResourceHandler.IsRegularFile(linkPath));
+        Assert.Equal("local-edits", File.ReadAllText(linkPath));
+        Assert.Empty(Directory.GetFiles(_root, "drifted-whatif.txt.drift-backup-*"));
+    }
+
+    [Fact]
+    public async Task SymbolicLink_BackupExisting_HandlesRegularFileCollisionsSymlinkAndFalseDefault()
+    {
+        DateTimeOffset fixedTime = new(2026, 12, 30, 14, 5, 9, TimeSpan.Zero);
+        DscResourceHost host = CreateSymbolicLinkTestHost(() => fixedTime);
+
+        string target1 = Path.Combine(_root, "target-1.txt");
+        string target2 = Path.Combine(_root, "target-2.txt");
+        string linkPath = Path.Combine(_root, "config.json");
+        File.WriteAllText(target1, "v1");
+        File.WriteAllText(target2, "v2");
+        File.WriteAllText(linkPath, "drifted-regular-1");
+
+        // 1. backupExisting: true on drifted regular file creates timestamped backup
+        SymbolicLinkProperties propsWithBackup = new() { Path = linkPath, Target = target1, BackupExisting = true };
+        string payloadWithBackup = JsonSerializer.Serialize(propsWithBackup, ShmuelieFileSystemResourcesJsonSerializerContext.Default.SymbolicLinkProperties);
+        StringWriter stderr = new();
+        int exit = await host.RunAsync(["symbolic-link", "set"], new StringReader(payloadWithBackup), new StringWriter(), stderr, TestContext.Current.CancellationToken);
+        if (exit != DscHostExitCodes.Success && OperatingSystem.IsWindows() && stderr.ToString().Contains("privilege", StringComparison.OrdinalIgnoreCase))
+        {
+            return;
+        }
+
+        Assert.Equal(DscHostExitCodes.Success, exit);
+        Assert.Equal(target1, SymbolicLinkResourceHandler.TryGetSymbolicLinkTarget(linkPath));
+        string firstBackup = $"{linkPath}.drift-backup-20261230-140509";
+        Assert.True(File.Exists(firstBackup));
+        Assert.Equal("drifted-regular-1", File.ReadAllText(firstBackup));
+
+        // 2. Updating an existing symlink with backupExisting: true does NOT create a backup
+        SymbolicLinkProperties updateSymlinkProps = new() { Path = linkPath, Target = target2, BackupExisting = true };
+        string updatePayload = JsonSerializer.Serialize(updateSymlinkProps, ShmuelieFileSystemResourcesJsonSerializerContext.Default.SymbolicLinkProperties);
+        int updateExit = await host.RunAsync(["symbolic-link", "set"], new StringReader(updatePayload), new StringWriter(), new StringWriter(), TestContext.Current.CancellationToken);
+        Assert.Equal(DscHostExitCodes.Success, updateExit);
+        Assert.Equal(target2, SymbolicLinkResourceHandler.TryGetSymbolicLinkTarget(linkPath));
+        Assert.Single(Directory.GetFiles(_root, "config.json.drift-backup-*"));
+
+        // 3. Collision avoidance: replace symlink with drifted regular file again under same timestamp -> .1 suffix
+        File.Delete(linkPath);
+        File.WriteAllText(linkPath, "drifted-regular-2");
+        int collisionExit = await host.RunAsync(["symbolic-link", "set"], new StringReader(payloadWithBackup), new StringWriter(), new StringWriter(), TestContext.Current.CancellationToken);
+        Assert.Equal(DscHostExitCodes.Success, collisionExit);
+        Assert.Equal(target1, SymbolicLinkResourceHandler.TryGetSymbolicLinkTarget(linkPath));
+        string secondBackup = $"{firstBackup}.1";
+        Assert.True(File.Exists(secondBackup));
+        Assert.Equal("drifted-regular-2", File.ReadAllText(secondBackup));
+
+        // 4. backupExisting: false (default) replaces regular file without creating a backup
+        string noBackupLink = Path.Combine(_root, "no-backup.json");
+        File.WriteAllText(noBackupLink, "discard-me");
+        SymbolicLinkProperties propsNoBackup = new() { Path = noBackupLink, Target = target1 };
+        string noBackupPayload = JsonSerializer.Serialize(propsNoBackup, ShmuelieFileSystemResourcesJsonSerializerContext.Default.SymbolicLinkProperties);
+        int noBackupExit = await host.RunAsync(["symbolic-link", "set"], new StringReader(noBackupPayload), new StringWriter(), new StringWriter(), TestContext.Current.CancellationToken);
+        Assert.Equal(DscHostExitCodes.Success, noBackupExit);
+        Assert.Equal(target1, SymbolicLinkResourceHandler.TryGetSymbolicLinkTarget(noBackupLink));
+        Assert.Empty(Directory.GetFiles(_root, "no-backup.json.drift-backup-*"));
+    }
+
+    private static DscResourceHost CreateSymbolicLinkTestHost(Func<DateTimeOffset> utcNowProvider) =>
+        new DscResourceHostBuilder("shmuelie-dsc-fs", "1.0.0")
+            .AddResource(new SymbolicLinkResourceHandler(utcNowProvider))
+            .Build();
+
+    [Fact]
     public void ProviderModels_RoundTripAndConvertToUntyped()
     {
         DirectoryResource dir = new() { Name = "d", Properties = new DirectoryProperties { Path = "/tmp/a", Ensure = true } };
         FileCopyResource copy = new() { Name = "c", Properties = new FileCopyProperties { Destination = "/tmp/b", Source = "/tmp/a", BackupExisting = true } };
-        SymbolicLinkResource sym = new() { Name = "s", Properties = new SymbolicLinkProperties { Path = "/tmp/l", Target = "/tmp/b" } };
+        SymbolicLinkResource sym = new() { Name = "s", Properties = new SymbolicLinkProperties { Path = "/tmp/l", Target = "/tmp/b", BackupExisting = true } };
 
         string dirJson = JsonSerializer.Serialize(dir, ShmuelieFileSystemResourcesJsonSerializerContext.Default.DirectoryResource);
         Assert.Equal(dir, JsonSerializer.Deserialize(dirJson, ShmuelieFileSystemResourcesJsonSerializerContext.Default.DirectoryResource));

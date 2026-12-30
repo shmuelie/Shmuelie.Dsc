@@ -1,3 +1,4 @@
+using System.Globalization;
 using Shmuelie.Dsc.Hosting;
 using Shmuelie.Dsc.Json;
 using Shmuelie.Dsc.Resources.Shmuelie.FileSystem;
@@ -6,9 +7,17 @@ namespace Shmuelie.Dsc.Tools.FileSystem.Handlers;
 
 internal sealed class SymbolicLinkResourceHandler : DscSchemaResourceHandlerBase<SymbolicLinkProperties>
 {
+    private readonly Func<DateTimeOffset> _utcNowProvider;
+
     public SymbolicLinkResourceHandler()
+        : this(static () => DateTimeOffset.UtcNow)
+    {
+    }
+
+    internal SymbolicLinkResourceHandler(Func<DateTimeOffset> utcNowProvider)
         : base(ShmuelieFileSystemResourcesJsonSerializerContext.Default.SymbolicLinkProperties)
     {
+        _utcNowProvider = utcNowProvider ?? throw new ArgumentNullException(nameof(utcNowProvider));
     }
 
     public override string ResourceType => SymbolicLinkResource.ResourceType;
@@ -32,7 +41,8 @@ internal sealed class SymbolicLinkResourceHandler : DscSchemaResourceHandlerBase
         return Task.FromResult(new SymbolicLinkProperties
         {
             Path = desired.Path,
-            Target = actualTarget ?? string.Empty
+            Target = actualTarget ?? string.Empty,
+            BackupExisting = desired.BackupExisting
         });
     }
 
@@ -51,7 +61,8 @@ internal sealed class SymbolicLinkResourceHandler : DscSchemaResourceHandlerBase
         SymbolicLinkProperties actual = new()
         {
             Path = desired.Path,
-            Target = actualTarget ?? string.Empty
+            Target = actualTarget ?? string.Empty,
+            BackupExisting = desired.BackupExisting
         };
 
         return Task.FromResult(new DscResourceTestResult<SymbolicLinkProperties>(
@@ -67,17 +78,29 @@ internal sealed class SymbolicLinkResourceHandler : DscSchemaResourceHandlerBase
     {
         string linkPath = DirectoryResourceHandler.ResolvePath(desired.Path, "path");
         ValidateTarget(desired.Target);
+        bool backupExisting = desired.BackupExisting ?? false;
 
         string? actualTarget = TryGetSymbolicLinkTarget(linkPath);
         SymbolicLinkProperties before = new()
         {
             Path = desired.Path,
-            Target = actualTarget ?? string.Empty
+            Target = actualTarget ?? string.Empty,
+            BackupExisting = desired.BackupExisting
         };
 
         if (actualTarget is not null && TestSymbolicLinkTarget(linkPath, actualTarget, desired.Target))
         {
             return new DscResourceSetResult<SymbolicLinkProperties>(before, before, []);
+        }
+
+        if (backupExisting && IsRegularFile(linkPath))
+        {
+            string backupPath = ResolveDriftBackupPath(linkPath, _utcNowProvider());
+            await context.TraceAsync(DscMessageLevel.Information, $"Backing up drifted regular file '{linkPath}' to '{backupPath}'.", cancellationToken).ConfigureAwait(false);
+            if (context.ExecutionType == DscExecutionKind.Actual)
+            {
+                File.Move(linkPath, backupPath);
+            }
         }
 
         await context.TraceAsync(DscMessageLevel.Information, $"Creating symbolic link '{linkPath}' -> '{desired.Target}'.", cancellationToken).ConfigureAwait(false);
@@ -105,11 +128,53 @@ internal sealed class SymbolicLinkResourceHandler : DscSchemaResourceHandlerBase
         SymbolicLinkProperties after = new()
         {
             Path = desired.Path,
-            Target = desired.Target
+            Target = desired.Target,
+            BackupExisting = desired.BackupExisting
         };
 
         return new DscResourceSetResult<SymbolicLinkProperties>(before, after, ["target"]);
     }
+
+    internal static bool IsRegularFile(string fullPath)
+    {
+        if (TryGetSymbolicLinkTarget(fullPath) is not null)
+        {
+            return false;
+        }
+
+        if (!File.Exists(fullPath))
+        {
+            return false;
+        }
+
+        FileAttributes attributes = File.GetAttributes(fullPath);
+        return (attributes & (FileAttributes.Directory | FileAttributes.ReparsePoint)) == 0;
+    }
+
+    internal static string ResolveDriftBackupPath(string fullPath, DateTimeOffset timestamp)
+    {
+        string stamp = timestamp.ToString("yyyyMMdd-HHmmss", CultureInfo.InvariantCulture);
+        string basePath = $"{fullPath}.drift-backup-{stamp}";
+        if (!EntryExists(basePath))
+        {
+            return basePath;
+        }
+
+        int suffix = 1;
+        while (true)
+        {
+            string candidate = $"{basePath}.{suffix.ToString(CultureInfo.InvariantCulture)}";
+            if (!EntryExists(candidate))
+            {
+                return candidate;
+            }
+
+            suffix++;
+        }
+    }
+
+    private static bool EntryExists(string fullPath) =>
+        File.Exists(fullPath) || Directory.Exists(fullPath) || TryGetSymbolicLinkTarget(fullPath) is not null;
 
     internal static string? TryGetSymbolicLinkTarget(string fullPath)
     {
