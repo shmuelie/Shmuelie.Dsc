@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-30
+
+### Added
+- `Shmuelie.Dsc.Resources.Shmuelie.FileSystem` / `Shmuelie.Dsc.Tools.FileSystem`: Add optional `backupExisting` property to `Shmuelie.Dsc.FileSystem/SymbolicLink` to move drifted regular files to `<path>.drift-backup-<yyyyMMdd-HHmmss>` (with collision-safe suffixes) before creating the symbolic link (#134, #144).
+- `Shmuelie.Dsc.Resources.Shmuelie.DevTools` / `Shmuelie.Dsc.Tools.DevTools`: Add four cross-platform DSC v3 resources — `Shmuelie.Dsc.DevTools/NpmPackage` (`npm-package`, #129), `Shmuelie.Dsc.DevTools/PipPackage` (`pip-package`, #130), `Shmuelie.Dsc.DevTools/CopilotConfig` (`copilot-config`, #131), and `Shmuelie.Dsc.DevTools/GitHubReleaseAsset` (`github-release-asset`, #138) — over both CLI and JSON-RPC 2.0 (#145, #147).
+- `Shmuelie.Dsc.Resources.Shmuelie.Git` / `Shmuelie.Dsc.Tools.Git`: Add dedicated cross-platform Git provider models (`net10.0`/`net11.0`) and dual-transport `.NET 11` / standalone NativeAOT tool (`shmuelie-dsc-git`) hosting `Shmuelie.Dsc.Git/GitRepository` (`git-repository`) (#128, #150).
+- `Shmuelie.Dsc.Resources.Shmuelie.PowerShell` / `Shmuelie.Dsc.Tools.PowerShell`: Add dedicated cross-platform PowerShell `PSResourceGet` provider models (`net10.0`/`net11.0`) and dual-transport `.NET 11` / standalone NativeAOT tool (`shmuelie-dsc-powershell`) hosting `Shmuelie.Dsc.PowerShell/PSResourceRepository` (`ps-resource-repository`, #135) and `Shmuelie.Dsc.PowerShell/SavePSResource` (`save-ps-resource`, #136) (#151).
+- `Shmuelie.Dsc.Resources.Shmuelie.Windows` / `Shmuelie.Dsc.Tools.Windows`: Add three Windows DSC v3 resources — `Shmuelie.Dsc.Windows/EnvironmentPath` (`environment-path`, #132), `Shmuelie.Dsc.Windows/DevDriveFilters` (`dev-drive-filters`, #139), and `Shmuelie.Dsc.Windows/VsExtension` (`vs-extension`, #137) (#152, #153).
+- `Shmuelie.Dsc.Resources.Shmuelie.WinGet` / `Shmuelie.Dsc.Tools.WinGet`: Add dedicated Windows WinGet provider models (`net10.0`/`net11.0`) and dual-transport `.NET 11` / standalone NativeAOT tool (`shmuelie-dsc-winget`) hosting `Shmuelie.Dsc.WinGet/WinGetPin` (`winget-pin`) (#133, #153).
+
+### Fixed
+- `Shmuelie.Dsc.Hosting`: Emit standard DSC v3 single-key JSON trace lines (`{"error"|"warn"|"info"|"debug"|"trace":"..."}`) on `stderr` in CLI mode for `TraceAsync`, `ProgressAsync`, and resource error/exception exit paths so `dsc.exe` surfaces resource errors and diagnostics cleanly (#146, #148).
+
 ## [1.4.1] - 2026-12-28
 
 ### Added
@@ -63,7 +76,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Shmuelie.Dsc.ResourceGen`: `.NET` tool (`dsc-resourcegen`) generating NativeAOT-compatible C# resource models from DSC v3 JSON Schemas.
 - CI validation, NuGet packaging verification harness, and OIDC Trusted Publishing release workflow.
 
-[Unreleased]: https://github.com/shmuelie/Shmuelie.Dsc/compare/v1.4.0...HEAD
+[Unreleased]: https://github.com/shmuelie/Shmuelie.Dsc/compare/v1.5.0...HEAD
+[1.5.0]: https://github.com/shmuelie/Shmuelie.Dsc/releases/tag/v1.5.0
+[1.4.1]: https://github.com/shmuelie/Shmuelie.Dsc/releases/tag/v1.4.1
 [1.4.0]: https://github.com/shmuelie/Shmuelie.Dsc/releases/tag/v1.4.0
 [1.3.0]: https://github.com/shmuelie/Shmuelie.Dsc/releases/tag/v1.3.0
 [1.2.2]: https://github.com/shmuelie/Shmuelie.Dsc/releases/tag/v1.2.2
