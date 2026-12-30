@@ -44,6 +44,7 @@ description: Overview of all Shmuelie.Dsc core libraries, resource provider pack
 | `Shmuelie.Dsc.Resources.Shmuelie.DevTools` | `Shmuelie.Dsc.DevTools/{CopilotPlugin,CopilotMarketplace,UvTool,NuGetSource,PythonRuntime,ClaudeMcpServers,VsCodeUserProfile,EdgeLocalStateFlags,NpmUserConfig,GitHubCliConfig,GitHubCliExtension,GitHubCliAlias,GitHubCliGitCredential}` |
 | `Shmuelie.Dsc.Resources.Shmuelie.Windows` | `Shmuelie.Dsc.Windows/{RegistryJsonString,ScheduledTask,LocalGroupMember,VsSettings}` |
 | `Shmuelie.Dsc.Resources.Shmuelie.Store` | `Shmuelie.Dsc.Store/{App,AppUpdates}` |
+| `Shmuelie.Dsc.Resources.Shmuelie.Git` | `Shmuelie.Dsc.Git/{GitRepository}` |
 
 ## DSC v3 Resource `.NET` Tools (Dual CLI & JSON-RPC)
 
@@ -53,3 +54,4 @@ description: Overview of all Shmuelie.Dsc core libraries, resource provider pack
 | `Shmuelie.Dsc.Tools.DevTools` | `shmuelie-dsc-devtools` | `Shmuelie.Dsc.DevTools/{CopilotPlugin,CopilotMarketplace,UvTool,NuGetSource,PythonRuntime,ClaudeMcpServers,VsCodeUserProfile,EdgeLocalStateFlags,NpmUserConfig,GitHubCliConfig,GitHubCliExtension,GitHubCliAlias,GitHubCliGitCredential}` |
 | `Shmuelie.Dsc.Tools.Windows` | `shmuelie-dsc-windows` | `Shmuelie.Dsc.Windows/{RegistryJsonString,ScheduledTask,LocalGroupMember,VsSettings}` |
 | `Shmuelie.Dsc.Tools.Store` | `shmuelie-dsc-store` | `Shmuelie.Dsc.Store/{App,AppUpdates}` |
+| `Shmuelie.Dsc.Tools.Git` | `shmuelie-dsc-git` | `Shmuelie.Dsc.Git/{GitRepository}` |
