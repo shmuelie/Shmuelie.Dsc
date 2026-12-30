@@ -1,3 +1,1 @@
 #nullable enable
-Shmuelie.Dsc.Resources.Shmuelie.FileSystem.SymbolicLinkProperties.BackupExisting.get -> bool?
-Shmuelie.Dsc.Resources.Shmuelie.FileSystem.SymbolicLinkProperties.BackupExisting.init -> void

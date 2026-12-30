@@ -1,1 +1,91 @@
 #nullable enable
+~Shmuelie.Dsc.Resources.Shmuelie.WinGet.ShmuelieWinGetResourcesJsonSerializerContext.Boolean.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<bool>
+~Shmuelie.Dsc.Resources.Shmuelie.WinGet.ShmuelieWinGetResourcesJsonSerializerContext.DateTimeOffset.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.DateTimeOffset>
+~Shmuelie.Dsc.Resources.Shmuelie.WinGet.ShmuelieWinGetResourcesJsonSerializerContext.DictionaryStringJsonElement.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.Dictionary<string, System.Text.Json.JsonElement>>
+~Shmuelie.Dsc.Resources.Shmuelie.WinGet.ShmuelieWinGetResourcesJsonSerializerContext.DscConfigurationDirectives.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscConfigurationDirectives>
+~Shmuelie.Dsc.Resources.Shmuelie.WinGet.ShmuelieWinGetResourcesJsonSerializerContext.DscCopy.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscCopy>
+~Shmuelie.Dsc.Resources.Shmuelie.WinGet.ShmuelieWinGetResourcesJsonSerializerContext.DscCopyMode.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscCopyMode>
+~Shmuelie.Dsc.Resources.Shmuelie.WinGet.ShmuelieWinGetResourcesJsonSerializerContext.DscDataType.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscDataType>
+~Shmuelie.Dsc.Resources.Shmuelie.WinGet.ShmuelieWinGetResourcesJsonSerializerContext.DscExecutionInformation.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscExecutionInformation>
+~Shmuelie.Dsc.Resources.Shmuelie.WinGet.ShmuelieWinGetResourcesJsonSerializerContext.DscExecutionKind.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscExecutionKind>
+~Shmuelie.Dsc.Resources.Shmuelie.WinGet.ShmuelieWinGetResourcesJsonSerializerContext.DscMetadata.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscMetadata>
+~Shmuelie.Dsc.Resources.Shmuelie.WinGet.ShmuelieWinGetResourcesJsonSerializerContext.DscOperation.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscOperation>
+~Shmuelie.Dsc.Resources.Shmuelie.WinGet.ShmuelieWinGetResourcesJsonSerializerContext.DscOutput.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscOutput>
+~Shmuelie.Dsc.Resources.Shmuelie.WinGet.ShmuelieWinGetResourcesJsonSerializerContext.DscParameter.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscParameter>
+~Shmuelie.Dsc.Resources.Shmuelie.WinGet.ShmuelieWinGetResourcesJsonSerializerContext.DscResourceDirectives.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscResourceDirectives>
+~Shmuelie.Dsc.Resources.Shmuelie.WinGet.ShmuelieWinGetResourcesJsonSerializerContext.DscResourceDiscoveryMode.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscResourceDiscoveryMode>
+~Shmuelie.Dsc.Resources.Shmuelie.WinGet.ShmuelieWinGetResourcesJsonSerializerContext.DscRestartProcess.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscRestartProcess>
+~Shmuelie.Dsc.Resources.Shmuelie.WinGet.ShmuelieWinGetResourcesJsonSerializerContext.DscRestartRequired.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscRestartRequired>
+~Shmuelie.Dsc.Resources.Shmuelie.WinGet.ShmuelieWinGetResourcesJsonSerializerContext.DscSecurityContextKind.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscSecurityContextKind>
+~Shmuelie.Dsc.Resources.Shmuelie.WinGet.ShmuelieWinGetResourcesJsonSerializerContext.DscTypedConfigurationDocumentWinGetPinResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscTypedConfigurationDocument<Shmuelie.Dsc.Resources.Shmuelie.WinGet.WinGetPinResource>>
+~Shmuelie.Dsc.Resources.Shmuelie.WinGet.ShmuelieWinGetResourcesJsonSerializerContext.DscUserFunction.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscUserFunction>
+~Shmuelie.Dsc.Resources.Shmuelie.WinGet.ShmuelieWinGetResourcesJsonSerializerContext.DscUserFunctionDefinition.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscUserFunctionDefinition>
+~Shmuelie.Dsc.Resources.Shmuelie.WinGet.ShmuelieWinGetResourcesJsonSerializerContext.DscUserFunctionOutput.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscUserFunctionOutput>
+~Shmuelie.Dsc.Resources.Shmuelie.WinGet.ShmuelieWinGetResourcesJsonSerializerContext.DscUserFunctionParameter.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscUserFunctionParameter>
+~Shmuelie.Dsc.Resources.Shmuelie.WinGet.ShmuelieWinGetResourcesJsonSerializerContext.Int64.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<long>
+~Shmuelie.Dsc.Resources.Shmuelie.WinGet.ShmuelieWinGetResourcesJsonSerializerContext.IReadOnlyDictionaryStringDscOutput.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyDictionary<string, Shmuelie.Dsc.Json.DscOutput>>
+~Shmuelie.Dsc.Resources.Shmuelie.WinGet.ShmuelieWinGetResourcesJsonSerializerContext.IReadOnlyDictionaryStringDscParameter.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyDictionary<string, Shmuelie.Dsc.Json.DscParameter>>
+~Shmuelie.Dsc.Resources.Shmuelie.WinGet.ShmuelieWinGetResourcesJsonSerializerContext.IReadOnlyDictionaryStringDscUserFunctionDefinition.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyDictionary<string, Shmuelie.Dsc.Json.DscUserFunctionDefinition>>
+~Shmuelie.Dsc.Resources.Shmuelie.WinGet.ShmuelieWinGetResourcesJsonSerializerContext.IReadOnlyDictionaryStringJsonElement.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyDictionary<string, System.Text.Json.JsonElement>>
+~Shmuelie.Dsc.Resources.Shmuelie.WinGet.ShmuelieWinGetResourcesJsonSerializerContext.IReadOnlyListDscRestartRequired.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Json.DscRestartRequired>>
+~Shmuelie.Dsc.Resources.Shmuelie.WinGet.ShmuelieWinGetResourcesJsonSerializerContext.IReadOnlyListDscUserFunction.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Json.DscUserFunction>>
+~Shmuelie.Dsc.Resources.Shmuelie.WinGet.ShmuelieWinGetResourcesJsonSerializerContext.IReadOnlyListDscUserFunctionParameter.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Json.DscUserFunctionParameter>>
+~Shmuelie.Dsc.Resources.Shmuelie.WinGet.ShmuelieWinGetResourcesJsonSerializerContext.IReadOnlyListJsonElement.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<System.Text.Json.JsonElement>>
+~Shmuelie.Dsc.Resources.Shmuelie.WinGet.ShmuelieWinGetResourcesJsonSerializerContext.IReadOnlyListString.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<string>>
+~Shmuelie.Dsc.Resources.Shmuelie.WinGet.ShmuelieWinGetResourcesJsonSerializerContext.IReadOnlyListWinGetPinResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.Shmuelie.WinGet.WinGetPinResource>>
+~Shmuelie.Dsc.Resources.Shmuelie.WinGet.ShmuelieWinGetResourcesJsonSerializerContext.JsonElement.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Text.Json.JsonElement>
+~Shmuelie.Dsc.Resources.Shmuelie.WinGet.ShmuelieWinGetResourcesJsonSerializerContext.NullableBoolean.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<bool?>
+~Shmuelie.Dsc.Resources.Shmuelie.WinGet.ShmuelieWinGetResourcesJsonSerializerContext.NullableDateTimeOffset.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.DateTimeOffset?>
+~Shmuelie.Dsc.Resources.Shmuelie.WinGet.ShmuelieWinGetResourcesJsonSerializerContext.NullableDscCopyMode.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscCopyMode?>
+~Shmuelie.Dsc.Resources.Shmuelie.WinGet.ShmuelieWinGetResourcesJsonSerializerContext.NullableDscExecutionKind.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscExecutionKind?>
+~Shmuelie.Dsc.Resources.Shmuelie.WinGet.ShmuelieWinGetResourcesJsonSerializerContext.NullableDscOperation.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscOperation?>
+~Shmuelie.Dsc.Resources.Shmuelie.WinGet.ShmuelieWinGetResourcesJsonSerializerContext.NullableDscResourceDiscoveryMode.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscResourceDiscoveryMode?>
+~Shmuelie.Dsc.Resources.Shmuelie.WinGet.ShmuelieWinGetResourcesJsonSerializerContext.NullableDscSecurityContextKind.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscSecurityContextKind?>
+~Shmuelie.Dsc.Resources.Shmuelie.WinGet.ShmuelieWinGetResourcesJsonSerializerContext.NullableInt64.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<long?>
+~Shmuelie.Dsc.Resources.Shmuelie.WinGet.ShmuelieWinGetResourcesJsonSerializerContext.NullableJsonElement.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Text.Json.JsonElement?>
+~Shmuelie.Dsc.Resources.Shmuelie.WinGet.ShmuelieWinGetResourcesJsonSerializerContext.String.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<string>
+~Shmuelie.Dsc.Resources.Shmuelie.WinGet.ShmuelieWinGetResourcesJsonSerializerContext.UInt32.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<uint>
+~Shmuelie.Dsc.Resources.Shmuelie.WinGet.ShmuelieWinGetResourcesJsonSerializerContext.WinGetPinProperties.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Shmuelie.WinGet.WinGetPinProperties>
+~Shmuelie.Dsc.Resources.Shmuelie.WinGet.ShmuelieWinGetResourcesJsonSerializerContext.WinGetPinResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Shmuelie.WinGet.WinGetPinResource>
+const Shmuelie.Dsc.Resources.Shmuelie.WinGet.WinGetPinResource.ResourceType = "Shmuelie.Dsc.WinGet/WinGetPin" -> string!
+override sealed Shmuelie.Dsc.Resources.Shmuelie.WinGet.WinGetPinResource.Equals(Shmuelie.Dsc.Json.DscConfigurationResourceBase? other) -> bool
+override Shmuelie.Dsc.Resources.Shmuelie.WinGet.ShmuelieWinGetResourcesJsonSerializerContext.GetTypeInfo(System.Type! type) -> System.Text.Json.Serialization.Metadata.JsonTypeInfo?
+override Shmuelie.Dsc.Resources.Shmuelie.WinGet.WinGetPinProperties.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.Shmuelie.WinGet.WinGetPinProperties.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.Shmuelie.WinGet.WinGetPinProperties.ToString() -> string!
+override Shmuelie.Dsc.Resources.Shmuelie.WinGet.WinGetPinResource.<Clone>$() -> Shmuelie.Dsc.Resources.Shmuelie.WinGet.WinGetPinResource!
+override Shmuelie.Dsc.Resources.Shmuelie.WinGet.WinGetPinResource.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.Shmuelie.WinGet.WinGetPinResource.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.Shmuelie.WinGet.WinGetPinResource.ToString() -> string!
+Shmuelie.Dsc.Resources.Shmuelie.WinGet.ShmuelieWinGetResourcesJsonSerializerContext
+Shmuelie.Dsc.Resources.Shmuelie.WinGet.ShmuelieWinGetResourcesJsonSerializerContext.ShmuelieWinGetResourcesJsonSerializerContext() -> void
+Shmuelie.Dsc.Resources.Shmuelie.WinGet.ShmuelieWinGetResourcesJsonSerializerContext.ShmuelieWinGetResourcesJsonSerializerContext(System.Text.Json.JsonSerializerOptions! options) -> void
+Shmuelie.Dsc.Resources.Shmuelie.WinGet.WinGetPinProperties
+Shmuelie.Dsc.Resources.Shmuelie.WinGet.WinGetPinProperties.<Clone>$() -> Shmuelie.Dsc.Resources.Shmuelie.WinGet.WinGetPinProperties!
+Shmuelie.Dsc.Resources.Shmuelie.WinGet.WinGetPinProperties.Equals(Shmuelie.Dsc.Resources.Shmuelie.WinGet.WinGetPinProperties? other) -> bool
+Shmuelie.Dsc.Resources.Shmuelie.WinGet.WinGetPinProperties.Exist.get -> bool?
+Shmuelie.Dsc.Resources.Shmuelie.WinGet.WinGetPinProperties.Exist.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.WinGet.WinGetPinProperties.Id.get -> string!
+Shmuelie.Dsc.Resources.Shmuelie.WinGet.WinGetPinProperties.Id.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.WinGet.WinGetPinProperties.Installed.get -> bool?
+Shmuelie.Dsc.Resources.Shmuelie.WinGet.WinGetPinProperties.Installed.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.WinGet.WinGetPinProperties.PinType.get -> string?
+Shmuelie.Dsc.Resources.Shmuelie.WinGet.WinGetPinProperties.PinType.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.WinGet.WinGetPinProperties.Source.get -> string?
+Shmuelie.Dsc.Resources.Shmuelie.WinGet.WinGetPinProperties.Source.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.WinGet.WinGetPinProperties.Version.get -> string?
+Shmuelie.Dsc.Resources.Shmuelie.WinGet.WinGetPinProperties.Version.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.WinGet.WinGetPinProperties.WinGetPinProperties() -> void
+Shmuelie.Dsc.Resources.Shmuelie.WinGet.WinGetPinResource
+Shmuelie.Dsc.Resources.Shmuelie.WinGet.WinGetPinResource.Equals(Shmuelie.Dsc.Resources.Shmuelie.WinGet.WinGetPinResource? other) -> bool
+Shmuelie.Dsc.Resources.Shmuelie.WinGet.WinGetPinResource.Metadata.get -> Shmuelie.Dsc.Json.DscMetadata?
+Shmuelie.Dsc.Resources.Shmuelie.WinGet.WinGetPinResource.Metadata.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.WinGet.WinGetPinResource.Properties.get -> Shmuelie.Dsc.Resources.Shmuelie.WinGet.WinGetPinProperties?
+Shmuelie.Dsc.Resources.Shmuelie.WinGet.WinGetPinResource.Properties.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.WinGet.WinGetPinResource.WinGetPinResource() -> void
+static Shmuelie.Dsc.Resources.Shmuelie.WinGet.ShmuelieWinGetResourcesJsonSerializerContext.Default.get -> Shmuelie.Dsc.Resources.Shmuelie.WinGet.ShmuelieWinGetResourcesJsonSerializerContext!
+static Shmuelie.Dsc.Resources.Shmuelie.WinGet.WinGetPinProperties.JsonSchema.get -> string!
+static Shmuelie.Dsc.Resources.Shmuelie.WinGet.WinGetPinProperties.operator !=(Shmuelie.Dsc.Resources.Shmuelie.WinGet.WinGetPinProperties? left, Shmuelie.Dsc.Resources.Shmuelie.WinGet.WinGetPinProperties? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.WinGet.WinGetPinProperties.operator ==(Shmuelie.Dsc.Resources.Shmuelie.WinGet.WinGetPinProperties? left, Shmuelie.Dsc.Resources.Shmuelie.WinGet.WinGetPinProperties? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.WinGet.WinGetPinResource.operator !=(Shmuelie.Dsc.Resources.Shmuelie.WinGet.WinGetPinResource? left, Shmuelie.Dsc.Resources.Shmuelie.WinGet.WinGetPinResource? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.WinGet.WinGetPinResource.operator ==(Shmuelie.Dsc.Resources.Shmuelie.WinGet.WinGetPinResource? left, Shmuelie.Dsc.Resources.Shmuelie.WinGet.WinGetPinResource? right) -> bool

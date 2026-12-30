@@ -124,6 +124,8 @@ Shmuelie.Dsc.Resources.Shmuelie.FileSystem.ShmuelieFileSystemResourcesJsonSerial
 Shmuelie.Dsc.Resources.Shmuelie.FileSystem.ShmuelieFileSystemResourcesJsonSerializerContext.ShmuelieFileSystemResourcesJsonSerializerContext(System.Text.Json.JsonSerializerOptions! options) -> void
 Shmuelie.Dsc.Resources.Shmuelie.FileSystem.SymbolicLinkProperties
 Shmuelie.Dsc.Resources.Shmuelie.FileSystem.SymbolicLinkProperties.<Clone>$() -> Shmuelie.Dsc.Resources.Shmuelie.FileSystem.SymbolicLinkProperties!
+Shmuelie.Dsc.Resources.Shmuelie.FileSystem.SymbolicLinkProperties.BackupExisting.get -> bool?
+Shmuelie.Dsc.Resources.Shmuelie.FileSystem.SymbolicLinkProperties.BackupExisting.init -> void
 Shmuelie.Dsc.Resources.Shmuelie.FileSystem.SymbolicLinkProperties.Equals(Shmuelie.Dsc.Resources.Shmuelie.FileSystem.SymbolicLinkProperties? other) -> bool
 Shmuelie.Dsc.Resources.Shmuelie.FileSystem.SymbolicLinkProperties.Path.get -> string!
 Shmuelie.Dsc.Resources.Shmuelie.FileSystem.SymbolicLinkProperties.Path.init -> void
