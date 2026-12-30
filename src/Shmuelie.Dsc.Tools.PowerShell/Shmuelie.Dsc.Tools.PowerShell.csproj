@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks />
+    <TargetFramework>net11.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <ToolCommandName>shmuelie-dsc-powershell</ToolCommandName>
+    <RootNamespace>Shmuelie.Dsc.Tools.PowerShell</RootNamespace>
+    <Description>Cross-platform DSC v3 CLI and JSON-RPC 2.0 resource tool hosting Shmuelie.Dsc.PowerShell resources (PSResourceRepository, SavePSResource).</Description>
+    <PackageTags>$(PackageTags);Tool;PowerShell;PSResourceGet;Modules;Repository;JsonRpc</PackageTags>
+    <PublishAot Condition="'$(StandaloneAot)' == 'true'">true</PublishAot>
+    <PublishAot Condition="'$(StandaloneAot)' != 'true'">false</PublishAot>
+    <PackAsTool Condition="'$(StandaloneAot)' != 'true'">true</PackAsTool>
+    <PackAsTool Condition="'$(StandaloneAot)' == 'true'">false</PackAsTool>
+    <AssemblyName Condition="'$(StandaloneAot)' == 'true'">$(ToolCommandName)</AssemblyName>
+    <IsAotCompatible>true</IsAotCompatible>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <IncludeSymbols>false</IncludeSymbols>
+    <EnablePackageValidation>false</EnablePackageValidation>
+    <EnablePublicApiTracking>false</EnablePublicApiTracking>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Shmuelie.Dsc.Hosting\Shmuelie.Dsc.Hosting.csproj" />
+    <ProjectReference Include="..\Shmuelie.Dsc.Resources.Shmuelie.PowerShell\Shmuelie.Dsc.Resources.Shmuelie.PowerShell.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Shmuelie.Dsc.PowerShell.Tests" />
+    <InternalsVisibleTo Include="Shmuelie.Dsc.SchemaConformance.Tests" />
+  </ItemGroup>
+
+</Project>

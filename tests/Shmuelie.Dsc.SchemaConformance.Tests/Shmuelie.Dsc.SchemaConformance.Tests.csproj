@@ -27,11 +27,13 @@
     <ProjectReference Include="..\..\src\Shmuelie.Dsc.Resources.Shmuelie.Windows\Shmuelie.Dsc.Resources.Shmuelie.Windows.csproj" />
     <ProjectReference Include="..\..\src\Shmuelie.Dsc.Resources.Shmuelie.Store\Shmuelie.Dsc.Resources.Shmuelie.Store.csproj" />
     <ProjectReference Include="..\..\src\Shmuelie.Dsc.Resources.Shmuelie.Git\Shmuelie.Dsc.Resources.Shmuelie.Git.csproj" />
+    <ProjectReference Include="..\..\src\Shmuelie.Dsc.Resources.Shmuelie.PowerShell\Shmuelie.Dsc.Resources.Shmuelie.PowerShell.csproj" />
     <ProjectReference Include="..\..\src\Shmuelie.Dsc.Tools.FileSystem\Shmuelie.Dsc.Tools.FileSystem.csproj" />
     <ProjectReference Include="..\..\src\Shmuelie.Dsc.Tools.DevTools\Shmuelie.Dsc.Tools.DevTools.csproj" />
     <ProjectReference Include="..\..\src\Shmuelie.Dsc.Tools.Windows\Shmuelie.Dsc.Tools.Windows.csproj" />
     <ProjectReference Include="..\..\src\Shmuelie.Dsc.Tools.Store\Shmuelie.Dsc.Tools.Store.csproj" />
     <ProjectReference Include="..\..\src\Shmuelie.Dsc.Tools.Git\Shmuelie.Dsc.Tools.Git.csproj" />
+    <ProjectReference Include="..\..\src\Shmuelie.Dsc.Tools.PowerShell\Shmuelie.Dsc.Tools.PowerShell.csproj" />
   </ItemGroup>
 
   <ItemGroup>

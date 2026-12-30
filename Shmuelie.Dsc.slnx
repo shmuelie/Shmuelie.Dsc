@@ -26,6 +26,8 @@
     <Project Path="src/Shmuelie.Dsc.Tools.Store/Shmuelie.Dsc.Tools.Store.csproj" />
     <Project Path="src/Shmuelie.Dsc.Resources.Shmuelie.Git/Shmuelie.Dsc.Resources.Shmuelie.Git.csproj" />
     <Project Path="src/Shmuelie.Dsc.Tools.Git/Shmuelie.Dsc.Tools.Git.csproj" />
+    <Project Path="src/Shmuelie.Dsc.Resources.Shmuelie.PowerShell/Shmuelie.Dsc.Resources.Shmuelie.PowerShell.csproj" />
+    <Project Path="src/Shmuelie.Dsc.Tools.PowerShell/Shmuelie.Dsc.Tools.PowerShell.csproj" />
     <Project Path="src/Shmuelie.Dsc.ResourceGen/Shmuelie.Dsc.ResourceGen.csproj" />
     <Project Path="src/Shmuelie.Dsc.ResourceGen.Build/Shmuelie.Dsc.ResourceGen.Build.csproj" />
     <Project Path="src/Shmuelie.Dsc.SchemaGen/Shmuelie.Dsc.SchemaGen.csproj" />
@@ -51,6 +53,7 @@
     <Project Path="tests/Shmuelie.Dsc.Windows.Tests/Shmuelie.Dsc.Windows.Tests.csproj" />
     <Project Path="tests/Shmuelie.Dsc.Store.Tests/Shmuelie.Dsc.Store.Tests.csproj" />
     <Project Path="tests/Shmuelie.Dsc.Git.Tests/Shmuelie.Dsc.Git.Tests.csproj" />
+    <Project Path="tests/Shmuelie.Dsc.PowerShell.Tests/Shmuelie.Dsc.PowerShell.Tests.csproj" />
     <Project Path="tests/Shmuelie.Dsc.ResourceGen.Tests/Shmuelie.Dsc.ResourceGen.Tests.csproj" />
     <Project Path="tests/Shmuelie.Dsc.ResourceGen.Build.Tests/Shmuelie.Dsc.ResourceGen.Build.Tests.csproj" />
     <Project Path="tests/Shmuelie.Dsc.SchemaGen.Tests/Shmuelie.Dsc.SchemaGen.Tests.csproj" />
