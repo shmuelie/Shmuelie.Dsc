@@ -176,7 +176,34 @@ public sealed record DscResourceSetResult<TProperties>(
 [JsonSerializable(typeof(string[]))]
 internal sealed partial class DscHostingInternalJsonContext : JsonSerializerContext;
 
-internal sealed record DscCliTraceLine(
-    [property: JsonPropertyName("level")] DscMessageLevel Level,
-    [property: JsonPropertyName("message")] string Message,
-    [property: JsonPropertyName("resourceType")] string ResourceType);
+internal sealed class DscCliTraceLine
+{
+    [JsonPropertyName("error")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Error { get; init; }
+
+    [JsonPropertyName("warn")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Warn { get; init; }
+
+    [JsonPropertyName("info")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Info { get; init; }
+
+    [JsonPropertyName("debug")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Debug { get; init; }
+
+    [JsonPropertyName("trace")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Trace { get; init; }
+
+    public static DscCliTraceLine FromLevel(DscMessageLevel level, string message) =>
+        level switch
+        {
+            DscMessageLevel.Error => new DscCliTraceLine { Error = message },
+            DscMessageLevel.Warning => new DscCliTraceLine { Warn = message },
+            DscMessageLevel.Information => new DscCliTraceLine { Info = message },
+            _ => new DscCliTraceLine { Info = message },
+        };
+}

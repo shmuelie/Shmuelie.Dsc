@@ -44,7 +44,12 @@ public sealed class DscResourceHostTests
         int setExit = await host.RunAsync(["widget", "set"], new StringReader("""{"name":"alpha","ensure":true}"""), setOut, setErr, TestContext.Current.CancellationToken);
         Assert.Equal(DscHostExitCodes.Success, setExit);
         Assert.Contains("\"exists\":true", setOut.ToString(), StringComparison.Ordinal);
-        Assert.Contains("\"level\":\"information\"", setErr.ToString(), StringComparison.Ordinal);
+        using (JsonDocument traceDoc = JsonDocument.Parse(setErr.ToString().Trim()))
+        {
+            JsonProperty singleProp = Assert.Single(traceDoc.RootElement.EnumerateObject());
+            Assert.Equal("info", singleProp.Name);
+            Assert.Contains("Updating widget 'alpha'.", singleProp.Value.GetString(), StringComparison.Ordinal);
+        }
 
         // manifest print (default CLI transport, compatible with DSC 3.3+)
         StringWriter manifestOut = new();
@@ -197,6 +202,130 @@ public sealed class DscResourceHostTests
         JsonNode? different = JsonNode.Parse("""{"a":{"x":"no","y":true},"b":[1,2]}""");
         Assert.True(DscFileUtilities.JsonNodeDeepEquals(left, right));
         Assert.False(DscFileUtilities.JsonNodeDeepEquals(left, different));
+    }
+
+    [Fact]
+    public async Task CliStderr_EmitsStandardDscJsonTraceLines_ForAllLevelsAndErrorPaths()
+    {
+        DiagnosticWidgetHandler handler = new();
+        DscResourceHost host = new DscResourceHostBuilder("shmuelie-dsc-test", "1.1.0")
+            .AddResource(handler)
+            .Build();
+
+        // 1. TraceAsync across Error, Warning, Information + ProgressAsync
+        StringWriter traceErr = new();
+        int okExit = await host.RunAsync(
+            ["diag", "get"],
+            new StringReader("""{"name":"trace-all"}"""),
+            new StringWriter(),
+            traceErr,
+            TestContext.Current.CancellationToken);
+        Assert.Equal(DscHostExitCodes.Success, okExit);
+        string[] traceLines = traceErr.ToString().Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+        Assert.Equal(4, traceLines.Length);
+        AssertSinglePropertyJsonLine(traceLines[0], "error", "err-msg");
+        AssertSinglePropertyJsonLine(traceLines[1], "warn", "warn-msg");
+        AssertSinglePropertyJsonLine(traceLines[2], "info", "info-msg");
+        AssertSinglePropertyJsonLine(traceLines[3], "info", "working (50%)");
+
+        // 2. DscResourceInputException -> exit 2 with {"error":"..."}
+        StringWriter inputErr = new();
+        int inputExit = await host.RunAsync(
+            ["diag", "get"],
+            new StringReader("""{"name":"throw-input"}"""),
+            new StringWriter(),
+            inputErr,
+            TestContext.Current.CancellationToken);
+        Assert.Equal(DscHostExitCodes.InvalidInput, inputExit);
+        AssertSinglePropertyJsonLine(inputErr.ToString().Trim(), "error", "bad input value");
+
+        // 3. DscResourceUnsupportedException -> exit 3 with {"error":"..."}
+        StringWriter unsupErr = new();
+        int unsupExit = await host.RunAsync(
+            ["diag", "get"],
+            new StringReader("""{"name":"throw-unsupported"}"""),
+            new StringWriter(),
+            unsupErr,
+            TestContext.Current.CancellationToken);
+        Assert.Equal(DscHostExitCodes.Unsupported, unsupExit);
+        AssertSinglePropertyJsonLine(unsupErr.ToString().Trim(), "error", "unsupported on os");
+
+        // 4. General Exception -> exit 1 with {"error":"..."}
+        StringWriter genErr = new();
+        int genExit = await host.RunAsync(
+            ["diag", "get"],
+            new StringReader("""{"name":"throw-error"}"""),
+            new StringWriter(),
+            genErr,
+            TestContext.Current.CancellationToken);
+        Assert.Equal(DscHostExitCodes.Error, genExit);
+        AssertSinglePropertyJsonLine(genErr.ToString().Trim(), "error", "subprocess boom");
+
+        // 5. Unknown option & unknown operation -> exit 2 with {"error":"..."}
+        StringWriter optErr = new();
+        int optExit = await host.RunAsync(["diag", "get", "--bogus"], TextReader.Null, new StringWriter(), optErr, TestContext.Current.CancellationToken);
+        Assert.Equal(DscHostExitCodes.InvalidInput, optExit);
+        AssertSinglePropertyJsonLine(optErr.ToString().Trim(), "error", "Unknown option '--bogus'");
+
+        StringWriter opErr = new();
+        int opExit = await host.RunAsync(["diag", "bogus-op"], TextReader.Null, new StringWriter(), opErr, TestContext.Current.CancellationToken);
+        Assert.Equal(DscHostExitCodes.InvalidInput, opExit);
+        AssertSinglePropertyJsonLine(opErr.ToString().Trim(), "error", "Unknown operation 'bogus-op'");
+    }
+
+    private static void AssertSinglePropertyJsonLine(string line, string expectedKey, string expectedSubstring)
+    {
+        using JsonDocument doc = JsonDocument.Parse(line);
+        Assert.Equal(JsonValueKind.Object, doc.RootElement.ValueKind);
+        JsonProperty[] props = [.. doc.RootElement.EnumerateObject()];
+        Assert.Single(props);
+        Assert.Equal(expectedKey, props[0].Name);
+        Assert.Contains(expectedSubstring, props[0].Value.GetString(), StringComparison.Ordinal);
+    }
+
+    private sealed class DiagnosticWidgetHandler : DscResourceHandlerBase<SampleWidgetProperties>
+    {
+        public DiagnosticWidgetHandler()
+            : base(SampleHostingJsonContext.Default.SampleWidgetProperties)
+        {
+        }
+
+        public override string ResourceType => "Shmuelie.Dsc.Test/Diag";
+
+        public override string CommandName => "diag";
+
+        public override string Description => "Diagnostic test handler.";
+
+        public override DscResourceCapabilities Capabilities => DscResourceCapabilities.Get;
+
+        public override string JsonSchemaText => """{"type":"object","required":["name"],"properties":{"name":{"type":"string"}}}""";
+
+        protected override async Task<SampleWidgetProperties> GetCoreAsync(SampleWidgetProperties desired, DscResourceContext context, CancellationToken cancellationToken)
+        {
+            switch (desired.Name)
+            {
+                case "trace-all":
+                    await context.TraceAsync(DscMessageLevel.Error, "err-msg", cancellationToken).ConfigureAwait(false);
+                    await context.TraceAsync(DscMessageLevel.Warning, "warn-msg", cancellationToken).ConfigureAwait(false);
+                    await context.TraceAsync(DscMessageLevel.Information, "info-msg", cancellationToken).ConfigureAwait(false);
+                    await context.ProgressAsync("working", 50, cancellationToken).ConfigureAwait(false);
+                    return desired;
+                case "throw-input":
+                    throw new DscResourceInputException("bad input value");
+                case "throw-unsupported":
+                    throw new DscResourceUnsupportedException("unsupported on os");
+                case "throw-error":
+                    throw new InvalidOperationException("subprocess boom");
+                default:
+                    return desired;
+            }
+        }
+
+        protected override Task<DscResourceTestResult<SampleWidgetProperties>> TestCoreAsync(SampleWidgetProperties desired, DscResourceContext context, CancellationToken cancellationToken) =>
+            Task.FromResult(new DscResourceTestResult<SampleWidgetProperties>(desired, true, []));
+
+        protected override Task<DscResourceSetResult<SampleWidgetProperties>> SetCoreAsync(SampleWidgetProperties desired, DscResourceContext context, CancellationToken cancellationToken) =>
+            Task.FromResult(new DscResourceSetResult<SampleWidgetProperties>(desired, desired, []));
     }
 
     private sealed class SampleWidgetHandler : DscResourceHandlerBase<SampleWidgetProperties>
