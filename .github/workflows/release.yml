@@ -85,6 +85,7 @@ jobs:
           name: release-packages-${{ steps.version.outputs.value }}
           path: artifacts/packages/*
           if-no-files-found: error
+          retention-days: 1
 
   publish-standalone:
     needs: [pack]
@@ -129,6 +130,7 @@ jobs:
           name: standalone-${{ matrix.rid }}-${{ needs.pack.outputs.version }}
           path: artifacts/standalone/*
           if-no-files-found: error
+          retention-days: 1
 
   github-release:
     needs: [pack, publish-standalone]

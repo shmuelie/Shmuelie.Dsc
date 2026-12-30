@@ -66,3 +66,4 @@ jobs:
           name: packages-${{ matrix.os }}
           path: artifacts/packages/*
           if-no-files-found: error
+          retention-days: 3
