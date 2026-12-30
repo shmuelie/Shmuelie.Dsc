@@ -83,7 +83,8 @@ internal static class WindowsHostFactory
         IDscToolProcessRunner? processRunner = null,
         IVsEnvironment? vsEnvironment = null,
         IWindowsPrincipalResolver? principalResolver = null,
-        IEnvironmentPathStore? environmentPathStore = null)
+        IEnvironmentPathStore? environmentPathStore = null,
+        HttpClient? httpClient = null)
     {
         IWindowsPlatform effectivePlatform = platform ?? DefaultWindowsPlatform.Shared;
         IDscToolProcessRunner effectiveRunner = processRunner ?? DscToolProcessRunner.Shared;
@@ -103,6 +104,7 @@ internal static class WindowsHostFactory
             .AddResource(new VsSettingsHandler(effectivePlatform, effectiveRunner, effectiveVsEnv))
             .AddResource(new EnvironmentPathHandler(effectivePlatform, effectiveEnvPath))
             .AddResource(new DevDriveFiltersHandler(effectivePlatform, effectiveRunner))
+            .AddResource(new VsExtensionHandler(effectivePlatform, effectiveRunner, effectiveVsEnv, httpClient))
             .Build();
     }
 

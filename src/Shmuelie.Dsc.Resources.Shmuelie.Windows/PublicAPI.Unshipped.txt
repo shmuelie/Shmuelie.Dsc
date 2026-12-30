@@ -3,14 +3,20 @@
 ~Shmuelie.Dsc.Resources.Shmuelie.Windows.ShmuelieWindowsResourcesJsonSerializerContext.DevDriveFiltersResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Shmuelie.Windows.DevDriveFiltersResource>
 ~Shmuelie.Dsc.Resources.Shmuelie.Windows.ShmuelieWindowsResourcesJsonSerializerContext.DscTypedConfigurationDocumentDevDriveFiltersResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscTypedConfigurationDocument<Shmuelie.Dsc.Resources.Shmuelie.Windows.DevDriveFiltersResource>>
 ~Shmuelie.Dsc.Resources.Shmuelie.Windows.ShmuelieWindowsResourcesJsonSerializerContext.DscTypedConfigurationDocumentEnvironmentPathResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscTypedConfigurationDocument<Shmuelie.Dsc.Resources.Shmuelie.Windows.EnvironmentPathResource>>
+~Shmuelie.Dsc.Resources.Shmuelie.Windows.ShmuelieWindowsResourcesJsonSerializerContext.DscTypedConfigurationDocumentVsExtensionResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscTypedConfigurationDocument<Shmuelie.Dsc.Resources.Shmuelie.Windows.VsExtensionResource>>
 ~Shmuelie.Dsc.Resources.Shmuelie.Windows.ShmuelieWindowsResourcesJsonSerializerContext.EnvironmentPathProperties.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Shmuelie.Windows.EnvironmentPathProperties>
 ~Shmuelie.Dsc.Resources.Shmuelie.Windows.ShmuelieWindowsResourcesJsonSerializerContext.EnvironmentPathResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Shmuelie.Windows.EnvironmentPathResource>
 ~Shmuelie.Dsc.Resources.Shmuelie.Windows.ShmuelieWindowsResourcesJsonSerializerContext.IReadOnlyListDevDriveFiltersResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.Shmuelie.Windows.DevDriveFiltersResource>>
 ~Shmuelie.Dsc.Resources.Shmuelie.Windows.ShmuelieWindowsResourcesJsonSerializerContext.IReadOnlyListEnvironmentPathResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.Shmuelie.Windows.EnvironmentPathResource>>
+~Shmuelie.Dsc.Resources.Shmuelie.Windows.ShmuelieWindowsResourcesJsonSerializerContext.IReadOnlyListVsExtensionResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.Shmuelie.Windows.VsExtensionResource>>
+~Shmuelie.Dsc.Resources.Shmuelie.Windows.ShmuelieWindowsResourcesJsonSerializerContext.VsExtensionProperties.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Shmuelie.Windows.VsExtensionProperties>
+~Shmuelie.Dsc.Resources.Shmuelie.Windows.ShmuelieWindowsResourcesJsonSerializerContext.VsExtensionResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Shmuelie.Windows.VsExtensionResource>
 const Shmuelie.Dsc.Resources.Shmuelie.Windows.DevDriveFiltersResource.ResourceType = "Shmuelie.Dsc.Windows/DevDriveFilters" -> string!
 const Shmuelie.Dsc.Resources.Shmuelie.Windows.EnvironmentPathResource.ResourceType = "Shmuelie.Dsc.Windows/EnvironmentPath" -> string!
+const Shmuelie.Dsc.Resources.Shmuelie.Windows.VsExtensionResource.ResourceType = "Shmuelie.Dsc.Windows/VsExtension" -> string!
 override sealed Shmuelie.Dsc.Resources.Shmuelie.Windows.DevDriveFiltersResource.Equals(Shmuelie.Dsc.Json.DscConfigurationResourceBase? other) -> bool
 override sealed Shmuelie.Dsc.Resources.Shmuelie.Windows.EnvironmentPathResource.Equals(Shmuelie.Dsc.Json.DscConfigurationResourceBase? other) -> bool
+override sealed Shmuelie.Dsc.Resources.Shmuelie.Windows.VsExtensionResource.Equals(Shmuelie.Dsc.Json.DscConfigurationResourceBase? other) -> bool
 override Shmuelie.Dsc.Resources.Shmuelie.Windows.DevDriveFiltersProperties.Equals(object? obj) -> bool
 override Shmuelie.Dsc.Resources.Shmuelie.Windows.DevDriveFiltersProperties.GetHashCode() -> int
 override Shmuelie.Dsc.Resources.Shmuelie.Windows.DevDriveFiltersProperties.ToString() -> string!
@@ -25,6 +31,13 @@ override Shmuelie.Dsc.Resources.Shmuelie.Windows.EnvironmentPathResource.<Clone>
 override Shmuelie.Dsc.Resources.Shmuelie.Windows.EnvironmentPathResource.Equals(object? obj) -> bool
 override Shmuelie.Dsc.Resources.Shmuelie.Windows.EnvironmentPathResource.GetHashCode() -> int
 override Shmuelie.Dsc.Resources.Shmuelie.Windows.EnvironmentPathResource.ToString() -> string!
+override Shmuelie.Dsc.Resources.Shmuelie.Windows.VsExtensionProperties.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.Shmuelie.Windows.VsExtensionProperties.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.Shmuelie.Windows.VsExtensionProperties.ToString() -> string!
+override Shmuelie.Dsc.Resources.Shmuelie.Windows.VsExtensionResource.<Clone>$() -> Shmuelie.Dsc.Resources.Shmuelie.Windows.VsExtensionResource!
+override Shmuelie.Dsc.Resources.Shmuelie.Windows.VsExtensionResource.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.Shmuelie.Windows.VsExtensionResource.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.Shmuelie.Windows.VsExtensionResource.ToString() -> string!
 Shmuelie.Dsc.Resources.Shmuelie.Windows.DevDriveFiltersProperties
 Shmuelie.Dsc.Resources.Shmuelie.Windows.DevDriveFiltersProperties.<Clone>$() -> Shmuelie.Dsc.Resources.Shmuelie.Windows.DevDriveFiltersProperties!
 Shmuelie.Dsc.Resources.Shmuelie.Windows.DevDriveFiltersProperties.AllowedFilters.get -> System.Collections.Generic.IReadOnlyList<string!>?
@@ -63,6 +76,31 @@ Shmuelie.Dsc.Resources.Shmuelie.Windows.EnvironmentPathResource.Metadata.get -> 
 Shmuelie.Dsc.Resources.Shmuelie.Windows.EnvironmentPathResource.Metadata.init -> void
 Shmuelie.Dsc.Resources.Shmuelie.Windows.EnvironmentPathResource.Properties.get -> Shmuelie.Dsc.Resources.Shmuelie.Windows.EnvironmentPathProperties?
 Shmuelie.Dsc.Resources.Shmuelie.Windows.EnvironmentPathResource.Properties.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.Windows.VsExtensionProperties
+Shmuelie.Dsc.Resources.Shmuelie.Windows.VsExtensionProperties.<Clone>$() -> Shmuelie.Dsc.Resources.Shmuelie.Windows.VsExtensionProperties!
+Shmuelie.Dsc.Resources.Shmuelie.Windows.VsExtensionProperties.ChannelId.get -> string?
+Shmuelie.Dsc.Resources.Shmuelie.Windows.VsExtensionProperties.ChannelId.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.Windows.VsExtensionProperties.Equals(Shmuelie.Dsc.Resources.Shmuelie.Windows.VsExtensionProperties? other) -> bool
+Shmuelie.Dsc.Resources.Shmuelie.Windows.VsExtensionProperties.Exist.get -> bool?
+Shmuelie.Dsc.Resources.Shmuelie.Windows.VsExtensionProperties.Exist.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.Windows.VsExtensionProperties.ExtensionId.get -> string!
+Shmuelie.Dsc.Resources.Shmuelie.Windows.VsExtensionProperties.ExtensionId.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.Windows.VsExtensionProperties.InstalledVersion.get -> string?
+Shmuelie.Dsc.Resources.Shmuelie.Windows.VsExtensionProperties.InstalledVersion.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.Windows.VsExtensionProperties.MarketplaceName.get -> string?
+Shmuelie.Dsc.Resources.Shmuelie.Windows.VsExtensionProperties.MarketplaceName.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.Windows.VsExtensionProperties.ProductId.get -> string?
+Shmuelie.Dsc.Resources.Shmuelie.Windows.VsExtensionProperties.ProductId.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.Windows.VsExtensionProperties.VsExtensionProperties() -> void
+Shmuelie.Dsc.Resources.Shmuelie.Windows.VsExtensionProperties.VsixPath.get -> string?
+Shmuelie.Dsc.Resources.Shmuelie.Windows.VsExtensionProperties.VsixPath.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.Windows.VsExtensionResource
+Shmuelie.Dsc.Resources.Shmuelie.Windows.VsExtensionResource.Equals(Shmuelie.Dsc.Resources.Shmuelie.Windows.VsExtensionResource? other) -> bool
+Shmuelie.Dsc.Resources.Shmuelie.Windows.VsExtensionResource.Metadata.get -> Shmuelie.Dsc.Json.DscMetadata?
+Shmuelie.Dsc.Resources.Shmuelie.Windows.VsExtensionResource.Metadata.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.Windows.VsExtensionResource.Properties.get -> Shmuelie.Dsc.Resources.Shmuelie.Windows.VsExtensionProperties?
+Shmuelie.Dsc.Resources.Shmuelie.Windows.VsExtensionResource.Properties.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.Windows.VsExtensionResource.VsExtensionResource() -> void
 static Shmuelie.Dsc.Resources.Shmuelie.Windows.DevDriveFiltersProperties.JsonSchema.get -> string!
 static Shmuelie.Dsc.Resources.Shmuelie.Windows.DevDriveFiltersProperties.operator !=(Shmuelie.Dsc.Resources.Shmuelie.Windows.DevDriveFiltersProperties? left, Shmuelie.Dsc.Resources.Shmuelie.Windows.DevDriveFiltersProperties? right) -> bool
 static Shmuelie.Dsc.Resources.Shmuelie.Windows.DevDriveFiltersProperties.operator ==(Shmuelie.Dsc.Resources.Shmuelie.Windows.DevDriveFiltersProperties? left, Shmuelie.Dsc.Resources.Shmuelie.Windows.DevDriveFiltersProperties? right) -> bool
@@ -73,3 +111,8 @@ static Shmuelie.Dsc.Resources.Shmuelie.Windows.EnvironmentPathProperties.operato
 static Shmuelie.Dsc.Resources.Shmuelie.Windows.EnvironmentPathProperties.operator ==(Shmuelie.Dsc.Resources.Shmuelie.Windows.EnvironmentPathProperties? left, Shmuelie.Dsc.Resources.Shmuelie.Windows.EnvironmentPathProperties? right) -> bool
 static Shmuelie.Dsc.Resources.Shmuelie.Windows.EnvironmentPathResource.operator !=(Shmuelie.Dsc.Resources.Shmuelie.Windows.EnvironmentPathResource? left, Shmuelie.Dsc.Resources.Shmuelie.Windows.EnvironmentPathResource? right) -> bool
 static Shmuelie.Dsc.Resources.Shmuelie.Windows.EnvironmentPathResource.operator ==(Shmuelie.Dsc.Resources.Shmuelie.Windows.EnvironmentPathResource? left, Shmuelie.Dsc.Resources.Shmuelie.Windows.EnvironmentPathResource? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.Windows.VsExtensionProperties.JsonSchema.get -> string!
+static Shmuelie.Dsc.Resources.Shmuelie.Windows.VsExtensionProperties.operator !=(Shmuelie.Dsc.Resources.Shmuelie.Windows.VsExtensionProperties? left, Shmuelie.Dsc.Resources.Shmuelie.Windows.VsExtensionProperties? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.Windows.VsExtensionProperties.operator ==(Shmuelie.Dsc.Resources.Shmuelie.Windows.VsExtensionProperties? left, Shmuelie.Dsc.Resources.Shmuelie.Windows.VsExtensionProperties? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.Windows.VsExtensionResource.operator !=(Shmuelie.Dsc.Resources.Shmuelie.Windows.VsExtensionResource? left, Shmuelie.Dsc.Resources.Shmuelie.Windows.VsExtensionResource? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.Windows.VsExtensionResource.operator ==(Shmuelie.Dsc.Resources.Shmuelie.Windows.VsExtensionResource? left, Shmuelie.Dsc.Resources.Shmuelie.Windows.VsExtensionResource? right) -> bool

@@ -30,4 +30,7 @@ namespace Shmuelie.Dsc.Resources.Shmuelie.Windows;
 [JsonSerializable(typeof(DevDriveFiltersResource))]
 [JsonSerializable(typeof(DevDriveFiltersProperties))]
 [JsonSerializable(typeof(DscTypedConfigurationDocument<DevDriveFiltersResource>))]
+[JsonSerializable(typeof(VsExtensionResource))]
+[JsonSerializable(typeof(VsExtensionProperties))]
+[JsonSerializable(typeof(DscTypedConfigurationDocument<VsExtensionResource>))]
 public sealed partial class ShmuelieWindowsResourcesJsonSerializerContext : JsonSerializerContext;

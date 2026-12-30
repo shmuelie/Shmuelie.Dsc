@@ -37,6 +37,7 @@ Every GitHub Release also publishes self-contained **NativeAOT** archives alongs
 | `shmuelie-dsc-store` | `win-x64.zip`, `win-arm64.zip` |
 | `shmuelie-dsc-git` | `win-x64.zip`, `win-arm64.zip`, `linux-x64.tar.gz`, `linux-arm64.tar.gz`, `osx-arm64.tar.gz` |
 | `shmuelie-dsc-powershell` | `win-x64.zip`, `win-arm64.zip`, `linux-x64.tar.gz`, `linux-arm64.tar.gz`, `osx-arm64.tar.gz` |
+| `shmuelie-dsc-winget` | `win-x64.zip`, `win-arm64.zip` |
 
 Each archive contains the native executable plus pre-exported individual DSC 3.3-compatible `*.dsc.resource.json` manifests (as well as `README.md` and `LICENSE`). Verify downloads against the release `SHA256SUMS.txt` file, extract into a directory on `PATH` (or configured in `dsc.settings.json` `resourcePath`), and `dsc` discovers the resources immediately:
 
@@ -97,6 +98,7 @@ Expand-Archive .\shmuelie-dsc-fs-win-x64.zip -DestinationPath C:\Tools\DscResour
 | `Shmuelie.Dsc.Windows/VsSettings` | `vs-settings` | Idempotently import a `.vssettings` file into a Visual Studio instance discovered via `vswhere.exe` with running-`devenv.exe` protection, bounded timeout, and SHA-256 stamp tracking (`productId`, `channelId`, `settingsFile`). |
 | `Shmuelie.Dsc.Windows/EnvironmentPath` | `environment-path` | Manage individual entries in the Windows Machine or User `PATH` while preserving `REG_EXPAND_SZ` tokens and broadcasting `WM_SETTINGCHANGE` (`entry`, `scope`, `position`, `_exist`; supports `delete` & `export`). |
 | `Shmuelie.Dsc.Windows/DevDriveFilters` | `dev-drive-filters` | Manage Windows Dev Drive allowed filesystem minifilters via `fsutil devdrv` (`driveLetter`, `filters`, `mode`, `allowedFilters`). |
+| `Shmuelie.Dsc.Windows/VsExtension` | `vs-extension` | Install and uninstall Visual Studio Marketplace or local `.vsix` extensions via `vswhere.exe` and `VSIXInstaller.exe` (`extensionId`, `marketplaceName`, `vsixPath`, `productId`, `channelId`, `_exist`, `installedVersion`; supports `delete`). |
 
 ## Store (`Shmuelie.Dsc.Store/*`)
 
@@ -126,3 +128,12 @@ Expand-Archive .\shmuelie-dsc-fs-win-x64.zip -DestinationPath C:\Tools\DscResour
 | --- | --- | --- |
 | `Shmuelie.Dsc.PowerShell/PSResourceRepository` | `ps-resource-repository` | Manage `Microsoft.PowerShell.PSResourceGet` repository registrations in `PSResourceRepository.xml` (`name`, `uri`, `trusted`, `priority`, `apiVersion`, `credentialProvider`, `preserveExistingOptions`, `_exist`; supports `delete` & `export`). |
 | `Shmuelie.Dsc.PowerShell/SavePSResource` | `save-ps-resource` | Save one or more PowerShell modules into a target directory via `Save-PSResource` with fast filesystem `test`, optional `gh auth token` credentials, and offline/unauthenticated skip guards (`path`, `names`, `repository`, `minimumVersion`, `prerelease`, `gitHubAuthUser`, `skipIfUnauthenticated`, `skipIfUnreachable`). |
+
+## WinGet (`Shmuelie.Dsc.WinGet/*`)
+
+- **Tool:** `Shmuelie.Dsc.Tools.WinGet` (`shmuelie-dsc-winget`, Windows runtime using `winget.exe`; builds/packs cross-platform and returns exit code `3` / `Unsupported` on non-Windows)
+- **Provider Models:** `Shmuelie.Dsc.Resources.Shmuelie.WinGet` (cross-platform `net10.0` / `net11.0`)
+
+| Resource Type | Subcommand | Description |
+| --- | --- | --- |
+| `Shmuelie.Dsc.WinGet/WinGetPin` | `winget-pin` | Manage `winget pin` (`Pinning`, `Blocking`, `Gating`) rules (`id`, `source`, `pinType`, `version`, `installed`, `_exist`; supports `delete` & `export`). |
