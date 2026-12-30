@@ -155,7 +155,7 @@ public sealed class ShmuelieDomainResourcesConformanceTests
                 JsonSerializer.Serialize(new FileCopyProperties { Destination = "/tmp/b", Source = "/tmp/a", BackupExisting = true, InSync = true }, ShmuelieFileSystemResourcesJsonSerializerContext.Default.FileCopyProperties),
                 """{"destination":"/tmp/b"}"""),
             (fsHost, "symbolic-link",
-                JsonSerializer.Serialize(new SymbolicLinkProperties { Path = "/tmp/link", Target = "/tmp/target" }, ShmuelieFileSystemResourcesJsonSerializerContext.Default.SymbolicLinkProperties),
+                JsonSerializer.Serialize(new SymbolicLinkProperties { Path = "/tmp/link", Target = "/tmp/target", BackupExisting = true }, ShmuelieFileSystemResourcesJsonSerializerContext.Default.SymbolicLinkProperties),
                 """{"path":"/tmp/link","extra":1}"""),
 
             // DevTools (9)

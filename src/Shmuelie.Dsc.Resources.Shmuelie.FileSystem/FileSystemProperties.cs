@@ -138,6 +138,14 @@ public sealed partial record SymbolicLinkProperties
     [JsonPropertyName("target")]
     public required string Target { get; init; }
 
+    /// <summary>
+    /// Gets a value indicating whether an existing drifted regular file at <see cref="Path"/> should be moved to a timestamped backup before creating the symbolic link.
+    /// </summary>
+    [JsonPropertyName("backupExisting")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [DefaultValue(false)]
+    public bool? BackupExisting { get; init; }
+
     /// <inheritdoc/>
     public bool Equals(SymbolicLinkProperties? other)
     {
@@ -148,7 +156,8 @@ public sealed partial record SymbolicLinkProperties
 
         return other is not null
             && StringComparer.Ordinal.Equals(Path, other.Path)
-            && StringComparer.Ordinal.Equals(Target, other.Target);
+            && StringComparer.Ordinal.Equals(Target, other.Target)
+            && BackupExisting == other.BackupExisting;
     }
 
     /// <inheritdoc/>
@@ -156,6 +165,7 @@ public sealed partial record SymbolicLinkProperties
     {
         return HashCode.Combine(
             Path is null ? 0 : StringComparer.Ordinal.GetHashCode(Path),
-            Target is null ? 0 : StringComparer.Ordinal.GetHashCode(Target));
+            Target is null ? 0 : StringComparer.Ordinal.GetHashCode(Target),
+            BackupExisting);
     }
 }
