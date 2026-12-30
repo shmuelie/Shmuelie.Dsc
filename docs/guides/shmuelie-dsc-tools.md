@@ -77,6 +77,9 @@ Expand-Archive .\shmuelie-dsc-fs-win-x64.zip -DestinationPath C:\Tools\DscResour
 | `Shmuelie.Dsc.DevTools/GitHubCliExtension` | `github-cli-extension` | Install, pin, remove, and export GitHub CLI (`gh extension`) extensions (`repository`, `name`, `pin`, `_exist`; supports `delete` & `export`). |
 | `Shmuelie.Dsc.DevTools/GitHubCliAlias` | `github-cli-alias` | Manage GitHub CLI (`gh alias`) command and shell aliases (`name`, `expansion`, `shell`, `_exist`; supports `delete` & `export`). |
 | `Shmuelie.Dsc.DevTools/GitHubCliGitCredential` | `github-cli-git-credential` | Configure Git to use `gh auth git-credential` per host via `gh auth setup-git` (`hostname`, `force`, `_exist`; supports `delete` & `export`). |
+| `Shmuelie.Dsc.DevTools/NpmPackage` | `npm-package` | Manage globally installed `npm` packages (`name`, `version`, `registry`, `_exist`, `installedVersion`; supports `delete` & `export`). |
+| `Shmuelie.Dsc.DevTools/PipPackage` | `pip-package` | Manage Python packages via `<python> -m pip` with PEP 503 name normalization (`name`, `version`, `indexUrl`, `pythonExecutable`, `_exist`, `installedVersion`; supports `delete` & `export`). |
+| `Shmuelie.Dsc.DevTools/CopilotConfig` | `copilot-config` | Manage GitHub Copilot CLI (`copilot config`) settings with boolean alias normalization (`key`, `value`, `_exist`; supports `delete` & `export`). |
 
 ## Windows (`Shmuelie.Dsc.Windows/*`)
 

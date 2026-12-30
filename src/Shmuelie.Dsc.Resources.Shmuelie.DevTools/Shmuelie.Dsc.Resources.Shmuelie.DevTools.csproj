@@ -3,7 +3,7 @@
   <PropertyGroup>
     <RootNamespace>Shmuelie.Dsc.Resources.Shmuelie.DevTools</RootNamespace>
     <Description>Strongly-typed, NativeAOT-compatible .NET 10 &amp; .NET 11 DSC v3 resource models and System.Text.Json serializer context for Shmuelie.Dsc.DevTools resources.</Description>
-    <PackageTags>$(PackageTags);DevTools;Copilot;Uv;NuGet;Python;Claude;VsCode;Edge;Npm;GitHub;GitHubCli</PackageTags>
+    <PackageTags>$(PackageTags);DevTools;Copilot;Uv;NuGet;Python;Pip;Claude;VsCode;Edge;Npm;GitHub;GitHubCli</PackageTags>
   </PropertyGroup>
 
   <ItemGroup>
