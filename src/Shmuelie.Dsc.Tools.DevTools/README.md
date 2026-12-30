@@ -35,3 +35,4 @@ shmuelie-dsc-devtools manifest export --dir ./manifests
 - `Shmuelie.Dsc.DevTools/NpmPackage` (`npm-package`)
 - `Shmuelie.Dsc.DevTools/PipPackage` (`pip-package`)
 - `Shmuelie.Dsc.DevTools/CopilotConfig` (`copilot-config`)
+- `Shmuelie.Dsc.DevTools/GitHubReleaseAsset` (`github-release-asset`)

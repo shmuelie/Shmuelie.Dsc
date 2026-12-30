@@ -6,7 +6,9 @@ internal static class DevToolsHostFactory
 {
     public const string ExecutableName = "shmuelie-dsc-devtools";
 
-    public static DscResourceHost Create(IDscToolProcessRunner? processRunner = null)
+    public static DscResourceHost Create(
+        IDscToolProcessRunner? processRunner = null,
+        HttpClient? httpClient = null)
     {
         IDscToolProcessRunner runner = processRunner ?? DscToolProcessRunner.Shared;
         string version = typeof(DevToolsHostFactory).Assembly.GetName().Version?.ToString(3) ?? "1.0.0";
@@ -28,6 +30,7 @@ internal static class DevToolsHostFactory
             .AddResource(new NpmPackageHandler(runner))
             .AddResource(new PipPackageHandler(runner))
             .AddResource(new CopilotConfigHandler(runner))
+            .AddResource(new GitHubReleaseAssetHandler(runner, httpClient))
             .Build();
     }
 
