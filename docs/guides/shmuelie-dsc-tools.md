@@ -80,6 +80,7 @@ Expand-Archive .\shmuelie-dsc-fs-win-x64.zip -DestinationPath C:\Tools\DscResour
 | `Shmuelie.Dsc.DevTools/NpmPackage` | `npm-package` | Manage globally installed `npm` packages (`name`, `version`, `registry`, `_exist`, `installedVersion`; supports `delete` & `export`). |
 | `Shmuelie.Dsc.DevTools/PipPackage` | `pip-package` | Manage Python packages via `<python> -m pip` with PEP 503 name normalization (`name`, `version`, `indexUrl`, `pythonExecutable`, `_exist`, `installedVersion`; supports `delete` & `export`). |
 | `Shmuelie.Dsc.DevTools/CopilotConfig` | `copilot-config` | Manage GitHub Copilot CLI (`copilot config`) settings with boolean alias normalization (`key`, `value`, `_exist`; supports `delete` & `export`). |
+| `Shmuelie.Dsc.DevTools/GitHubReleaseAsset` | `github-release-asset` | Download and optionally extract `.zip`/`.tar.gz` GitHub Release assets with SHA-256 checksum verification (`repository`, `assetPattern`, `destination`, `tag`, `minimumVersion`, `checksumAsset`, `sha256`, `extract`, `versionCommand`, `installedVersion`). |
 
 ## Windows (`Shmuelie.Dsc.Windows/*`)
 

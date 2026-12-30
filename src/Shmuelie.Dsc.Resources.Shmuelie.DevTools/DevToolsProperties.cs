@@ -981,3 +981,157 @@ public sealed partial record CopilotConfigProperties
             Exist);
     }
 }
+
+/// <summary>
+/// Represents the properties of a <c>Shmuelie.Dsc.DevTools/GitHubReleaseAsset</c> resource instance.
+/// </summary>
+[DscResourceSchema(Title = "GitHubReleaseAsset", Description = "Downloads and optionally extracts a SHA-256 verified GitHub Release asset.")]
+public sealed partial record GitHubReleaseAssetProperties
+{
+    /// <summary>
+    /// Gets the GitHub repository in <c>owner/repo</c> form.
+    /// </summary>
+    [JsonPropertyName("repository")]
+    [DscSchemaProperty(MinLength = 1)]
+    public required string Repository { get; init; }
+
+    /// <summary>
+    /// Gets the exact asset filename, glob pattern, or regex pattern (<c>regex:...</c>) supporting <c>{os}</c> and <c>{arch}</c> tokens.
+    /// </summary>
+    [JsonPropertyName("assetPattern")]
+    [DscSchemaProperty(MinLength = 1)]
+    public required string AssetPattern { get; init; }
+
+    /// <summary>
+    /// Gets the destination file path (for raw downloads) or extraction directory (when <see cref="Extract"/> is <see langword="true"/>).
+    /// </summary>
+    [JsonPropertyName("destination")]
+    [DscSchemaProperty(MinLength = 1)]
+    public required string Destination { get; init; }
+
+    /// <summary>
+    /// Gets the target release tag (for example <c>v1.4.1</c>) or <c>latest</c> (default).
+    /// </summary>
+    [JsonPropertyName("tag")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [DscSchemaProperty(MinLength = 1)]
+    [DefaultValue("latest")]
+    public string? Tag { get; init; }
+
+    /// <summary>
+    /// Gets an optional minimum acceptable version when checking an existing installation.
+    /// </summary>
+    [JsonPropertyName("minimumVersion")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [DscSchemaProperty(MinLength = 1)]
+    public string? MinimumVersion { get; init; }
+
+    /// <summary>
+    /// Gets an optional checksum file asset name in the same release (for example <c>SHA256SUMS.txt</c>) used to verify SHA-256 before installing.
+    /// </summary>
+    [JsonPropertyName("checksumAsset")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [DscSchemaProperty(MinLength = 1)]
+    public string? ChecksumAsset { get; init; }
+
+    /// <summary>
+    /// Gets an optional explicit expected SHA-256 hex digest for the selected asset.
+    /// </summary>
+    [JsonPropertyName("sha256")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [DscSchemaProperty(MinLength = 64)]
+    public string? Sha256 { get; init; }
+
+    /// <summary>
+    /// Gets a value indicating whether to extract <c>.zip</c> or <c>.tar.gz</c> archives into <see cref="Destination"/>.
+    /// </summary>
+    [JsonPropertyName("extract")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [DefaultValue(false)]
+    public bool? Extract { get; init; }
+
+    /// <summary>
+    /// Gets an optional command and arguments (for example <c>["tool.exe", "--version"]</c>) used to inspect the installed version.
+    /// </summary>
+    [JsonPropertyName("versionCommand")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [DscSchemaProperty(MinItems = 1)]
+    public IReadOnlyList<string>? VersionCommand { get; init; }
+
+    /// <summary>
+    /// Gets a read-only value reporting the currently installed release version or tag marker.
+    /// </summary>
+    [JsonPropertyName("installedVersion")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [DscSchemaProperty(ReadOnly = true)]
+    public string? InstalledVersion { get; init; }
+
+    /// <inheritdoc/>
+    public bool Equals(GitHubReleaseAssetProperties? other)
+    {
+        if (ReferenceEquals(this, other))
+        {
+            return true;
+        }
+
+        return other is not null
+            && StringComparer.Ordinal.Equals(Repository, other.Repository)
+            && StringComparer.Ordinal.Equals(AssetPattern, other.AssetPattern)
+            && StringComparer.Ordinal.Equals(Destination, other.Destination)
+            && StringComparer.Ordinal.Equals(Tag, other.Tag)
+            && StringComparer.Ordinal.Equals(MinimumVersion, other.MinimumVersion)
+            && StringComparer.Ordinal.Equals(ChecksumAsset, other.ChecksumAsset)
+            && StringComparer.Ordinal.Equals(Sha256, other.Sha256)
+            && Extract == other.Extract
+            && ListsEqual(VersionCommand, other.VersionCommand)
+            && StringComparer.Ordinal.Equals(InstalledVersion, other.InstalledVersion);
+    }
+
+    /// <inheritdoc/>
+    public override int GetHashCode()
+    {
+        HashCode hash = new();
+        hash.Add(Repository, StringComparer.Ordinal);
+        hash.Add(AssetPattern, StringComparer.Ordinal);
+        hash.Add(Destination, StringComparer.Ordinal);
+        hash.Add(Tag, StringComparer.Ordinal);
+        hash.Add(MinimumVersion, StringComparer.Ordinal);
+        hash.Add(ChecksumAsset, StringComparer.Ordinal);
+        hash.Add(Sha256, StringComparer.Ordinal);
+        hash.Add(Extract);
+        if (VersionCommand is not null)
+        {
+            hash.Add(VersionCommand.Count);
+            foreach (string arg in VersionCommand)
+            {
+                hash.Add(arg, StringComparer.Ordinal);
+            }
+        }
+
+        hash.Add(InstalledVersion, StringComparer.Ordinal);
+        return hash.ToHashCode();
+    }
+
+    private static bool ListsEqual(IReadOnlyList<string>? left, IReadOnlyList<string>? right)
+    {
+        if (ReferenceEquals(left, right))
+        {
+            return true;
+        }
+
+        if (left is null || right is null || left.Count != right.Count)
+        {
+            return false;
+        }
+
+        for (int i = 0; i < left.Count; i++)
+        {
+            if (!StringComparer.Ordinal.Equals(left[i], right[i]))
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
+}

@@ -548,3 +548,37 @@ public sealed record CopilotConfigResource : DscConfigurationResourceBase
             : JsonSerializer.SerializeToElement(Properties, ShmuelieDevToolsResourcesJsonSerializerContext.Default.CopilotConfigProperties);
     }
 }
+
+/// <summary>
+/// Represents a <c>Shmuelie.Dsc.DevTools/GitHubReleaseAsset</c> resource instance.
+/// </summary>
+public sealed record GitHubReleaseAssetResource : DscConfigurationResourceBase
+{
+    /// <summary>The canonical DSC resource type identifier for GitHub Release asset downloads.</summary>
+    public const string ResourceType = "Shmuelie.Dsc.DevTools/GitHubReleaseAsset";
+
+    /// <summary>Initializes a new instance of the <see cref="GitHubReleaseAssetResource"/> record.</summary>
+    [SetsRequiredMembers]
+    public GitHubReleaseAssetResource()
+    {
+        Type = ResourceType;
+    }
+
+    /// <summary>Gets the GitHub Release asset properties, if present.</summary>
+    [JsonPropertyName("properties")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public GitHubReleaseAssetProperties? Properties { get; init; }
+
+    /// <summary>Gets the metadata object attached to this resource, if present.</summary>
+    [JsonPropertyName("metadata")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public DscMetadata? Metadata { get; init; }
+
+    /// <inheritdoc/>
+    protected override JsonElement? GetProperties()
+    {
+        return Properties is null
+            ? null
+            : JsonSerializer.SerializeToElement(Properties, ShmuelieDevToolsResourcesJsonSerializerContext.Default.GitHubReleaseAssetProperties);
+    }
+}

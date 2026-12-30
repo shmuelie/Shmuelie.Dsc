@@ -60,4 +60,7 @@ namespace Shmuelie.Dsc.Resources.Shmuelie.DevTools;
 [JsonSerializable(typeof(CopilotConfigResource))]
 [JsonSerializable(typeof(CopilotConfigProperties))]
 [JsonSerializable(typeof(DscTypedConfigurationDocument<CopilotConfigResource>))]
+[JsonSerializable(typeof(GitHubReleaseAssetResource))]
+[JsonSerializable(typeof(GitHubReleaseAssetProperties))]
+[JsonSerializable(typeof(DscTypedConfigurationDocument<GitHubReleaseAssetResource>))]
 public sealed partial class ShmuelieDevToolsResourcesJsonSerializerContext : JsonSerializerContext;
