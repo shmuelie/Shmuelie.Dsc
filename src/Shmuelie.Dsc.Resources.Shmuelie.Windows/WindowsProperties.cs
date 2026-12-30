@@ -530,3 +530,96 @@ public sealed partial record DevDriveFiltersProperties
         }
     }
 }
+
+/// <summary>
+/// Represents the properties of a <c>Shmuelie.Dsc.Windows/VsExtension</c> resource instance.
+/// </summary>
+[DscResourceSchema(Title = "VsExtension", Description = "Manages Visual Studio VSIX extensions via vswhere and VSIXInstaller.")]
+public sealed partial record VsExtensionProperties
+{
+    /// <summary>
+    /// Gets the VSIX manifest <c>Identity/@Id</c> or Visual Studio Marketplace <c>publisher.extensionName</c> identifier.
+    /// </summary>
+    [JsonPropertyName("extensionId")]
+    [DscSchemaProperty(MinLength = 1)]
+    public required string ExtensionId { get; init; }
+
+    /// <summary>
+    /// Gets an optional Marketplace item name (<c>publisher.extensionName</c>) when distinct from the VSIX manifest <c>Id</c>.
+    /// </summary>
+    [JsonPropertyName("marketplaceName")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [DscSchemaProperty(MinLength = 1)]
+    public string? MarketplaceName { get; init; }
+
+    /// <summary>
+    /// Gets an optional local <c>.vsix</c> file path or direct download URL (mutually exclusive with Marketplace resolution).
+    /// </summary>
+    [JsonPropertyName("vsixPath")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [DscSchemaProperty(MinLength = 1)]
+    public string? VsixPath { get; init; }
+
+    /// <summary>
+    /// Gets an optional target Visual Studio product ID (for example <c>Microsoft.VisualStudio.Product.Enterprise</c>).
+    /// </summary>
+    [JsonPropertyName("productId")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [DscSchemaProperty(MinLength = 1)]
+    public string? ProductId { get; init; }
+
+    /// <summary>
+    /// Gets an optional Visual Studio major version or channel ID selector (for example <c>18</c> or <c>VisualStudio.18.Release</c>).
+    /// </summary>
+    [JsonPropertyName("channelId")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [DscSchemaProperty(MinLength = 1)]
+    public string? ChannelId { get; init; }
+
+    /// <summary>
+    /// Gets a value indicating whether the extension should be installed (<see langword="true"/>, default) or uninstalled (<see langword="false"/>).
+    /// </summary>
+    [JsonPropertyName("_exist")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [DefaultValue(true)]
+    public bool? Exist { get; init; }
+
+    /// <summary>
+    /// Gets a read-only value reporting the currently installed VSIX version when present.
+    /// </summary>
+    [JsonPropertyName("installedVersion")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [DscSchemaProperty(ReadOnly = true)]
+    public string? InstalledVersion { get; init; }
+
+    /// <inheritdoc/>
+    public bool Equals(VsExtensionProperties? other)
+    {
+        if (ReferenceEquals(this, other))
+        {
+            return true;
+        }
+
+        return other is not null
+            && StringComparer.Ordinal.Equals(ExtensionId, other.ExtensionId)
+            && StringComparer.Ordinal.Equals(MarketplaceName, other.MarketplaceName)
+            && StringComparer.Ordinal.Equals(VsixPath, other.VsixPath)
+            && StringComparer.Ordinal.Equals(ProductId, other.ProductId)
+            && StringComparer.Ordinal.Equals(ChannelId, other.ChannelId)
+            && Exist == other.Exist
+            && StringComparer.Ordinal.Equals(InstalledVersion, other.InstalledVersion);
+    }
+
+    /// <inheritdoc/>
+    public override int GetHashCode()
+    {
+        return HashCode.Combine(
+            ExtensionId is null ? 0 : StringComparer.Ordinal.GetHashCode(ExtensionId),
+            MarketplaceName is null ? 0 : StringComparer.Ordinal.GetHashCode(MarketplaceName),
+            VsixPath is null ? 0 : StringComparer.Ordinal.GetHashCode(VsixPath),
+            ProductId is null ? 0 : StringComparer.Ordinal.GetHashCode(ProductId),
+            ChannelId is null ? 0 : StringComparer.Ordinal.GetHashCode(ChannelId),
+            Exist,
+            InstalledVersion is null ? 0 : StringComparer.Ordinal.GetHashCode(InstalledVersion));
+    }
+}

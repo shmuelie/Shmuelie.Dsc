@@ -36,10 +36,11 @@ Portable, trim-safe, NativeAOT-compatible .NET 10 & .NET 11 libraries and .NET 1
 | [`Shmuelie.Dsc.Resources.WindowsDeveloper`](src/Shmuelie.Dsc.Resources.WindowsDeveloper/README.md) | `Microsoft.Windows.Developer/{DeveloperMode,EnableDarkMode,ShowSecondsInClock,WindowsExplorer}` |
 | [`Shmuelie.Dsc.Resources.Shmuelie.FileSystem`](src/Shmuelie.Dsc.Resources.Shmuelie.FileSystem/README.md) | `Shmuelie.Dsc.FileSystem/{Directory,FileCopy,SymbolicLink}` |
 | [`Shmuelie.Dsc.Resources.Shmuelie.DevTools`](src/Shmuelie.Dsc.Resources.Shmuelie.DevTools/README.md) | `Shmuelie.Dsc.DevTools/{CopilotPlugin,CopilotMarketplace,CopilotConfig,UvTool,NuGetSource,PythonRuntime,PipPackage,ClaudeMcpServers,VsCodeUserProfile,EdgeLocalStateFlags,NpmUserConfig,NpmPackage,GitHubCliConfig,GitHubCliExtension,GitHubCliAlias,GitHubCliGitCredential,GitHubReleaseAsset}` |
-| [`Shmuelie.Dsc.Resources.Shmuelie.Windows`](src/Shmuelie.Dsc.Resources.Shmuelie.Windows/README.md) | `Shmuelie.Dsc.Windows/{RegistryJsonString,ScheduledTask,LocalGroupMember,VsSettings,EnvironmentPath,DevDriveFilters}` |
+| [`Shmuelie.Dsc.Resources.Shmuelie.Windows`](src/Shmuelie.Dsc.Resources.Shmuelie.Windows/README.md) | `Shmuelie.Dsc.Windows/{RegistryJsonString,ScheduledTask,LocalGroupMember,VsSettings,EnvironmentPath,DevDriveFilters,VsExtension}` |
 | [`Shmuelie.Dsc.Resources.Shmuelie.Store`](src/Shmuelie.Dsc.Resources.Shmuelie.Store/README.md) | `Shmuelie.Dsc.Store/{App,AppUpdates}` |
 | [`Shmuelie.Dsc.Resources.Shmuelie.Git`](src/Shmuelie.Dsc.Resources.Shmuelie.Git/README.md) | `Shmuelie.Dsc.Git/{GitRepository}` |
 | [`Shmuelie.Dsc.Resources.Shmuelie.PowerShell`](src/Shmuelie.Dsc.Resources.Shmuelie.PowerShell/README.md) | `Shmuelie.Dsc.PowerShell/{PSResourceRepository,SavePSResource}` |
+| [`Shmuelie.Dsc.Resources.Shmuelie.WinGet`](src/Shmuelie.Dsc.Resources.Shmuelie.WinGet/README.md) | `Shmuelie.Dsc.WinGet/{WinGetPin}` |
 
 ### DSC v3 Resource `.NET` Tools (Dual CLI & JSON-RPC)
 
@@ -47,10 +48,11 @@ Portable, trim-safe, NativeAOT-compatible .NET 10 & .NET 11 libraries and .NET 1
 | --- | --- | --- |
 | [`Shmuelie.Dsc.Tools.FileSystem`](src/Shmuelie.Dsc.Tools.FileSystem/README.md) | `shmuelie-dsc-fs` | `Shmuelie.Dsc.FileSystem/{Directory,FileCopy,SymbolicLink}` |
 | [`Shmuelie.Dsc.Tools.DevTools`](src/Shmuelie.Dsc.Tools.DevTools/README.md) | `shmuelie-dsc-devtools` | `Shmuelie.Dsc.DevTools/{CopilotPlugin,CopilotMarketplace,CopilotConfig,UvTool,NuGetSource,PythonRuntime,PipPackage,ClaudeMcpServers,VsCodeUserProfile,EdgeLocalStateFlags,NpmUserConfig,NpmPackage,GitHubCliConfig,GitHubCliExtension,GitHubCliAlias,GitHubCliGitCredential,GitHubReleaseAsset}` |
-| [`Shmuelie.Dsc.Tools.Windows`](src/Shmuelie.Dsc.Tools.Windows/README.md) | `shmuelie-dsc-windows` | `Shmuelie.Dsc.Windows/{RegistryJsonString,ScheduledTask,LocalGroupMember,VsSettings,EnvironmentPath,DevDriveFilters}` |
+| [`Shmuelie.Dsc.Tools.Windows`](src/Shmuelie.Dsc.Tools.Windows/README.md) | `shmuelie-dsc-windows` | `Shmuelie.Dsc.Windows/{RegistryJsonString,ScheduledTask,LocalGroupMember,VsSettings,EnvironmentPath,DevDriveFilters,VsExtension}` |
 | [`Shmuelie.Dsc.Tools.Store`](src/Shmuelie.Dsc.Tools.Store/README.md) | `shmuelie-dsc-store` | `Shmuelie.Dsc.Store/{App,AppUpdates}` |
 | [`Shmuelie.Dsc.Tools.Git`](src/Shmuelie.Dsc.Tools.Git/README.md) | `shmuelie-dsc-git` | `Shmuelie.Dsc.Git/{GitRepository}` |
 | [`Shmuelie.Dsc.Tools.PowerShell`](src/Shmuelie.Dsc.Tools.PowerShell/README.md) | `shmuelie-dsc-powershell` | `Shmuelie.Dsc.PowerShell/{PSResourceRepository,SavePSResource}` |
+| [`Shmuelie.Dsc.Tools.WinGet`](src/Shmuelie.Dsc.Tools.WinGet/README.md) | `shmuelie-dsc-winget` | `Shmuelie.Dsc.WinGet/{WinGetPin}` |
 
 Standalone NativeAOT archives (`.zip` for `win-x64`/`win-arm64`, `.tar.gz` for `linux-x64`/`linux-arm64`/`osx-arm64` on cross-platform tools) with pre-exported `*.dsc.resource.json` manifests and `SHA256SUMS.txt` are also attached to each [GitHub Release](https://github.com/shmuelie/Shmuelie.Dsc/releases) for clean-machine bootstrap without a pre-installed `.NET` runtime.
 

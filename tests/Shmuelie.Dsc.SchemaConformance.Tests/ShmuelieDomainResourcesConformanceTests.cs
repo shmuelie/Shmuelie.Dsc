@@ -8,11 +8,13 @@ using Shmuelie.Dsc.Resources.Shmuelie.Git;
 using Shmuelie.Dsc.Resources.Shmuelie.PowerShell;
 using Shmuelie.Dsc.Resources.Shmuelie.Store;
 using Shmuelie.Dsc.Resources.Shmuelie.Windows;
+using Shmuelie.Dsc.Resources.Shmuelie.WinGet;
 using Shmuelie.Dsc.Tools.DevTools;
 using Shmuelie.Dsc.Tools.Git;
 using Shmuelie.Dsc.Tools.PowerShell;
 using Shmuelie.Dsc.Tools.Store;
 using Shmuelie.Dsc.Tools.Windows;
+using Shmuelie.Dsc.Tools.WinGet;
 using FileSystemProgram = Shmuelie.Dsc.Tools.FileSystem.Program;
 
 namespace Shmuelie.Dsc.SchemaConformance.Tests;
@@ -33,6 +35,7 @@ public sealed class ShmuelieDomainResourcesConformanceTests
             StoreHostFactory.Create(),
             GitHostFactory.Create(),
             PowerShellHostFactory.Create(),
+            WinGetHostFactory.Create(),
         ];
 
         HashSet<string> resourceTypes = new(StringComparer.Ordinal);
@@ -140,11 +143,11 @@ public sealed class ShmuelieDomainResourcesConformanceTests
             }
         }
 
-        Assert.Equal(31, resourceTypes.Count);
+        Assert.Equal(33, resourceTypes.Count);
     }
 
     [Fact]
-    public async Task AllThirtyOneProviderModels_ConformToEmittedResourceSchemas_AndRejectUnknownProperties()
+    public async Task AllThirtyThreeProviderModels_ConformToEmittedResourceSchemas_AndRejectUnknownProperties()
     {
         DscResourceHost fsHost = FileSystemProgram.CreateHost();
         DscResourceHost devHost = DevToolsHostFactory.Create();
@@ -152,6 +155,7 @@ public sealed class ShmuelieDomainResourcesConformanceTests
         DscResourceHost storeHost = StoreHostFactory.Create();
         DscResourceHost gitHost = GitHostFactory.Create();
         DscResourceHost psHost = PowerShellHostFactory.Create();
+        DscResourceHost wingetHost = WinGetHostFactory.Create();
 
         (DscResourceHost Host, string Command, string ValidJson, string InvalidJson)[] cases =
         [
@@ -238,6 +242,9 @@ public sealed class ShmuelieDomainResourcesConformanceTests
             (winHost, "dev-drive-filters",
                 JsonSerializer.Serialize(new DevDriveFiltersProperties { DriveLetter = "D", Filters = ["PrjFlt"], Mode = "Merge", AllowedFilters = ["PrjFlt"] }, ShmuelieWindowsResourcesJsonSerializerContext.Default.DevDriveFiltersProperties),
                 """{"filters":[],"mode":"Merge"}"""),
+            (winHost, "vs-extension",
+                JsonSerializer.Serialize(new VsExtensionProperties { ExtensionId = "Contoso.Ext", ChannelId = "18", Exist = true, InstalledVersion = "1.0.0" }, ShmuelieWindowsResourcesJsonSerializerContext.Default.VsExtensionProperties),
+                """{"extensionId":""}"""),
 
             // Store (2)
             (storeHost, "app",
@@ -259,9 +266,14 @@ public sealed class ShmuelieDomainResourcesConformanceTests
             (psHost, "save-ps-resource",
                 JsonSerializer.Serialize(new SavePSResourceProperties { Path = "/tmp/modules", Names = ["Pester"], Repository = "PSGallery", MinimumVersion = "5.0.0", InSync = true }, ShmueliePowerShellResourcesJsonSerializerContext.Default.SavePSResourceProperties),
                 """{"path":"/tmp/modules","names":[],"repository":"PSGallery"}"""),
+
+            // WinGet (1)
+            (wingetHost, "winget-pin",
+                JsonSerializer.Serialize(new WinGetPinProperties { Id = "Git.Git", Source = "winget", PinType = "Blocking", Exist = true }, ShmuelieWinGetResourcesJsonSerializerContext.Default.WinGetPinProperties),
+                """{"id":"Git.Git","pinType":"InvalidPinType"}"""),
         ];
 
-        Assert.Equal(31, cases.Length);
+        Assert.Equal(33, cases.Length);
 
         foreach ((DscResourceHost host, string command, string validJson, string invalidJson) in cases)
         {
@@ -314,21 +326,23 @@ public sealed class ShmuelieDomainResourcesConformanceTests
                 DscConfigurationResource.FromResource(new VsSettingsResource { Name = "r24", Properties = new VsSettingsProperties { ProductId = "Microsoft.VisualStudio.Product.Enterprise", ChannelId = "18", SettingsFile = "vs.vssettings" } }, ShmuelieWindowsResourcesJsonSerializerContext.Default.VsSettingsResource),
                 DscConfigurationResource.FromResource(new EnvironmentPathResource { Name = "r25", Properties = new EnvironmentPathProperties { Entry = @"C:\Tools\bin", Scope = "Machine" } }, ShmuelieWindowsResourcesJsonSerializerContext.Default.EnvironmentPathResource),
                 DscConfigurationResource.FromResource(new DevDriveFiltersResource { Name = "r26", Properties = new DevDriveFiltersProperties { DriveLetter = "D", Filters = ["PrjFlt"] } }, ShmuelieWindowsResourcesJsonSerializerContext.Default.DevDriveFiltersResource),
-                DscConfigurationResource.FromResource(new StoreAppResource { Name = "r27", Properties = new StoreAppProperties { Product = "9N0DX20HK701" } }, ShmuelieStoreResourcesJsonSerializerContext.Default.StoreAppResource),
-                DscConfigurationResource.FromResource(new StoreAppUpdatesResource { Name = "r28", Properties = new StoreAppUpdatesProperties { Filter = "Microsoft" } }, ShmuelieStoreResourcesJsonSerializerContext.Default.StoreAppUpdatesResource),
-                DscConfigurationResource.FromResource(new GitRepositoryResource { Name = "r29", Properties = new GitRepositoryProperties { Path = "/tmp/repo", Url = "https://github.com/shmuelie/demo.git" } }, ShmuelieGitResourcesJsonSerializerContext.Default.GitRepositoryResource),
-                DscConfigurationResource.FromResource(new PSResourceRepositoryResource { Name = "r30", Properties = new PSResourceRepositoryProperties { Name = "PSGallery", Uri = "https://www.powershellgallery.com/api/v2" } }, ShmueliePowerShellResourcesJsonSerializerContext.Default.PSResourceRepositoryResource),
-                DscConfigurationResource.FromResource(new SavePSResourceResource { Name = "r31", Properties = new SavePSResourceProperties { Path = "/tmp/modules", Names = ["Pester"], Repository = "PSGallery" } }, ShmueliePowerShellResourcesJsonSerializerContext.Default.SavePSResourceResource),
+                DscConfigurationResource.FromResource(new VsExtensionResource { Name = "r27", Properties = new VsExtensionProperties { ExtensionId = "Contoso.Ext", ChannelId = "18" } }, ShmuelieWindowsResourcesJsonSerializerContext.Default.VsExtensionResource),
+                DscConfigurationResource.FromResource(new StoreAppResource { Name = "r28", Properties = new StoreAppProperties { Product = "9N0DX20HK701" } }, ShmuelieStoreResourcesJsonSerializerContext.Default.StoreAppResource),
+                DscConfigurationResource.FromResource(new StoreAppUpdatesResource { Name = "r29", Properties = new StoreAppUpdatesProperties { Filter = "Microsoft" } }, ShmuelieStoreResourcesJsonSerializerContext.Default.StoreAppUpdatesResource),
+                DscConfigurationResource.FromResource(new GitRepositoryResource { Name = "r30", Properties = new GitRepositoryProperties { Path = "/tmp/repo", Url = "https://github.com/shmuelie/demo.git" } }, ShmuelieGitResourcesJsonSerializerContext.Default.GitRepositoryResource),
+                DscConfigurationResource.FromResource(new PSResourceRepositoryResource { Name = "r31", Properties = new PSResourceRepositoryProperties { Name = "PSGallery", Uri = "https://www.powershellgallery.com/api/v2" } }, ShmueliePowerShellResourcesJsonSerializerContext.Default.PSResourceRepositoryResource),
+                DscConfigurationResource.FromResource(new SavePSResourceResource { Name = "r32", Properties = new SavePSResourceProperties { Path = "/tmp/modules", Names = ["Pester"], Repository = "PSGallery" } }, ShmueliePowerShellResourcesJsonSerializerContext.Default.SavePSResourceResource),
+                DscConfigurationResource.FromResource(new WinGetPinResource { Name = "r33", Properties = new WinGetPinProperties { Id = "Git.Git", PinType = "Blocking" } }, ShmuelieWinGetResourcesJsonSerializerContext.Default.WinGetPinResource),
             ],
         };
 
         string json = JsonSerializer.Serialize(doc, DscJsonSerializerContext.Default.DscConfigurationDocument);
         JsonSchema docSchema = SchemaValidator.LoadSchema("bundled/config/document.json");
-        SchemaValidator.AssertValid(docSchema, json, "ConfigurationDocument with all 31 Shmuelie.Dsc domain resources");
+        SchemaValidator.AssertValid(docSchema, json, "ConfigurationDocument with all 33 Shmuelie.Dsc domain resources");
     }
 
     [Fact]
-    public async Task AllThirtyOneResources_AbsentStateGetAndTest_ConformToEmittedSchemas()
+    public async Task AllThirtyThreeResources_AbsentStateGetAndTest_ConformToEmittedSchemas()
     {
         string tempRoot = Path.Combine(Path.GetTempPath(), "shmuelie-dsc-absent-check-" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(tempRoot);
@@ -368,6 +382,7 @@ public sealed class ShmuelieDomainResourcesConformanceTests
                 processRunner: absentRunner);
             DscResourceHost gitHost = GitHostFactory.Create(absentRunner);
             DscResourceHost psHost = PowerShellHostFactory.Create(absentRunner, Path.Combine(tempRoot, "missing-ps-repos.xml"));
+            DscResourceHost wingetHost = WinGetHostFactory.Create(new FakeWinGetPlatform(), absentRunner);
 
             (DscResourceHost Host, string Command, string InputJson)[] cases =
             [
@@ -428,6 +443,8 @@ public sealed class ShmuelieDomainResourcesConformanceTests
                     JsonSerializer.Serialize(new EnvironmentPathProperties { Entry = @"C:\MissingTools\bin", Scope = "User" }, ShmuelieWindowsResourcesJsonSerializerContext.Default.EnvironmentPathProperties)),
                 (winHost, "dev-drive-filters",
                     JsonSerializer.Serialize(new DevDriveFiltersProperties { DriveLetter = "D", Filters = ["PrjFlt"] }, ShmuelieWindowsResourcesJsonSerializerContext.Default.DevDriveFiltersProperties)),
+                (winHost, "vs-extension",
+                    JsonSerializer.Serialize(new VsExtensionProperties { ExtensionId = "Contoso.MissingExt", ChannelId = "18" }, ShmuelieWindowsResourcesJsonSerializerContext.Default.VsExtensionProperties)),
 
                 // Store (2)
                 (storeHost, "app",
@@ -444,9 +461,13 @@ public sealed class ShmuelieDomainResourcesConformanceTests
                     JsonSerializer.Serialize(new PSResourceRepositoryProperties { Name = "MissingRepo", Uri = "https://example.test/v3/index.json" }, ShmueliePowerShellResourcesJsonSerializerContext.Default.PSResourceRepositoryProperties)),
                 (psHost, "save-ps-resource",
                     JsonSerializer.Serialize(new SavePSResourceProperties { Path = Path.Combine(tempRoot, "missing-ps-mods"), Names = ["Pester"], Repository = "MissingRepo" }, ShmueliePowerShellResourcesJsonSerializerContext.Default.SavePSResourceProperties)),
+
+                // WinGet (1)
+                (wingetHost, "winget-pin",
+                    JsonSerializer.Serialize(new WinGetPinProperties { Id = "Git.Git", PinType = "Blocking" }, ShmuelieWinGetResourcesJsonSerializerContext.Default.WinGetPinProperties)),
             ];
 
-            Assert.Equal(31, cases.Length);
+            Assert.Equal(33, cases.Length);
 
             foreach ((DscResourceHost host, string command, string inputJson) in cases)
             {
@@ -499,6 +520,11 @@ public sealed class ShmuelieDomainResourcesConformanceTests
     }
 
     private sealed class FakeStorePlatform : IStorePlatform
+    {
+        public bool IsWindows => true;
+    }
+
+    private sealed class FakeWinGetPlatform : IWinGetPlatform
     {
         public bool IsWindows => true;
     }
