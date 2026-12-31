@@ -3,6 +3,7 @@ using Corvus.Text.Json.Validator;
 using Shmuelie.Dsc.Hosting;
 using Shmuelie.Dsc.Json;
 using Shmuelie.Dsc.Resources.Shmuelie.DevTools;
+using Shmuelie.Dsc.Resources.Shmuelie.DotNet;
 using Shmuelie.Dsc.Resources.Shmuelie.FileSystem;
 using Shmuelie.Dsc.Resources.Shmuelie.Git;
 using Shmuelie.Dsc.Resources.Shmuelie.PowerShell;
@@ -10,6 +11,7 @@ using Shmuelie.Dsc.Resources.Shmuelie.Store;
 using Shmuelie.Dsc.Resources.Shmuelie.Windows;
 using Shmuelie.Dsc.Resources.Shmuelie.WinGet;
 using Shmuelie.Dsc.Tools.DevTools;
+using Shmuelie.Dsc.Tools.DotNet;
 using Shmuelie.Dsc.Tools.Git;
 using Shmuelie.Dsc.Tools.PowerShell;
 using Shmuelie.Dsc.Tools.Store;
@@ -36,6 +38,7 @@ public sealed class ShmuelieDomainResourcesConformanceTests
             GitHostFactory.Create(),
             PowerShellHostFactory.Create(),
             WinGetHostFactory.Create(),
+            DotNetHostFactory.Create(),
         ];
 
         HashSet<string> resourceTypes = new(StringComparer.Ordinal);
@@ -167,7 +170,7 @@ public sealed class ShmuelieDomainResourcesConformanceTests
             }
         }
 
-        Assert.Equal(37, resourceTypes.Count);
+        Assert.Equal(38, resourceTypes.Count);
     }
 
     [Fact]
@@ -180,6 +183,7 @@ public sealed class ShmuelieDomainResourcesConformanceTests
         DscResourceHost gitHost = GitHostFactory.Create();
         DscResourceHost psHost = PowerShellHostFactory.Create();
         DscResourceHost wingetHost = WinGetHostFactory.Create();
+        DscResourceHost dotnetHost = DotNetHostFactory.Create();
 
         (DscResourceHost Host, string Command, string ValidJson, string InvalidJson)[] cases =
         [
@@ -307,9 +311,14 @@ public sealed class ShmuelieDomainResourcesConformanceTests
             (wingetHost, "winget-pin",
                 JsonSerializer.Serialize(new WinGetPinProperties { Id = "Git.Git", Source = "winget", PinType = "Blocking", Exist = true }, ShmuelieWinGetResourcesJsonSerializerContext.Default.WinGetPinProperties),
                 """{"id":"Git.Git","pinType":"InvalidPinType"}"""),
+
+            // DotNet (1)
+            (dotnetHost, "dotnet-tool",
+                JsonSerializer.Serialize(new DotNetToolProperties { PackageId = "dotnet-ef", Version = "9.0.1", Exist = true, InstalledVersion = "9.0.1", InSync = true, MissingTools = [] }, ShmuelieDotNetResourcesJsonSerializerContext.Default.DotNetToolProperties),
+                """{"packageId":"","tools":[]}"""),
         ];
 
-        Assert.Equal(37, cases.Length);
+        Assert.Equal(38, cases.Length);
 
         foreach ((DscResourceHost host, string command, string validJson, string invalidJson) in cases)
         {
@@ -373,6 +382,7 @@ public sealed class ShmuelieDomainResourcesConformanceTests
                 DscConfigurationResource.FromResource(new PipPackageListResource { Name = "r35", Properties = new PipPackageListProperties { Packages = [new PipPackageListEntry { Name = "requests" }] } }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.PipPackageListResource),
                 DscConfigurationResource.FromResource(new UvToolListResource { Name = "r36", Properties = new UvToolListProperties { Tools = [new UvToolListEntry { Name = "ruff" }] } }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.UvToolListResource),
                 DscConfigurationResource.FromResource(new NpmPackageListResource { Name = "r37", Properties = new NpmPackageListProperties { Packages = [new NpmPackageListEntry { Name = "@scope/tool" }] } }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.NpmPackageListResource),
+                DscConfigurationResource.FromResource(new DotNetToolResource { Name = "r38", Properties = new DotNetToolProperties { PackageId = "dotnet-ef", Version = "9.0.1" } }, ShmuelieDotNetResourcesJsonSerializerContext.Default.DotNetToolResource),
             ],
         };
 
@@ -423,6 +433,7 @@ public sealed class ShmuelieDomainResourcesConformanceTests
             DscResourceHost gitHost = GitHostFactory.Create(absentRunner);
             DscResourceHost psHost = PowerShellHostFactory.Create(absentRunner, Path.Combine(tempRoot, "missing-ps-repos.xml"));
             DscResourceHost wingetHost = WinGetHostFactory.Create(new FakeWinGetPlatform(), absentRunner);
+            DscResourceHost dotnetHost = DotNetHostFactory.Create(absentRunner);
 
             (DscResourceHost Host, string Command, string InputJson)[] cases =
             [
@@ -513,9 +524,13 @@ public sealed class ShmuelieDomainResourcesConformanceTests
                 // WinGet (1)
                 (wingetHost, "winget-pin",
                     JsonSerializer.Serialize(new WinGetPinProperties { Id = "Git.Git", PinType = "Blocking" }, ShmuelieWinGetResourcesJsonSerializerContext.Default.WinGetPinProperties)),
+
+                // DotNet (1)
+                (dotnetHost, "dotnet-tool",
+                    JsonSerializer.Serialize(new DotNetToolProperties { PackageId = "dotnet-ef" }, ShmuelieDotNetResourcesJsonSerializerContext.Default.DotNetToolProperties)),
             ];
 
-            Assert.Equal(37, cases.Length);
+            Assert.Equal(38, cases.Length);
 
             foreach ((DscResourceHost host, string command, string inputJson) in cases)
             {
