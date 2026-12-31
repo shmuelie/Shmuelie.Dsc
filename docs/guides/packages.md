@@ -48,6 +48,7 @@ description: Overview of all Shmuelie.Dsc core libraries, resource provider pack
 | `Shmuelie.Dsc.Resources.Shmuelie.PowerShell` | `Shmuelie.Dsc.PowerShell/{PSResourceRepository,SavePSResource}` |
 | `Shmuelie.Dsc.Resources.Shmuelie.WinGet` | `Shmuelie.Dsc.WinGet/{WinGetPin}` |
 | `Shmuelie.Dsc.Resources.Shmuelie.DotNet` | `Shmuelie.Dsc.DotNet/{DotNetTool}` |
+| `Shmuelie.Dsc.Resources.Shmuelie.Chocolatey` | `Shmuelie.Dsc.Chocolatey/{ChocoInstaller}` |
 
 ## DSC v3 Resource `.NET` Tools (Dual CLI & JSON-RPC)
 
@@ -61,3 +62,4 @@ description: Overview of all Shmuelie.Dsc core libraries, resource provider pack
 | `Shmuelie.Dsc.Tools.PowerShell` | `shmuelie-dsc-powershell` | `Shmuelie.Dsc.PowerShell/{PSResourceRepository,SavePSResource}` |
 | `Shmuelie.Dsc.Tools.WinGet` | `shmuelie-dsc-winget` | `Shmuelie.Dsc.WinGet/{WinGetPin}` |
 | `Shmuelie.Dsc.Tools.DotNet` | `shmuelie-dsc-dotnet` | `Shmuelie.Dsc.DotNet/{DotNetTool}` |
+| `Shmuelie.Dsc.Tools.Chocolatey` | `shmuelie-dsc-chocolatey` | `Shmuelie.Dsc.Chocolatey/{ChocoInstaller}` |

@@ -152,3 +152,12 @@ Expand-Archive .\shmuelie-dsc-fs-win-x64.zip -DestinationPath C:\Tools\DscResour
 | Resource Type | Subcommand | Description |
 | --- | --- | --- |
 | `Shmuelie.Dsc.DotNet/DotNetTool` | `dotnet-tool` | Manage single or batched .NET global/tool-path CLI tools via `dotnet tool` with a single `dotnet tool list` probe (`packageId` or `tools`, `version`, `prerelease`, `addSource`, `configFile`, `toolPath`, `interactive`, `maxConcurrency`, `_exist`; supports `delete` & `export`). |
+
+## Chocolatey (`Shmuelie.Dsc.Chocolatey/*`)
+
+- **Tool:** `Shmuelie.Dsc.Tools.Chocolatey` (`shmuelie-dsc-chocolatey`, Windows runtime; builds/packs cross-platform and returns exit code `3` / `Unsupported` on non-Windows)
+- **Provider Models:** `Shmuelie.Dsc.Resources.Shmuelie.Chocolatey` (cross-platform `net10.0` / `net11.0`)
+
+| Resource Type | Subcommand | Description |
+| --- | --- | --- |
+| `Shmuelie.Dsc.Chocolatey/ChocoInstaller` | `choco-installer` | Ensure Chocolatey CLI (`choco.exe`) is installed with zero-PowerShell `get`/`test` detection, `Machine`-scope `ChocolateyInstall` persistence for custom `installDirectory`, optional `version`, `installScriptUrl`, and `packageSource`. |
