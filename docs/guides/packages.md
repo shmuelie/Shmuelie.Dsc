@@ -42,7 +42,7 @@ description: Overview of all Shmuelie.Dsc core libraries, resource provider pack
 | `Shmuelie.Dsc.Resources.WindowsDeveloper` | `Microsoft.Windows.Developer/{DeveloperMode,EnableDarkMode,ShowSecondsInClock,WindowsExplorer}` |
 | `Shmuelie.Dsc.Resources.Shmuelie.FileSystem` | `Shmuelie.Dsc.FileSystem/{Directory,FileCopy,SymbolicLink}` |
 | `Shmuelie.Dsc.Resources.Shmuelie.DevTools` | `Shmuelie.Dsc.DevTools/{CopilotPlugin,CopilotMarketplace,UvTool,NuGetSource,PythonRuntime,ClaudeMcpServers,VsCodeUserProfile,EdgeLocalStateFlags,NpmUserConfig,GitHubCliConfig,GitHubCliExtension,GitHubCliAlias,GitHubCliGitCredential}` |
-| `Shmuelie.Dsc.Resources.Shmuelie.Windows` | `Shmuelie.Dsc.Windows/{RegistryJsonString,ScheduledTask,LocalGroupMember,VsSettings,EnvironmentPath,DevDriveFilters,VsExtension}` |
+| `Shmuelie.Dsc.Resources.Shmuelie.Windows` | `Shmuelie.Dsc.Windows/{RegistryJsonString,ScheduledTask,LocalGroupMember,VsSettings,EnvironmentPath,DevDriveFilters,VsExtension,VsComponents}` |
 | `Shmuelie.Dsc.Resources.Shmuelie.Store` | `Shmuelie.Dsc.Store/{App,AppUpdates}` |
 | `Shmuelie.Dsc.Resources.Shmuelie.Git` | `Shmuelie.Dsc.Git/{GitRepository}` |
 | `Shmuelie.Dsc.Resources.Shmuelie.PowerShell` | `Shmuelie.Dsc.PowerShell/{PSResourceRepository,SavePSResource}` |
@@ -55,7 +55,7 @@ description: Overview of all Shmuelie.Dsc core libraries, resource provider pack
 | --- | --- | --- |
 | `Shmuelie.Dsc.Tools.FileSystem` | `shmuelie-dsc-fs` | `Shmuelie.Dsc.FileSystem/{Directory,FileCopy,SymbolicLink}` |
 | `Shmuelie.Dsc.Tools.DevTools` | `shmuelie-dsc-devtools` | `Shmuelie.Dsc.DevTools/{CopilotPlugin,CopilotMarketplace,UvTool,NuGetSource,PythonRuntime,ClaudeMcpServers,VsCodeUserProfile,EdgeLocalStateFlags,NpmUserConfig,GitHubCliConfig,GitHubCliExtension,GitHubCliAlias,GitHubCliGitCredential}` |
-| `Shmuelie.Dsc.Tools.Windows` | `shmuelie-dsc-windows` | `Shmuelie.Dsc.Windows/{RegistryJsonString,ScheduledTask,LocalGroupMember,VsSettings,EnvironmentPath,DevDriveFilters,VsExtension}` |
+| `Shmuelie.Dsc.Tools.Windows` | `shmuelie-dsc-windows` | `Shmuelie.Dsc.Windows/{RegistryJsonString,ScheduledTask,LocalGroupMember,VsSettings,EnvironmentPath,DevDriveFilters,VsExtension,VsComponents}` |
 | `Shmuelie.Dsc.Tools.Store` | `shmuelie-dsc-store` | `Shmuelie.Dsc.Store/{App,AppUpdates}` |
 | `Shmuelie.Dsc.Tools.Git` | `shmuelie-dsc-git` | `Shmuelie.Dsc.Git/{GitRepository}` |
 | `Shmuelie.Dsc.Tools.PowerShell` | `shmuelie-dsc-powershell` | `Shmuelie.Dsc.PowerShell/{PSResourceRepository,SavePSResource}` |

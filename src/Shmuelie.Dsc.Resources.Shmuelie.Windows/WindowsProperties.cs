@@ -623,3 +623,207 @@ public sealed partial record VsExtensionProperties
             InstalledVersion is null ? 0 : StringComparer.Ordinal.GetHashCode(InstalledVersion));
     }
 }
+
+/// <summary>
+/// Represents the properties of a <c>Shmuelie.Dsc.Windows/VsComponents</c> resource instance.
+/// </summary>
+[DscResourceSchema(Title = "VsComponents", Description = "Manages Visual Studio workloads and individual components against a .vsconfig file or explicit component list.")]
+public sealed partial record VsComponentsProperties
+{
+    /// <summary>
+    /// Gets an optional target Visual Studio product ID (for example <c>Microsoft.VisualStudio.Product.Enterprise</c>).
+    /// </summary>
+    [JsonPropertyName("productId")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [DscSchemaProperty(MinLength = 1)]
+    public string? ProductId { get; init; }
+
+    /// <summary>
+    /// Gets an optional Visual Studio major version or channel ID selector (for example <c>18</c> or <c>VisualStudio.18.Release</c>).
+    /// </summary>
+    [JsonPropertyName("channelId")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [DscSchemaProperty(MinLength = 1)]
+    public string? ChannelId { get; init; }
+
+    /// <summary>
+    /// Gets an optional explicit Visual Studio installation directory path to target.
+    /// </summary>
+    [JsonPropertyName("installationPath")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [DscSchemaProperty(MinLength = 1)]
+    public string? InstallationPath { get; init; }
+
+    /// <summary>
+    /// Gets an optional path to a Visual Studio <c>.vsconfig</c> JSON file listing desired component IDs.
+    /// </summary>
+    [JsonPropertyName("vsConfigFile")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [DscSchemaProperty(MinLength = 1)]
+    public string? VsConfigFile { get; init; }
+
+    /// <summary>
+    /// Gets an optional explicit list of Visual Studio workload or component IDs to ensure are installed.
+    /// </summary>
+    [JsonPropertyName("components")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [DscSchemaProperty(MinItems = 1)]
+    public IReadOnlyList<string>? Components { get; init; }
+
+    /// <summary>
+    /// Gets a value indicating whether recommended components should be included when modifying the installation (default <see langword="true"/>).
+    /// </summary>
+    [JsonPropertyName("includeRecommended")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [DefaultValue(true)]
+    public bool? IncludeRecommended { get; init; }
+
+    /// <summary>
+    /// Gets a value indicating whether optional components should be included when modifying the installation (default <see langword="false"/>).
+    /// </summary>
+    [JsonPropertyName("includeOptional")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [DefaultValue(false)]
+    public bool? IncludeOptional { get; init; }
+
+    /// <summary>
+    /// Gets an optional timeout in seconds for <c>vs_installer.exe modify</c> (default <c>1800</c>).
+    /// </summary>
+    [JsonPropertyName("timeoutSeconds")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [DscSchemaProperty(Minimum = 1)]
+    [DefaultValue(1800)]
+    public int? TimeoutSeconds { get; init; }
+
+    /// <summary>
+    /// Gets a read-only value indicating whether all requested Visual Studio components are installed.
+    /// </summary>
+    [JsonPropertyName("configured")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [DscSchemaProperty(ReadOnly = true)]
+    public bool? Configured { get; init; }
+
+    /// <summary>
+    /// Gets a read-only list of requested component IDs that are not currently installed.
+    /// </summary>
+    [JsonPropertyName("missingComponents")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [DscSchemaProperty(ReadOnly = true)]
+    public IReadOnlyList<string>? MissingComponents { get; init; }
+
+    /// <summary>
+    /// Gets a read-only list of restart requirements reported by Visual Studio Installer (for example exit code <c>3010</c>).
+    /// </summary>
+    [JsonPropertyName("_restartRequired")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [DscSchemaProperty(ReadOnly = true)]
+    public IReadOnlyList<DscRestartRequired>? RestartRequired { get; init; }
+
+    /// <inheritdoc/>
+    public bool Equals(VsComponentsProperties? other)
+    {
+        if (ReferenceEquals(this, other))
+        {
+            return true;
+        }
+
+        return other is not null
+            && StringComparer.Ordinal.Equals(ProductId, other.ProductId)
+            && StringComparer.Ordinal.Equals(ChannelId, other.ChannelId)
+            && StringComparer.Ordinal.Equals(InstallationPath, other.InstallationPath)
+            && StringComparer.Ordinal.Equals(VsConfigFile, other.VsConfigFile)
+            && ListsEqual(Components, other.Components)
+            && IncludeRecommended == other.IncludeRecommended
+            && IncludeOptional == other.IncludeOptional
+            && TimeoutSeconds == other.TimeoutSeconds
+            && Configured == other.Configured
+            && ListsEqual(MissingComponents, other.MissingComponents)
+            && RestartListsEqual(RestartRequired, other.RestartRequired);
+    }
+
+    /// <inheritdoc/>
+    public override int GetHashCode()
+    {
+        HashCode hash = new();
+        hash.Add(ProductId, StringComparer.Ordinal);
+        hash.Add(ChannelId, StringComparer.Ordinal);
+        hash.Add(InstallationPath, StringComparer.Ordinal);
+        hash.Add(VsConfigFile, StringComparer.Ordinal);
+        AddList(ref hash, Components);
+        hash.Add(IncludeRecommended);
+        hash.Add(IncludeOptional);
+        hash.Add(TimeoutSeconds);
+        hash.Add(Configured);
+        AddList(ref hash, MissingComponents);
+        if (RestartRequired is not null)
+        {
+            hash.Add(RestartRequired.Count);
+            foreach (DscRestartRequired item in RestartRequired)
+            {
+                hash.Add(item);
+            }
+        }
+
+        return hash.ToHashCode();
+    }
+
+    private static bool ListsEqual(IReadOnlyList<string>? left, IReadOnlyList<string>? right)
+    {
+        if (ReferenceEquals(left, right))
+        {
+            return true;
+        }
+
+        if (left is null || right is null || left.Count != right.Count)
+        {
+            return false;
+        }
+
+        for (int i = 0; i < left.Count; i++)
+        {
+            if (!StringComparer.Ordinal.Equals(left[i], right[i]))
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    private static bool RestartListsEqual(IReadOnlyList<DscRestartRequired>? left, IReadOnlyList<DscRestartRequired>? right)
+    {
+        if (ReferenceEquals(left, right))
+        {
+            return true;
+        }
+
+        if (left is null || right is null || left.Count != right.Count)
+        {
+            return false;
+        }
+
+        for (int i = 0; i < left.Count; i++)
+        {
+            if (!EqualityComparer<DscRestartRequired>.Default.Equals(left[i], right[i]))
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    private static void AddList(ref HashCode hash, IReadOnlyList<string>? list)
+    {
+        if (list is null)
+        {
+            return;
+        }
+
+        hash.Add(list.Count);
+        foreach (string item in list)
+        {
+            hash.Add(item, StringComparer.Ordinal);
+        }
+    }
+}

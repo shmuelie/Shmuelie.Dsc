@@ -1,14 +1,14 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <Version>1.5.0</Version>
+    <Version>1.6.0</Version>
     <TargetFrameworks />
     <TargetFramework>net11.0</TargetFramework>
     <OutputType>Exe</OutputType>
     <ToolCommandName>shmuelie-dsc-windows</ToolCommandName>
     <RootNamespace>Shmuelie.Dsc.Tools.Windows</RootNamespace>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
-    <Description>Windows DSC v3 CLI and JSON-RPC 2.0 resource tool hosting Shmuelie.Dsc.Windows resources (RegistryJsonString, ScheduledTask, LocalGroupMember, VsSettings, EnvironmentPath, DevDriveFilters, VsExtension).</Description>
+    <Description>Windows DSC v3 CLI and JSON-RPC 2.0 resource tool hosting Shmuelie.Dsc.Windows resources (RegistryJsonString, ScheduledTask, LocalGroupMember, VsSettings, EnvironmentPath, DevDriveFilters, VsExtension, VsComponents).</Description>
     <PackageTags>$(PackageTags);Tool;Windows;Registry;ScheduledTask;LocalGroup;VisualStudio;Environment;DevDrive;JsonRpc</PackageTags>
     <PublishAot Condition="'$(StandaloneAot)' == 'true'">true</PublishAot>
     <PublishAot Condition="'$(StandaloneAot)' != 'true'">false</PublishAot>

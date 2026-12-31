@@ -675,6 +675,46 @@ internal sealed class DefaultVsEnvironment(IDscToolProcessRunner processRunner) 
         return processRunner.ResolveExecutable("vswhere");
     }
 
+    public string? ResolveVsInstallerPath()
+    {
+        string? programFilesX86 = Environment.GetEnvironmentVariable("ProgramFiles(x86)");
+        if (!string.IsNullOrWhiteSpace(programFilesX86))
+        {
+            string candidate = Path.Combine(programFilesX86, "Microsoft Visual Studio", "Installer", "vs_installer.exe");
+            if (File.Exists(candidate))
+            {
+                return candidate;
+            }
+        }
+
+        string? vswhere = ResolveVsWherePath();
+        if (!string.IsNullOrWhiteSpace(vswhere))
+        {
+            string? dir = Path.GetDirectoryName(vswhere);
+            if (!string.IsNullOrWhiteSpace(dir))
+            {
+                string sibling = Path.Combine(dir, "vs_installer.exe");
+                if (File.Exists(sibling))
+                {
+                    return sibling;
+                }
+            }
+        }
+
+        return processRunner.ResolveExecutable("vs_installer");
+    }
+
+    public string GetVsInstancesRootPath()
+    {
+        string? programData = Environment.GetEnvironmentVariable("ProgramData");
+        if (string.IsNullOrWhiteSpace(programData))
+        {
+            programData = Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData);
+        }
+
+        return Path.Combine(programData, "Microsoft", "VisualStudio", "Packages", "_Instances");
+    }
+
     public bool IsDevenvRunning(string devenvPath)
     {
         string targetFull = Path.GetFullPath(devenvPath);

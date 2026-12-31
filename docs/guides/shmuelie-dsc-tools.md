@@ -103,6 +103,7 @@ Expand-Archive .\shmuelie-dsc-fs-win-x64.zip -DestinationPath C:\Tools\DscResour
 | `Shmuelie.Dsc.Windows/EnvironmentPath` | `environment-path` | Manage individual entries in the Windows Machine or User `PATH` while preserving `REG_EXPAND_SZ` tokens and broadcasting `WM_SETTINGCHANGE` (`entry`, `scope`, `position`, `_exist`; supports `delete` & `export`). |
 | `Shmuelie.Dsc.Windows/DevDriveFilters` | `dev-drive-filters` | Manage Windows Dev Drive allowed filesystem minifilters via `fsutil devdrv` (`driveLetter`, `filters`, `mode`, `allowedFilters`). |
 | `Shmuelie.Dsc.Windows/VsExtension` | `vs-extension` | Install and uninstall Visual Studio Marketplace or local `.vsix` extensions via `vswhere.exe` and `VSIXInstaller.exe` (`extensionId`, `marketplaceName`, `vsixPath`, `productId`, `channelId`, `_exist`, `installedVersion`; supports `delete`). |
+| `Shmuelie.Dsc.Windows/VsComponents` | `vs-components` | Converge Visual Studio workloads and components from a `.vsconfig` file or explicit component list via `vswhere.exe`, instance `state.json`, and `vs_installer.exe modify` (`productId`, `channelId`, `installationPath`, `vsConfigFile`, `components`, `includeRecommended`, `includeOptional`, `timeoutSeconds`, `configured`, `missingComponents`, `_restartRequired`). |
 
 ## Store (`Shmuelie.Dsc.Store/*`)
 
