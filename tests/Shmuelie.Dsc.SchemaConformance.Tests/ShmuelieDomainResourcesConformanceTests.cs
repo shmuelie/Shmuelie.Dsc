@@ -167,7 +167,7 @@ public sealed class ShmuelieDomainResourcesConformanceTests
             }
         }
 
-        Assert.Equal(33, resourceTypes.Count);
+        Assert.Equal(34, resourceTypes.Count);
     }
 
     [Fact]
@@ -283,10 +283,13 @@ public sealed class ShmuelieDomainResourcesConformanceTests
                 JsonSerializer.Serialize(new GitRepositoryProperties { Path = "/tmp/repo", Url = "https://github.com/shmuelie/demo.git", Branch = "main", Symlinks = true, Depth = 1, Present = true }, ShmuelieGitResourcesJsonSerializerContext.Default.GitRepositoryProperties),
                 """{"path":"","url":"https://github.com/shmuelie/demo.git"}"""),
 
-            // PowerShell (2)
+            // PowerShell (3)
             (psHost, "ps-resource-repository",
                 JsonSerializer.Serialize(new PSResourceRepositoryProperties { Name = "PSGallery", Uri = "https://www.powershellgallery.com/api/v2", Trusted = true, Priority = 50, ApiVersion = "V2", Exist = true }, ShmueliePowerShellResourcesJsonSerializerContext.Default.PSResourceRepositoryProperties),
                 """{"name":"PSGallery","apiVersion":"InvalidVersion"}"""),
+            (psHost, "ps-resource-repository-list",
+                JsonSerializer.Serialize(new PSResourceRepositoryListProperties { Repositories = [new PSResourceRepositoryProperties { Name = "PSGallery", Uri = "https://www.powershellgallery.com/api/v2", Trusted = true, Priority = 50, ApiVersion = "V2", Exist = true }], InSync = true, DriftedRepositories = [] }, ShmueliePowerShellResourcesJsonSerializerContext.Default.PSResourceRepositoryListProperties),
+                """{"repositories":[]}"""),
             (psHost, "save-ps-resource",
                 JsonSerializer.Serialize(new SavePSResourceProperties { Path = "/tmp/modules", Names = ["Pester"], Repository = "PSGallery", MinimumVersion = "5.0.0", InSync = true }, ShmueliePowerShellResourcesJsonSerializerContext.Default.SavePSResourceProperties),
                 """{"path":"/tmp/modules","names":[],"repository":"PSGallery"}"""),
@@ -297,7 +300,7 @@ public sealed class ShmuelieDomainResourcesConformanceTests
                 """{"id":"Git.Git","pinType":"InvalidPinType"}"""),
         ];
 
-        Assert.Equal(33, cases.Length);
+        Assert.Equal(34, cases.Length);
 
         foreach ((DscResourceHost host, string command, string validJson, string invalidJson) in cases)
         {
@@ -355,8 +358,9 @@ public sealed class ShmuelieDomainResourcesConformanceTests
                 DscConfigurationResource.FromResource(new StoreAppUpdatesResource { Name = "r29", Properties = new StoreAppUpdatesProperties { Filter = "Microsoft" } }, ShmuelieStoreResourcesJsonSerializerContext.Default.StoreAppUpdatesResource),
                 DscConfigurationResource.FromResource(new GitRepositoryResource { Name = "r30", Properties = new GitRepositoryProperties { Path = "/tmp/repo", Url = "https://github.com/shmuelie/demo.git" } }, ShmuelieGitResourcesJsonSerializerContext.Default.GitRepositoryResource),
                 DscConfigurationResource.FromResource(new PSResourceRepositoryResource { Name = "r31", Properties = new PSResourceRepositoryProperties { Name = "PSGallery", Uri = "https://www.powershellgallery.com/api/v2" } }, ShmueliePowerShellResourcesJsonSerializerContext.Default.PSResourceRepositoryResource),
-                DscConfigurationResource.FromResource(new SavePSResourceResource { Name = "r32", Properties = new SavePSResourceProperties { Path = "/tmp/modules", Names = ["Pester"], Repository = "PSGallery" } }, ShmueliePowerShellResourcesJsonSerializerContext.Default.SavePSResourceResource),
-                DscConfigurationResource.FromResource(new WinGetPinResource { Name = "r33", Properties = new WinGetPinProperties { Id = "Git.Git", PinType = "Blocking" } }, ShmuelieWinGetResourcesJsonSerializerContext.Default.WinGetPinResource),
+                DscConfigurationResource.FromResource(new PSResourceRepositoryListResource { Name = "r32", Properties = new PSResourceRepositoryListProperties { Repositories = [new PSResourceRepositoryProperties { Name = "PSGallery", Uri = "https://www.powershellgallery.com/api/v2" }] } }, ShmueliePowerShellResourcesJsonSerializerContext.Default.PSResourceRepositoryListResource),
+                DscConfigurationResource.FromResource(new SavePSResourceResource { Name = "r33", Properties = new SavePSResourceProperties { Path = "/tmp/modules", Names = ["Pester"], Repository = "PSGallery" } }, ShmueliePowerShellResourcesJsonSerializerContext.Default.SavePSResourceResource),
+                DscConfigurationResource.FromResource(new WinGetPinResource { Name = "r34", Properties = new WinGetPinProperties { Id = "Git.Git", PinType = "Blocking" } }, ShmuelieWinGetResourcesJsonSerializerContext.Default.WinGetPinResource),
             ],
         };
 
@@ -480,9 +484,11 @@ public sealed class ShmuelieDomainResourcesConformanceTests
                 (gitHost, "git-repository",
                     JsonSerializer.Serialize(new GitRepositoryProperties { Path = Path.Combine(tempRoot, "missing-git-repo"), Url = "https://github.com/shmuelie/demo.git" }, ShmuelieGitResourcesJsonSerializerContext.Default.GitRepositoryProperties)),
 
-                // PowerShell (2)
+                // PowerShell (3)
                 (psHost, "ps-resource-repository",
                     JsonSerializer.Serialize(new PSResourceRepositoryProperties { Name = "MissingRepo", Uri = "https://example.test/v3/index.json" }, ShmueliePowerShellResourcesJsonSerializerContext.Default.PSResourceRepositoryProperties)),
+                (psHost, "ps-resource-repository-list",
+                    JsonSerializer.Serialize(new PSResourceRepositoryListProperties { Repositories = [new PSResourceRepositoryProperties { Name = "MissingRepo", Uri = "https://example.test/v3/index.json" }] }, ShmueliePowerShellResourcesJsonSerializerContext.Default.PSResourceRepositoryListProperties)),
                 (psHost, "save-ps-resource",
                     JsonSerializer.Serialize(new SavePSResourceProperties { Path = Path.Combine(tempRoot, "missing-ps-mods"), Names = ["Pester"], Repository = "MissingRepo" }, ShmueliePowerShellResourcesJsonSerializerContext.Default.SavePSResourceProperties)),
 
@@ -491,7 +497,7 @@ public sealed class ShmuelieDomainResourcesConformanceTests
                     JsonSerializer.Serialize(new WinGetPinProperties { Id = "Git.Git", PinType = "Blocking" }, ShmuelieWinGetResourcesJsonSerializerContext.Default.WinGetPinProperties)),
             ];
 
-            Assert.Equal(33, cases.Length);
+            Assert.Equal(34, cases.Length);
 
             foreach ((DscResourceHost host, string command, string inputJson) in cases)
             {
