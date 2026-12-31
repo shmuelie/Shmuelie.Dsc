@@ -51,7 +51,7 @@ public sealed class DscResourceHostTests
             Assert.Contains("Updating widget 'alpha'.", singleProp.Value.GetString(), StringComparison.Ordinal);
         }
 
-        // manifest print (default CLI transport, compatible with DSC 3.3+)
+        // manifest print (default CLI transport + embedded schema, compatible with DSC 3.3+)
         StringWriter manifestOut = new();
         int manifestExit = await host.RunAsync(["manifest", "print"], new StringReader(string.Empty), manifestOut, new StringWriter(), TestContext.Current.CancellationToken);
         Assert.Equal(DscHostExitCodes.Success, manifestExit);
@@ -65,13 +65,38 @@ public sealed class DscResourceHostTests
         Assert.Contains(list.Resources[0].Set!.Args!, static a => a is DscWhatIfCommandArgument { WhatIfArg: "--what-if" });
         Assert.Equal(DscReturnKind.StateAndDiff, list.Resources[0].Set!.WhatIfReturns);
         Assert.Null(list.Resources[0].Set!.SupportsWhatIf);
+        Assert.NotNull(list.Resources[0].ResourceSchema?.Embedded);
+        Assert.Null(list.Resources[0].ResourceSchema?.Command);
+        Assert.Equal("object", list.Resources[0].ResourceSchema!.Embedded!.Value.GetProperty("type").GetString());
 
-        // C# CreateManifest / CreateManifestList defaults match CLI default
+        // C# CreateManifest / CreateManifestList defaults match CLI default (embedded schema)
         DscResourceManifest defaultManifest = host.CreateManifest(handler);
         Assert.Null(defaultManifest.JsonRpc);
         Assert.Null(defaultManifest.Set?.SupportsWhatIf);
+        Assert.NotNull(defaultManifest.ResourceSchema?.Embedded);
+        Assert.Null(defaultManifest.ResourceSchema?.Command);
         DscResourceManifestList defaultList = host.CreateManifestList();
         Assert.Null(defaultList.Resources[0].JsonRpc);
+        Assert.NotNull(defaultList.Resources[0].ResourceSchema?.Embedded);
+        Assert.Null(defaultList.Resources[0].ResourceSchema?.Command);
+
+        // Explicit command schema mode via C# overload and CLI --schema command
+        DscResourceManifest commandSchemaManifest = host.CreateManifest(handler, DscManifestTransport.Cli, DscManifestSchemaMode.Command);
+        Assert.Null(commandSchemaManifest.ResourceSchema?.Embedded);
+        Assert.NotNull(commandSchemaManifest.ResourceSchema?.Command);
+        Assert.Equal("shmuelie-dsc-test", commandSchemaManifest.ResourceSchema!.Command!.Executable);
+
+        StringWriter cmdSchemaOut = new();
+        int cmdSchemaExit = await host.RunAsync(["manifest", "print", "--schema", "command"], new StringReader(string.Empty), cmdSchemaOut, new StringWriter(), TestContext.Current.CancellationToken);
+        Assert.Equal(DscHostExitCodes.Success, cmdSchemaExit);
+        DscResourceManifestList? cmdSchemaList = JsonSerializer.Deserialize(cmdSchemaOut.ToString(), DscJsonSerializerContext.Default.DscResourceManifestList);
+        Assert.NotNull(cmdSchemaList);
+        Assert.Null(cmdSchemaList.Resources[0].ResourceSchema?.Embedded);
+        Assert.NotNull(cmdSchemaList.Resources[0].ResourceSchema?.Command);
+
+        // invalid --schema fails with InvalidInput
+        int badSchemaExit = await host.RunAsync(["manifest", "print", "--schema", "invalid"], new StringReader(string.Empty), new StringWriter(), new StringWriter(), TestContext.Current.CancellationToken);
+        Assert.Equal(DscHostExitCodes.InvalidInput, badSchemaExit);
 
         // manifest print --cli-only remains a supported alias for --transport cli
         StringWriter cliOnlyOut = new();

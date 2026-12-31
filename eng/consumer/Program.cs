@@ -210,12 +210,20 @@ await using (DscJsonRpcClient rpcClient = new(serverToClientIn, clientToServerOu
 }
 await serverTask;
 
+SmokeHostedResource smokeResource = new();
 DscResourceHost hosted = new DscResourceHostBuilder("smoke-host", "1.0.0")
-    .AddResource(new SmokeHostedResource())
+    .AddResource(smokeResource)
     .Build();
+DscResourceManifest embeddedManifest = hosted.CreateManifest(smokeResource);
+DscResourceManifest commandManifest = hosted.CreateManifest(smokeResource, DscManifestTransport.Cli, DscManifestSchemaMode.Command);
 StringWriter hostOut = new();
 int hostExit = await hosted.RunAsync(["manifest", "print"], new StringReader(string.Empty), hostOut, new StringWriter(), CancellationToken.None);
-if (hostExit != 0 || !hostOut.ToString().Contains("Contoso/HostedSmoke", StringComparison.Ordinal))
+if (hostExit != 0
+    || !hostOut.ToString().Contains("Contoso/HostedSmoke", StringComparison.Ordinal)
+    || embeddedManifest.ResourceSchema?.Embedded is null
+    || embeddedManifest.ResourceSchema.Command is not null
+    || commandManifest.ResourceSchema?.Command is null
+    || commandManifest.ResourceSchema.Embedded is not null)
 {
     throw new InvalidOperationException("Shmuelie.Dsc.Hosting smoke check failed.");
 }

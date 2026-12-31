@@ -77,7 +77,31 @@ public sealed class ShmuelieDomainResourcesConformanceTests
                     Assert.Equal(DscReturnKind.StateAndDiff, manifest.Set.WhatIfReturns);
                     Assert.Null(manifest.Set.SupportsWhatIf);
                     Assert.Null(manifest.WhatIf);
+                    Assert.NotNull(manifest.ResourceSchema?.Embedded);
+                    Assert.Null(manifest.ResourceSchema?.Command);
+                    Assert.Equal("object", manifest.ResourceSchema!.Embedded!.Value.GetProperty("type"u8).GetString());
+                }
+
+                // Opt-in command schema mode (--schema command) emits schema.command and omits schema.embedded
+                StringWriter cmdSchemaOut = new();
+                int cmdSchemaExit = await host.RunAsync(
+                    ["manifest", "print", "--schema", "command"],
+                    TextReader.Null,
+                    cmdSchemaOut,
+                    new StringWriter(),
+                    TestContext.Current.CancellationToken);
+                Assert.Equal(DscHostExitCodes.Success, cmdSchemaExit);
+                DscResourceManifestList? cmdSchemaList = JsonSerializer.Deserialize(
+                    cmdSchemaOut.ToString(),
+                    DscJsonSerializerContext.Default.DscResourceManifestList);
+                Assert.NotNull(cmdSchemaList);
+                Assert.Equal(list.Resources.Count, cmdSchemaList.Resources.Count);
+                foreach (DscResourceManifest manifest in cmdSchemaList.Resources)
+                {
+                    Assert.Null(manifest.ResourceSchema?.Embedded);
                     Assert.NotNull(manifest.ResourceSchema?.Command);
+                    string cmdManifestJson = JsonSerializer.Serialize(manifest, DscJsonSerializerContext.Default.DscResourceManifest);
+                    SchemaValidator.AssertValid(dsc33ManifestSchema, cmdManifestJson, $"{manifest.Type} (--schema command vs DSC 3.3 manifest schema)");
                 }
 
                 // Opt-in dual transport (--transport both) emits JSON-RPC + CLI for DSC 3.4+

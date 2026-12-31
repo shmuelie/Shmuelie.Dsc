@@ -23,7 +23,7 @@ shmuelie-dsc-windows manifest export --dir ./manifests
 shmuelie-dsc-store manifest export --dir ./manifests
 ```
 
-Pass `--bundle` to emit a single `*.dsc.manifests.json` multi-resource manifest file per tool, `--transport <cli|both|jsonrpc>` (default `cli`, compatible with DSC 3.3+; pass `--transport both` or `--transport jsonrpc` to opt into DSC 3.4+ JSON-RPC transport declarations; `--cli-only` remains a supported alias for `cli`), or run `<tool> manifest print` to inspect the generated manifests on stdout.
+Pass `--bundle` to emit a single `*.dsc.manifests.json` multi-resource manifest file per tool, `--transport <cli|both|jsonrpc>` (default `cli`, compatible with DSC 3.3+; pass `--transport both` or `--transport jsonrpc` to opt into DSC 3.4+ JSON-RPC transport declarations; `--cli-only` remains a supported alias for `cli`), `--schema <embedded|command>` (default `embedded`, embedding each resource's static JSON Schema under `schema.embedded` to avoid per-run `<cmd> schema` subprocesses; pass `--schema command` to emit `schema.command` instead), or run `<tool> manifest print` to inspect the generated manifests on stdout.
 
 ## Standalone NativeAOT Executables (No .NET Required)
 
