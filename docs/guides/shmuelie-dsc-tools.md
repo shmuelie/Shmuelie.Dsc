@@ -198,3 +198,14 @@ Expand-Archive .\shmuelie-dsc-fs-win-x64.zip -DestinationPath C:\Tools\DscResour
 | `Shmuelie.Dsc.Python/UvToolList` | `uv-tool-list` | Reconcile multiple `uv tool` entries in a single `uv tool list` probe (`tools`, read-only `inSync` & `missingTools`). |
 | `Shmuelie.Dsc.Python/PipPackage` | `pip-package` | Manage a single Python package via `pip` (`name`, `version`, `indexUrl`, `pythonExecutable`, `_exist`, `installedVersion`; supports `delete` & `export`). |
 | `Shmuelie.Dsc.Python/PipPackageList` | `pip-package-list` | Reconcile multiple `pip` packages in a single `pip list --format=json` probe and `pip install` call (`packages`, `indexUrl`, `pythonExecutable`, read-only `inSync` & `missingPackages`). |
+
+## Npm (`Shmuelie.Dsc.Npm/*`)
+
+- **Tool:** `Shmuelie.Dsc.Tools.Npm` (`shmuelie-dsc-npm`, cross-platform)
+- **Provider Models:** `Shmuelie.Dsc.Resources.Shmuelie.Npm`
+
+| Resource Type | Subcommand | Description |
+| --- | --- | --- |
+| `Shmuelie.Dsc.Npm/NpmUserConfig` | `npm-user-config` | Manage `.npmrc` registry and scoped auth lines while preserving unrelated directives (`path`, `registry`, `authLines`, `inSync`). |
+| `Shmuelie.Dsc.Npm/NpmPackage` | `npm-package` | Manage a single global npm package (`name`, `version`, `registry`, `_exist`, `installedVersion`; supports `delete` & `export`). |
+| `Shmuelie.Dsc.Npm/NpmPackageList` | `npm-package-list` | Reconcile multiple global npm packages in a single `npm list -g --depth=0 --json` probe and `npm install -g` call (`packages`, `registry`, read-only `inSync` & `missingPackages`). |

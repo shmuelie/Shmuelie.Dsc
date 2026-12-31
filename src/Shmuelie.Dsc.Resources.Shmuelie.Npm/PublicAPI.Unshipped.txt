@@ -1,0 +1,180 @@
+#nullable enable
+Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageListEntry
+Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageListEntry.<Clone>$() -> Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageListEntry!
+Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageListEntry.Equals(Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageListEntry? other) -> bool
+Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageListEntry.Exist.get -> bool?
+Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageListEntry.Exist.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageListEntry.Name.get -> string!
+Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageListEntry.Name.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageListEntry.NpmPackageListEntry() -> void
+Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageListEntry.Version.get -> string?
+Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageListEntry.Version.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageListProperties
+Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageListProperties.<Clone>$() -> Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageListProperties!
+Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageListProperties.Equals(Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageListProperties? other) -> bool
+Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageListProperties.InSync.get -> bool?
+Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageListProperties.InSync.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageListProperties.MissingPackages.get -> System.Collections.Generic.IReadOnlyList<string!>?
+Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageListProperties.MissingPackages.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageListProperties.NpmPackageListProperties() -> void
+Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageListProperties.Packages.get -> System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageListEntry!>!
+Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageListProperties.Packages.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageListProperties.Registry.get -> string?
+Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageListProperties.Registry.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageListResource
+Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageListResource.Equals(Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageListResource? other) -> bool
+Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageListResource.Metadata.get -> Shmuelie.Dsc.Json.DscMetadata?
+Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageListResource.Metadata.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageListResource.NpmPackageListResource() -> void
+Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageListResource.Properties.get -> Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageListProperties?
+Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageListResource.Properties.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageProperties
+Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageProperties.<Clone>$() -> Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageProperties!
+Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageProperties.Equals(Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageProperties? other) -> bool
+Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageProperties.Exist.get -> bool?
+Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageProperties.Exist.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageProperties.InstalledVersion.get -> string?
+Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageProperties.InstalledVersion.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageProperties.Name.get -> string!
+Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageProperties.Name.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageProperties.NpmPackageProperties() -> void
+Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageProperties.Registry.get -> string?
+Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageProperties.Registry.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageProperties.Version.get -> string?
+Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageProperties.Version.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageResource
+Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageResource.Equals(Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageResource? other) -> bool
+Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageResource.Metadata.get -> Shmuelie.Dsc.Json.DscMetadata?
+Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageResource.Metadata.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageResource.NpmPackageResource() -> void
+Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageResource.Properties.get -> Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageProperties?
+Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageResource.Properties.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmUserConfigProperties
+Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmUserConfigProperties.<Clone>$() -> Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmUserConfigProperties!
+Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmUserConfigProperties.AuthLines.get -> System.Collections.Generic.IReadOnlyList<string!>?
+Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmUserConfigProperties.AuthLines.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmUserConfigProperties.Equals(Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmUserConfigProperties? other) -> bool
+Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmUserConfigProperties.InSync.get -> bool?
+Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmUserConfigProperties.InSync.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmUserConfigProperties.NpmUserConfigProperties() -> void
+Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmUserConfigProperties.Path.get -> string!
+Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmUserConfigProperties.Path.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmUserConfigProperties.Registry.get -> string!
+Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmUserConfigProperties.Registry.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmUserConfigResource
+Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmUserConfigResource.Equals(Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmUserConfigResource? other) -> bool
+Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmUserConfigResource.Metadata.get -> Shmuelie.Dsc.Json.DscMetadata?
+Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmUserConfigResource.Metadata.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmUserConfigResource.NpmUserConfigResource() -> void
+Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmUserConfigResource.Properties.get -> Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmUserConfigProperties?
+Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmUserConfigResource.Properties.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.Npm.ShmuelieNpmResourcesJsonSerializerContext
+Shmuelie.Dsc.Resources.Shmuelie.Npm.ShmuelieNpmResourcesJsonSerializerContext.ShmuelieNpmResourcesJsonSerializerContext() -> void
+Shmuelie.Dsc.Resources.Shmuelie.Npm.ShmuelieNpmResourcesJsonSerializerContext.ShmuelieNpmResourcesJsonSerializerContext(System.Text.Json.JsonSerializerOptions! options) -> void
+const Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageListResource.ResourceType = "Shmuelie.Dsc.Npm/NpmPackageList" -> string!
+const Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageResource.ResourceType = "Shmuelie.Dsc.Npm/NpmPackage" -> string!
+const Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmUserConfigResource.ResourceType = "Shmuelie.Dsc.Npm/NpmUserConfig" -> string!
+override Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageListEntry.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageListEntry.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageListEntry.ToString() -> string!
+override Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageListProperties.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageListProperties.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageListProperties.ToString() -> string!
+override Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageListResource.<Clone>$() -> Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageListResource!
+override Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageListResource.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageListResource.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageListResource.ToString() -> string!
+override Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageProperties.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageProperties.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageProperties.ToString() -> string!
+override Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageResource.<Clone>$() -> Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageResource!
+override Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageResource.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageResource.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageResource.ToString() -> string!
+override Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmUserConfigProperties.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmUserConfigProperties.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmUserConfigProperties.ToString() -> string!
+override Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmUserConfigResource.<Clone>$() -> Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmUserConfigResource!
+override Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmUserConfigResource.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmUserConfigResource.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmUserConfigResource.ToString() -> string!
+override Shmuelie.Dsc.Resources.Shmuelie.Npm.ShmuelieNpmResourcesJsonSerializerContext.GetTypeInfo(System.Type! type) -> System.Text.Json.Serialization.Metadata.JsonTypeInfo?
+override sealed Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageListResource.Equals(Shmuelie.Dsc.Json.DscConfigurationResourceBase? other) -> bool
+override sealed Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageResource.Equals(Shmuelie.Dsc.Json.DscConfigurationResourceBase? other) -> bool
+override sealed Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmUserConfigResource.Equals(Shmuelie.Dsc.Json.DscConfigurationResourceBase? other) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageListEntry.operator !=(Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageListEntry? left, Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageListEntry? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageListEntry.operator ==(Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageListEntry? left, Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageListEntry? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageListProperties.JsonSchema.get -> string!
+static Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageListProperties.operator !=(Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageListProperties? left, Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageListProperties? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageListProperties.operator ==(Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageListProperties? left, Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageListProperties? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageListResource.operator !=(Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageListResource? left, Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageListResource? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageListResource.operator ==(Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageListResource? left, Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageListResource? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageProperties.JsonSchema.get -> string!
+static Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageProperties.operator !=(Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageProperties? left, Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageProperties? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageProperties.operator ==(Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageProperties? left, Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageProperties? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageResource.operator !=(Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageResource? left, Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageResource? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageResource.operator ==(Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageResource? left, Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageResource? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmUserConfigProperties.JsonSchema.get -> string!
+static Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmUserConfigProperties.operator !=(Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmUserConfigProperties? left, Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmUserConfigProperties? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmUserConfigProperties.operator ==(Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmUserConfigProperties? left, Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmUserConfigProperties? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmUserConfigResource.operator !=(Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmUserConfigResource? left, Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmUserConfigResource? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmUserConfigResource.operator ==(Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmUserConfigResource? left, Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmUserConfigResource? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.Npm.ShmuelieNpmResourcesJsonSerializerContext.Default.get -> Shmuelie.Dsc.Resources.Shmuelie.Npm.ShmuelieNpmResourcesJsonSerializerContext!
+~Shmuelie.Dsc.Resources.Shmuelie.Npm.ShmuelieNpmResourcesJsonSerializerContext.Boolean.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<bool>
+~Shmuelie.Dsc.Resources.Shmuelie.Npm.ShmuelieNpmResourcesJsonSerializerContext.DateTimeOffset.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.DateTimeOffset>
+~Shmuelie.Dsc.Resources.Shmuelie.Npm.ShmuelieNpmResourcesJsonSerializerContext.DictionaryStringJsonElement.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.Dictionary<string, System.Text.Json.JsonElement>>
+~Shmuelie.Dsc.Resources.Shmuelie.Npm.ShmuelieNpmResourcesJsonSerializerContext.DscConfigurationDirectives.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscConfigurationDirectives>
+~Shmuelie.Dsc.Resources.Shmuelie.Npm.ShmuelieNpmResourcesJsonSerializerContext.DscCopy.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscCopy>
+~Shmuelie.Dsc.Resources.Shmuelie.Npm.ShmuelieNpmResourcesJsonSerializerContext.DscCopyMode.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscCopyMode>
+~Shmuelie.Dsc.Resources.Shmuelie.Npm.ShmuelieNpmResourcesJsonSerializerContext.DscDataType.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscDataType>
+~Shmuelie.Dsc.Resources.Shmuelie.Npm.ShmuelieNpmResourcesJsonSerializerContext.DscExecutionInformation.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscExecutionInformation>
+~Shmuelie.Dsc.Resources.Shmuelie.Npm.ShmuelieNpmResourcesJsonSerializerContext.DscExecutionKind.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscExecutionKind>
+~Shmuelie.Dsc.Resources.Shmuelie.Npm.ShmuelieNpmResourcesJsonSerializerContext.DscMetadata.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscMetadata>
+~Shmuelie.Dsc.Resources.Shmuelie.Npm.ShmuelieNpmResourcesJsonSerializerContext.DscOperation.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscOperation>
+~Shmuelie.Dsc.Resources.Shmuelie.Npm.ShmuelieNpmResourcesJsonSerializerContext.DscOutput.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscOutput>
+~Shmuelie.Dsc.Resources.Shmuelie.Npm.ShmuelieNpmResourcesJsonSerializerContext.DscParameter.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscParameter>
+~Shmuelie.Dsc.Resources.Shmuelie.Npm.ShmuelieNpmResourcesJsonSerializerContext.DscResourceDirectives.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscResourceDirectives>
+~Shmuelie.Dsc.Resources.Shmuelie.Npm.ShmuelieNpmResourcesJsonSerializerContext.DscResourceDiscoveryMode.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscResourceDiscoveryMode>
+~Shmuelie.Dsc.Resources.Shmuelie.Npm.ShmuelieNpmResourcesJsonSerializerContext.DscRestartProcess.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscRestartProcess>
+~Shmuelie.Dsc.Resources.Shmuelie.Npm.ShmuelieNpmResourcesJsonSerializerContext.DscRestartRequired.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscRestartRequired>
+~Shmuelie.Dsc.Resources.Shmuelie.Npm.ShmuelieNpmResourcesJsonSerializerContext.DscSecurityContextKind.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscSecurityContextKind>
+~Shmuelie.Dsc.Resources.Shmuelie.Npm.ShmuelieNpmResourcesJsonSerializerContext.DscTypedConfigurationDocumentNpmPackageListResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscTypedConfigurationDocument<Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageListResource>>
+~Shmuelie.Dsc.Resources.Shmuelie.Npm.ShmuelieNpmResourcesJsonSerializerContext.DscTypedConfigurationDocumentNpmPackageResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscTypedConfigurationDocument<Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageResource>>
+~Shmuelie.Dsc.Resources.Shmuelie.Npm.ShmuelieNpmResourcesJsonSerializerContext.DscTypedConfigurationDocumentNpmUserConfigResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscTypedConfigurationDocument<Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmUserConfigResource>>
+~Shmuelie.Dsc.Resources.Shmuelie.Npm.ShmuelieNpmResourcesJsonSerializerContext.DscUserFunction.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscUserFunction>
+~Shmuelie.Dsc.Resources.Shmuelie.Npm.ShmuelieNpmResourcesJsonSerializerContext.DscUserFunctionDefinition.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscUserFunctionDefinition>
+~Shmuelie.Dsc.Resources.Shmuelie.Npm.ShmuelieNpmResourcesJsonSerializerContext.DscUserFunctionOutput.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscUserFunctionOutput>
+~Shmuelie.Dsc.Resources.Shmuelie.Npm.ShmuelieNpmResourcesJsonSerializerContext.DscUserFunctionParameter.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscUserFunctionParameter>
+~Shmuelie.Dsc.Resources.Shmuelie.Npm.ShmuelieNpmResourcesJsonSerializerContext.IReadOnlyDictionaryStringDscOutput.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyDictionary<string, Shmuelie.Dsc.Json.DscOutput>>
+~Shmuelie.Dsc.Resources.Shmuelie.Npm.ShmuelieNpmResourcesJsonSerializerContext.IReadOnlyDictionaryStringDscParameter.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyDictionary<string, Shmuelie.Dsc.Json.DscParameter>>
+~Shmuelie.Dsc.Resources.Shmuelie.Npm.ShmuelieNpmResourcesJsonSerializerContext.IReadOnlyDictionaryStringDscUserFunctionDefinition.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyDictionary<string, Shmuelie.Dsc.Json.DscUserFunctionDefinition>>
+~Shmuelie.Dsc.Resources.Shmuelie.Npm.ShmuelieNpmResourcesJsonSerializerContext.IReadOnlyDictionaryStringJsonElement.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyDictionary<string, System.Text.Json.JsonElement>>
+~Shmuelie.Dsc.Resources.Shmuelie.Npm.ShmuelieNpmResourcesJsonSerializerContext.IReadOnlyListDscRestartRequired.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Json.DscRestartRequired>>
+~Shmuelie.Dsc.Resources.Shmuelie.Npm.ShmuelieNpmResourcesJsonSerializerContext.IReadOnlyListDscUserFunction.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Json.DscUserFunction>>
+~Shmuelie.Dsc.Resources.Shmuelie.Npm.ShmuelieNpmResourcesJsonSerializerContext.IReadOnlyListDscUserFunctionParameter.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Json.DscUserFunctionParameter>>
+~Shmuelie.Dsc.Resources.Shmuelie.Npm.ShmuelieNpmResourcesJsonSerializerContext.IReadOnlyListJsonElement.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<System.Text.Json.JsonElement>>
+~Shmuelie.Dsc.Resources.Shmuelie.Npm.ShmuelieNpmResourcesJsonSerializerContext.IReadOnlyListNpmPackageListEntry.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageListEntry>>
+~Shmuelie.Dsc.Resources.Shmuelie.Npm.ShmuelieNpmResourcesJsonSerializerContext.IReadOnlyListNpmPackageListResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageListResource>>
+~Shmuelie.Dsc.Resources.Shmuelie.Npm.ShmuelieNpmResourcesJsonSerializerContext.IReadOnlyListNpmPackageResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageResource>>
+~Shmuelie.Dsc.Resources.Shmuelie.Npm.ShmuelieNpmResourcesJsonSerializerContext.IReadOnlyListNpmUserConfigResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmUserConfigResource>>
+~Shmuelie.Dsc.Resources.Shmuelie.Npm.ShmuelieNpmResourcesJsonSerializerContext.IReadOnlyListString.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<string>>
+~Shmuelie.Dsc.Resources.Shmuelie.Npm.ShmuelieNpmResourcesJsonSerializerContext.Int64.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<long>
+~Shmuelie.Dsc.Resources.Shmuelie.Npm.ShmuelieNpmResourcesJsonSerializerContext.JsonElement.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Text.Json.JsonElement>
+~Shmuelie.Dsc.Resources.Shmuelie.Npm.ShmuelieNpmResourcesJsonSerializerContext.NpmPackageListEntry.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageListEntry>
+~Shmuelie.Dsc.Resources.Shmuelie.Npm.ShmuelieNpmResourcesJsonSerializerContext.NpmPackageListProperties.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageListProperties>
+~Shmuelie.Dsc.Resources.Shmuelie.Npm.ShmuelieNpmResourcesJsonSerializerContext.NpmPackageListResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageListResource>
+~Shmuelie.Dsc.Resources.Shmuelie.Npm.ShmuelieNpmResourcesJsonSerializerContext.NpmPackageProperties.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageProperties>
+~Shmuelie.Dsc.Resources.Shmuelie.Npm.ShmuelieNpmResourcesJsonSerializerContext.NpmPackageResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmPackageResource>
+~Shmuelie.Dsc.Resources.Shmuelie.Npm.ShmuelieNpmResourcesJsonSerializerContext.NpmUserConfigProperties.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmUserConfigProperties>
+~Shmuelie.Dsc.Resources.Shmuelie.Npm.ShmuelieNpmResourcesJsonSerializerContext.NpmUserConfigResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Shmuelie.Npm.NpmUserConfigResource>
+~Shmuelie.Dsc.Resources.Shmuelie.Npm.ShmuelieNpmResourcesJsonSerializerContext.NullableBoolean.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<bool?>
+~Shmuelie.Dsc.Resources.Shmuelie.Npm.ShmuelieNpmResourcesJsonSerializerContext.NullableDateTimeOffset.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.DateTimeOffset?>
+~Shmuelie.Dsc.Resources.Shmuelie.Npm.ShmuelieNpmResourcesJsonSerializerContext.NullableDscCopyMode.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscCopyMode?>
+~Shmuelie.Dsc.Resources.Shmuelie.Npm.ShmuelieNpmResourcesJsonSerializerContext.NullableDscExecutionKind.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscExecutionKind?>
+~Shmuelie.Dsc.Resources.Shmuelie.Npm.ShmuelieNpmResourcesJsonSerializerContext.NullableDscOperation.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscOperation?>
+~Shmuelie.Dsc.Resources.Shmuelie.Npm.ShmuelieNpmResourcesJsonSerializerContext.NullableDscResourceDiscoveryMode.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscResourceDiscoveryMode?>
+~Shmuelie.Dsc.Resources.Shmuelie.Npm.ShmuelieNpmResourcesJsonSerializerContext.NullableDscSecurityContextKind.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscSecurityContextKind?>
+~Shmuelie.Dsc.Resources.Shmuelie.Npm.ShmuelieNpmResourcesJsonSerializerContext.NullableInt64.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<long?>
+~Shmuelie.Dsc.Resources.Shmuelie.Npm.ShmuelieNpmResourcesJsonSerializerContext.NullableJsonElement.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Text.Json.JsonElement?>
+~Shmuelie.Dsc.Resources.Shmuelie.Npm.ShmuelieNpmResourcesJsonSerializerContext.String.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<string>
+~Shmuelie.Dsc.Resources.Shmuelie.Npm.ShmuelieNpmResourcesJsonSerializerContext.UInt32.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<uint>

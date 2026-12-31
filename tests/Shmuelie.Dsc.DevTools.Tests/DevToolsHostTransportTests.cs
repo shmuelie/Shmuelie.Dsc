@@ -25,7 +25,7 @@ public sealed class DevToolsHostTransportTests
             stdout.ToString(),
             DscJsonSerializerContext.Default.DscResourceManifestList);
         Assert.NotNull(list);
-        Assert.Equal(7, list.Resources.Count);
+        Assert.Equal(4, list.Resources.Count);
         Assert.All(list.Resources, manifest =>
         {
             Assert.Null(manifest.JsonRpc);
@@ -46,7 +46,7 @@ public sealed class DevToolsHostTransportTests
             bothOut.ToString(),
             DscJsonSerializerContext.Default.DscResourceManifestList);
         Assert.NotNull(bothList);
-        Assert.Equal(7, bothList.Resources.Count);
+        Assert.Equal(4, bothList.Resources.Count);
         Assert.All(bothList.Resources, manifest =>
         {
             Assert.NotNull(manifest.JsonRpc);
@@ -120,17 +120,11 @@ public sealed class DevToolsHostTransportTests
         ClaudeMcpServersResource claude = new() { Name = "cl", Properties = new ClaudeMcpServersProperties { SourceFile = "/tmp/mcp.json", ClaudeConfigPath = "/tmp/.claude.json", InSync = true } };
         VsCodeUserProfileResource vsc = new() { Name = "vs", Properties = new VsCodeUserProfileProperties { Name = "Work", SourceDir = "/tmp/vsc", UserDataDir = "/tmp/user", Location = "work0001", Configured = true } };
         EdgeLocalStateFlagsResource edge = new() { Name = "ed", Properties = new EdgeLocalStateFlagsProperties { LocalStatePath = "/tmp/Local State", FlagsFile = "/tmp/flags.json", InSync = true } };
-        NpmUserConfigResource npm = new() { Name = "np", Properties = new NpmUserConfigProperties { Path = "/tmp/.npmrc", Registry = "https://registry.npmjs.org/", AuthLines = ["@scope:registry=https://example.org/"], InSync = true } };
-        NpmPackageResource npmPkg = new() { Name = "npmp", Properties = new NpmPackageProperties { Name = "@scope/tool", Version = "1.2.3", Registry = "https://registry.npmjs.org/", Exist = true, InstalledVersion = "1.2.3" } };
-        NpmPackageListResource npmList = new() { Name = "npml", Properties = new NpmPackageListProperties { Packages = [new NpmPackageListEntry { Name = "@scope/tool", Version = "1.2.3" }], InSync = true, MissingPackages = [] } };
 
         Assert.Equal(nuget, JsonSerializer.Deserialize(JsonSerializer.Serialize(nuget, ShmuelieDevToolsResourcesJsonSerializerContext.Default.NuGetSourceResource), ShmuelieDevToolsResourcesJsonSerializerContext.Default.NuGetSourceResource));
         Assert.Equal(claude, JsonSerializer.Deserialize(JsonSerializer.Serialize(claude, ShmuelieDevToolsResourcesJsonSerializerContext.Default.ClaudeMcpServersResource), ShmuelieDevToolsResourcesJsonSerializerContext.Default.ClaudeMcpServersResource));
         Assert.Equal(vsc, JsonSerializer.Deserialize(JsonSerializer.Serialize(vsc, ShmuelieDevToolsResourcesJsonSerializerContext.Default.VsCodeUserProfileResource), ShmuelieDevToolsResourcesJsonSerializerContext.Default.VsCodeUserProfileResource));
         Assert.Equal(edge, JsonSerializer.Deserialize(JsonSerializer.Serialize(edge, ShmuelieDevToolsResourcesJsonSerializerContext.Default.EdgeLocalStateFlagsResource), ShmuelieDevToolsResourcesJsonSerializerContext.Default.EdgeLocalStateFlagsResource));
-        Assert.Equal(npm, JsonSerializer.Deserialize(JsonSerializer.Serialize(npm, ShmuelieDevToolsResourcesJsonSerializerContext.Default.NpmUserConfigResource), ShmuelieDevToolsResourcesJsonSerializerContext.Default.NpmUserConfigResource));
-        Assert.Equal(npmPkg, JsonSerializer.Deserialize(JsonSerializer.Serialize(npmPkg, ShmuelieDevToolsResourcesJsonSerializerContext.Default.NpmPackageResource), ShmuelieDevToolsResourcesJsonSerializerContext.Default.NpmPackageResource));
-        Assert.Equal(npmList, JsonSerializer.Deserialize(JsonSerializer.Serialize(npmList, ShmuelieDevToolsResourcesJsonSerializerContext.Default.NpmPackageListResource), ShmuelieDevToolsResourcesJsonSerializerContext.Default.NpmPackageListResource));
 
         DscConfigurationResource untyped = DscConfigurationResource.FromResource(
             nuget,

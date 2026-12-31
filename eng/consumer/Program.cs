@@ -18,6 +18,7 @@ using Shmuelie.Dsc.Resources.Shmuelie.DotNet;
 using Shmuelie.Dsc.Resources.Shmuelie.FileSystem;
 using Shmuelie.Dsc.Resources.Shmuelie.Git;
 using Shmuelie.Dsc.Resources.Shmuelie.GitHub;
+using Shmuelie.Dsc.Resources.Shmuelie.Npm;
 using Shmuelie.Dsc.Resources.Shmuelie.PowerShell;
 using Shmuelie.Dsc.Resources.Shmuelie.Python;
 using Shmuelie.Dsc.Resources.Shmuelie.Store;
@@ -170,6 +171,12 @@ CopilotConfigResource shmuelieCopilotConfig = new()
     Properties = new CopilotConfigProperties { Key = "theme", Value = "dark" }
 };
 
+NpmPackageResource shmuelieNpmPkg = new()
+{
+    Name = "NpmTool",
+    Properties = new NpmPackageProperties { Name = "@scope/tool", Version = "1.0.0" }
+};
+
 DscConfigurationDocument doc = new()
 {
     Schema = schema,
@@ -195,7 +202,8 @@ DscConfigurationDocument doc = new()
         DscConfigurationResource.FromResource(shmuelieDotNetTool, ShmuelieDotNetResourcesJsonSerializerContext.Default.DotNetToolResource),
         DscConfigurationResource.FromResource(shmuelieChocoInstaller, ShmuelieChocolateyResourcesJsonSerializerContext.Default.ChocoInstallerResource),
         DscConfigurationResource.FromResource(shmuelieGitHubConfig, ShmuelieGitHubResourcesJsonSerializerContext.Default.GitHubCliConfigResource),
-        DscConfigurationResource.FromResource(shmuelieCopilotConfig, ShmuelieCopilotResourcesJsonSerializerContext.Default.CopilotConfigResource)
+        DscConfigurationResource.FromResource(shmuelieCopilotConfig, ShmuelieCopilotResourcesJsonSerializerContext.Default.CopilotConfigResource),
+        DscConfigurationResource.FromResource(shmuelieNpmPkg, ShmuelieNpmResourcesJsonSerializerContext.Default.NpmPackageResource)
     ]
 };
 
@@ -206,12 +214,12 @@ DscExportSelectionResult match = DscExportMatcher.SelectBestMatch(
     doc,
     [new DscExportCandidate("self", reparsed)]);
 
-if (match.BestMatch.Score < 0.999 || match.BestMatch.MatchedResourceCount != 21)
+if (match.BestMatch.Score < 0.999 || match.BestMatch.MatchedResourceCount != 22)
 {
-    throw new InvalidOperationException($"Expected perfect 21-resource match, got score={match.BestMatch.Score}, matched={match.BestMatch.MatchedResourceCount}.");
+    throw new InvalidOperationException($"Expected perfect 22-resource match, got score={match.BestMatch.Score}, matched={match.BestMatch.MatchedResourceCount}.");
 }
 
-Console.WriteLine($"Package smoke passed: {match.BestMatch.MatchedResourceCount}/21 resources matched (score {match.BestMatch.Score:F4}).");
+Console.WriteLine($"Package smoke passed: {match.BestMatch.MatchedResourceCount}/22 resources matched (score {match.BestMatch.Score:F4}).");
 
 DscCliClient cli = new(
     new DscCliOptions { ExecutablePath = "dsc", TraceLevel = DscTraceLevel.Warn },

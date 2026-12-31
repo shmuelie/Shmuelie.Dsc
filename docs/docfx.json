@@ -33,7 +33,8 @@
             "Shmuelie.Dsc.Resources.Shmuelie.Chocolatey/Shmuelie.Dsc.Resources.Shmuelie.Chocolatey.csproj",
             "Shmuelie.Dsc.Resources.Shmuelie.GitHub/Shmuelie.Dsc.Resources.Shmuelie.GitHub.csproj",
             "Shmuelie.Dsc.Resources.Shmuelie.Copilot/Shmuelie.Dsc.Resources.Shmuelie.Copilot.csproj",
-            "Shmuelie.Dsc.Resources.Shmuelie.Python/Shmuelie.Dsc.Resources.Shmuelie.Python.csproj"
+            "Shmuelie.Dsc.Resources.Shmuelie.Python/Shmuelie.Dsc.Resources.Shmuelie.Python.csproj",
+            "Shmuelie.Dsc.Resources.Shmuelie.Npm/Shmuelie.Dsc.Resources.Shmuelie.Npm.csproj"
           ]
         }
       ],
