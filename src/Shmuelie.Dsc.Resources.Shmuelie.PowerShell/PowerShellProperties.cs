@@ -278,3 +278,121 @@ public sealed partial record SavePSResourceProperties
         return true;
     }
 }
+
+/// <summary>
+/// Represents the properties of a <c>Shmuelie.Dsc.PowerShell/PSResourceRepositoryList</c> resource instance.
+/// </summary>
+[DscResourceSchema(Title = "PSResourceRepositoryList", Description = "Manages multiple Microsoft.PowerShell.PSResourceGet repository registrations in a single batch.")]
+public sealed partial record PSResourceRepositoryListProperties
+{
+    /// <summary>
+    /// Gets the ordered list of desired <c>PSResourceGet</c> repository declarations to reconcile.
+    /// </summary>
+    [JsonPropertyName("repositories")]
+    [DscSchemaProperty(MinItems = 1)]
+    public required IReadOnlyList<PSResourceRepositoryProperties> Repositories { get; init; }
+
+    /// <summary>
+    /// Gets a read-only value reporting whether all declared repositories are currently compliant.
+    /// </summary>
+    [JsonPropertyName("inSync")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [DscSchemaProperty(ReadOnly = true)]
+    public bool? InSync { get; init; }
+
+    /// <summary>
+    /// Gets an ordered read-only list of declared repository names that are missing or out of compliance.
+    /// </summary>
+    [JsonPropertyName("driftedRepositories")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [DscSchemaProperty(ReadOnly = true)]
+    public IReadOnlyList<string>? DriftedRepositories { get; init; }
+
+    /// <inheritdoc/>
+    public bool Equals(PSResourceRepositoryListProperties? other)
+    {
+        if (ReferenceEquals(this, other))
+        {
+            return true;
+        }
+
+        return other is not null
+            && RepoListsEqual(Repositories, other.Repositories)
+            && InSync == other.InSync
+            && StringListsEqual(DriftedRepositories, other.DriftedRepositories);
+    }
+
+    /// <inheritdoc/>
+    public override int GetHashCode()
+    {
+        HashCode hash = new();
+        if (Repositories is not null)
+        {
+            hash.Add(Repositories.Count);
+            foreach (PSResourceRepositoryProperties repo in Repositories)
+            {
+                hash.Add(repo);
+            }
+        }
+
+        hash.Add(InSync);
+        if (DriftedRepositories is not null)
+        {
+            hash.Add(DriftedRepositories.Count);
+            foreach (string name in DriftedRepositories)
+            {
+                hash.Add(name, StringComparer.Ordinal);
+            }
+        }
+
+        return hash.ToHashCode();
+    }
+
+    private static bool RepoListsEqual(
+        IReadOnlyList<PSResourceRepositoryProperties>? left,
+        IReadOnlyList<PSResourceRepositoryProperties>? right)
+    {
+        if (ReferenceEquals(left, right))
+        {
+            return true;
+        }
+
+        if (left is null || right is null || left.Count != right.Count)
+        {
+            return false;
+        }
+
+        for (int i = 0; i < left.Count; i++)
+        {
+            if (!EqualityComparer<PSResourceRepositoryProperties>.Default.Equals(left[i], right[i]))
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    private static bool StringListsEqual(IReadOnlyList<string>? left, IReadOnlyList<string>? right)
+    {
+        if (ReferenceEquals(left, right))
+        {
+            return true;
+        }
+
+        if (left is null || right is null || left.Count != right.Count)
+        {
+            return false;
+        }
+
+        for (int i = 0; i < left.Count; i++)
+        {
+            if (!StringComparer.Ordinal.Equals(left[i], right[i]))
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
+}

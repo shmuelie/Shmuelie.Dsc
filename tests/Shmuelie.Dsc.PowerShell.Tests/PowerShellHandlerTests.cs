@@ -211,4 +211,222 @@ public sealed class PowerShellHandlerTests : IDisposable
 
         await serverTask;
     }
+
+    [Theory]
+    [InlineData(@"C:\Modules", "file:///C:/Modules", true)]
+    [InlineData(@"c:\Modules\", "file:///C:/Modules", true)]
+    [InlineData("c:/Modules/Sub/", "file:///C:/Modules/Sub", true)]
+    [InlineData("file:///c:/modules/", @"C:\Modules", true)]
+    [InlineData(@"C:\", "file:///C:/", true)]
+    [InlineData(@"\\Server\Share\Repo\", "file://server/share/repo", true)]
+    [InlineData(@"\\SERVER\Share\Repo", "file://server/Share/Repo/", true)]
+    [InlineData("file://localhost/c:/Modules/", @"C:\Modules", true)]
+    [InlineData("HTTPS://Example.COM/Feed/V3/", "https://example.com/Feed/V3", true)]
+    [InlineData("https://example.com/Feed/V3", "https://example.com/feed/v3", false)]
+    [InlineData("https://example.com/api?v=1", "https://example.com/api?v=2", false)]
+    public void PSResourceRepositoryStore_UriNormalizationAndEquivalence_MatchesExpected(string left, string right, bool expectedEqual)
+    {
+        Assert.Equal(expectedEqual, PSResourceRepositoryStore.AreUrisEquivalent(left, right));
+        Assert.Equal(expectedEqual, PSResourceRepositoryStore.AreUrisEquivalent(right, left));
+    }
+
+    [Theory]
+    [InlineData("")]
+    [InlineData("   ")]
+    [InlineData("relative/path")]
+    [InlineData(@"C:relative\path")]
+    [InlineData(@"\\serveronly")]
+    [InlineData("http://")]
+    [InlineData("not a uri")]
+    public void PSResourceRepositoryStore_InvalidUris_AreRejected(string invalidUri)
+    {
+        Assert.False(PSResourceRepositoryStore.TryNormalizeUriForComparison(invalidUri, out _, out _));
+    }
+
+    [Fact]
+    public async Task PSResourceRepository_EquivalentLocalAndUncUris_ReportZeroDrift_AndRejectInvalidUri()
+    {
+        string storePath = Path.Combine(_root, "uri-repos.xml");
+        PSResourceRepositoryStore store = new(storePath);
+        store.Upsert(new PSResourceRepositoryEntry("LocalRepo", "file:///C:/Modules/", "Local", 50, true, string.Empty));
+        store.Upsert(new PSResourceRepositoryEntry("UncRepo", "file://fileserver/shares/psmodules", "Local", 50, true, string.Empty));
+        store.Upsert(new PSResourceRepositoryEntry("HttpRepo", "https://feed.example.test/Api/V3/", "V3", 50, true, string.Empty));
+
+        DscResourceHost host = PowerShellHostFactory.Create(new FakeProcessRunner(), storePath);
+
+        // Local Windows path matches stored file:///C:/Modules/ with zero drift
+        string localPayload = JsonSerializer.Serialize(
+            new PSResourceRepositoryProperties { Name = "LocalRepo", Uri = @"c:\modules", Trusted = true, ApiVersion = "Local" },
+            ShmueliePowerShellResourcesJsonSerializerContext.Default.PSResourceRepositoryProperties);
+        StringWriter localTestOut = new();
+        Assert.Equal(DscHostExitCodes.Success, await host.RunAsync(["ps-resource-repository", "test"], new StringReader(localPayload), localTestOut, new StringWriter(), TestContext.Current.CancellationToken));
+        Assert.Equal("[]", localTestOut.ToString().Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)[1]);
+
+        // UNC path matches stored file://fileserver/shares/psmodules with zero drift
+        string uncPayload = JsonSerializer.Serialize(
+            new PSResourceRepositoryProperties { Name = "UncRepo", Uri = @"\\FILESERVER\Shares\PSModules\", Trusted = true, ApiVersion = "Local" },
+            ShmueliePowerShellResourcesJsonSerializerContext.Default.PSResourceRepositoryProperties);
+        StringWriter uncTestOut = new();
+        Assert.Equal(DscHostExitCodes.Success, await host.RunAsync(["ps-resource-repository", "test"], new StringReader(uncPayload), uncTestOut, new StringWriter(), TestContext.Current.CancellationToken));
+        Assert.Equal("[]", uncTestOut.ToString().Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)[1]);
+
+        // HTTP/HTTPS distinct path casing reports drift
+        string httpDriftPayload = JsonSerializer.Serialize(
+            new PSResourceRepositoryProperties { Name = "HttpRepo", Uri = "https://feed.example.test/api/v3", Trusted = true, ApiVersion = "V3" },
+            ShmueliePowerShellResourcesJsonSerializerContext.Default.PSResourceRepositoryProperties);
+        StringWriter httpTestOut = new();
+        Assert.Equal(DscHostExitCodes.Success, await host.RunAsync(["ps-resource-repository", "test"], new StringReader(httpDriftPayload), httpTestOut, new StringWriter(), TestContext.Current.CancellationToken));
+        Assert.Equal("[\"uri\"]", httpTestOut.ToString().Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)[1]);
+
+        // Invalid URI fails input validation with exit code 2
+        string badPayload = JsonSerializer.Serialize(
+            new PSResourceRepositoryProperties { Name = "BadRepo", Uri = "relative/modules" },
+            ShmueliePowerShellResourcesJsonSerializerContext.Default.PSResourceRepositoryProperties);
+        int badExit = await host.RunAsync(["ps-resource-repository", "test"], new StringReader(badPayload), new StringWriter(), new StringWriter(), TestContext.Current.CancellationToken);
+        Assert.Equal(DscHostExitCodes.InvalidInput, badExit);
+    }
+
+    [Fact]
+    public async Task PSResourceRepositoryList_BatchedGetTestSetWhatIfValidationAndJsonRpc()
+    {
+        string storePath = Path.Combine(_root, "batch-repos.xml");
+        PSResourceRepositoryStore store = new(storePath);
+        store.Upsert(new PSResourceRepositoryEntry("RepoExisting", "file:///C:/Modules", "Local", 60, true, "AzArtifacts"));
+        store.Upsert(new PSResourceRepositoryEntry("RepoToRemove", "https://obsolete.example.test/v3/index.json", "V3", 50, true, string.Empty));
+
+        PSResourceRepositoryListHandler directHandler = new(store);
+        DscResourceHost host = new DscResourceHostBuilder(PowerShellHostFactory.ExecutableName, "1.6.0")
+            .AddResource(directHandler)
+            .Build();
+
+        PSResourceRepositoryListProperties batch = new()
+        {
+            Repositories =
+            [
+                new PSResourceRepositoryProperties
+                {
+                    Name = "RepoExisting",
+                    Uri = @"c:\modules\",
+                    Trusted = true,
+                    ApiVersion = "Local",
+                    Priority = 40,
+                    CredentialProvider = string.Empty,
+                    PreserveExistingOptions = false,
+                },
+                new PSResourceRepositoryProperties
+                {
+                    Name = "RepoNew",
+                    Uri = "https://nuget.example.test/v3/index.json",
+                    Trusted = true,
+                    Priority = 25,
+                    ApiVersion = "V3",
+                },
+                new PSResourceRepositoryProperties
+                {
+                    Name = "RepoToRemove",
+                    Exist = false,
+                },
+            ],
+        };
+        string payload = JsonSerializer.Serialize(batch, ShmueliePowerShellResourcesJsonSerializerContext.Default.PSResourceRepositoryListProperties);
+
+        // 1. Single XML read on test reports all three drifted in declared order
+        int readsBeforeTest = store.ReadCount;
+        int writesBeforeTest = store.WriteCount;
+        StringWriter testOut = new();
+        Assert.Equal(DscHostExitCodes.Success, await host.RunAsync(["ps-resource-repository-list", "test"], new StringReader(payload), testOut, new StringWriter(), TestContext.Current.CancellationToken));
+        Assert.Equal(readsBeforeTest + 1, store.ReadCount);
+        Assert.Equal(writesBeforeTest, store.WriteCount);
+
+        string[] testLines = testOut.ToString().Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+        PSResourceRepositoryListProperties? testState = JsonSerializer.Deserialize(testLines[0], ShmueliePowerShellResourcesJsonSerializerContext.Default.PSResourceRepositoryListProperties);
+        Assert.NotNull(testState);
+        Assert.False(testState.InSync);
+        Assert.Equal(["RepoExisting", "RepoNew", "RepoToRemove"], testState.DriftedRepositories);
+        Assert.Equal("[\"repositories\"]", testLines[1]);
+
+        // 2. WhatIf makes zero writes and returns simulated compliant state
+        StringWriter whatIfOut = new();
+        Assert.Equal(DscHostExitCodes.Success, await host.RunAsync(["ps-resource-repository-list", "set", "--what-if"], new StringReader(payload), whatIfOut, new StringWriter(), TestContext.Current.CancellationToken));
+        Assert.Equal(writesBeforeTest, store.WriteCount);
+        Assert.Contains("\"inSync\":true", whatIfOut.ToString(), StringComparison.Ordinal);
+
+        // 3. Actual set reconciles all drifted entries in a single write pass
+        int writesBeforeSet = store.WriteCount;
+        StringWriter setOut = new();
+        Assert.Equal(DscHostExitCodes.Success, await host.RunAsync(["ps-resource-repository-list", "set"], new StringReader(payload), setOut, new StringWriter(), TestContext.Current.CancellationToken));
+        Assert.Equal(writesBeforeSet + 1, store.WriteCount);
+
+        PSResourceRepositoryEntry? updatedExisting = store.Find("RepoExisting");
+        Assert.NotNull(updatedExisting);
+        Assert.Equal(40, updatedExisting.Priority);
+        Assert.Equal(string.Empty, updatedExisting.CredentialProvider);
+        Assert.NotNull(store.Find("RepoNew"));
+        Assert.Null(store.Find("RepoToRemove"));
+
+        // 4. Subsequent test & set short-circuit as compliant with zero writes
+        int writesAfterSet = store.WriteCount;
+        StringWriter noopTestOut = new();
+        Assert.Equal(DscHostExitCodes.Success, await host.RunAsync(["ps-resource-repository-list", "test"], new StringReader(payload), noopTestOut, new StringWriter(), TestContext.Current.CancellationToken));
+        Assert.Equal("[]", noopTestOut.ToString().Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)[1]);
+
+        StringWriter noopSetOut = new();
+        Assert.Equal(DscHostExitCodes.Success, await host.RunAsync(["ps-resource-repository-list", "set"], new StringReader(payload), noopSetOut, new StringWriter(), TestContext.Current.CancellationToken));
+        Assert.Equal(writesAfterSet, store.WriteCount);
+
+        // 5. preserveExistingOptions keeps drifted priority & credentialProvider compliant
+        store.Upsert(new PSResourceRepositoryEntry("RepoExisting", @"c:\modules\", "Local", 88, true, "AzArtifacts"));
+        PSResourceRepositoryListProperties preservedBatch = batch with
+        {
+            Repositories = [batch.Repositories[0] with { PreserveExistingOptions = true }, batch.Repositories[1], batch.Repositories[2]],
+        };
+        string preservedPayload = JsonSerializer.Serialize(preservedBatch, ShmueliePowerShellResourcesJsonSerializerContext.Default.PSResourceRepositoryListProperties);
+        StringWriter preservedTestOut = new();
+        Assert.Equal(DscHostExitCodes.Success, await host.RunAsync(["ps-resource-repository-list", "test"], new StringReader(preservedPayload), preservedTestOut, new StringWriter(), TestContext.Current.CancellationToken));
+        Assert.Equal("[]", preservedTestOut.ToString().Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)[1]);
+
+        // 6. Validation errors fail cleanly with InvalidInput
+        string dupPayload = JsonSerializer.Serialize(
+            new PSResourceRepositoryListProperties
+            {
+                Repositories =
+                [
+                    new PSResourceRepositoryProperties { Name = "Dup", Uri = "https://a.example.test/v3/index.json" },
+                    new PSResourceRepositoryProperties { Name = "dup", Uri = "https://b.example.test/v3/index.json" },
+                ],
+            },
+            ShmueliePowerShellResourcesJsonSerializerContext.Default.PSResourceRepositoryListProperties);
+        Assert.Equal(DscHostExitCodes.InvalidInput, await host.RunAsync(["ps-resource-repository-list", "test"], new StringReader(dupPayload), new StringWriter(), new StringWriter(), TestContext.Current.CancellationToken));
+
+        string badPriorityPayload = JsonSerializer.Serialize(
+            new PSResourceRepositoryListProperties
+            {
+                Repositories = [new PSResourceRepositoryProperties { Name = "BadPrio", Uri = "https://a.example.test/v3/index.json", Priority = 101 }],
+            },
+            ShmueliePowerShellResourcesJsonSerializerContext.Default.PSResourceRepositoryListProperties);
+        Assert.Equal(DscHostExitCodes.InvalidInput, await host.RunAsync(["ps-resource-repository-list", "test"], new StringReader(badPriorityPayload), new StringWriter(), new StringWriter(), TestContext.Current.CancellationToken));
+
+        // 7. JSON-RPC 2.0 round-trip
+        using AnonymousPipeServerStream c2sOut = new(PipeDirection.Out);
+        using AnonymousPipeClientStream c2sIn = new(PipeDirection.In, c2sOut.ClientSafePipeHandle);
+        using AnonymousPipeServerStream s2cOut = new(PipeDirection.Out);
+        using AnonymousPipeClientStream s2cIn = new(PipeDirection.In, s2cOut.ClientSafePipeHandle);
+
+        DscJsonRpcServer server = host.CreateJsonRpcServer();
+        Task serverTask = server.ServeAsync(c2sIn, s2cOut, TestContext.Current.CancellationToken);
+        await using (DscJsonRpcClient client = new(s2cIn, c2sOut))
+        {
+            await client.InitializeAsync(cancellationToken: TestContext.Current.CancellationToken);
+            DscTestResponse rpcTest = await client.ResourceTestAsync(
+                PSResourceRepositoryListResource.ResourceType,
+                preservedBatch,
+                ShmueliePowerShellResourcesJsonSerializerContext.Default.PSResourceRepositoryListProperties,
+                TestContext.Current.CancellationToken);
+            Assert.True(rpcTest.InDesiredState);
+            await client.ShutdownAsync(TestContext.Current.CancellationToken);
+            await client.ExitAsync(TestContext.Current.CancellationToken);
+        }
+
+        await serverTask;
+    }
 }

@@ -64,6 +64,12 @@ internal sealed class PSResourceRepositoryHandler(PSResourceRepositoryStore stor
     {
         ValidateForDesiredState(desired);
         PSResourceRepositoryProperties actual = await GetCoreAsync(desired, context, cancellationToken).ConfigureAwait(false);
+        List<string> diff = EvaluateDrift(desired, actual);
+        return new DscResourceTestResult<PSResourceRepositoryProperties>(actual, diff.Count == 0, diff);
+    }
+
+    internal static List<string> EvaluateDrift(PSResourceRepositoryProperties desired, PSResourceRepositoryProperties actual)
+    {
         bool desiredExist = desired.Exist ?? true;
 
         List<string> diff = [];
@@ -74,19 +80,17 @@ internal sealed class PSResourceRepositoryHandler(PSResourceRepositoryStore stor
                 diff.Add("_exist");
             }
 
-            return new DscResourceTestResult<PSResourceRepositoryProperties>(actual, diff.Count == 0, diff);
+            return diff;
         }
 
         if (actual.Exist != true)
         {
             diff.Add("_exist");
-            return new DscResourceTestResult<PSResourceRepositoryProperties>(actual, false, diff);
+            return diff;
         }
 
         if (desired.Uri is not null
-            && !StringComparer.OrdinalIgnoreCase.Equals(
-                PSResourceRepositoryStore.NormalizeUriForComparison(actual.Uri),
-                PSResourceRepositoryStore.NormalizeUriForComparison(desired.Uri)))
+            && !PSResourceRepositoryStore.AreUrisEquivalent(actual.Uri, desired.Uri))
         {
             diff.Add("uri");
         }
@@ -122,7 +126,7 @@ internal sealed class PSResourceRepositoryHandler(PSResourceRepositoryStore stor
             }
         }
 
-        return new DscResourceTestResult<PSResourceRepositoryProperties>(actual, diff.Count == 0, diff);
+        return diff;
     }
 
     protected override async Task<DscResourceSetResult<PSResourceRepositoryProperties>> SetCoreAsync(
@@ -150,10 +154,30 @@ internal sealed class PSResourceRepositoryHandler(PSResourceRepositoryStore stor
         }
 
         PSResourceRepositoryEntry? existing = store.Find(desired.Name);
+        (PSResourceRepositoryEntry entry, bool replaceCleanly) = BuildTargetEntry(desired, existing);
+
+        if (context.ExecutionType == DscExecutionKind.Actual)
+        {
+            if (replaceCleanly)
+            {
+                store.Remove(desired.Name);
+            }
+
+            store.Upsert(entry);
+        }
+
+        PSResourceRepositoryProperties after = ToProperties(entry);
+        return new DscResourceSetResult<PSResourceRepositoryProperties>(test.ActualState, after, test.DifferingProperties);
+    }
+
+    internal static (PSResourceRepositoryEntry Entry, bool ReplaceCleanly) BuildTargetEntry(
+        PSResourceRepositoryProperties desired,
+        PSResourceRepositoryEntry? existing)
+    {
         bool preserveExisting = desired.PreserveExistingOptions ?? false;
 
         string targetUrl = desired.Uri ?? existing?.Url
-            ?? throw new DscResourceInputException("Parameter 'uri' is required when registering a new repository.");
+            ?? throw new DscResourceInputException($"Parameter 'uri' is required when registering new repository '{desired.Name}'.");
         string targetApi = desired.ApiVersion ?? existing?.ApiVersion ?? InferApiVersion(targetUrl);
         bool targetTrusted = desired.Trusted ?? true;
         int targetPriority = preserveExisting && existing is not null
@@ -173,21 +197,11 @@ internal sealed class PSResourceRepositoryHandler(PSResourceRepositoryStore stor
             targetTrusted,
             targetCred);
 
-        if (context.ExecutionType == DscExecutionKind.Actual)
-        {
-            // When credentialProvider drifts and preserveExistingOptions is false, remove and re-write cleanly.
-            if (existing is not null
-                && !preserveExisting
-                && !StringComparer.OrdinalIgnoreCase.Equals(existing.CredentialProvider, targetCred))
-            {
-                store.Remove(desired.Name);
-            }
+        bool replaceCleanly = existing is not null
+            && !preserveExisting
+            && !StringComparer.OrdinalIgnoreCase.Equals(existing.CredentialProvider, targetCred);
 
-            store.Upsert(entry);
-        }
-
-        PSResourceRepositoryProperties after = ToProperties(entry);
-        return new DscResourceSetResult<PSResourceRepositoryProperties>(test.ActualState, after, test.DifferingProperties);
+        return (entry, replaceCleanly);
     }
 
     protected override Task DeleteCoreAsync(
@@ -240,7 +254,7 @@ internal sealed class PSResourceRepositoryHandler(PSResourceRepositoryStore stor
             ShmueliePowerShellResourcesJsonSerializerContext.Default.PSResourceRepositoryResource);
     }
 
-    private static PSResourceRepositoryProperties ToProperties(PSResourceRepositoryEntry entry) =>
+    internal static PSResourceRepositoryProperties ToProperties(PSResourceRepositoryEntry entry) =>
         new()
         {
             Name = entry.Name,
@@ -254,9 +268,7 @@ internal sealed class PSResourceRepositoryHandler(PSResourceRepositoryStore stor
 
     private static string InferApiVersion(string uri)
     {
-        if (uri.StartsWith("file://", StringComparison.OrdinalIgnoreCase)
-            || uri.StartsWith(@"\\", StringComparison.Ordinal)
-            || Path.IsPathRooted(uri))
+        if (PSResourceRepositoryStore.TryNormalizeUriForComparison(uri, out _, out bool isFile) && isFile)
         {
             return "Local";
         }
@@ -269,7 +281,7 @@ internal sealed class PSResourceRepositoryHandler(PSResourceRepositoryStore stor
         return "Auto";
     }
 
-    private static void ValidateName(string name)
+    internal static void ValidateName(string name)
     {
         if (string.IsNullOrWhiteSpace(name))
         {
@@ -290,7 +302,7 @@ internal sealed class PSResourceRepositoryHandler(PSResourceRepositoryStore stor
         }
     }
 
-    private static void ValidateForDesiredState(PSResourceRepositoryProperties desired)
+    internal static void ValidateForDesiredState(PSResourceRepositoryProperties desired)
     {
         ValidateName(desired.Name);
         if (desired.Priority is < 0 or > 100)
@@ -303,9 +315,10 @@ internal sealed class PSResourceRepositoryHandler(PSResourceRepositoryStore stor
             throw new DscResourceInputException($"Parameter 'apiVersion' value '{desired.ApiVersion}' is not valid.");
         }
 
-        if (desired.Uri is not null && string.IsNullOrWhiteSpace(desired.Uri))
+        if (desired.Uri is not null
+            && !PSResourceRepositoryStore.TryNormalizeUriForComparison(desired.Uri, out _, out _))
         {
-            throw new DscResourceInputException("Parameter 'uri' cannot be empty or whitespace.");
+            throw new DscResourceInputException($"Parameter 'uri' value '{desired.Uri}' is not a valid absolute URI or local/UNC path.");
         }
     }
 }

@@ -72,3 +72,37 @@ public sealed record SavePSResourceResource : DscConfigurationResourceBase
             : JsonSerializer.SerializeToElement(Properties, ShmueliePowerShellResourcesJsonSerializerContext.Default.SavePSResourceProperties);
     }
 }
+
+/// <summary>
+/// Represents a <c>Shmuelie.Dsc.PowerShell/PSResourceRepositoryList</c> resource instance.
+/// </summary>
+public sealed record PSResourceRepositoryListResource : DscConfigurationResourceBase
+{
+    /// <summary>The canonical DSC resource type identifier for batched PSResourceGet repositories.</summary>
+    public const string ResourceType = "Shmuelie.Dsc.PowerShell/PSResourceRepositoryList";
+
+    /// <summary>Initializes a new instance of the <see cref="PSResourceRepositoryListResource"/> record.</summary>
+    [SetsRequiredMembers]
+    public PSResourceRepositoryListResource()
+    {
+        Type = ResourceType;
+    }
+
+    /// <summary>Gets the batched repository properties, if present.</summary>
+    [JsonPropertyName("properties")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public PSResourceRepositoryListProperties? Properties { get; init; }
+
+    /// <summary>Gets the metadata object attached to this resource, if present.</summary>
+    [JsonPropertyName("metadata")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public DscMetadata? Metadata { get; init; }
+
+    /// <inheritdoc/>
+    protected override JsonElement? GetProperties()
+    {
+        return Properties is null
+            ? null
+            : JsonSerializer.SerializeToElement(Properties, ShmueliePowerShellResourcesJsonSerializerContext.Default.PSResourceRepositoryListProperties);
+    }
+}

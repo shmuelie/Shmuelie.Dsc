@@ -127,6 +127,7 @@ Expand-Archive .\shmuelie-dsc-fs-win-x64.zip -DestinationPath C:\Tools\DscResour
 | Resource Type | Subcommand | Description |
 | --- | --- | --- |
 | `Shmuelie.Dsc.PowerShell/PSResourceRepository` | `ps-resource-repository` | Manage `Microsoft.PowerShell.PSResourceGet` repository registrations in `PSResourceRepository.xml` (`name`, `uri`, `trusted`, `priority`, `apiVersion`, `credentialProvider`, `preserveExistingOptions`, `_exist`; supports `delete` & `export`). |
+| `Shmuelie.Dsc.PowerShell/PSResourceRepositoryList` | `ps-resource-repository-list` | Reconcile multiple `Microsoft.PowerShell.PSResourceGet` repository registrations in a single batched read/write pass (`repositories`, read-only `inSync` & `driftedRepositories`). |
 | `Shmuelie.Dsc.PowerShell/SavePSResource` | `save-ps-resource` | Save one or more PowerShell modules into a target directory via `Save-PSResource` with fast filesystem `test`, optional `gh auth token` credentials, and offline/unauthenticated skip guards (`path`, `names`, `repository`, `minimumVersion`, `prerelease`, `gitHubAuthUser`, `skipIfUnauthenticated`, `skipIfUnreachable`). |
 
 ## WinGet (`Shmuelie.Dsc.WinGet/*`)
