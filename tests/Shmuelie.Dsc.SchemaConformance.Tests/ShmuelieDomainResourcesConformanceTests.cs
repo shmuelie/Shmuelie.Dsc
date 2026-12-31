@@ -170,7 +170,7 @@ public sealed class ShmuelieDomainResourcesConformanceTests
             }
         }
 
-        Assert.Equal(38, resourceTypes.Count);
+        Assert.Equal(39, resourceTypes.Count);
     }
 
     [Fact]
@@ -282,6 +282,9 @@ public sealed class ShmuelieDomainResourcesConformanceTests
             (winHost, "vs-extension",
                 JsonSerializer.Serialize(new VsExtensionProperties { ExtensionId = "Contoso.Ext", ChannelId = "18", Exist = true, InstalledVersion = "1.0.0" }, ShmuelieWindowsResourcesJsonSerializerContext.Default.VsExtensionProperties),
                 """{"extensionId":""}"""),
+            (winHost, "vs-components",
+                JsonSerializer.Serialize(new VsComponentsProperties { ProductId = "Microsoft.VisualStudio.Product.Enterprise", ChannelId = "18", Components = ["Microsoft.VisualStudio.Workload.ManagedDesktop"], IncludeRecommended = true, IncludeOptional = false, Configured = true, MissingComponents = [] }, ShmuelieWindowsResourcesJsonSerializerContext.Default.VsComponentsProperties),
+                """{"components":[],"timeoutSeconds":0}"""),
 
             // Store (2)
             (storeHost, "app",
@@ -318,7 +321,7 @@ public sealed class ShmuelieDomainResourcesConformanceTests
                 """{"packageId":"","tools":[]}"""),
         ];
 
-        Assert.Equal(38, cases.Length);
+        Assert.Equal(39, cases.Length);
 
         foreach ((DscResourceHost host, string command, string validJson, string invalidJson) in cases)
         {
@@ -372,6 +375,7 @@ public sealed class ShmuelieDomainResourcesConformanceTests
                 DscConfigurationResource.FromResource(new EnvironmentPathResource { Name = "r25", Properties = new EnvironmentPathProperties { Entry = @"C:\Tools\bin", Scope = "Machine" } }, ShmuelieWindowsResourcesJsonSerializerContext.Default.EnvironmentPathResource),
                 DscConfigurationResource.FromResource(new DevDriveFiltersResource { Name = "r26", Properties = new DevDriveFiltersProperties { DriveLetter = "D", Filters = ["PrjFlt"] } }, ShmuelieWindowsResourcesJsonSerializerContext.Default.DevDriveFiltersResource),
                 DscConfigurationResource.FromResource(new VsExtensionResource { Name = "r27", Properties = new VsExtensionProperties { ExtensionId = "Contoso.Ext", ChannelId = "18" } }, ShmuelieWindowsResourcesJsonSerializerContext.Default.VsExtensionResource),
+                DscConfigurationResource.FromResource(new VsComponentsResource { Name = "r39", Properties = new VsComponentsProperties { ChannelId = "18", Components = ["Microsoft.VisualStudio.Workload.ManagedDesktop"] } }, ShmuelieWindowsResourcesJsonSerializerContext.Default.VsComponentsResource),
                 DscConfigurationResource.FromResource(new StoreAppResource { Name = "r28", Properties = new StoreAppProperties { Product = "9N0DX20HK701" } }, ShmuelieStoreResourcesJsonSerializerContext.Default.StoreAppResource),
                 DscConfigurationResource.FromResource(new StoreAppUpdatesResource { Name = "r29", Properties = new StoreAppUpdatesProperties { Filter = "Microsoft" } }, ShmuelieStoreResourcesJsonSerializerContext.Default.StoreAppUpdatesResource),
                 DscConfigurationResource.FromResource(new GitRepositoryResource { Name = "r30", Properties = new GitRepositoryProperties { Path = "/tmp/repo", Url = "https://github.com/shmuelie/demo.git" } }, ShmuelieGitResourcesJsonSerializerContext.Default.GitRepositoryResource),
@@ -502,6 +506,8 @@ public sealed class ShmuelieDomainResourcesConformanceTests
                     JsonSerializer.Serialize(new DevDriveFiltersProperties { DriveLetter = "D", Filters = ["PrjFlt"] }, ShmuelieWindowsResourcesJsonSerializerContext.Default.DevDriveFiltersProperties)),
                 (winHost, "vs-extension",
                     JsonSerializer.Serialize(new VsExtensionProperties { ExtensionId = "Contoso.MissingExt", ChannelId = "18" }, ShmuelieWindowsResourcesJsonSerializerContext.Default.VsExtensionProperties)),
+                (winHost, "vs-components",
+                    JsonSerializer.Serialize(new VsComponentsProperties { ChannelId = "18", Components = ["Microsoft.VisualStudio.Workload.ManagedDesktop"] }, ShmuelieWindowsResourcesJsonSerializerContext.Default.VsComponentsProperties)),
 
                 // Store (2)
                 (storeHost, "app",
@@ -530,7 +536,7 @@ public sealed class ShmuelieDomainResourcesConformanceTests
                     JsonSerializer.Serialize(new DotNetToolProperties { PackageId = "dotnet-ef" }, ShmuelieDotNetResourcesJsonSerializerContext.Default.DotNetToolProperties)),
             ];
 
-            Assert.Equal(38, cases.Length);
+            Assert.Equal(39, cases.Length);
 
             foreach ((DscResourceHost host, string command, string inputJson) in cases)
             {
@@ -633,6 +639,10 @@ public sealed class ShmuelieDomainResourcesConformanceTests
     private sealed class EmptyVsEnvironment(string localAppData) : IVsEnvironment
     {
         public string? ResolveVsWherePath() => null;
+
+        public string? ResolveVsInstallerPath() => null;
+
+        public string GetVsInstancesRootPath() => Path.Combine(localAppData, "_Instances");
 
         public bool IsDevenvRunning(string devenvPath) => false;
 

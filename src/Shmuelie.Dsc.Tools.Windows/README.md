@@ -26,3 +26,4 @@ shmuelie-dsc-windows manifest export --dir ./manifests
 - `Shmuelie.Dsc.Windows/EnvironmentPath` (`environment-path`)
 - `Shmuelie.Dsc.Windows/DevDriveFilters` (`dev-drive-filters`)
 - `Shmuelie.Dsc.Windows/VsExtension` (`vs-extension`)
+- `Shmuelie.Dsc.Windows/VsComponents` (`vs-components`)

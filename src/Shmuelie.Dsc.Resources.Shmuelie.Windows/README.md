@@ -11,3 +11,4 @@ Strongly-typed, NativeAOT-compatible .NET 10 & .NET 11 DSC v3 resource models an
 - `EnvironmentPathResource` / `EnvironmentPathProperties` (`Shmuelie.Dsc.Windows/EnvironmentPath`)
 - `DevDriveFiltersResource` / `DevDriveFiltersProperties` (`Shmuelie.Dsc.Windows/DevDriveFilters`)
 - `VsExtensionResource` / `VsExtensionProperties` (`Shmuelie.Dsc.Windows/VsExtension`)
+- `VsComponentsResource` / `VsComponentsProperties` (`Shmuelie.Dsc.Windows/VsComponents`)

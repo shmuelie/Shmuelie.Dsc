@@ -56,6 +56,10 @@ internal interface IVsEnvironment
 {
     string? ResolveVsWherePath();
 
+    string? ResolveVsInstallerPath();
+
+    string GetVsInstancesRootPath();
+
     bool IsDevenvRunning(string devenvPath);
 
     string GetDefaultLocalAppDataDir();
@@ -105,6 +109,7 @@ internal static class WindowsHostFactory
             .AddResource(new EnvironmentPathHandler(effectivePlatform, effectiveEnvPath))
             .AddResource(new DevDriveFiltersHandler(effectivePlatform, effectiveRunner))
             .AddResource(new VsExtensionHandler(effectivePlatform, effectiveRunner, effectiveVsEnv, httpClient))
+            .AddResource(new VsComponentsHandler(effectivePlatform, effectiveRunner, effectiveVsEnv))
             .Build();
     }
 

@@ -33,4 +33,7 @@ namespace Shmuelie.Dsc.Resources.Shmuelie.Windows;
 [JsonSerializable(typeof(VsExtensionResource))]
 [JsonSerializable(typeof(VsExtensionProperties))]
 [JsonSerializable(typeof(DscTypedConfigurationDocument<VsExtensionResource>))]
+[JsonSerializable(typeof(VsComponentsResource))]
+[JsonSerializable(typeof(VsComponentsProperties))]
+[JsonSerializable(typeof(DscTypedConfigurationDocument<VsComponentsResource>))]
 public sealed partial class ShmuelieWindowsResourcesJsonSerializerContext : JsonSerializerContext;

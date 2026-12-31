@@ -242,3 +242,37 @@ public sealed record VsExtensionResource : DscConfigurationResourceBase
             : JsonSerializer.SerializeToElement(Properties, ShmuelieWindowsResourcesJsonSerializerContext.Default.VsExtensionProperties);
     }
 }
+
+/// <summary>
+/// Represents a <c>Shmuelie.Dsc.Windows/VsComponents</c> resource instance.
+/// </summary>
+public sealed record VsComponentsResource : DscConfigurationResourceBase
+{
+    /// <summary>The canonical DSC resource type identifier for Visual Studio components.</summary>
+    public const string ResourceType = "Shmuelie.Dsc.Windows/VsComponents";
+
+    /// <summary>Initializes a new instance of the <see cref="VsComponentsResource"/> record.</summary>
+    [SetsRequiredMembers]
+    public VsComponentsResource()
+    {
+        Type = ResourceType;
+    }
+
+    /// <summary>Gets the Visual Studio components properties, if present.</summary>
+    [JsonPropertyName("properties")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public VsComponentsProperties? Properties { get; init; }
+
+    /// <summary>Gets the metadata object attached to this resource, if present.</summary>
+    [JsonPropertyName("metadata")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public DscMetadata? Metadata { get; init; }
+
+    /// <inheritdoc/>
+    protected override JsonElement? GetProperties()
+    {
+        return Properties is null
+            ? null
+            : JsonSerializer.SerializeToElement(Properties, ShmuelieWindowsResourcesJsonSerializerContext.Default.VsComponentsProperties);
+    }
+}

@@ -1,1 +1,53 @@
 #nullable enable
+~Shmuelie.Dsc.Resources.Shmuelie.Windows.ShmuelieWindowsResourcesJsonSerializerContext.DscTypedConfigurationDocumentVsComponentsResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscTypedConfigurationDocument<Shmuelie.Dsc.Resources.Shmuelie.Windows.VsComponentsResource>>
+~Shmuelie.Dsc.Resources.Shmuelie.Windows.ShmuelieWindowsResourcesJsonSerializerContext.IReadOnlyListVsComponentsResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.Shmuelie.Windows.VsComponentsResource>>
+~Shmuelie.Dsc.Resources.Shmuelie.Windows.ShmuelieWindowsResourcesJsonSerializerContext.VsComponentsProperties.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Shmuelie.Windows.VsComponentsProperties>
+~Shmuelie.Dsc.Resources.Shmuelie.Windows.ShmuelieWindowsResourcesJsonSerializerContext.VsComponentsResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Shmuelie.Windows.VsComponentsResource>
+const Shmuelie.Dsc.Resources.Shmuelie.Windows.VsComponentsResource.ResourceType = "Shmuelie.Dsc.Windows/VsComponents" -> string!
+override sealed Shmuelie.Dsc.Resources.Shmuelie.Windows.VsComponentsResource.Equals(Shmuelie.Dsc.Json.DscConfigurationResourceBase? other) -> bool
+override Shmuelie.Dsc.Resources.Shmuelie.Windows.VsComponentsProperties.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.Shmuelie.Windows.VsComponentsProperties.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.Shmuelie.Windows.VsComponentsProperties.ToString() -> string!
+override Shmuelie.Dsc.Resources.Shmuelie.Windows.VsComponentsResource.<Clone>$() -> Shmuelie.Dsc.Resources.Shmuelie.Windows.VsComponentsResource!
+override Shmuelie.Dsc.Resources.Shmuelie.Windows.VsComponentsResource.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.Shmuelie.Windows.VsComponentsResource.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.Shmuelie.Windows.VsComponentsResource.ToString() -> string!
+Shmuelie.Dsc.Resources.Shmuelie.Windows.VsComponentsProperties
+Shmuelie.Dsc.Resources.Shmuelie.Windows.VsComponentsProperties.<Clone>$() -> Shmuelie.Dsc.Resources.Shmuelie.Windows.VsComponentsProperties!
+Shmuelie.Dsc.Resources.Shmuelie.Windows.VsComponentsProperties.ChannelId.get -> string?
+Shmuelie.Dsc.Resources.Shmuelie.Windows.VsComponentsProperties.ChannelId.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.Windows.VsComponentsProperties.Components.get -> System.Collections.Generic.IReadOnlyList<string!>?
+Shmuelie.Dsc.Resources.Shmuelie.Windows.VsComponentsProperties.Components.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.Windows.VsComponentsProperties.Configured.get -> bool?
+Shmuelie.Dsc.Resources.Shmuelie.Windows.VsComponentsProperties.Configured.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.Windows.VsComponentsProperties.Equals(Shmuelie.Dsc.Resources.Shmuelie.Windows.VsComponentsProperties? other) -> bool
+Shmuelie.Dsc.Resources.Shmuelie.Windows.VsComponentsProperties.IncludeOptional.get -> bool?
+Shmuelie.Dsc.Resources.Shmuelie.Windows.VsComponentsProperties.IncludeOptional.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.Windows.VsComponentsProperties.IncludeRecommended.get -> bool?
+Shmuelie.Dsc.Resources.Shmuelie.Windows.VsComponentsProperties.IncludeRecommended.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.Windows.VsComponentsProperties.InstallationPath.get -> string?
+Shmuelie.Dsc.Resources.Shmuelie.Windows.VsComponentsProperties.InstallationPath.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.Windows.VsComponentsProperties.MissingComponents.get -> System.Collections.Generic.IReadOnlyList<string!>?
+Shmuelie.Dsc.Resources.Shmuelie.Windows.VsComponentsProperties.MissingComponents.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.Windows.VsComponentsProperties.ProductId.get -> string?
+Shmuelie.Dsc.Resources.Shmuelie.Windows.VsComponentsProperties.ProductId.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.Windows.VsComponentsProperties.RestartRequired.get -> System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Json.DscRestartRequired!>?
+Shmuelie.Dsc.Resources.Shmuelie.Windows.VsComponentsProperties.RestartRequired.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.Windows.VsComponentsProperties.TimeoutSeconds.get -> int?
+Shmuelie.Dsc.Resources.Shmuelie.Windows.VsComponentsProperties.TimeoutSeconds.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.Windows.VsComponentsProperties.VsComponentsProperties() -> void
+Shmuelie.Dsc.Resources.Shmuelie.Windows.VsComponentsProperties.VsConfigFile.get -> string?
+Shmuelie.Dsc.Resources.Shmuelie.Windows.VsComponentsProperties.VsConfigFile.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.Windows.VsComponentsResource
+Shmuelie.Dsc.Resources.Shmuelie.Windows.VsComponentsResource.Equals(Shmuelie.Dsc.Resources.Shmuelie.Windows.VsComponentsResource? other) -> bool
+Shmuelie.Dsc.Resources.Shmuelie.Windows.VsComponentsResource.Metadata.get -> Shmuelie.Dsc.Json.DscMetadata?
+Shmuelie.Dsc.Resources.Shmuelie.Windows.VsComponentsResource.Metadata.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.Windows.VsComponentsResource.Properties.get -> Shmuelie.Dsc.Resources.Shmuelie.Windows.VsComponentsProperties?
+Shmuelie.Dsc.Resources.Shmuelie.Windows.VsComponentsResource.Properties.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.Windows.VsComponentsResource.VsComponentsResource() -> void
+static Shmuelie.Dsc.Resources.Shmuelie.Windows.VsComponentsProperties.JsonSchema.get -> string!
+static Shmuelie.Dsc.Resources.Shmuelie.Windows.VsComponentsProperties.operator !=(Shmuelie.Dsc.Resources.Shmuelie.Windows.VsComponentsProperties? left, Shmuelie.Dsc.Resources.Shmuelie.Windows.VsComponentsProperties? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.Windows.VsComponentsProperties.operator ==(Shmuelie.Dsc.Resources.Shmuelie.Windows.VsComponentsProperties? left, Shmuelie.Dsc.Resources.Shmuelie.Windows.VsComponentsProperties? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.Windows.VsComponentsResource.operator !=(Shmuelie.Dsc.Resources.Shmuelie.Windows.VsComponentsResource? left, Shmuelie.Dsc.Resources.Shmuelie.Windows.VsComponentsResource? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.Windows.VsComponentsResource.operator ==(Shmuelie.Dsc.Resources.Shmuelie.Windows.VsComponentsResource? left, Shmuelie.Dsc.Resources.Shmuelie.Windows.VsComponentsResource? right) -> bool
+
