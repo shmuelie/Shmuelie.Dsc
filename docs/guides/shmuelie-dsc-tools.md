@@ -70,6 +70,7 @@ Expand-Archive .\shmuelie-dsc-fs-win-x64.zip -DestinationPath C:\Tools\DscResour
 | `Shmuelie.Dsc.DevTools/CopilotPlugin` | `copilot-plugin` | Ensure a GitHub Copilot CLI plugin is installed (`source`, optional `name`). |
 | `Shmuelie.Dsc.DevTools/CopilotMarketplace` | `copilot-marketplace` | Ensure a GitHub Copilot CLI plugin marketplace is registered (`name`, `repository`). |
 | `Shmuelie.Dsc.DevTools/UvTool` | `uv-tool` | Ensure a Python CLI tool is installed via `uv tool` (`name`). |
+| `Shmuelie.Dsc.DevTools/UvToolList` | `uv-tool-list` | Reconcile multiple Python CLI tools via `uv tool` using a single `uv tool list` probe (`tools`, optional per-tool `version`/`python`, read-only `inSync` & `missingTools`). |
 | `Shmuelie.Dsc.DevTools/NuGetSource` | `nuget-source` | Ensure a NuGet package source is registered and enabled/disabled via `dotnet nuget` (`name`, `source`, `urlPattern`, `enabled`). |
 | `Shmuelie.Dsc.DevTools/PythonRuntime` | `python-runtime` | Ensure a managed CPython `major.minor` runtime is installed via `pymanager` (`version`). |
 | `Shmuelie.Dsc.DevTools/ClaudeMcpServers` | `claude-mcp-servers` | Synchronize MCP servers into Claude Code user scope with canonical JSON normalization (`sourceFile`, `claudeConfigPath`). |
@@ -82,6 +83,7 @@ Expand-Archive .\shmuelie-dsc-fs-win-x64.zip -DestinationPath C:\Tools\DscResour
 | `Shmuelie.Dsc.DevTools/GitHubCliGitCredential` | `github-cli-git-credential` | Configure Git to use `gh auth git-credential` per host via `gh auth setup-git` (`hostname`, `force`, `_exist`; supports `delete` & `export`). |
 | `Shmuelie.Dsc.DevTools/NpmPackage` | `npm-package` | Manage globally installed `npm` packages (`name`, `version`, `registry`, `_exist`, `installedVersion`; supports `delete` & `export`). |
 | `Shmuelie.Dsc.DevTools/PipPackage` | `pip-package` | Manage Python packages via `<python> -m pip` with PEP 503 name normalization (`name`, `version`, `indexUrl`, `pythonExecutable`, `_exist`, `installedVersion`; supports `delete` & `export`). |
+| `Shmuelie.Dsc.DevTools/PipPackageList` | `pip-package-list` | Reconcile multiple Python packages in a single `pip list` / `pip install` batch pass with PEP 503 normalization (`packages`, `indexUrl`, `pythonExecutable`, read-only `inSync` & `missingPackages`). |
 | `Shmuelie.Dsc.DevTools/CopilotConfig` | `copilot-config` | Manage GitHub Copilot CLI (`copilot config`) settings with boolean alias normalization (`key`, `value`, `_exist`; supports `delete` & `export`). |
 | `Shmuelie.Dsc.DevTools/GitHubReleaseAsset` | `github-release-asset` | Download and optionally extract `.zip`/`.tar.gz` GitHub Release assets with SHA-256 checksum verification (`repository`, `assetPattern`, `destination`, `tag`, `minimumVersion`, `checksumAsset`, `sha256`, `extract`, `versionCommand`, `installedVersion`). |
 

@@ -17,6 +17,7 @@ internal static class DevToolsHostFactory
             .AddResource(new CopilotPluginHandler(runner))
             .AddResource(new CopilotMarketplaceHandler(runner))
             .AddResource(new UvToolHandler(runner))
+            .AddResource(new UvToolListHandler(runner))
             .AddResource(new NuGetSourceHandler(runner))
             .AddResource(new PythonRuntimeHandler(runner))
             .AddResource(new ClaudeMcpServersHandler(runner))
@@ -29,6 +30,7 @@ internal static class DevToolsHostFactory
             .AddResource(new GitHubCliGitCredentialHandler(runner))
             .AddResource(new NpmPackageHandler(runner))
             .AddResource(new PipPackageHandler(runner))
+            .AddResource(new PipPackageListHandler(runner))
             .AddResource(new CopilotConfigHandler(runner))
             .AddResource(new GitHubReleaseAssetHandler(runner, httpClient))
             .Build();
