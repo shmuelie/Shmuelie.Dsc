@@ -1,6 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
+    <Version>1.5.0</Version>
+    <PackageValidationBaselineVersion>1.5.0</PackageValidationBaselineVersion>
     <Description>Portable, trim-safe, NativeAOT-compatible DSC v3 JSON-RPC 2.0 server library for hosting strongly-typed .NET DSC resources over stdio or streams.</Description>
     <PackageTags>DSC;DSC-v3;JSON-RPC;Server;DesiredStateConfiguration;dotnet;aot</PackageTags>
   </PropertyGroup>

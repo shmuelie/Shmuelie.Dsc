@@ -8,34 +8,63 @@
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <TrimmerSingleWarn>false</TrimmerSingleWarn>
     <JsonSerializerIsReflectionEnabledByDefault>false</JsonSerializerIsReflectionEnabledByDefault>
-    <DscPackageVersion Condition="'$(DscPackageVersion)' == ''">1.1.0</DscPackageVersion>
+    <DscPackageVersion Condition="'$(DscPackageVersion)' == ''">1.5.0</DscPackageVersion>
+  </PropertyGroup>
+
+  <Import Project="$(DscPackageVersionsProps)" Condition="'$(DscPackageVersionsProps)' != '' and Exists('$(DscPackageVersionsProps)')" />
+
+  <PropertyGroup>
+    <Version_Shmuelie_Dsc_Json Condition="'$(Version_Shmuelie_Dsc_Json)' == ''">$(DscPackageVersion)</Version_Shmuelie_Dsc_Json>
+    <Version_Shmuelie_Dsc_Cli Condition="'$(Version_Shmuelie_Dsc_Cli)' == ''">$(DscPackageVersion)</Version_Shmuelie_Dsc_Cli>
+    <Version_Shmuelie_Dsc_Yaml Condition="'$(Version_Shmuelie_Dsc_Yaml)' == ''">$(DscPackageVersion)</Version_Shmuelie_Dsc_Yaml>
+    <Version_Shmuelie_Dsc_JsonRpc_Server Condition="'$(Version_Shmuelie_Dsc_JsonRpc_Server)' == ''">$(DscPackageVersion)</Version_Shmuelie_Dsc_JsonRpc_Server>
+    <Version_Shmuelie_Dsc_JsonRpc_Client Condition="'$(Version_Shmuelie_Dsc_JsonRpc_Client)' == ''">$(DscPackageVersion)</Version_Shmuelie_Dsc_JsonRpc_Client>
+    <Version_Shmuelie_Dsc_Hosting Condition="'$(Version_Shmuelie_Dsc_Hosting)' == ''">$(DscPackageVersion)</Version_Shmuelie_Dsc_Hosting>
+    <Version_Shmuelie_Dsc_ExportMatcher Condition="'$(Version_Shmuelie_Dsc_ExportMatcher)' == ''">$(DscPackageVersion)</Version_Shmuelie_Dsc_ExportMatcher>
+    <Version_Shmuelie_Dsc_Resources Condition="'$(Version_Shmuelie_Dsc_Resources)' == ''">$(DscPackageVersion)</Version_Shmuelie_Dsc_Resources>
+    <Version_Shmuelie_Dsc_Resources_WinGet Condition="'$(Version_Shmuelie_Dsc_Resources_WinGet)' == ''">$(DscPackageVersion)</Version_Shmuelie_Dsc_Resources_WinGet>
+    <Version_Shmuelie_Dsc_Resources_PSResourceGet Condition="'$(Version_Shmuelie_Dsc_Resources_PSResourceGet)' == ''">$(DscPackageVersion)</Version_Shmuelie_Dsc_Resources_PSResourceGet>
+    <Version_Shmuelie_Dsc_Resources_VisualStudio Condition="'$(Version_Shmuelie_Dsc_Resources_VisualStudio)' == ''">$(DscPackageVersion)</Version_Shmuelie_Dsc_Resources_VisualStudio>
+    <Version_Shmuelie_Dsc_Resources_Appx Condition="'$(Version_Shmuelie_Dsc_Resources_Appx)' == ''">$(DscPackageVersion)</Version_Shmuelie_Dsc_Resources_Appx>
+    <Version_Shmuelie_Dsc_Resources_Git Condition="'$(Version_Shmuelie_Dsc_Resources_Git)' == ''">$(DscPackageVersion)</Version_Shmuelie_Dsc_Resources_Git>
+    <Version_Shmuelie_Dsc_Resources_FileSystem Condition="'$(Version_Shmuelie_Dsc_Resources_FileSystem)' == ''">$(DscPackageVersion)</Version_Shmuelie_Dsc_Resources_FileSystem>
+    <Version_Shmuelie_Dsc_Resources_WindowsUpdate Condition="'$(Version_Shmuelie_Dsc_Resources_WindowsUpdate)' == ''">$(DscPackageVersion)</Version_Shmuelie_Dsc_Resources_WindowsUpdate>
+    <Version_Shmuelie_Dsc_Resources_WindowsDeveloper Condition="'$(Version_Shmuelie_Dsc_Resources_WindowsDeveloper)' == ''">$(DscPackageVersion)</Version_Shmuelie_Dsc_Resources_WindowsDeveloper>
+    <Version_Shmuelie_Dsc_Resources_Shmuelie_FileSystem Condition="'$(Version_Shmuelie_Dsc_Resources_Shmuelie_FileSystem)' == ''">$(DscPackageVersion)</Version_Shmuelie_Dsc_Resources_Shmuelie_FileSystem>
+    <Version_Shmuelie_Dsc_Resources_Shmuelie_DevTools Condition="'$(Version_Shmuelie_Dsc_Resources_Shmuelie_DevTools)' == ''">$(DscPackageVersion)</Version_Shmuelie_Dsc_Resources_Shmuelie_DevTools>
+    <Version_Shmuelie_Dsc_Resources_Shmuelie_Windows Condition="'$(Version_Shmuelie_Dsc_Resources_Shmuelie_Windows)' == ''">$(DscPackageVersion)</Version_Shmuelie_Dsc_Resources_Shmuelie_Windows>
+    <Version_Shmuelie_Dsc_Resources_Shmuelie_Store Condition="'$(Version_Shmuelie_Dsc_Resources_Shmuelie_Store)' == ''">$(DscPackageVersion)</Version_Shmuelie_Dsc_Resources_Shmuelie_Store>
+    <Version_Shmuelie_Dsc_Resources_Shmuelie_Git Condition="'$(Version_Shmuelie_Dsc_Resources_Shmuelie_Git)' == ''">$(DscPackageVersion)</Version_Shmuelie_Dsc_Resources_Shmuelie_Git>
+    <Version_Shmuelie_Dsc_Resources_Shmuelie_PowerShell Condition="'$(Version_Shmuelie_Dsc_Resources_Shmuelie_PowerShell)' == ''">$(DscPackageVersion)</Version_Shmuelie_Dsc_Resources_Shmuelie_PowerShell>
+    <Version_Shmuelie_Dsc_Resources_Shmuelie_WinGet Condition="'$(Version_Shmuelie_Dsc_Resources_Shmuelie_WinGet)' == ''">$(DscPackageVersion)</Version_Shmuelie_Dsc_Resources_Shmuelie_WinGet>
+    <Version_Shmuelie_Dsc_SchemaGen Condition="'$(Version_Shmuelie_Dsc_SchemaGen)' == ''">$(DscPackageVersion)</Version_Shmuelie_Dsc_SchemaGen>
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Shmuelie.Dsc.Json" Version="$(DscPackageVersion)" />
-    <PackageReference Include="Shmuelie.Dsc.Cli" Version="$(DscPackageVersion)" />
-    <PackageReference Include="Shmuelie.Dsc.Yaml" Version="$(DscPackageVersion)" />
-    <PackageReference Include="Shmuelie.Dsc.JsonRpc.Server" Version="$(DscPackageVersion)" />
-    <PackageReference Include="Shmuelie.Dsc.JsonRpc.Client" Version="$(DscPackageVersion)" />
-    <PackageReference Include="Shmuelie.Dsc.Hosting" Version="$(DscPackageVersion)" />
-    <PackageReference Include="Shmuelie.Dsc.ExportMatcher" Version="$(DscPackageVersion)" />
-    <PackageReference Include="Shmuelie.Dsc.Resources" Version="$(DscPackageVersion)" />
-    <PackageReference Include="Shmuelie.Dsc.Resources.WinGet" Version="$(DscPackageVersion)" />
-    <PackageReference Include="Shmuelie.Dsc.Resources.PSResourceGet" Version="$(DscPackageVersion)" />
-    <PackageReference Include="Shmuelie.Dsc.Resources.VisualStudio" Version="$(DscPackageVersion)" />
-    <PackageReference Include="Shmuelie.Dsc.Resources.Appx" Version="$(DscPackageVersion)" />
-    <PackageReference Include="Shmuelie.Dsc.Resources.Git" Version="$(DscPackageVersion)" />
-    <PackageReference Include="Shmuelie.Dsc.Resources.FileSystem" Version="$(DscPackageVersion)" />
-    <PackageReference Include="Shmuelie.Dsc.Resources.WindowsUpdate" Version="$(DscPackageVersion)" />
-    <PackageReference Include="Shmuelie.Dsc.Resources.WindowsDeveloper" Version="$(DscPackageVersion)" />
-    <PackageReference Include="Shmuelie.Dsc.Resources.Shmuelie.FileSystem" Version="$(DscPackageVersion)" />
-    <PackageReference Include="Shmuelie.Dsc.Resources.Shmuelie.DevTools" Version="$(DscPackageVersion)" />
-    <PackageReference Include="Shmuelie.Dsc.Resources.Shmuelie.Windows" Version="$(DscPackageVersion)" />
-    <PackageReference Include="Shmuelie.Dsc.Resources.Shmuelie.Store" Version="$(DscPackageVersion)" />
-    <PackageReference Include="Shmuelie.Dsc.Resources.Shmuelie.Git" Version="$(DscPackageVersion)" />
-    <PackageReference Include="Shmuelie.Dsc.Resources.Shmuelie.PowerShell" Version="$(DscPackageVersion)" />
-    <PackageReference Include="Shmuelie.Dsc.Resources.Shmuelie.WinGet" Version="$(DscPackageVersion)" />
-    <PackageReference Include="Shmuelie.Dsc.SchemaGen" Version="$(DscPackageVersion)" PrivateAssets="all" />
+    <PackageReference Include="Shmuelie.Dsc.Json" Version="$(Version_Shmuelie_Dsc_Json)" />
+    <PackageReference Include="Shmuelie.Dsc.Cli" Version="$(Version_Shmuelie_Dsc_Cli)" />
+    <PackageReference Include="Shmuelie.Dsc.Yaml" Version="$(Version_Shmuelie_Dsc_Yaml)" />
+    <PackageReference Include="Shmuelie.Dsc.JsonRpc.Server" Version="$(Version_Shmuelie_Dsc_JsonRpc_Server)" />
+    <PackageReference Include="Shmuelie.Dsc.JsonRpc.Client" Version="$(Version_Shmuelie_Dsc_JsonRpc_Client)" />
+    <PackageReference Include="Shmuelie.Dsc.Hosting" Version="$(Version_Shmuelie_Dsc_Hosting)" />
+    <PackageReference Include="Shmuelie.Dsc.ExportMatcher" Version="$(Version_Shmuelie_Dsc_ExportMatcher)" />
+    <PackageReference Include="Shmuelie.Dsc.Resources" Version="$(Version_Shmuelie_Dsc_Resources)" />
+    <PackageReference Include="Shmuelie.Dsc.Resources.WinGet" Version="$(Version_Shmuelie_Dsc_Resources_WinGet)" />
+    <PackageReference Include="Shmuelie.Dsc.Resources.PSResourceGet" Version="$(Version_Shmuelie_Dsc_Resources_PSResourceGet)" />
+    <PackageReference Include="Shmuelie.Dsc.Resources.VisualStudio" Version="$(Version_Shmuelie_Dsc_Resources_VisualStudio)" />
+    <PackageReference Include="Shmuelie.Dsc.Resources.Appx" Version="$(Version_Shmuelie_Dsc_Resources_Appx)" />
+    <PackageReference Include="Shmuelie.Dsc.Resources.Git" Version="$(Version_Shmuelie_Dsc_Resources_Git)" />
+    <PackageReference Include="Shmuelie.Dsc.Resources.FileSystem" Version="$(Version_Shmuelie_Dsc_Resources_FileSystem)" />
+    <PackageReference Include="Shmuelie.Dsc.Resources.WindowsUpdate" Version="$(Version_Shmuelie_Dsc_Resources_WindowsUpdate)" />
+    <PackageReference Include="Shmuelie.Dsc.Resources.WindowsDeveloper" Version="$(Version_Shmuelie_Dsc_Resources_WindowsDeveloper)" />
+    <PackageReference Include="Shmuelie.Dsc.Resources.Shmuelie.FileSystem" Version="$(Version_Shmuelie_Dsc_Resources_Shmuelie_FileSystem)" />
+    <PackageReference Include="Shmuelie.Dsc.Resources.Shmuelie.DevTools" Version="$(Version_Shmuelie_Dsc_Resources_Shmuelie_DevTools)" />
+    <PackageReference Include="Shmuelie.Dsc.Resources.Shmuelie.Windows" Version="$(Version_Shmuelie_Dsc_Resources_Shmuelie_Windows)" />
+    <PackageReference Include="Shmuelie.Dsc.Resources.Shmuelie.Store" Version="$(Version_Shmuelie_Dsc_Resources_Shmuelie_Store)" />
+    <PackageReference Include="Shmuelie.Dsc.Resources.Shmuelie.Git" Version="$(Version_Shmuelie_Dsc_Resources_Shmuelie_Git)" />
+    <PackageReference Include="Shmuelie.Dsc.Resources.Shmuelie.PowerShell" Version="$(Version_Shmuelie_Dsc_Resources_Shmuelie_PowerShell)" />
+    <PackageReference Include="Shmuelie.Dsc.Resources.Shmuelie.WinGet" Version="$(Version_Shmuelie_Dsc_Resources_Shmuelie_WinGet)" />
+    <PackageReference Include="Shmuelie.Dsc.SchemaGen" Version="$(Version_Shmuelie_Dsc_SchemaGen)" PrivateAssets="all" />
   </ItemGroup>
 
 </Project>

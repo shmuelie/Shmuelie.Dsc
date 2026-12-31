@@ -1,6 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
+    <Version>1.5.0</Version>
+    <PackageValidationBaselineVersion>1.5.0</PackageValidationBaselineVersion>
     <Description>Portable, trim-safe, NativeAOT-compatible .NET 10 &amp; .NET 11 client wrapper for invoking the DSC v3 CLI with strongly-typed Shmuelie.Dsc.Json models.</Description>
     <PackageTags>DSC;DSC-v3;CLI;DesiredStateConfiguration;dotnet;aot</PackageTags>
   </PropertyGroup>

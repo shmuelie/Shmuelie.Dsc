@@ -3,12 +3,12 @@ name: Release
 on:
   push:
     tags:
-      - 'v*'
+      - '*/v*'
   workflow_dispatch:
     inputs:
-      version:
-        description: 'SemVer package version to pack (e.g. 1.0.0). Defaults to the repository Version property.'
-        required: false
+      package_id:
+        description: 'PackageId to release (e.g. Shmuelie.Dsc.Hosting or Shmuelie.Dsc.Tools.GitHub).'
+        required: true
         type: string
       create_release:
         description: 'Create or update a GitHub Release for this manual dispatch (tag pushes always create a release).'
@@ -27,7 +27,11 @@ jobs:
   pack:
     runs-on: windows-latest
     outputs:
-      version: ${{ steps.version.outputs.value }}
+      package_id: ${{ steps.target.outputs.package_id }}
+      version: ${{ steps.target.outputs.version }}
+      tag: ${{ steps.target.outputs.tag }}
+      has_standalone: ${{ steps.target.outputs.has_standalone }}
+      standalone_matrix: ${{ steps.target.outputs.standalone_matrix }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -41,68 +45,120 @@ jobs:
         with:
           global-json-file: global.json
 
-      - name: Resolve package version
-        id: version
+      - name: Resolve release target
+        id: target
         shell: pwsh
         env:
-          INPUT_VERSION: ${{ inputs.version }}
+          INPUT_PACKAGE_ID: ${{ inputs.package_id }}
           REF_NAME: ${{ github.ref_name }}
           REF_TYPE: ${{ github.ref_type }}
         run: |
           Set-StrictMode -Version Latest
           $ErrorActionPreference = 'Stop'
-          if (-not [string]::IsNullOrWhiteSpace($env:INPUT_VERSION)) {
-              $ver = $env:INPUT_VERSION.Trim()
-          } elseif ($env:REF_TYPE -ceq 'tag' -and $env:REF_NAME.StartsWith('v', [StringComparison]::Ordinal)) {
-              $ver = $env:REF_NAME.Substring(1)
+
+          $policies = @(Get-Content -LiteralPath './package-policy.json' -Raw | ConvertFrom-Json)
+          $versions = & ./eng/package/Get-PackageVersions.ps1
+
+          $tagVersion = $null
+          if ($env:REF_TYPE -ceq 'tag') {
+              if ($env:REF_NAME -cnotmatch '^([A-Za-z0-9_.-]+)/v([0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?)$') {
+                  throw "Release tag '$($env:REF_NAME)' must match '<PackageId>/v<SemVer>'."
+              }
+              $pkgId = $Matches[1]
+              $tagVersion = $Matches[2]
           } else {
-              $ver = (& dotnet msbuild ./src/Shmuelie.Dsc.Json/Shmuelie.Dsc.Json.csproj -nologo -p:Configuration=Release -getProperty:Version).Trim()
-              if ($LASTEXITCODE -ne 0) { throw 'Failed to read default Version property.' }
+              $pkgId = $env:INPUT_PACKAGE_ID.Trim()
           }
-          if ($ver -cnotmatch '^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?(\+[0-9A-Za-z.-]+)?$') {
-              throw "Resolved version '$ver' is not valid SemVer 2.0."
+
+          $policy = @($policies | Where-Object packageId -CEQ $pkgId)
+          if ($policy.Count -ne 1) {
+              throw "Package '$pkgId' is not declared in package-policy.json."
           }
-          "value=$ver" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+          $policy = $policy[0]
+
+          $ver = [string]$versions[$pkgId]
+          if ($null -ne $tagVersion -and $tagVersion -cne $ver) {
+              throw "Tag version '$tagVersion' does not match project Version '$ver' in src/$pkgId/$pkgId.csproj."
+          }
+
+          $ridToOs = @{
+              'win-x64'     = 'windows-latest'
+              'win-arm64'   = 'windows-11-arm'
+              'linux-x64'   = 'ubuntu-latest'
+              'linux-arm64' = 'ubuntu-24.04-arm'
+              'osx-arm64'   = 'macos-latest'
+          }
+
+          $matrixEntries = @()
+          if ($policy.kind -ceq 'dotnetTool' -and $null -ne $policy.PSObject.Properties['standaloneRids']) {
+              foreach ($rid in $policy.standaloneRids) {
+                  if (-not $ridToOs.ContainsKey($rid)) {
+                      throw "Unsupported standalone RID '$rid' for package '$pkgId'."
+                  }
+                  $matrixEntries += [ordered]@{ os = $ridToOs[$rid]; rid = $rid }
+              }
+          }
+
+          $hasStandalone = if ($matrixEntries.Count -gt 0) { 'true' } else { 'false' }
+          if ($matrixEntries.Count -eq 0) {
+              $matrixEntries = @([ordered]@{ os = 'ubuntu-latest'; rid = 'none' })
+          }
+          $matrixJson = (@{ include = $matrixEntries } | ConvertTo-Json -Compress -Depth 4)
+
+          "package_id=$pkgId" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+          "version=$ver" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+          "tag=$pkgId/v$ver" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+          "has_standalone=$hasStandalone" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+          "standalone_matrix=$matrixJson" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
 
       - name: Restore
         run: dotnet restore Shmuelie.Dsc.slnx
 
       - name: Build
-        run: dotnet build Shmuelie.Dsc.slnx --configuration Release --no-restore -p:Version=${{ steps.version.outputs.value }}
+        run: dotnet build Shmuelie.Dsc.slnx --configuration Release --no-restore
 
       - name: Test
         run: dotnet test --solution Shmuelie.Dsc.slnx --configuration Release --no-build
 
       - name: Pack
-        run: dotnet pack Shmuelie.Dsc.slnx --configuration Release --no-build -p:Version=${{ steps.version.outputs.value }}
+        run: dotnet pack Shmuelie.Dsc.slnx --configuration Release --no-build
 
       - name: Inspect packages and run smoke tests
         shell: pwsh
-        run: ./eng/package/Test-Packages.ps1 -Commit $env:GITHUB_SHA -Version ${{ steps.version.outputs.value }}
+        run: ./eng/package/Test-Packages.ps1 -Commit $env:GITHUB_SHA
+
+      - name: Stage target package artifacts
+        shell: pwsh
+        env:
+          PACKAGE_ID: ${{ steps.target.outputs.package_id }}
+          VERSION: ${{ steps.target.outputs.version }}
+        run: |
+          Set-StrictMode -Version Latest
+          $ErrorActionPreference = 'Stop'
+          New-Item -ItemType Directory -Force -Path 'artifacts/release-target' | Out-Null
+          $nupkg = "artifacts/packages/$($env:PACKAGE_ID).$($env:VERSION).nupkg"
+          if (-not (Test-Path -LiteralPath $nupkg)) {
+              throw "Expected packed archive '$nupkg' not found."
+          }
+          Copy-Item -LiteralPath $nupkg -Destination 'artifacts/release-target/'
+          $snupkg = "artifacts/packages/$($env:PACKAGE_ID).$($env:VERSION).snupkg"
+          if (Test-Path -LiteralPath $snupkg) {
+              Copy-Item -LiteralPath $snupkg -Destination 'artifacts/release-target/'
+          }
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: release-packages-${{ steps.version.outputs.value }}
-          path: artifacts/packages/*
+          name: release-packages-${{ steps.target.outputs.package_id }}-${{ steps.target.outputs.version }}
+          path: artifacts/release-target/*
           if-no-files-found: error
           retention-days: 1
 
   publish-standalone:
     needs: [pack]
+    if: ${{ needs.pack.outputs.has_standalone == 'true' }}
     strategy:
       fail-fast: false
-      matrix:
-        include:
-          - os: windows-latest
-            rid: win-x64
-          - os: windows-11-arm
-            rid: win-arm64
-          - os: ubuntu-latest
-            rid: linux-x64
-          - os: ubuntu-24.04-arm
-            rid: linux-arm64
-          - os: macos-latest
-            rid: osx-arm64
+      matrix: ${{ fromJson(needs.pack.outputs.standalone_matrix) }}
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -121,32 +177,33 @@ jobs:
         if: runner.os == 'Linux'
         run: sudo apt-get update && sudo apt-get install -y clang zlib1g-dev
 
-      - name: Publish and smoke-test standalone NativeAOT tools (${{ matrix.rid }})
+      - name: Publish and smoke-test standalone NativeAOT tool (${{ matrix.rid }})
         shell: pwsh
-        run: ./eng/package/Publish-StandaloneTools.ps1 -Runtime ${{ matrix.rid }} -Version ${{ needs.pack.outputs.version }} -OutputDirectory artifacts/standalone
+        run: ./eng/package/Publish-StandaloneTools.ps1 -Runtime ${{ matrix.rid }} -PackageIds ${{ needs.pack.outputs.package_id }} -OutputDirectory artifacts/standalone
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: standalone-${{ matrix.rid }}-${{ needs.pack.outputs.version }}
+          name: standalone-${{ needs.pack.outputs.package_id }}-${{ matrix.rid }}-${{ needs.pack.outputs.version }}
           path: artifacts/standalone/*
           if-no-files-found: error
           retention-days: 1
 
   github-release:
     needs: [pack, publish-standalone]
-    if: (github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')) || (github.event_name == 'workflow_dispatch' && inputs.create_release == true)
+    if: ${{ always() && needs.pack.result == 'success' && (needs.publish-standalone.result == 'success' || needs.publish-standalone.result == 'skipped') && ((github.event_name == 'push' && startsWith(github.ref, 'refs/tags/')) || (github.event_name == 'workflow_dispatch' && inputs.create_release == true)) }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: release-packages-${{ needs.pack.outputs.version }}
+          name: release-packages-${{ needs.pack.outputs.package_id }}-${{ needs.pack.outputs.version }}
           path: artifacts/release
 
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        if: ${{ needs.pack.outputs.has_standalone == 'true' }}
         with:
-          pattern: standalone-*-${{ needs.pack.outputs.version }}
+          pattern: standalone-${{ needs.pack.outputs.package_id }}-*-${{ needs.pack.outputs.version }}
           merge-multiple: true
           path: artifacts/release
 
@@ -169,18 +226,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
+          PACKAGE_ID: ${{ needs.pack.outputs.package_id }}
           VERSION: ${{ needs.pack.outputs.version }}
-          REF_NAME: ${{ github.ref_name }}
-          REF_TYPE: ${{ github.ref_type }}
+          TAG: ${{ needs.pack.outputs.tag }}
           TARGET_SHA: ${{ github.sha }}
         run: |
           set -euo pipefail
-          if [[ "$REF_TYPE" == "tag" && "$REF_NAME" == v* ]]; then
-            TAG="$REF_NAME"
-          else
-            TAG="v${VERSION}"
-          fi
-
           PRERELEASE_FLAG=()
           if [[ "$VERSION" == *-* ]]; then
             PRERELEASE_FLAG=(--prerelease)
@@ -203,7 +254,7 @@ jobs:
           else
             gh release create "$TAG" "${ASSETS[@]}" \
               --target "$TARGET_SHA" \
-              --title "$TAG" \
+              --title "${PACKAGE_ID} v${VERSION}" \
               --generate-notes \
               "${PRERELEASE_FLAG[@]}"
           fi
@@ -223,7 +274,7 @@ jobs:
     steps:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: release-packages-${{ needs.pack.outputs.version }}
+          name: release-packages-${{ needs.pack.outputs.package_id }}-${{ needs.pack.outputs.version }}
           path: artifacts/packages
 
       - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0

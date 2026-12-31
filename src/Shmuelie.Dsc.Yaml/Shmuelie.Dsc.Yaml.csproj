@@ -1,6 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
+    <Version>1.5.0</Version>
+    <PackageValidationBaselineVersion>1.5.0</PackageValidationBaselineVersion>
     <Description>Portable, trim-safe, NativeAOT-compatible YAML 1.2 serialization library for .dsc.yaml configuration documents and DSC v3 models using System.Text.Json source generation.</Description>
     <PackageTags>DSC;DSC-v3;YAML;DesiredStateConfiguration;dotnet;aot</PackageTags>
   </PropertyGroup>
