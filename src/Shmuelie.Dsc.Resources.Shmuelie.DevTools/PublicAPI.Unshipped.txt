@@ -121,120 +121,9 @@ Shmuelie.Dsc.Resources.Shmuelie.DevTools.NuGetSourceResource.Metadata.init -> vo
 Shmuelie.Dsc.Resources.Shmuelie.DevTools.NuGetSourceResource.NuGetSourceResource() -> void
 Shmuelie.Dsc.Resources.Shmuelie.DevTools.NuGetSourceResource.Properties.get -> Shmuelie.Dsc.Resources.Shmuelie.DevTools.NuGetSourceProperties?
 Shmuelie.Dsc.Resources.Shmuelie.DevTools.NuGetSourceResource.Properties.init -> void
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageListEntry
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageListEntry.<Clone>$() -> Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageListEntry!
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageListEntry.Equals(Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageListEntry? other) -> bool
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageListEntry.Exist.get -> bool?
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageListEntry.Exist.init -> void
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageListEntry.Name.get -> string!
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageListEntry.Name.init -> void
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageListEntry.PipPackageListEntry() -> void
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageListEntry.Version.get -> string?
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageListEntry.Version.init -> void
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageListProperties
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageListProperties.<Clone>$() -> Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageListProperties!
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageListProperties.Equals(Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageListProperties? other) -> bool
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageListProperties.InSync.get -> bool?
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageListProperties.InSync.init -> void
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageListProperties.IndexUrl.get -> string?
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageListProperties.IndexUrl.init -> void
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageListProperties.MissingPackages.get -> System.Collections.Generic.IReadOnlyList<string!>?
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageListProperties.MissingPackages.init -> void
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageListProperties.Packages.get -> System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageListEntry!>!
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageListProperties.Packages.init -> void
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageListProperties.PipPackageListProperties() -> void
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageListProperties.PythonExecutable.get -> string?
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageListProperties.PythonExecutable.init -> void
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageListResource
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageListResource.Equals(Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageListResource? other) -> bool
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageListResource.Metadata.get -> Shmuelie.Dsc.Json.DscMetadata?
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageListResource.Metadata.init -> void
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageListResource.PipPackageListResource() -> void
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageListResource.Properties.get -> Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageListProperties?
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageListResource.Properties.init -> void
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageProperties
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageProperties.<Clone>$() -> Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageProperties!
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageProperties.Equals(Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageProperties? other) -> bool
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageProperties.Exist.get -> bool?
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageProperties.Exist.init -> void
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageProperties.IndexUrl.get -> string?
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageProperties.IndexUrl.init -> void
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageProperties.InstalledVersion.get -> string?
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageProperties.InstalledVersion.init -> void
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageProperties.Name.get -> string!
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageProperties.Name.init -> void
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageProperties.PipPackageProperties() -> void
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageProperties.PythonExecutable.get -> string?
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageProperties.PythonExecutable.init -> void
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageProperties.Version.get -> string?
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageProperties.Version.init -> void
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageResource
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageResource.Equals(Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageResource? other) -> bool
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageResource.Metadata.get -> Shmuelie.Dsc.Json.DscMetadata?
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageResource.Metadata.init -> void
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageResource.PipPackageResource() -> void
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageResource.Properties.get -> Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageProperties?
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageResource.Properties.init -> void
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.PythonRuntimeProperties
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.PythonRuntimeProperties.<Clone>$() -> Shmuelie.Dsc.Resources.Shmuelie.DevTools.PythonRuntimeProperties!
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.PythonRuntimeProperties.Equals(Shmuelie.Dsc.Resources.Shmuelie.DevTools.PythonRuntimeProperties? other) -> bool
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.PythonRuntimeProperties.Executable.get -> string?
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.PythonRuntimeProperties.Executable.init -> void
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.PythonRuntimeProperties.PythonRuntimeProperties() -> void
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.PythonRuntimeProperties.Version.get -> string!
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.PythonRuntimeProperties.Version.init -> void
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.PythonRuntimeResource
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.PythonRuntimeResource.Equals(Shmuelie.Dsc.Resources.Shmuelie.DevTools.PythonRuntimeResource? other) -> bool
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.PythonRuntimeResource.Metadata.get -> Shmuelie.Dsc.Json.DscMetadata?
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.PythonRuntimeResource.Metadata.init -> void
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.PythonRuntimeResource.Properties.get -> Shmuelie.Dsc.Resources.Shmuelie.DevTools.PythonRuntimeProperties?
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.PythonRuntimeResource.Properties.init -> void
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.PythonRuntimeResource.PythonRuntimeResource() -> void
 Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext
 Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.ShmuelieDevToolsResourcesJsonSerializerContext() -> void
 Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.ShmuelieDevToolsResourcesJsonSerializerContext(System.Text.Json.JsonSerializerOptions! options) -> void
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolListEntry
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolListEntry.<Clone>$() -> Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolListEntry!
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolListEntry.Equals(Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolListEntry? other) -> bool
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolListEntry.Name.get -> string!
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolListEntry.Name.init -> void
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolListEntry.Python.get -> string?
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolListEntry.Python.init -> void
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolListEntry.UvToolListEntry() -> void
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolListEntry.Version.get -> string?
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolListEntry.Version.init -> void
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolListProperties
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolListProperties.<Clone>$() -> Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolListProperties!
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolListProperties.Equals(Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolListProperties? other) -> bool
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolListProperties.InSync.get -> bool?
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolListProperties.InSync.init -> void
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolListProperties.MissingTools.get -> System.Collections.Generic.IReadOnlyList<string!>?
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolListProperties.MissingTools.init -> void
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolListProperties.Tools.get -> System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolListEntry!>!
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolListProperties.Tools.init -> void
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolListProperties.UvToolListProperties() -> void
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolListResource
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolListResource.Equals(Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolListResource? other) -> bool
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolListResource.Metadata.get -> Shmuelie.Dsc.Json.DscMetadata?
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolListResource.Metadata.init -> void
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolListResource.Properties.get -> Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolListProperties?
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolListResource.Properties.init -> void
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolListResource.UvToolListResource() -> void
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolProperties
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolProperties.<Clone>$() -> Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolProperties!
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolProperties.Equals(Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolProperties? other) -> bool
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolProperties.Installed.get -> bool?
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolProperties.Installed.init -> void
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolProperties.Name.get -> string!
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolProperties.Name.init -> void
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolProperties.UvToolProperties() -> void
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolResource
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolResource.Equals(Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolResource? other) -> bool
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolResource.Metadata.get -> Shmuelie.Dsc.Json.DscMetadata?
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolResource.Metadata.init -> void
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolResource.Properties.get -> Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolProperties?
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolResource.Properties.init -> void
-Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolResource.UvToolResource() -> void
 Shmuelie.Dsc.Resources.Shmuelie.DevTools.VsCodeUserProfileProperties
 Shmuelie.Dsc.Resources.Shmuelie.DevTools.VsCodeUserProfileProperties.<Clone>$() -> Shmuelie.Dsc.Resources.Shmuelie.DevTools.VsCodeUserProfileProperties!
 Shmuelie.Dsc.Resources.Shmuelie.DevTools.VsCodeUserProfileProperties.Configured.get -> bool?
@@ -262,11 +151,6 @@ const Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmPackageListResource.ResourceTy
 const Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmPackageResource.ResourceType = "Shmuelie.Dsc.DevTools/NpmPackage" -> string!
 const Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmUserConfigResource.ResourceType = "Shmuelie.Dsc.DevTools/NpmUserConfig" -> string!
 const Shmuelie.Dsc.Resources.Shmuelie.DevTools.NuGetSourceResource.ResourceType = "Shmuelie.Dsc.DevTools/NuGetSource" -> string!
-const Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageListResource.ResourceType = "Shmuelie.Dsc.DevTools/PipPackageList" -> string!
-const Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageResource.ResourceType = "Shmuelie.Dsc.DevTools/PipPackage" -> string!
-const Shmuelie.Dsc.Resources.Shmuelie.DevTools.PythonRuntimeResource.ResourceType = "Shmuelie.Dsc.DevTools/PythonRuntime" -> string!
-const Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolListResource.ResourceType = "Shmuelie.Dsc.DevTools/UvToolList" -> string!
-const Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolResource.ResourceType = "Shmuelie.Dsc.DevTools/UvTool" -> string!
 const Shmuelie.Dsc.Resources.Shmuelie.DevTools.VsCodeUserProfileResource.ResourceType = "Shmuelie.Dsc.DevTools/VsCodeUserProfile" -> string!
 override Shmuelie.Dsc.Resources.Shmuelie.DevTools.ClaudeMcpServersProperties.Equals(object? obj) -> bool
 override Shmuelie.Dsc.Resources.Shmuelie.DevTools.ClaudeMcpServersProperties.GetHashCode() -> int
@@ -313,48 +197,7 @@ override Shmuelie.Dsc.Resources.Shmuelie.DevTools.NuGetSourceResource.<Clone>$()
 override Shmuelie.Dsc.Resources.Shmuelie.DevTools.NuGetSourceResource.Equals(object? obj) -> bool
 override Shmuelie.Dsc.Resources.Shmuelie.DevTools.NuGetSourceResource.GetHashCode() -> int
 override Shmuelie.Dsc.Resources.Shmuelie.DevTools.NuGetSourceResource.ToString() -> string!
-override Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageListEntry.Equals(object? obj) -> bool
-override Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageListEntry.GetHashCode() -> int
-override Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageListEntry.ToString() -> string!
-override Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageListProperties.Equals(object? obj) -> bool
-override Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageListProperties.GetHashCode() -> int
-override Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageListProperties.ToString() -> string!
-override Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageListResource.<Clone>$() -> Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageListResource!
-override Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageListResource.Equals(object? obj) -> bool
-override Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageListResource.GetHashCode() -> int
-override Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageListResource.ToString() -> string!
-override Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageProperties.Equals(object? obj) -> bool
-override Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageProperties.GetHashCode() -> int
-override Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageProperties.ToString() -> string!
-override Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageResource.<Clone>$() -> Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageResource!
-override Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageResource.Equals(object? obj) -> bool
-override Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageResource.GetHashCode() -> int
-override Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageResource.ToString() -> string!
-override Shmuelie.Dsc.Resources.Shmuelie.DevTools.PythonRuntimeProperties.Equals(object? obj) -> bool
-override Shmuelie.Dsc.Resources.Shmuelie.DevTools.PythonRuntimeProperties.GetHashCode() -> int
-override Shmuelie.Dsc.Resources.Shmuelie.DevTools.PythonRuntimeProperties.ToString() -> string!
-override Shmuelie.Dsc.Resources.Shmuelie.DevTools.PythonRuntimeResource.<Clone>$() -> Shmuelie.Dsc.Resources.Shmuelie.DevTools.PythonRuntimeResource!
-override Shmuelie.Dsc.Resources.Shmuelie.DevTools.PythonRuntimeResource.Equals(object? obj) -> bool
-override Shmuelie.Dsc.Resources.Shmuelie.DevTools.PythonRuntimeResource.GetHashCode() -> int
-override Shmuelie.Dsc.Resources.Shmuelie.DevTools.PythonRuntimeResource.ToString() -> string!
 override Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.GetTypeInfo(System.Type! type) -> System.Text.Json.Serialization.Metadata.JsonTypeInfo?
-override Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolListEntry.Equals(object? obj) -> bool
-override Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolListEntry.GetHashCode() -> int
-override Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolListEntry.ToString() -> string!
-override Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolListProperties.Equals(object? obj) -> bool
-override Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolListProperties.GetHashCode() -> int
-override Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolListProperties.ToString() -> string!
-override Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolListResource.<Clone>$() -> Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolListResource!
-override Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolListResource.Equals(object? obj) -> bool
-override Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolListResource.GetHashCode() -> int
-override Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolListResource.ToString() -> string!
-override Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolProperties.Equals(object? obj) -> bool
-override Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolProperties.GetHashCode() -> int
-override Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolProperties.ToString() -> string!
-override Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolResource.<Clone>$() -> Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolResource!
-override Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolResource.Equals(object? obj) -> bool
-override Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolResource.GetHashCode() -> int
-override Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolResource.ToString() -> string!
 override Shmuelie.Dsc.Resources.Shmuelie.DevTools.VsCodeUserProfileProperties.Equals(object? obj) -> bool
 override Shmuelie.Dsc.Resources.Shmuelie.DevTools.VsCodeUserProfileProperties.GetHashCode() -> int
 override Shmuelie.Dsc.Resources.Shmuelie.DevTools.VsCodeUserProfileProperties.ToString() -> string!
@@ -368,11 +211,6 @@ override sealed Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmPackageListResource.
 override sealed Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmPackageResource.Equals(Shmuelie.Dsc.Json.DscConfigurationResourceBase? other) -> bool
 override sealed Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmUserConfigResource.Equals(Shmuelie.Dsc.Json.DscConfigurationResourceBase? other) -> bool
 override sealed Shmuelie.Dsc.Resources.Shmuelie.DevTools.NuGetSourceResource.Equals(Shmuelie.Dsc.Json.DscConfigurationResourceBase? other) -> bool
-override sealed Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageListResource.Equals(Shmuelie.Dsc.Json.DscConfigurationResourceBase? other) -> bool
-override sealed Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageResource.Equals(Shmuelie.Dsc.Json.DscConfigurationResourceBase? other) -> bool
-override sealed Shmuelie.Dsc.Resources.Shmuelie.DevTools.PythonRuntimeResource.Equals(Shmuelie.Dsc.Json.DscConfigurationResourceBase? other) -> bool
-override sealed Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolListResource.Equals(Shmuelie.Dsc.Json.DscConfigurationResourceBase? other) -> bool
-override sealed Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolResource.Equals(Shmuelie.Dsc.Json.DscConfigurationResourceBase? other) -> bool
 override sealed Shmuelie.Dsc.Resources.Shmuelie.DevTools.VsCodeUserProfileResource.Equals(Shmuelie.Dsc.Json.DscConfigurationResourceBase? other) -> bool
 static Shmuelie.Dsc.Resources.Shmuelie.DevTools.ClaudeMcpServersProperties.JsonSchema.get -> string!
 static Shmuelie.Dsc.Resources.Shmuelie.DevTools.ClaudeMcpServersProperties.operator !=(Shmuelie.Dsc.Resources.Shmuelie.DevTools.ClaudeMcpServersProperties? left, Shmuelie.Dsc.Resources.Shmuelie.DevTools.ClaudeMcpServersProperties? right) -> bool
@@ -406,36 +244,7 @@ static Shmuelie.Dsc.Resources.Shmuelie.DevTools.NuGetSourceProperties.operator !
 static Shmuelie.Dsc.Resources.Shmuelie.DevTools.NuGetSourceProperties.operator ==(Shmuelie.Dsc.Resources.Shmuelie.DevTools.NuGetSourceProperties? left, Shmuelie.Dsc.Resources.Shmuelie.DevTools.NuGetSourceProperties? right) -> bool
 static Shmuelie.Dsc.Resources.Shmuelie.DevTools.NuGetSourceResource.operator !=(Shmuelie.Dsc.Resources.Shmuelie.DevTools.NuGetSourceResource? left, Shmuelie.Dsc.Resources.Shmuelie.DevTools.NuGetSourceResource? right) -> bool
 static Shmuelie.Dsc.Resources.Shmuelie.DevTools.NuGetSourceResource.operator ==(Shmuelie.Dsc.Resources.Shmuelie.DevTools.NuGetSourceResource? left, Shmuelie.Dsc.Resources.Shmuelie.DevTools.NuGetSourceResource? right) -> bool
-static Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageListEntry.operator !=(Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageListEntry? left, Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageListEntry? right) -> bool
-static Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageListEntry.operator ==(Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageListEntry? left, Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageListEntry? right) -> bool
-static Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageListProperties.JsonSchema.get -> string!
-static Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageListProperties.operator !=(Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageListProperties? left, Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageListProperties? right) -> bool
-static Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageListProperties.operator ==(Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageListProperties? left, Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageListProperties? right) -> bool
-static Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageListResource.operator !=(Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageListResource? left, Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageListResource? right) -> bool
-static Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageListResource.operator ==(Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageListResource? left, Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageListResource? right) -> bool
-static Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageProperties.JsonSchema.get -> string!
-static Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageProperties.operator !=(Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageProperties? left, Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageProperties? right) -> bool
-static Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageProperties.operator ==(Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageProperties? left, Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageProperties? right) -> bool
-static Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageResource.operator !=(Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageResource? left, Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageResource? right) -> bool
-static Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageResource.operator ==(Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageResource? left, Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageResource? right) -> bool
-static Shmuelie.Dsc.Resources.Shmuelie.DevTools.PythonRuntimeProperties.JsonSchema.get -> string!
-static Shmuelie.Dsc.Resources.Shmuelie.DevTools.PythonRuntimeProperties.operator !=(Shmuelie.Dsc.Resources.Shmuelie.DevTools.PythonRuntimeProperties? left, Shmuelie.Dsc.Resources.Shmuelie.DevTools.PythonRuntimeProperties? right) -> bool
-static Shmuelie.Dsc.Resources.Shmuelie.DevTools.PythonRuntimeProperties.operator ==(Shmuelie.Dsc.Resources.Shmuelie.DevTools.PythonRuntimeProperties? left, Shmuelie.Dsc.Resources.Shmuelie.DevTools.PythonRuntimeProperties? right) -> bool
-static Shmuelie.Dsc.Resources.Shmuelie.DevTools.PythonRuntimeResource.operator !=(Shmuelie.Dsc.Resources.Shmuelie.DevTools.PythonRuntimeResource? left, Shmuelie.Dsc.Resources.Shmuelie.DevTools.PythonRuntimeResource? right) -> bool
-static Shmuelie.Dsc.Resources.Shmuelie.DevTools.PythonRuntimeResource.operator ==(Shmuelie.Dsc.Resources.Shmuelie.DevTools.PythonRuntimeResource? left, Shmuelie.Dsc.Resources.Shmuelie.DevTools.PythonRuntimeResource? right) -> bool
 static Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.Default.get -> Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext!
-static Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolListEntry.operator !=(Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolListEntry? left, Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolListEntry? right) -> bool
-static Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolListEntry.operator ==(Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolListEntry? left, Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolListEntry? right) -> bool
-static Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolListProperties.JsonSchema.get -> string!
-static Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolListProperties.operator !=(Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolListProperties? left, Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolListProperties? right) -> bool
-static Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolListProperties.operator ==(Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolListProperties? left, Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolListProperties? right) -> bool
-static Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolListResource.operator !=(Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolListResource? left, Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolListResource? right) -> bool
-static Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolListResource.operator ==(Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolListResource? left, Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolListResource? right) -> bool
-static Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolProperties.JsonSchema.get -> string!
-static Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolProperties.operator !=(Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolProperties? left, Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolProperties? right) -> bool
-static Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolProperties.operator ==(Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolProperties? left, Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolProperties? right) -> bool
-static Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolResource.operator !=(Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolResource? left, Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolResource? right) -> bool
-static Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolResource.operator ==(Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolResource? left, Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolResource? right) -> bool
 static Shmuelie.Dsc.Resources.Shmuelie.DevTools.VsCodeUserProfileProperties.JsonSchema.get -> string!
 static Shmuelie.Dsc.Resources.Shmuelie.DevTools.VsCodeUserProfileProperties.operator !=(Shmuelie.Dsc.Resources.Shmuelie.DevTools.VsCodeUserProfileProperties? left, Shmuelie.Dsc.Resources.Shmuelie.DevTools.VsCodeUserProfileProperties? right) -> bool
 static Shmuelie.Dsc.Resources.Shmuelie.DevTools.VsCodeUserProfileProperties.operator ==(Shmuelie.Dsc.Resources.Shmuelie.DevTools.VsCodeUserProfileProperties? left, Shmuelie.Dsc.Resources.Shmuelie.DevTools.VsCodeUserProfileProperties? right) -> bool
@@ -467,11 +276,6 @@ static Shmuelie.Dsc.Resources.Shmuelie.DevTools.VsCodeUserProfileResource.operat
 ~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.DscTypedConfigurationDocumentNpmPackageResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscTypedConfigurationDocument<Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmPackageResource>>
 ~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.DscTypedConfigurationDocumentNpmUserConfigResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscTypedConfigurationDocument<Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmUserConfigResource>>
 ~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.DscTypedConfigurationDocumentNuGetSourceResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscTypedConfigurationDocument<Shmuelie.Dsc.Resources.Shmuelie.DevTools.NuGetSourceResource>>
-~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.DscTypedConfigurationDocumentPipPackageListResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscTypedConfigurationDocument<Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageListResource>>
-~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.DscTypedConfigurationDocumentPipPackageResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscTypedConfigurationDocument<Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageResource>>
-~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.DscTypedConfigurationDocumentPythonRuntimeResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscTypedConfigurationDocument<Shmuelie.Dsc.Resources.Shmuelie.DevTools.PythonRuntimeResource>>
-~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.DscTypedConfigurationDocumentUvToolListResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscTypedConfigurationDocument<Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolListResource>>
-~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.DscTypedConfigurationDocumentUvToolResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscTypedConfigurationDocument<Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolResource>>
 ~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.DscTypedConfigurationDocumentVsCodeUserProfileResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscTypedConfigurationDocument<Shmuelie.Dsc.Resources.Shmuelie.DevTools.VsCodeUserProfileResource>>
 ~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.DscUserFunction.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscUserFunction>
 ~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.DscUserFunctionDefinition.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscUserFunctionDefinition>
@@ -494,14 +298,7 @@ static Shmuelie.Dsc.Resources.Shmuelie.DevTools.VsCodeUserProfileResource.operat
 ~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.IReadOnlyListNpmPackageResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmPackageResource>>
 ~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.IReadOnlyListNpmUserConfigResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmUserConfigResource>>
 ~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.IReadOnlyListNuGetSourceResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.Shmuelie.DevTools.NuGetSourceResource>>
-~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.IReadOnlyListPipPackageListEntry.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageListEntry>>
-~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.IReadOnlyListPipPackageListResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageListResource>>
-~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.IReadOnlyListPipPackageResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageResource>>
-~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.IReadOnlyListPythonRuntimeResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.Shmuelie.DevTools.PythonRuntimeResource>>
 ~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.IReadOnlyListString.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<string>>
-~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.IReadOnlyListUvToolListEntry.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolListEntry>>
-~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.IReadOnlyListUvToolListResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolListResource>>
-~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.IReadOnlyListUvToolResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolResource>>
 ~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.IReadOnlyListVsCodeUserProfileResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.Shmuelie.DevTools.VsCodeUserProfileResource>>
 ~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.Int64.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<long>
 ~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.JsonElement.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Text.Json.JsonElement>
@@ -523,19 +320,7 @@ static Shmuelie.Dsc.Resources.Shmuelie.DevTools.VsCodeUserProfileResource.operat
 ~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.NullableDscSecurityContextKind.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscSecurityContextKind?>
 ~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.NullableInt64.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<long?>
 ~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.NullableJsonElement.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Text.Json.JsonElement?>
-~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.PipPackageListEntry.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageListEntry>
-~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.PipPackageListProperties.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageListProperties>
-~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.PipPackageListResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageListResource>
-~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.PipPackageProperties.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageProperties>
-~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.PipPackageResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageResource>
-~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.PythonRuntimeProperties.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Shmuelie.DevTools.PythonRuntimeProperties>
-~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.PythonRuntimeResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Shmuelie.DevTools.PythonRuntimeResource>
 ~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.String.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<string>
 ~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.UInt32.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<uint>
-~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.UvToolListEntry.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolListEntry>
-~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.UvToolListProperties.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolListProperties>
-~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.UvToolListResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolListResource>
-~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.UvToolProperties.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolProperties>
-~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.UvToolResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolResource>
 ~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.VsCodeUserProfileProperties.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Shmuelie.DevTools.VsCodeUserProfileProperties>
 ~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.VsCodeUserProfileResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Shmuelie.DevTools.VsCodeUserProfileResource>

@@ -2,13 +2,13 @@ using System.Text.Json;
 using System.Text.RegularExpressions;
 using Shmuelie.Dsc.Hosting;
 using Shmuelie.Dsc.Json;
-using Shmuelie.Dsc.Resources.Shmuelie.DevTools;
+using Shmuelie.Dsc.Resources.Shmuelie.Python;
 
-namespace Shmuelie.Dsc.Tools.DevTools;
+namespace Shmuelie.Dsc.Tools.Python;
 
 internal sealed partial class PipPackageHandler(IDscToolProcessRunner processRunner)
     : DscSchemaResourceHandlerBase<PipPackageProperties>(
-        ShmuelieDevToolsResourcesJsonSerializerContext.Default.PipPackageProperties),
+        ShmueliePythonResourcesJsonSerializerContext.Default.PipPackageProperties),
       IDscResourceHandler
 {
     public override string ResourceType => PipPackageResource.ResourceType;
@@ -264,13 +264,13 @@ internal sealed partial class PipPackageHandler(IDscToolProcessRunner processRun
         if (python is null)
         {
             await context.TraceAsync(DscMessageLevel.Information, "Python executable was not found on PATH; exporting 0 pip packages.", cancellationToken).ConfigureAwait(false);
-            return GitHubCliUtilities.EmptyExportDocument();
+            return PythonHostFactory.EmptyExportDocument();
         }
 
         IReadOnlyList<(string Name, string Version)>? installed = await TryListInstalledAsync(python, context, cancellationToken).ConfigureAwait(false);
         if (installed is null || installed.Count == 0)
         {
-            return GitHubCliUtilities.EmptyExportDocument();
+            return PythonHostFactory.EmptyExportDocument();
         }
 
         List<PipPackageResource> resources = new(installed.Count);
@@ -290,9 +290,9 @@ internal sealed partial class PipPackageHandler(IDscToolProcessRunner processRun
             });
         }
 
-        return GitHubCliUtilities.CreateExportDocument(
+        return PythonHostFactory.CreateExportDocument(
             resources,
-            ShmuelieDevToolsResourcesJsonSerializerContext.Default.PipPackageResource);
+            ShmueliePythonResourcesJsonSerializerContext.Default.PipPackageResource);
     }
 
     internal static async Task<IReadOnlyList<(string Name, string Version)>?> TryListInstalledAsync(
@@ -307,7 +307,7 @@ internal sealed partial class PipPackageHandler(IDscToolProcessRunner processRun
             timeout: null,
             cancellationToken).ConfigureAwait(false);
 
-        string combined = DevToolsHostFactory.CombineOutput(result);
+        string combined = PythonHostFactory.CombineOutput(result);
         if (!result.Found)
         {
             await context.TraceAsync(DscMessageLevel.Information, $"Python executable '{python}' could not be started; reporting absent.", cancellationToken).ConfigureAwait(false);
@@ -362,7 +362,7 @@ internal sealed partial class PipPackageHandler(IDscToolProcessRunner processRun
         if (!result.Found || result.ExitCode != 0)
         {
             throw new InvalidOperationException(
-                $"pip install '{spec}' failed (exit {result.ExitCode}): {DevToolsHostFactory.CombineOutput(result).Trim()}");
+                $"pip install '{spec}' failed (exit {result.ExitCode}): {PythonHostFactory.CombineOutput(result).Trim()}");
         }
     }
 
@@ -376,7 +376,7 @@ internal sealed partial class PipPackageHandler(IDscToolProcessRunner processRun
         if (!result.Found || result.ExitCode != 0)
         {
             throw new InvalidOperationException(
-                $"pip uninstall '{name}' failed (exit {result.ExitCode}): {DevToolsHostFactory.CombineOutput(result).Trim()}");
+                $"pip uninstall '{name}' failed (exit {result.ExitCode}): {PythonHostFactory.CombineOutput(result).Trim()}");
         }
     }
 
@@ -384,7 +384,7 @@ internal sealed partial class PipPackageHandler(IDscToolProcessRunner processRun
     {
         if (!string.IsNullOrWhiteSpace(explicitExecutable))
         {
-            return DevToolsHostFactory.ResolveWithRefresh(processRunner, explicitExecutable);
+            return PythonHostFactory.ResolveWithRefresh(processRunner, explicitExecutable);
         }
 
         string[] candidates = OperatingSystem.IsWindows()
@@ -428,7 +428,7 @@ internal sealed partial class PipPackageHandler(IDscToolProcessRunner processRun
 
     internal static void ValidatePackageName(string name)
     {
-        GitHubCliUtilities.ValidateIdentifier(name, "name");
+        PythonHostFactory.ValidateIdentifier(name, "name");
         if (!PipPackageNameRegex().IsMatch(name))
         {
             throw new DscResourceInputException($"Parameter 'name' value '{name}' is not a valid Python distribution name.");
@@ -437,7 +437,7 @@ internal sealed partial class PipPackageHandler(IDscToolProcessRunner processRun
 
     internal static void ValidateIndexUrl(string indexUrl)
     {
-        GitHubCliUtilities.ValidateIdentifier(indexUrl, "indexUrl");
+        PythonHostFactory.ValidateIdentifier(indexUrl, "indexUrl");
         if (!Uri.TryCreate(indexUrl, UriKind.Absolute, out Uri? uri)
             || (uri.Scheme != Uri.UriSchemeHttp && uri.Scheme != Uri.UriSchemeHttps && uri.Scheme != Uri.UriSchemeFile))
         {
@@ -451,7 +451,7 @@ internal sealed partial class PipPackageHandler(IDscToolProcessRunner processRun
 
         if (desired.Version is not null)
         {
-            GitHubCliUtilities.ValidateIdentifier(desired.Version, "version");
+            PythonHostFactory.ValidateIdentifier(desired.Version, "version");
         }
 
         if (desired.IndexUrl is not null)
@@ -467,7 +467,7 @@ internal sealed partial class PipPackageHandler(IDscToolProcessRunner processRun
 
     internal static void ValidateExecutable(string value)
     {
-        GitHubCliUtilities.ValidateSingleLineValue(value, "pythonExecutable", allowEmpty: false);
+        PythonHostFactory.ValidateSingleLineValue(value, "pythonExecutable", allowEmpty: false);
         if (value.Trim().StartsWith('-'))
         {
             throw new DscResourceInputException("Parameter 'pythonExecutable' cannot start with '-'.");

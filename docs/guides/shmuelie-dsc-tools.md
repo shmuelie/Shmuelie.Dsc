@@ -185,3 +185,16 @@ Expand-Archive .\shmuelie-dsc-fs-win-x64.zip -DestinationPath C:\Tools\DscResour
 | `Shmuelie.Dsc.Copilot/CopilotPlugin` | `copilot-plugin` | Manage GitHub Copilot CLI plugins (`source`, `name`, `installed`). |
 | `Shmuelie.Dsc.Copilot/CopilotMarketplace` | `copilot-marketplace` | Manage GitHub Copilot CLI plugin marketplaces (`name`, `repository`, `installed`). |
 | `Shmuelie.Dsc.Copilot/CopilotConfig` | `copilot-config` | Manage GitHub Copilot CLI configuration settings (`key`, `value`, `_exist`; supports `delete` & `export`). |
+
+## Python (`Shmuelie.Dsc.Python/*`)
+
+- **Tool:** `Shmuelie.Dsc.Tools.Python` (`shmuelie-dsc-python`, cross-platform)
+- **Provider Models:** `Shmuelie.Dsc.Resources.Shmuelie.Python`
+
+| Resource Type | Subcommand | Description |
+| --- | --- | --- |
+| `Shmuelie.Dsc.Python/PythonRuntime` | `python-runtime` | Ensure a Python runtime version is installed via `pymanager` (`version`, `executable`). |
+| `Shmuelie.Dsc.Python/UvTool` | `uv-tool` | Manage a single CLI tool installed via `uv tool` (`name`, `installed`). |
+| `Shmuelie.Dsc.Python/UvToolList` | `uv-tool-list` | Reconcile multiple `uv tool` entries in a single `uv tool list` probe (`tools`, read-only `inSync` & `missingTools`). |
+| `Shmuelie.Dsc.Python/PipPackage` | `pip-package` | Manage a single Python package via `pip` (`name`, `version`, `indexUrl`, `pythonExecutable`, `_exist`, `installedVersion`; supports `delete` & `export`). |
+| `Shmuelie.Dsc.Python/PipPackageList` | `pip-package-list` | Reconcile multiple `pip` packages in a single `pip list --format=json` probe and `pip install` call (`packages`, `indexUrl`, `pythonExecutable`, read-only `inSync` & `missingPackages`). |

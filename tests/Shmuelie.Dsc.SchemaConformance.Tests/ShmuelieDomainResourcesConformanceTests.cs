@@ -10,6 +10,7 @@ using Shmuelie.Dsc.Resources.Shmuelie.FileSystem;
 using Shmuelie.Dsc.Resources.Shmuelie.Git;
 using Shmuelie.Dsc.Resources.Shmuelie.GitHub;
 using Shmuelie.Dsc.Resources.Shmuelie.PowerShell;
+using Shmuelie.Dsc.Resources.Shmuelie.Python;
 using Shmuelie.Dsc.Resources.Shmuelie.Store;
 using Shmuelie.Dsc.Resources.Shmuelie.Windows;
 using Shmuelie.Dsc.Resources.Shmuelie.WinGet;
@@ -20,6 +21,7 @@ using Shmuelie.Dsc.Tools.DotNet;
 using Shmuelie.Dsc.Tools.Git;
 using Shmuelie.Dsc.Tools.GitHub;
 using Shmuelie.Dsc.Tools.PowerShell;
+using Shmuelie.Dsc.Tools.Python;
 using Shmuelie.Dsc.Tools.Store;
 using Shmuelie.Dsc.Tools.Windows;
 using Shmuelie.Dsc.Tools.WinGet;
@@ -48,6 +50,7 @@ public sealed class ShmuelieDomainResourcesConformanceTests
             ChocolateyHostFactory.Create(),
             GitHubHostFactory.Create(),
             CopilotHostFactory.Create(),
+            PythonHostFactory.Create(),
         ];
 
         HashSet<string> resourceTypes = new(StringComparer.Ordinal);
@@ -196,6 +199,7 @@ public sealed class ShmuelieDomainResourcesConformanceTests
         DscResourceHost chocoHost = ChocolateyHostFactory.Create();
         DscResourceHost githubHost = GitHubHostFactory.Create();
         DscResourceHost copilotHost = CopilotHostFactory.Create();
+        DscResourceHost pythonHost = PythonHostFactory.Create();
 
         (DscResourceHost Host, string Command, string ValidJson, string InvalidJson)[] cases =
         [
@@ -238,19 +242,27 @@ public sealed class ShmuelieDomainResourcesConformanceTests
                 JsonSerializer.Serialize(new GitHubReleaseAssetProperties { Repository = "example/tool", AssetPattern = "tool-*.zip", Destination = "/tmp/tool", Tag = "v1.0.0", Extract = true, InstalledVersion = "v1.0.0" }, ShmuelieGitHubResourcesJsonSerializerContext.Default.GitHubReleaseAssetProperties),
                 """{"repository":"","assetPattern":"a","destination":"/tmp/a"}"""),
 
-            // DevTools (12)
-            (devHost, "uv-tool",
-                JsonSerializer.Serialize(new UvToolProperties { Name = "ruff", Installed = true }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.UvToolProperties),
+            // Python (5)
+            (pythonHost, "uv-tool",
+                JsonSerializer.Serialize(new UvToolProperties { Name = "ruff", Installed = true }, ShmueliePythonResourcesJsonSerializerContext.Default.UvToolProperties),
                 """{"name":""}"""),
-            (devHost, "uv-tool-list",
-                JsonSerializer.Serialize(new UvToolListProperties { Tools = [new UvToolListEntry { Name = "ruff", Version = "0.8.4" }], InSync = true, MissingTools = [] }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.UvToolListProperties),
+            (pythonHost, "uv-tool-list",
+                JsonSerializer.Serialize(new UvToolListProperties { Tools = [new UvToolListEntry { Name = "ruff", Version = "0.8.4" }], InSync = true, MissingTools = [] }, ShmueliePythonResourcesJsonSerializerContext.Default.UvToolListProperties),
                 """{"tools":[]}"""),
+            (pythonHost, "python-runtime",
+                JsonSerializer.Serialize(new PythonRuntimeProperties { Version = "3.14", Executable = "/usr/bin/python3.14" }, ShmueliePythonResourcesJsonSerializerContext.Default.PythonRuntimeProperties),
+                """{"version":"3.14.2"}"""),
+            (pythonHost, "pip-package",
+                JsonSerializer.Serialize(new PipPackageProperties { Name = "requests", Version = "2.32.0", IndexUrl = "https://pypi.org/simple", PythonExecutable = "/usr/bin/python3", Exist = true, InstalledVersion = "2.32.0" }, ShmueliePythonResourcesJsonSerializerContext.Default.PipPackageProperties),
+                """{"name":""}"""),
+            (pythonHost, "pip-package-list",
+                JsonSerializer.Serialize(new PipPackageListProperties { Packages = [new PipPackageListEntry { Name = "requests", Version = "2.32.0" }], IndexUrl = "https://pypi.org/simple", InSync = true, MissingPackages = [] }, ShmueliePythonResourcesJsonSerializerContext.Default.PipPackageListProperties),
+                """{"packages":[]}"""),
+
+            // DevTools (7)
             (devHost, "nuget-source",
                 JsonSerializer.Serialize(new NuGetSourceProperties { Name = "nuget.org", Source = "https://api.nuget.org/v3/index.json", UrlPattern = "nuget\\.org", Enabled = true }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.NuGetSourceProperties),
                 """{"enabled":true}"""),
-            (devHost, "python-runtime",
-                JsonSerializer.Serialize(new PythonRuntimeProperties { Version = "3.14", Executable = "/usr/bin/python3.14" }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.PythonRuntimeProperties),
-                """{"version":"3.14.2"}"""),
             (devHost, "claude-mcp-servers",
                 JsonSerializer.Serialize(new ClaudeMcpServersProperties { SourceFile = "/tmp/mcp.json", ClaudeConfigPath = "/tmp/.claude.json", InSync = true }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.ClaudeMcpServersProperties),
                 """{"claudeConfigPath":"/tmp/.claude.json"}"""),
@@ -268,12 +280,6 @@ public sealed class ShmuelieDomainResourcesConformanceTests
                 """{"name":""}"""),
             (devHost, "npm-package-list",
                 JsonSerializer.Serialize(new NpmPackageListProperties { Packages = [new NpmPackageListEntry { Name = "@scope/tool", Version = "1.2.3" }], Registry = "https://registry.npmjs.org/", InSync = true, MissingPackages = [] }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.NpmPackageListProperties),
-                """{"packages":[]}"""),
-            (devHost, "pip-package",
-                JsonSerializer.Serialize(new PipPackageProperties { Name = "requests", Version = "2.32.0", IndexUrl = "https://pypi.org/simple", PythonExecutable = "/usr/bin/python3", Exist = true, InstalledVersion = "2.32.0" }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.PipPackageProperties),
-                """{"name":""}"""),
-            (devHost, "pip-package-list",
-                JsonSerializer.Serialize(new PipPackageListProperties { Packages = [new PipPackageListEntry { Name = "requests", Version = "2.32.0" }], IndexUrl = "https://pypi.org/simple", InSync = true, MissingPackages = [] }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.PipPackageListProperties),
                 """{"packages":[]}"""),
 
             // Windows (4)
@@ -374,9 +380,9 @@ public sealed class ShmuelieDomainResourcesConformanceTests
                 DscConfigurationResource.FromResource(new SymbolicLinkResource { Name = "r03", Properties = new SymbolicLinkProperties { Path = "/tmp/l", Target = "/tmp/b" } }, ShmuelieFileSystemResourcesJsonSerializerContext.Default.SymbolicLinkResource),
                 DscConfigurationResource.FromResource(new CopilotPluginResource { Name = "r04", Properties = new CopilotPluginProperties { Source = "shmuelie/demo" } }, ShmuelieCopilotResourcesJsonSerializerContext.Default.CopilotPluginResource),
                 DscConfigurationResource.FromResource(new CopilotMarketplaceResource { Name = "r05", Properties = new CopilotMarketplaceProperties { Name = "skills", Repository = "shmuelie/skills" } }, ShmuelieCopilotResourcesJsonSerializerContext.Default.CopilotMarketplaceResource),
-                DscConfigurationResource.FromResource(new UvToolResource { Name = "r06", Properties = new UvToolProperties { Name = "ruff" } }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.UvToolResource),
+                DscConfigurationResource.FromResource(new UvToolResource { Name = "r06", Properties = new UvToolProperties { Name = "ruff" } }, ShmueliePythonResourcesJsonSerializerContext.Default.UvToolResource),
                 DscConfigurationResource.FromResource(new NuGetSourceResource { Name = "r07", Properties = new NuGetSourceProperties { Name = "nuget.org", Source = "https://api.nuget.org/v3/index.json" } }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.NuGetSourceResource),
-                DscConfigurationResource.FromResource(new PythonRuntimeResource { Name = "r08", Properties = new PythonRuntimeProperties { Version = "3.14" } }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.PythonRuntimeResource),
+                DscConfigurationResource.FromResource(new PythonRuntimeResource { Name = "r08", Properties = new PythonRuntimeProperties { Version = "3.14" } }, ShmueliePythonResourcesJsonSerializerContext.Default.PythonRuntimeResource),
                 DscConfigurationResource.FromResource(new ClaudeMcpServersResource { Name = "r09", Properties = new ClaudeMcpServersProperties { SourceFile = "/tmp/mcp.json" } }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.ClaudeMcpServersResource),
                 DscConfigurationResource.FromResource(new VsCodeUserProfileResource { Name = "r10", Properties = new VsCodeUserProfileProperties { Name = "Work", SourceDir = "/tmp/vsc" } }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.VsCodeUserProfileResource),
                 DscConfigurationResource.FromResource(new EdgeLocalStateFlagsResource { Name = "r11", Properties = new EdgeLocalStateFlagsProperties { LocalStatePath = "/tmp/Local State", FlagsFile = "/tmp/flags.json" } }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.EdgeLocalStateFlagsResource),
@@ -386,7 +392,7 @@ public sealed class ShmuelieDomainResourcesConformanceTests
                 DscConfigurationResource.FromResource(new GitHubCliAliasResource { Name = "r15", Properties = new GitHubCliAliasProperties { Name = "co", Expansion = "pr checkout" } }, ShmuelieGitHubResourcesJsonSerializerContext.Default.GitHubCliAliasResource),
                 DscConfigurationResource.FromResource(new GitHubCliGitCredentialResource { Name = "r16", Properties = new GitHubCliGitCredentialProperties { Hostname = "github.com" } }, ShmuelieGitHubResourcesJsonSerializerContext.Default.GitHubCliGitCredentialResource),
                 DscConfigurationResource.FromResource(new NpmPackageResource { Name = "r17", Properties = new NpmPackageProperties { Name = "@scope/tool", Version = "1.0.0" } }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.NpmPackageResource),
-                DscConfigurationResource.FromResource(new PipPackageResource { Name = "r18", Properties = new PipPackageProperties { Name = "requests", Version = "2.32.0" } }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.PipPackageResource),
+                DscConfigurationResource.FromResource(new PipPackageResource { Name = "r18", Properties = new PipPackageProperties { Name = "requests", Version = "2.32.0" } }, ShmueliePythonResourcesJsonSerializerContext.Default.PipPackageResource),
                 DscConfigurationResource.FromResource(new CopilotConfigResource { Name = "r19", Properties = new CopilotConfigProperties { Key = "theme", Value = "dark" } }, ShmuelieCopilotResourcesJsonSerializerContext.Default.CopilotConfigResource),
                 DscConfigurationResource.FromResource(new GitHubReleaseAssetResource { Name = "r20", Properties = new GitHubReleaseAssetProperties { Repository = "example/tool", AssetPattern = "tool-*.zip", Destination = "/tmp/tool" } }, ShmuelieGitHubResourcesJsonSerializerContext.Default.GitHubReleaseAssetResource),
                 DscConfigurationResource.FromResource(new RegistryJsonStringResource { Name = "r21", Properties = new RegistryJsonStringProperties { KeyPath = @"HKCU:\Software\Example", ValueName = "V", JsonFile = "a.json" } }, ShmuelieWindowsResourcesJsonSerializerContext.Default.RegistryJsonStringResource),
@@ -404,8 +410,8 @@ public sealed class ShmuelieDomainResourcesConformanceTests
                 DscConfigurationResource.FromResource(new PSResourceRepositoryListResource { Name = "r32", Properties = new PSResourceRepositoryListProperties { Repositories = [new PSResourceRepositoryProperties { Name = "PSGallery", Uri = "https://www.powershellgallery.com/api/v2" }] } }, ShmueliePowerShellResourcesJsonSerializerContext.Default.PSResourceRepositoryListResource),
                 DscConfigurationResource.FromResource(new SavePSResourceResource { Name = "r33", Properties = new SavePSResourceProperties { Path = "/tmp/modules", Names = ["Pester"], Repository = "PSGallery" } }, ShmueliePowerShellResourcesJsonSerializerContext.Default.SavePSResourceResource),
                 DscConfigurationResource.FromResource(new WinGetPinResource { Name = "r34", Properties = new WinGetPinProperties { Id = "Git.Git", PinType = "Blocking" } }, ShmuelieWinGetResourcesJsonSerializerContext.Default.WinGetPinResource),
-                DscConfigurationResource.FromResource(new PipPackageListResource { Name = "r35", Properties = new PipPackageListProperties { Packages = [new PipPackageListEntry { Name = "requests" }] } }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.PipPackageListResource),
-                DscConfigurationResource.FromResource(new UvToolListResource { Name = "r36", Properties = new UvToolListProperties { Tools = [new UvToolListEntry { Name = "ruff" }] } }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.UvToolListResource),
+                DscConfigurationResource.FromResource(new PipPackageListResource { Name = "r35", Properties = new PipPackageListProperties { Packages = [new PipPackageListEntry { Name = "requests" }] } }, ShmueliePythonResourcesJsonSerializerContext.Default.PipPackageListResource),
+                DscConfigurationResource.FromResource(new UvToolListResource { Name = "r36", Properties = new UvToolListProperties { Tools = [new UvToolListEntry { Name = "ruff" }] } }, ShmueliePythonResourcesJsonSerializerContext.Default.UvToolListResource),
                 DscConfigurationResource.FromResource(new NpmPackageListResource { Name = "r37", Properties = new NpmPackageListProperties { Packages = [new NpmPackageListEntry { Name = "@scope/tool" }] } }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.NpmPackageListResource),
                 DscConfigurationResource.FromResource(new DotNetToolResource { Name = "r38", Properties = new DotNetToolProperties { PackageId = "dotnet-ef", Version = "9.0.1" } }, ShmuelieDotNetResourcesJsonSerializerContext.Default.DotNetToolResource),
                 DscConfigurationResource.FromResource(new ChocoInstallerResource { Name = "r40", Properties = new ChocoInstallerProperties { InstallDirectory = ChocoInstallerProperties.DefaultInstallDirectory } }, ShmuelieChocolateyResourcesJsonSerializerContext.Default.ChocoInstallerResource),
@@ -463,6 +469,7 @@ public sealed class ShmuelieDomainResourcesConformanceTests
             DscResourceHost chocoHost = ChocolateyHostFactory.Create(new FakeChocolateyPlatform(), absentRunner);
             DscResourceHost githubHost = GitHubHostFactory.Create(absentRunner);
             DscResourceHost copilotHost = CopilotHostFactory.Create(absentRunner);
+            DscResourceHost pythonHost = PythonHostFactory.Create(absentRunner);
 
             (DscResourceHost Host, string Command, string InputJson)[] cases =
             [
@@ -494,15 +501,21 @@ public sealed class ShmuelieDomainResourcesConformanceTests
                 (githubHost, "github-release-asset",
                     JsonSerializer.Serialize(new GitHubReleaseAssetProperties { Repository = "example/tool", AssetPattern = "tool-*.zip", Destination = Path.Combine(tempRoot, "missing-release-asset") }, ShmuelieGitHubResourcesJsonSerializerContext.Default.GitHubReleaseAssetProperties)),
 
-                // DevTools (12)
-                (devHost, "uv-tool",
-                    JsonSerializer.Serialize(new UvToolProperties { Name = "ruff" }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.UvToolProperties)),
-                (devHost, "uv-tool-list",
-                    JsonSerializer.Serialize(new UvToolListProperties { Tools = [new UvToolListEntry { Name = "ruff" }] }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.UvToolListProperties)),
+                // Python (5)
+                (pythonHost, "uv-tool",
+                    JsonSerializer.Serialize(new UvToolProperties { Name = "ruff" }, ShmueliePythonResourcesJsonSerializerContext.Default.UvToolProperties)),
+                (pythonHost, "uv-tool-list",
+                    JsonSerializer.Serialize(new UvToolListProperties { Tools = [new UvToolListEntry { Name = "ruff" }] }, ShmueliePythonResourcesJsonSerializerContext.Default.UvToolListProperties)),
+                (pythonHost, "python-runtime",
+                    JsonSerializer.Serialize(new PythonRuntimeProperties { Version = "3.14" }, ShmueliePythonResourcesJsonSerializerContext.Default.PythonRuntimeProperties)),
+                (pythonHost, "pip-package",
+                    JsonSerializer.Serialize(new PipPackageProperties { Name = "requests" }, ShmueliePythonResourcesJsonSerializerContext.Default.PipPackageProperties)),
+                (pythonHost, "pip-package-list",
+                    JsonSerializer.Serialize(new PipPackageListProperties { Packages = [new PipPackageListEntry { Name = "requests" }] }, ShmueliePythonResourcesJsonSerializerContext.Default.PipPackageListProperties)),
+
+                // DevTools (7)
                 (devHost, "nuget-source",
                     JsonSerializer.Serialize(new NuGetSourceProperties { Name = "nuget.org", Source = "https://api.nuget.org/v3/index.json" }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.NuGetSourceProperties)),
-                (devHost, "python-runtime",
-                    JsonSerializer.Serialize(new PythonRuntimeProperties { Version = "3.14" }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.PythonRuntimeProperties)),
                 (devHost, "claude-mcp-servers",
                     JsonSerializer.Serialize(new ClaudeMcpServersProperties { SourceFile = sampleMcpJson }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.ClaudeMcpServersProperties)),
                 (devHost, "vscode-user-profile",
@@ -515,10 +528,6 @@ public sealed class ShmuelieDomainResourcesConformanceTests
                     JsonSerializer.Serialize(new NpmPackageProperties { Name = "@scope/tool" }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.NpmPackageProperties)),
                 (devHost, "npm-package-list",
                     JsonSerializer.Serialize(new NpmPackageListProperties { Packages = [new NpmPackageListEntry { Name = "@scope/tool" }] }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.NpmPackageListProperties)),
-                (devHost, "pip-package",
-                    JsonSerializer.Serialize(new PipPackageProperties { Name = "requests" }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.PipPackageProperties)),
-                (devHost, "pip-package-list",
-                    JsonSerializer.Serialize(new PipPackageListProperties { Packages = [new PipPackageListEntry { Name = "requests" }] }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.PipPackageListProperties)),
 
                 // Windows (4)
                 (winHost, "registry-json-string",

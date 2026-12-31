@@ -4,10 +4,10 @@ using Shmuelie.Dsc.Hosting;
 using Shmuelie.Dsc.Json;
 using Shmuelie.Dsc.JsonRpc.Client;
 using Shmuelie.Dsc.JsonRpc.Server;
-using Shmuelie.Dsc.Resources.Shmuelie.DevTools;
-using Shmuelie.Dsc.Tools.DevTools;
+using Shmuelie.Dsc.Resources.Shmuelie.Python;
+using Shmuelie.Dsc.Tools.Python;
 
-namespace Shmuelie.Dsc.DevTools.Tests;
+namespace Shmuelie.Dsc.Python.Tests;
 
 public sealed class PythonBatchHandlerTests
 {
@@ -46,7 +46,7 @@ public sealed class PythonBatchHandlerTests
             // 5. JSON-RPC test
             .EnqueueResult(0, FinalPipListJson);
 
-        DscResourceHost host = DevToolsHostFactory.Create(runner);
+        DscResourceHost host = PythonHostFactory.Create(runner);
 
         // 1. All-present no-op with PEP 503 normalization
         PipPackageListProperties allPresent = new()
@@ -57,7 +57,7 @@ public sealed class PythonBatchHandlerTests
                 new PipPackageListEntry { Name = "typing-extensions" },
             ],
         };
-        string allPresentJson = JsonSerializer.Serialize(allPresent, ShmuelieDevToolsResourcesJsonSerializerContext.Default.PipPackageListProperties);
+        string allPresentJson = JsonSerializer.Serialize(allPresent, ShmueliePythonResourcesJsonSerializerContext.Default.PipPackageListProperties);
         StringWriter noOpOut = new();
         Assert.Equal(DscHostExitCodes.Success, await host.RunAsync(["pip-package-list", "test"], new StringReader(allPresentJson), noOpOut, new StringWriter(), TestContext.Current.CancellationToken));
         Assert.Equal("[]", noOpOut.ToString().Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)[1]);
@@ -74,13 +74,13 @@ public sealed class PythonBatchHandlerTests
                 new PipPackageListEntry { Name = "httpx" },
             ],
         };
-        string partialJson = JsonSerializer.Serialize(partialBatch, ShmuelieDevToolsResourcesJsonSerializerContext.Default.PipPackageListProperties);
+        string partialJson = JsonSerializer.Serialize(partialBatch, ShmueliePythonResourcesJsonSerializerContext.Default.PipPackageListProperties);
         int countBeforeTest = runner.Invocations.Count;
         StringWriter testOut = new();
         Assert.Equal(DscHostExitCodes.Success, await host.RunAsync(["pip-package-list", "test"], new StringReader(partialJson), testOut, new StringWriter(), TestContext.Current.CancellationToken));
         Assert.Equal(countBeforeTest + 1, runner.Invocations.Count);
         string[] testLines = testOut.ToString().Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
-        PipPackageListProperties? testState = JsonSerializer.Deserialize(testLines[0], ShmuelieDevToolsResourcesJsonSerializerContext.Default.PipPackageListProperties);
+        PipPackageListProperties? testState = JsonSerializer.Deserialize(testLines[0], ShmueliePythonResourcesJsonSerializerContext.Default.PipPackageListProperties);
         Assert.NotNull(testState);
         Assert.False(testState.InSync);
         Assert.Equal(["requests", "httpx"], testState.MissingPackages);
@@ -112,7 +112,7 @@ public sealed class PythonBatchHandlerTests
             DscTestResponse rpcTest = await client.ResourceTestAsync(
                 PipPackageListResource.ResourceType,
                 partialBatch,
-                ShmuelieDevToolsResourcesJsonSerializerContext.Default.PipPackageListProperties,
+                ShmueliePythonResourcesJsonSerializerContext.Default.PipPackageListProperties,
                 TestContext.Current.CancellationToken);
             Assert.True(rpcTest.InDesiredState);
             await client.ShutdownAsync(TestContext.Current.CancellationToken);
@@ -154,7 +154,7 @@ public sealed class PythonBatchHandlerTests
             .EnqueueResult(0, "Installed mypy==1.14.1\n")
             .EnqueueResult(0, finalUvList);
 
-        DscResourceHost host = DevToolsHostFactory.Create(runner);
+        DscResourceHost host = PythonHostFactory.Create(runner);
 
         // 1. All-present no-op
         UvToolListProperties allPresent = new()
@@ -165,7 +165,7 @@ public sealed class PythonBatchHandlerTests
                 new UvToolListEntry { Name = "black" },
             ],
         };
-        string allPresentJson = JsonSerializer.Serialize(allPresent, ShmuelieDevToolsResourcesJsonSerializerContext.Default.UvToolListProperties);
+        string allPresentJson = JsonSerializer.Serialize(allPresent, ShmueliePythonResourcesJsonSerializerContext.Default.UvToolListProperties);
         StringWriter noOpOut = new();
         Assert.Equal(DscHostExitCodes.Success, await host.RunAsync(["uv-tool-list", "test"], new StringReader(allPresentJson), noOpOut, new StringWriter(), TestContext.Current.CancellationToken));
         Assert.Equal("[]", noOpOut.ToString().Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)[1]);
@@ -181,13 +181,13 @@ public sealed class PythonBatchHandlerTests
                 new UvToolListEntry { Name = "mypy", Version = "1.14.1", Python = "3.13" },
             ],
         };
-        string batchJson = JsonSerializer.Serialize(batch, ShmuelieDevToolsResourcesJsonSerializerContext.Default.UvToolListProperties);
+        string batchJson = JsonSerializer.Serialize(batch, ShmueliePythonResourcesJsonSerializerContext.Default.UvToolListProperties);
         int beforeTest = runner.Invocations.Count;
         StringWriter testOut = new();
         Assert.Equal(DscHostExitCodes.Success, await host.RunAsync(["uv-tool-list", "test"], new StringReader(batchJson), testOut, new StringWriter(), TestContext.Current.CancellationToken));
         Assert.Equal(beforeTest + 1, runner.Invocations.Count);
         string[] testLines = testOut.ToString().Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
-        UvToolListProperties? testState = JsonSerializer.Deserialize(testLines[0], ShmuelieDevToolsResourcesJsonSerializerContext.Default.UvToolListProperties);
+        UvToolListProperties? testState = JsonSerializer.Deserialize(testLines[0], ShmueliePythonResourcesJsonSerializerContext.Default.UvToolListProperties);
         Assert.NotNull(testState);
         Assert.False(testState.InSync);
         Assert.Equal(["black", "mypy"], testState.MissingTools);

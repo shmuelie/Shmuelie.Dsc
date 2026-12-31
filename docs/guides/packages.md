@@ -51,6 +51,7 @@ description: Overview of all Shmuelie.Dsc core libraries, resource provider pack
 | `Shmuelie.Dsc.Resources.Shmuelie.Chocolatey` | `Shmuelie.Dsc.Chocolatey/{ChocoInstaller}` |
 | `Shmuelie.Dsc.Resources.Shmuelie.GitHub` | `Shmuelie.Dsc.GitHub/{GitHubCliConfig,GitHubCliExtension,GitHubCliAlias,GitHubCliGitCredential,GitHubReleaseAsset}` |
 | `Shmuelie.Dsc.Resources.Shmuelie.Copilot` | `Shmuelie.Dsc.Copilot/{CopilotPlugin,CopilotMarketplace,CopilotConfig}` |
+| `Shmuelie.Dsc.Resources.Shmuelie.Python` | `Shmuelie.Dsc.Python/{PythonRuntime,UvTool,UvToolList,PipPackage,PipPackageList}` |
 
 ## DSC v3 Resource `.NET` Tools (Dual CLI & JSON-RPC)
 
@@ -67,3 +68,4 @@ description: Overview of all Shmuelie.Dsc core libraries, resource provider pack
 | `Shmuelie.Dsc.Tools.Chocolatey` | `shmuelie-dsc-chocolatey` | `Shmuelie.Dsc.Chocolatey/{ChocoInstaller}` |
 | `Shmuelie.Dsc.Tools.GitHub` | `shmuelie-dsc-github` | `Shmuelie.Dsc.GitHub/{GitHubCliConfig,GitHubCliExtension,GitHubCliAlias,GitHubCliGitCredential,GitHubReleaseAsset}` |
 | `Shmuelie.Dsc.Tools.Copilot` | `shmuelie-dsc-copilot` | `Shmuelie.Dsc.Copilot/{CopilotPlugin,CopilotMarketplace,CopilotConfig}` |
+| `Shmuelie.Dsc.Tools.Python` | `shmuelie-dsc-python` | `Shmuelie.Dsc.Python/{PythonRuntime,UvTool,UvToolList,PipPackage,PipPackageList}` |

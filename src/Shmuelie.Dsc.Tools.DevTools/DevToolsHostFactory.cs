@@ -13,18 +13,13 @@ internal static class DevToolsHostFactory
         string version = typeof(DevToolsHostFactory).Assembly.GetName().Version?.ToString(3) ?? "2.0.0";
 
         return new DscResourceHostBuilder(ExecutableName, version)
-            .AddResource(new UvToolHandler(runner))
-            .AddResource(new UvToolListHandler(runner))
             .AddResource(new NuGetSourceHandler(runner))
-            .AddResource(new PythonRuntimeHandler(runner))
             .AddResource(new ClaudeMcpServersHandler(runner))
             .AddResource(new VsCodeUserProfileHandler())
             .AddResource(new EdgeLocalStateFlagsHandler())
             .AddResource(new NpmUserConfigHandler())
             .AddResource(new NpmPackageHandler(runner))
             .AddResource(new NpmPackageListHandler(runner))
-            .AddResource(new PipPackageHandler(runner))
-            .AddResource(new PipPackageListHandler(runner))
             .Build();
     }
 

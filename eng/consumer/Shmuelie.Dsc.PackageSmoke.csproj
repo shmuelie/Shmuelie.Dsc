@@ -41,6 +41,7 @@
     <Version_Shmuelie_Dsc_Resources_Shmuelie_Chocolatey Condition="'$(Version_Shmuelie_Dsc_Resources_Shmuelie_Chocolatey)' == ''">$(DscPackageVersion)</Version_Shmuelie_Dsc_Resources_Shmuelie_Chocolatey>
     <Version_Shmuelie_Dsc_Resources_Shmuelie_GitHub Condition="'$(Version_Shmuelie_Dsc_Resources_Shmuelie_GitHub)' == ''">$(DscPackageVersion)</Version_Shmuelie_Dsc_Resources_Shmuelie_GitHub>
     <Version_Shmuelie_Dsc_Resources_Shmuelie_Copilot Condition="'$(Version_Shmuelie_Dsc_Resources_Shmuelie_Copilot)' == ''">$(DscPackageVersion)</Version_Shmuelie_Dsc_Resources_Shmuelie_Copilot>
+    <Version_Shmuelie_Dsc_Resources_Shmuelie_Python Condition="'$(Version_Shmuelie_Dsc_Resources_Shmuelie_Python)' == ''">$(DscPackageVersion)</Version_Shmuelie_Dsc_Resources_Shmuelie_Python>
     <Version_Shmuelie_Dsc_SchemaGen Condition="'$(Version_Shmuelie_Dsc_SchemaGen)' == ''">$(DscPackageVersion)</Version_Shmuelie_Dsc_SchemaGen>
   </PropertyGroup>
 
@@ -72,6 +73,7 @@
     <PackageReference Include="Shmuelie.Dsc.Resources.Shmuelie.Chocolatey" Version="$(Version_Shmuelie_Dsc_Resources_Shmuelie_Chocolatey)" />
     <PackageReference Include="Shmuelie.Dsc.Resources.Shmuelie.GitHub" Version="$(Version_Shmuelie_Dsc_Resources_Shmuelie_GitHub)" />
     <PackageReference Include="Shmuelie.Dsc.Resources.Shmuelie.Copilot" Version="$(Version_Shmuelie_Dsc_Resources_Shmuelie_Copilot)" />
+    <PackageReference Include="Shmuelie.Dsc.Resources.Shmuelie.Python" Version="$(Version_Shmuelie_Dsc_Resources_Shmuelie_Python)" />
     <PackageReference Include="Shmuelie.Dsc.SchemaGen" Version="$(Version_Shmuelie_Dsc_SchemaGen)" PrivateAssets="all" />
   </ItemGroup>
 

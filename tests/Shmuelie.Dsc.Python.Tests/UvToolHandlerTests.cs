@@ -1,12 +1,12 @@
 using System.Text.Json;
 using Shmuelie.Dsc.Hosting;
 using Shmuelie.Dsc.Json;
-using Shmuelie.Dsc.Resources.Shmuelie.DevTools;
-using Shmuelie.Dsc.Tools.DevTools;
+using Shmuelie.Dsc.Resources.Shmuelie.Python;
+using Shmuelie.Dsc.Tools.Python;
 
-namespace Shmuelie.Dsc.DevTools.Tests;
+namespace Shmuelie.Dsc.Python.Tests;
 
-public sealed class CopilotAndUvHandlerTests
+public sealed class UvToolHandlerTests
 {
     private static DscResourceContext CreateContext(string resourceType, bool whatIf = false) =>
         new(
@@ -30,14 +30,14 @@ public sealed class CopilotAndUvHandlerTests
         UvToolHandler handler = new(runner);
 
         DscTestResponse present = await handler.TestAsync(
-            ToElement(new UvToolProperties { Name = "ruff" }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.UvToolProperties),
+            ToElement(new UvToolProperties { Name = "ruff" }, ShmueliePythonResourcesJsonSerializerContext.Default.UvToolProperties),
             CreateContext(handler.ResourceType),
             TestContext.Current.CancellationToken);
         Assert.True(present.InDesiredState);
         Assert.Empty(present.DifferingProperties!);
 
         DscSetResponse installed = await handler.SetAsync(
-            ToElement(new UvToolProperties { Name = "httpie" }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.UvToolProperties),
+            ToElement(new UvToolProperties { Name = "httpie" }, ShmueliePythonResourcesJsonSerializerContext.Default.UvToolProperties),
             CreateContext(handler.ResourceType),
             TestContext.Current.CancellationToken);
         Assert.True(installed.AfterState.GetProperty("installed").GetBoolean());
