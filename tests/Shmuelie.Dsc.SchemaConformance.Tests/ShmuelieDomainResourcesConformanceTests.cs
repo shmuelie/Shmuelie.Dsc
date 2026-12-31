@@ -167,7 +167,7 @@ public sealed class ShmuelieDomainResourcesConformanceTests
             }
         }
 
-        Assert.Equal(34, resourceTypes.Count);
+        Assert.Equal(36, resourceTypes.Count);
     }
 
     [Fact]
@@ -204,6 +204,9 @@ public sealed class ShmuelieDomainResourcesConformanceTests
             (devHost, "uv-tool",
                 JsonSerializer.Serialize(new UvToolProperties { Name = "ruff", Installed = true }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.UvToolProperties),
                 """{"name":""}"""),
+            (devHost, "uv-tool-list",
+                JsonSerializer.Serialize(new UvToolListProperties { Tools = [new UvToolListEntry { Name = "ruff", Version = "0.8.4" }], InSync = true, MissingTools = [] }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.UvToolListProperties),
+                """{"tools":[]}"""),
             (devHost, "nuget-source",
                 JsonSerializer.Serialize(new NuGetSourceProperties { Name = "nuget.org", Source = "https://api.nuget.org/v3/index.json", UrlPattern = "nuget\\.org", Enabled = true }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.NuGetSourceProperties),
                 """{"enabled":true}"""),
@@ -240,6 +243,9 @@ public sealed class ShmuelieDomainResourcesConformanceTests
             (devHost, "pip-package",
                 JsonSerializer.Serialize(new PipPackageProperties { Name = "requests", Version = "2.32.0", IndexUrl = "https://pypi.org/simple", PythonExecutable = "/usr/bin/python3", Exist = true, InstalledVersion = "2.32.0" }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.PipPackageProperties),
                 """{"name":""}"""),
+            (devHost, "pip-package-list",
+                JsonSerializer.Serialize(new PipPackageListProperties { Packages = [new PipPackageListEntry { Name = "requests", Version = "2.32.0" }], IndexUrl = "https://pypi.org/simple", InSync = true, MissingPackages = [] }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.PipPackageListProperties),
+                """{"packages":[]}"""),
             (devHost, "copilot-config",
                 JsonSerializer.Serialize(new CopilotConfigProperties { Key = "dynamicRetrieval.skills", Value = "on", Exist = true }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.CopilotConfigProperties),
                 """{"key":""}"""),
@@ -300,7 +306,7 @@ public sealed class ShmuelieDomainResourcesConformanceTests
                 """{"id":"Git.Git","pinType":"InvalidPinType"}"""),
         ];
 
-        Assert.Equal(34, cases.Length);
+        Assert.Equal(36, cases.Length);
 
         foreach ((DscResourceHost host, string command, string validJson, string invalidJson) in cases)
         {
@@ -361,6 +367,8 @@ public sealed class ShmuelieDomainResourcesConformanceTests
                 DscConfigurationResource.FromResource(new PSResourceRepositoryListResource { Name = "r32", Properties = new PSResourceRepositoryListProperties { Repositories = [new PSResourceRepositoryProperties { Name = "PSGallery", Uri = "https://www.powershellgallery.com/api/v2" }] } }, ShmueliePowerShellResourcesJsonSerializerContext.Default.PSResourceRepositoryListResource),
                 DscConfigurationResource.FromResource(new SavePSResourceResource { Name = "r33", Properties = new SavePSResourceProperties { Path = "/tmp/modules", Names = ["Pester"], Repository = "PSGallery" } }, ShmueliePowerShellResourcesJsonSerializerContext.Default.SavePSResourceResource),
                 DscConfigurationResource.FromResource(new WinGetPinResource { Name = "r34", Properties = new WinGetPinProperties { Id = "Git.Git", PinType = "Blocking" } }, ShmuelieWinGetResourcesJsonSerializerContext.Default.WinGetPinResource),
+                DscConfigurationResource.FromResource(new PipPackageListResource { Name = "r35", Properties = new PipPackageListProperties { Packages = [new PipPackageListEntry { Name = "requests" }] } }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.PipPackageListResource),
+                DscConfigurationResource.FromResource(new UvToolListResource { Name = "r36", Properties = new UvToolListProperties { Tools = [new UvToolListEntry { Name = "ruff" }] } }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.UvToolListResource),
             ],
         };
 
@@ -429,6 +437,8 @@ public sealed class ShmuelieDomainResourcesConformanceTests
                     JsonSerializer.Serialize(new CopilotMarketplaceProperties { Name = "skills", Repository = "shmuelie/skills" }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.CopilotMarketplaceProperties)),
                 (devHost, "uv-tool",
                     JsonSerializer.Serialize(new UvToolProperties { Name = "ruff" }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.UvToolProperties)),
+                (devHost, "uv-tool-list",
+                    JsonSerializer.Serialize(new UvToolListProperties { Tools = [new UvToolListEntry { Name = "ruff" }] }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.UvToolListProperties)),
                 (devHost, "nuget-source",
                     JsonSerializer.Serialize(new NuGetSourceProperties { Name = "nuget.org", Source = "https://api.nuget.org/v3/index.json" }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.NuGetSourceProperties)),
                 (devHost, "python-runtime",
@@ -453,6 +463,8 @@ public sealed class ShmuelieDomainResourcesConformanceTests
                     JsonSerializer.Serialize(new NpmPackageProperties { Name = "@scope/tool" }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.NpmPackageProperties)),
                 (devHost, "pip-package",
                     JsonSerializer.Serialize(new PipPackageProperties { Name = "requests" }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.PipPackageProperties)),
+                (devHost, "pip-package-list",
+                    JsonSerializer.Serialize(new PipPackageListProperties { Packages = [new PipPackageListEntry { Name = "requests" }] }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.PipPackageListProperties)),
                 (devHost, "copilot-config",
                     JsonSerializer.Serialize(new CopilotConfigProperties { Key = "theme", Value = "dark" }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.CopilotConfigProperties)),
                 (devHost, "github-release-asset",
@@ -497,7 +509,7 @@ public sealed class ShmuelieDomainResourcesConformanceTests
                     JsonSerializer.Serialize(new WinGetPinProperties { Id = "Git.Git", PinType = "Blocking" }, ShmuelieWinGetResourcesJsonSerializerContext.Default.WinGetPinProperties)),
             ];
 
-            Assert.Equal(34, cases.Length);
+            Assert.Equal(36, cases.Length);
 
             foreach ((DscResourceHost host, string command, string inputJson) in cases)
             {

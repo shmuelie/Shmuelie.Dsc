@@ -63,4 +63,12 @@ namespace Shmuelie.Dsc.Resources.Shmuelie.DevTools;
 [JsonSerializable(typeof(GitHubReleaseAssetResource))]
 [JsonSerializable(typeof(GitHubReleaseAssetProperties))]
 [JsonSerializable(typeof(DscTypedConfigurationDocument<GitHubReleaseAssetResource>))]
+[JsonSerializable(typeof(PipPackageListResource))]
+[JsonSerializable(typeof(PipPackageListProperties))]
+[JsonSerializable(typeof(PipPackageListEntry))]
+[JsonSerializable(typeof(DscTypedConfigurationDocument<PipPackageListResource>))]
+[JsonSerializable(typeof(UvToolListResource))]
+[JsonSerializable(typeof(UvToolListProperties))]
+[JsonSerializable(typeof(UvToolListEntry))]
+[JsonSerializable(typeof(DscTypedConfigurationDocument<UvToolListResource>))]
 public sealed partial class ShmuelieDevToolsResourcesJsonSerializerContext : JsonSerializerContext;

@@ -582,3 +582,71 @@ public sealed record GitHubReleaseAssetResource : DscConfigurationResourceBase
             : JsonSerializer.SerializeToElement(Properties, ShmuelieDevToolsResourcesJsonSerializerContext.Default.GitHubReleaseAssetProperties);
     }
 }
+
+/// <summary>
+/// Represents a <c>Shmuelie.Dsc.DevTools/PipPackageList</c> resource instance.
+/// </summary>
+public sealed record PipPackageListResource : DscConfigurationResourceBase
+{
+    /// <summary>The canonical DSC resource type identifier for batched pip packages.</summary>
+    public const string ResourceType = "Shmuelie.Dsc.DevTools/PipPackageList";
+
+    /// <summary>Initializes a new instance of the <see cref="PipPackageListResource"/> record.</summary>
+    [SetsRequiredMembers]
+    public PipPackageListResource()
+    {
+        Type = ResourceType;
+    }
+
+    /// <summary>Gets the batched pip package properties, if present.</summary>
+    [JsonPropertyName("properties")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public PipPackageListProperties? Properties { get; init; }
+
+    /// <summary>Gets the metadata object attached to this resource, if present.</summary>
+    [JsonPropertyName("metadata")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public DscMetadata? Metadata { get; init; }
+
+    /// <inheritdoc/>
+    protected override JsonElement? GetProperties()
+    {
+        return Properties is null
+            ? null
+            : JsonSerializer.SerializeToElement(Properties, ShmuelieDevToolsResourcesJsonSerializerContext.Default.PipPackageListProperties);
+    }
+}
+
+/// <summary>
+/// Represents a <c>Shmuelie.Dsc.DevTools/UvToolList</c> resource instance.
+/// </summary>
+public sealed record UvToolListResource : DscConfigurationResourceBase
+{
+    /// <summary>The canonical DSC resource type identifier for batched <c>uv</c> CLI tools.</summary>
+    public const string ResourceType = "Shmuelie.Dsc.DevTools/UvToolList";
+
+    /// <summary>Initializes a new instance of the <see cref="UvToolListResource"/> record.</summary>
+    [SetsRequiredMembers]
+    public UvToolListResource()
+    {
+        Type = ResourceType;
+    }
+
+    /// <summary>Gets the batched <c>uv</c> tool properties, if present.</summary>
+    [JsonPropertyName("properties")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public UvToolListProperties? Properties { get; init; }
+
+    /// <summary>Gets the metadata object attached to this resource, if present.</summary>
+    [JsonPropertyName("metadata")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public DscMetadata? Metadata { get; init; }
+
+    /// <inheritdoc/>
+    protected override JsonElement? GetProperties()
+    {
+        return Properties is null
+            ? null
+            : JsonSerializer.SerializeToElement(Properties, ShmuelieDevToolsResourcesJsonSerializerContext.Default.UvToolListProperties);
+    }
+}

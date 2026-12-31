@@ -295,7 +295,8 @@ internal sealed partial class PipPackageHandler(IDscToolProcessRunner processRun
             ShmuelieDevToolsResourcesJsonSerializerContext.Default.PipPackageResource);
     }
 
-    private async Task<IReadOnlyList<(string Name, string Version)>?> TryListInstalledAsync(
+    internal static async Task<IReadOnlyList<(string Name, string Version)>?> TryListInstalledAsync(
+        IDscToolProcessRunner processRunner,
         string python,
         DscResourceContext context,
         CancellationToken cancellationToken)
@@ -333,6 +334,12 @@ internal sealed partial class PipPackageHandler(IDscToolProcessRunner processRun
             throw new InvalidOperationException($"Failed to parse JSON output from pip list: {ex.Message}", ex);
         }
     }
+
+    private Task<IReadOnlyList<(string Name, string Version)>?> TryListInstalledAsync(
+        string python,
+        DscResourceContext context,
+        CancellationToken cancellationToken) =>
+        TryListInstalledAsync(processRunner, python, context, cancellationToken);
 
     private async Task InstallAsync(
         string python,
@@ -373,7 +380,7 @@ internal sealed partial class PipPackageHandler(IDscToolProcessRunner processRun
         }
     }
 
-    private string? ResolvePython(string? explicitExecutable)
+    internal static string? ResolvePython(IDscToolProcessRunner processRunner, string? explicitExecutable)
     {
         if (!string.IsNullOrWhiteSpace(explicitExecutable))
         {
@@ -406,6 +413,9 @@ internal sealed partial class PipPackageHandler(IDscToolProcessRunner processRun
         return null;
     }
 
+    private string? ResolvePython(string? explicitExecutable) =>
+        ResolvePython(processRunner, explicitExecutable);
+
     private static PipPackageProperties CreateAbsentState(PipPackageProperties desired) =>
         new()
         {
@@ -416,13 +426,28 @@ internal sealed partial class PipPackageHandler(IDscToolProcessRunner processRun
             Exist = false,
         };
 
+    internal static void ValidatePackageName(string name)
+    {
+        GitHubCliUtilities.ValidateIdentifier(name, "name");
+        if (!PipPackageNameRegex().IsMatch(name))
+        {
+            throw new DscResourceInputException($"Parameter 'name' value '{name}' is not a valid Python distribution name.");
+        }
+    }
+
+    internal static void ValidateIndexUrl(string indexUrl)
+    {
+        GitHubCliUtilities.ValidateIdentifier(indexUrl, "indexUrl");
+        if (!Uri.TryCreate(indexUrl, UriKind.Absolute, out Uri? uri)
+            || (uri.Scheme != Uri.UriSchemeHttp && uri.Scheme != Uri.UriSchemeHttps && uri.Scheme != Uri.UriSchemeFile))
+        {
+            throw new DscResourceInputException($"Parameter 'indexUrl' value '{indexUrl}' must be an absolute URL.");
+        }
+    }
+
     private static void ValidateInput(PipPackageProperties desired)
     {
-        GitHubCliUtilities.ValidateIdentifier(desired.Name, "name");
-        if (!PipPackageNameRegex().IsMatch(desired.Name))
-        {
-            throw new DscResourceInputException($"Parameter 'name' value '{desired.Name}' is not a valid Python distribution name.");
-        }
+        ValidatePackageName(desired.Name);
 
         if (desired.Version is not null)
         {
@@ -431,12 +456,7 @@ internal sealed partial class PipPackageHandler(IDscToolProcessRunner processRun
 
         if (desired.IndexUrl is not null)
         {
-            GitHubCliUtilities.ValidateIdentifier(desired.IndexUrl, "indexUrl");
-            if (!Uri.TryCreate(desired.IndexUrl, UriKind.Absolute, out Uri? uri)
-                || (uri.Scheme != Uri.UriSchemeHttp && uri.Scheme != Uri.UriSchemeHttps && uri.Scheme != Uri.UriSchemeFile))
-            {
-                throw new DscResourceInputException($"Parameter 'indexUrl' value '{desired.IndexUrl}' must be an absolute URL.");
-            }
+            ValidateIndexUrl(desired.IndexUrl);
         }
 
         if (desired.PythonExecutable is not null)
@@ -445,7 +465,7 @@ internal sealed partial class PipPackageHandler(IDscToolProcessRunner processRun
         }
     }
 
-    private static void ValidateExecutable(string value)
+    internal static void ValidateExecutable(string value)
     {
         GitHubCliUtilities.ValidateSingleLineValue(value, "pythonExecutable", allowEmpty: false);
         if (value.Trim().StartsWith('-'))
