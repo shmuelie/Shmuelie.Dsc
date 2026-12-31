@@ -1,12 +1,12 @@
 using Shmuelie.Dsc.Hosting;
 using Shmuelie.Dsc.Json;
-using Shmuelie.Dsc.Resources.Shmuelie.DevTools;
+using Shmuelie.Dsc.Resources.Shmuelie.Npm;
 
-namespace Shmuelie.Dsc.Tools.DevTools;
+namespace Shmuelie.Dsc.Tools.Npm;
 
 internal sealed class NpmPackageListHandler(IDscToolProcessRunner processRunner)
     : DscSchemaResourceHandlerBase<NpmPackageListProperties>(
-        ShmuelieDevToolsResourcesJsonSerializerContext.Default.NpmPackageListProperties)
+        ShmuelieNpmResourcesJsonSerializerContext.Default.NpmPackageListProperties)
 {
     public override string ResourceType => NpmPackageListResource.ResourceType;
 
@@ -86,7 +86,7 @@ internal sealed class NpmPackageListHandler(IDscToolProcessRunner processRunner)
             if (!installResult.Found || installResult.ExitCode != 0)
             {
                 throw new InvalidOperationException(
-                    $"npm install -g failed (exit {installResult.ExitCode}): {DevToolsHostFactory.CombineOutput(installResult).Trim()}");
+                    $"npm install -g failed (exit {installResult.ExitCode}): {NpmHostFactory.CombineOutput(installResult).Trim()}");
             }
         }
 
@@ -97,7 +97,7 @@ internal sealed class NpmPackageListHandler(IDscToolProcessRunner processRunner)
             if (!uninstallResult.Found || uninstallResult.ExitCode != 0)
             {
                 throw new InvalidOperationException(
-                    $"npm uninstall -g failed (exit {uninstallResult.ExitCode}): {DevToolsHostFactory.CombineOutput(uninstallResult).Trim()}");
+                    $"npm uninstall -g failed (exit {uninstallResult.ExitCode}): {NpmHostFactory.CombineOutput(uninstallResult).Trim()}");
             }
         }
 

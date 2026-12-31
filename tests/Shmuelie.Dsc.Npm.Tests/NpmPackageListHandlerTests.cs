@@ -4,10 +4,10 @@ using Shmuelie.Dsc.Hosting;
 using Shmuelie.Dsc.Json;
 using Shmuelie.Dsc.JsonRpc.Client;
 using Shmuelie.Dsc.JsonRpc.Server;
-using Shmuelie.Dsc.Resources.Shmuelie.DevTools;
-using Shmuelie.Dsc.Tools.DevTools;
+using Shmuelie.Dsc.Resources.Shmuelie.Npm;
+using Shmuelie.Dsc.Tools.Npm;
 
-namespace Shmuelie.Dsc.DevTools.Tests;
+namespace Shmuelie.Dsc.Npm.Tests;
 
 public sealed class NpmPackageListHandlerTests
 {
@@ -50,7 +50,7 @@ public sealed class NpmPackageListHandlerTests
             // 5. JSON-RPC test
             .EnqueueResult(0, FinalNpmListJson);
 
-        DscResourceHost host = DevToolsHostFactory.Create(runner);
+        DscResourceHost host = NpmHostFactory.Create(runner);
 
         // 1. All-present no-op (scoped package + semver range)
         NpmPackageListProperties allPresent = new()
@@ -61,7 +61,7 @@ public sealed class NpmPackageListHandlerTests
                 new NpmPackageListEntry { Name = "typescript" },
             ],
         };
-        string allPresentJson = JsonSerializer.Serialize(allPresent, ShmuelieDevToolsResourcesJsonSerializerContext.Default.NpmPackageListProperties);
+        string allPresentJson = JsonSerializer.Serialize(allPresent, ShmuelieNpmResourcesJsonSerializerContext.Default.NpmPackageListProperties);
         StringWriter noOpOut = new();
         Assert.Equal(DscHostExitCodes.Success, await host.RunAsync(["npm-package-list", "test"], new StringReader(allPresentJson), noOpOut, new StringWriter(), TestContext.Current.CancellationToken));
         Assert.Equal("[]", noOpOut.ToString().Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)[1]);
@@ -78,13 +78,13 @@ public sealed class NpmPackageListHandlerTests
                 new NpmPackageListEntry { Name = "eslint" },
             ],
         };
-        string batchJson = JsonSerializer.Serialize(batch, ShmuelieDevToolsResourcesJsonSerializerContext.Default.NpmPackageListProperties);
+        string batchJson = JsonSerializer.Serialize(batch, ShmuelieNpmResourcesJsonSerializerContext.Default.NpmPackageListProperties);
         int beforeTest = runner.Invocations.Count;
         StringWriter testOut = new();
         Assert.Equal(DscHostExitCodes.Success, await host.RunAsync(["npm-package-list", "test"], new StringReader(batchJson), testOut, new StringWriter(), TestContext.Current.CancellationToken));
         Assert.Equal(beforeTest + 1, runner.Invocations.Count);
         string[] testLines = testOut.ToString().Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
-        NpmPackageListProperties? testState = JsonSerializer.Deserialize(testLines[0], ShmuelieDevToolsResourcesJsonSerializerContext.Default.NpmPackageListProperties);
+        NpmPackageListProperties? testState = JsonSerializer.Deserialize(testLines[0], ShmuelieNpmResourcesJsonSerializerContext.Default.NpmPackageListProperties);
         Assert.NotNull(testState);
         Assert.False(testState.InSync);
         Assert.Equal(["@org/cli", "eslint"], testState.MissingPackages);
@@ -116,7 +116,7 @@ public sealed class NpmPackageListHandlerTests
             DscTestResponse rpcTest = await client.ResourceTestAsync(
                 NpmPackageListResource.ResourceType,
                 batch,
-                ShmuelieDevToolsResourcesJsonSerializerContext.Default.NpmPackageListProperties,
+                ShmuelieNpmResourcesJsonSerializerContext.Default.NpmPackageListProperties,
                 TestContext.Current.CancellationToken);
             Assert.True(rpcTest.InDesiredState);
             await client.ShutdownAsync(TestContext.Current.CancellationToken);

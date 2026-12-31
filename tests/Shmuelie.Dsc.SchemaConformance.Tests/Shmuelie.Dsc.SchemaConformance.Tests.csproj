@@ -34,6 +34,7 @@
     <ProjectReference Include="..\..\src\Shmuelie.Dsc.Resources.Shmuelie.GitHub\Shmuelie.Dsc.Resources.Shmuelie.GitHub.csproj" />
     <ProjectReference Include="..\..\src\Shmuelie.Dsc.Resources.Shmuelie.Copilot\Shmuelie.Dsc.Resources.Shmuelie.Copilot.csproj" />
     <ProjectReference Include="..\..\src\Shmuelie.Dsc.Resources.Shmuelie.Python\Shmuelie.Dsc.Resources.Shmuelie.Python.csproj" />
+    <ProjectReference Include="..\..\src\Shmuelie.Dsc.Resources.Shmuelie.Npm\Shmuelie.Dsc.Resources.Shmuelie.Npm.csproj" />
     <ProjectReference Include="..\..\src\Shmuelie.Dsc.Tools.FileSystem\Shmuelie.Dsc.Tools.FileSystem.csproj" />
     <ProjectReference Include="..\..\src\Shmuelie.Dsc.Tools.DevTools\Shmuelie.Dsc.Tools.DevTools.csproj" />
     <ProjectReference Include="..\..\src\Shmuelie.Dsc.Tools.Windows\Shmuelie.Dsc.Tools.Windows.csproj" />
@@ -46,6 +47,7 @@
     <ProjectReference Include="..\..\src\Shmuelie.Dsc.Tools.GitHub\Shmuelie.Dsc.Tools.GitHub.csproj" />
     <ProjectReference Include="..\..\src\Shmuelie.Dsc.Tools.Copilot\Shmuelie.Dsc.Tools.Copilot.csproj" />
     <ProjectReference Include="..\..\src\Shmuelie.Dsc.Tools.Python\Shmuelie.Dsc.Tools.Python.csproj" />
+    <ProjectReference Include="..\..\src\Shmuelie.Dsc.Tools.Npm\Shmuelie.Dsc.Tools.Npm.csproj" />
   </ItemGroup>
 
   <ItemGroup>

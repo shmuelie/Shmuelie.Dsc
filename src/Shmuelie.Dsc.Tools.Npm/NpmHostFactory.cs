@@ -2,23 +2,53 @@ using System.Text.Json.Serialization.Metadata;
 using Shmuelie.Dsc.Hosting;
 using Shmuelie.Dsc.Json;
 
-namespace Shmuelie.Dsc.Tools.DevTools;
+namespace Shmuelie.Dsc.Tools.Npm;
 
-internal static class GitHubCliUtilities
+internal static class NpmHostFactory
 {
+    public const string ExecutableName = "shmuelie-dsc-npm";
     public const string ExportDocumentSchemaUri = "https://aka.ms/dsc/schemas/v3/bundled/config/document.json";
 
-    public static string? ResolveGh(IDscToolProcessRunner runner)
+    public static DscResourceHost Create(IDscToolProcessRunner? processRunner = null)
     {
-        return DevToolsHostFactory.ResolveWithRefresh(runner, "gh");
+        IDscToolProcessRunner runner = processRunner ?? DscToolProcessRunner.Shared;
+        string version = typeof(NpmHostFactory).Assembly.GetName().Version?.ToString(3) ?? "1.0.0";
+
+        return new DscResourceHostBuilder(ExecutableName, version)
+            .AddResource(new NpmUserConfigHandler())
+            .AddResource(new NpmPackageHandler(runner))
+            .AddResource(new NpmPackageListHandler(runner))
+            .Build();
     }
 
-    public static string? ResolveGit(IDscToolProcessRunner runner)
+    internal static string? ResolveWithRefresh(IDscToolProcessRunner runner, string executableName)
     {
-        return DevToolsHostFactory.ResolveWithRefresh(runner, "git");
+        string? resolved = runner.ResolveExecutable(executableName);
+        if (resolved is not null)
+        {
+            return resolved;
+        }
+
+        runner.RefreshProcessPath();
+        return runner.ResolveExecutable(executableName);
     }
 
-    public static void ValidateIdentifier(string value, string parameterName, bool allowSpaces = false)
+    internal static string CombineOutput(DscToolProcessResult result)
+    {
+        if (string.IsNullOrEmpty(result.StandardError))
+        {
+            return result.StandardOutput;
+        }
+
+        if (string.IsNullOrEmpty(result.StandardOutput))
+        {
+            return result.StandardError;
+        }
+
+        return string.Concat(result.StandardOutput, "\n", result.StandardError);
+    }
+
+    internal static void ValidateIdentifier(string value, string parameterName, bool allowSpaces = false)
     {
         if (string.IsNullOrWhiteSpace(value))
         {
@@ -45,7 +75,7 @@ internal static class GitHubCliUtilities
         }
     }
 
-    public static void ValidateSingleLineValue(string value, string parameterName, bool allowEmpty)
+    internal static void ValidateSingleLineValue(string value, string parameterName, bool allowEmpty)
     {
         if (!allowEmpty && string.IsNullOrWhiteSpace(value))
         {
@@ -61,7 +91,7 @@ internal static class GitHubCliUtilities
         }
     }
 
-    public static DscConfigurationDocument CreateExportDocument<TResource>(
+    internal static DscConfigurationDocument CreateExportDocument<TResource>(
         IReadOnlyList<TResource> resources,
         JsonTypeInfo<TResource> typeInfo)
         where TResource : DscConfigurationResourceBase
@@ -79,7 +109,7 @@ internal static class GitHubCliUtilities
         };
     }
 
-    public static DscConfigurationDocument EmptyExportDocument()
+    internal static DscConfigurationDocument EmptyExportDocument()
     {
         return new DscConfigurationDocument
         {

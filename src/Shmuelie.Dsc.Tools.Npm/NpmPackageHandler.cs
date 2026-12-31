@@ -3,13 +3,13 @@ using System.Text.Json;
 using System.Text.RegularExpressions;
 using Shmuelie.Dsc.Hosting;
 using Shmuelie.Dsc.Json;
-using Shmuelie.Dsc.Resources.Shmuelie.DevTools;
+using Shmuelie.Dsc.Resources.Shmuelie.Npm;
 
-namespace Shmuelie.Dsc.Tools.DevTools;
+namespace Shmuelie.Dsc.Tools.Npm;
 
 internal sealed partial class NpmPackageHandler(IDscToolProcessRunner processRunner)
     : DscSchemaResourceHandlerBase<NpmPackageProperties>(
-        ShmuelieDevToolsResourcesJsonSerializerContext.Default.NpmPackageProperties),
+        ShmuelieNpmResourcesJsonSerializerContext.Default.NpmPackageProperties),
       IDscResourceHandler
 {
     public override string ResourceType => NpmPackageResource.ResourceType;
@@ -302,7 +302,7 @@ internal sealed partial class NpmPackageHandler(IDscToolProcessRunner processRun
         if (npm is null)
         {
             await context.TraceAsync(DscMessageLevel.Information, "npm CLI was not found on PATH; exporting 0 global packages.", cancellationToken).ConfigureAwait(false);
-            return GitHubCliUtilities.EmptyExportDocument();
+            return NpmHostFactory.EmptyExportDocument();
         }
 
         IReadOnlyDictionary<string, string> installed = await ListGlobalPackagesAsync(npm, cancellationToken).ConfigureAwait(false);
@@ -322,9 +322,9 @@ internal sealed partial class NpmPackageHandler(IDscToolProcessRunner processRun
             });
         }
 
-        return GitHubCliUtilities.CreateExportDocument(
+        return NpmHostFactory.CreateExportDocument(
             resources,
-            ShmuelieDevToolsResourcesJsonSerializerContext.Default.NpmPackageResource);
+            ShmuelieNpmResourcesJsonSerializerContext.Default.NpmPackageResource);
     }
 
     internal static async Task<IReadOnlyDictionary<string, string>> ListGlobalPackagesAsync(
@@ -340,7 +340,7 @@ internal sealed partial class NpmPackageHandler(IDscToolProcessRunner processRun
 
         if (!result.Found)
         {
-            throw new InvalidOperationException($"Failed to invoke npm CLI: {DevToolsHostFactory.CombineOutput(result).Trim()}");
+            throw new InvalidOperationException($"Failed to invoke npm CLI: {NpmHostFactory.CombineOutput(result).Trim()}");
         }
 
         string stdout = result.StandardOutput;
@@ -352,7 +352,7 @@ internal sealed partial class NpmPackageHandler(IDscToolProcessRunner processRun
             }
 
             // npm list -g exits non-zero with empty output only on unexpected failure
-            throw new InvalidOperationException($"npm list -g failed (exit {result.ExitCode}): {DevToolsHostFactory.CombineOutput(result).Trim()}");
+            throw new InvalidOperationException($"npm list -g failed (exit {result.ExitCode}): {NpmHostFactory.CombineOutput(result).Trim()}");
         }
 
         try
@@ -391,7 +391,7 @@ internal sealed partial class NpmPackageHandler(IDscToolProcessRunner processRun
         if (!result.Found || result.ExitCode != 0)
         {
             throw new InvalidOperationException(
-                $"npm install -g '{spec}' failed (exit {result.ExitCode}): {DevToolsHostFactory.CombineOutput(result).Trim()}");
+                $"npm install -g '{spec}' failed (exit {result.ExitCode}): {NpmHostFactory.CombineOutput(result).Trim()}");
         }
     }
 
@@ -405,7 +405,7 @@ internal sealed partial class NpmPackageHandler(IDscToolProcessRunner processRun
         if (!result.Found || result.ExitCode != 0)
         {
             throw new InvalidOperationException(
-                $"npm uninstall -g '{name}' failed (exit {result.ExitCode}): {DevToolsHostFactory.CombineOutput(result).Trim()}");
+                $"npm uninstall -g '{name}' failed (exit {result.ExitCode}): {NpmHostFactory.CombineOutput(result).Trim()}");
         }
     }
 
@@ -423,14 +423,14 @@ internal sealed partial class NpmPackageHandler(IDscToolProcessRunner processRun
             return processRunner.ResolveExecutable("npm.cmd") ?? processRunner.ResolveExecutable("npm");
         }
 
-        return DevToolsHostFactory.ResolveWithRefresh(processRunner, "npm");
+        return NpmHostFactory.ResolveWithRefresh(processRunner, "npm");
     }
 
     private string? ResolveNpm() => ResolveNpm(processRunner);
 
     internal static void ValidatePackageName(string name)
     {
-        GitHubCliUtilities.ValidateIdentifier(name, "name");
+        NpmHostFactory.ValidateIdentifier(name, "name");
         DscToolProcessRunner.ValidateShellSafeArgument(name, "name");
         if (!NpmPackageNameRegex().IsMatch(name))
         {
@@ -440,7 +440,7 @@ internal sealed partial class NpmPackageHandler(IDscToolProcessRunner processRun
 
     internal static void ValidateVersion(string version)
     {
-        GitHubCliUtilities.ValidateSingleLineValue(version, "version", allowEmpty: false);
+        NpmHostFactory.ValidateSingleLineValue(version, "version", allowEmpty: false);
         string trimmedVersion = version.Trim();
         if (trimmedVersion.StartsWith('-'))
         {
@@ -452,7 +452,7 @@ internal sealed partial class NpmPackageHandler(IDscToolProcessRunner processRun
 
     internal static void ValidateRegistry(string registry)
     {
-        GitHubCliUtilities.ValidateIdentifier(registry, "registry");
+        NpmHostFactory.ValidateIdentifier(registry, "registry");
         DscToolProcessRunner.ValidateShellSafeArgument(registry, "registry");
         if (!Uri.TryCreate(registry, UriKind.Absolute, out Uri? uri)
             || (uri.Scheme != Uri.UriSchemeHttp && uri.Scheme != Uri.UriSchemeHttps))

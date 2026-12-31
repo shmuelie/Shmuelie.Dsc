@@ -1,15 +1,15 @@
 using System.Text.RegularExpressions;
 using Shmuelie.Dsc.Hosting;
 using Shmuelie.Dsc.Json;
-using Shmuelie.Dsc.Resources.Shmuelie.DevTools;
+using Shmuelie.Dsc.Resources.Shmuelie.Npm;
 
-namespace Shmuelie.Dsc.Tools.DevTools;
+namespace Shmuelie.Dsc.Tools.Npm;
 
 internal sealed partial class NpmUserConfigHandler
     : DscSchemaResourceHandlerBase<NpmUserConfigProperties>
 {
     public NpmUserConfigHandler()
-        : base(ShmuelieDevToolsResourcesJsonSerializerContext.Default.NpmUserConfigProperties)
+        : base(ShmuelieNpmResourcesJsonSerializerContext.Default.NpmUserConfigProperties)
     {
     }
 

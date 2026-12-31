@@ -7,8 +7,8 @@
     <OutputType>Exe</OutputType>
     <ToolCommandName>shmuelie-dsc-devtools</ToolCommandName>
     <RootNamespace>Shmuelie.Dsc.Tools.DevTools</RootNamespace>
-    <Description>Cross-platform DSC v3 CLI and JSON-RPC 2.0 resource tool hosting Shmuelie.Dsc.DevTools resources (NuGetSource, ClaudeMcpServers, VsCodeUserProfile, EdgeLocalStateFlags, NpmUserConfig, NpmPackage, NpmPackageList).</Description>
-    <PackageTags>$(PackageTags);Tool;DevTools;NuGet;Claude;VsCode;Edge;Npm;JsonRpc</PackageTags>
+    <Description>Cross-platform DSC v3 CLI and JSON-RPC 2.0 resource tool hosting Shmuelie.Dsc.DevTools resources (NuGetSource, ClaudeMcpServers, VsCodeUserProfile, EdgeLocalStateFlags).</Description>
+    <PackageTags>$(PackageTags);Tool;DevTools;NuGet;Claude;VsCode;Edge;JsonRpc</PackageTags>
     <PublishAot Condition="'$(StandaloneAot)' == 'true'">true</PublishAot>
     <PublishAot Condition="'$(StandaloneAot)' != 'true'">false</PublishAot>
     <PackAsTool Condition="'$(StandaloneAot)' != 'true'">true</PackAsTool>

@@ -17,9 +17,6 @@ internal static class DevToolsHostFactory
             .AddResource(new ClaudeMcpServersHandler(runner))
             .AddResource(new VsCodeUserProfileHandler())
             .AddResource(new EdgeLocalStateFlagsHandler())
-            .AddResource(new NpmUserConfigHandler())
-            .AddResource(new NpmPackageHandler(runner))
-            .AddResource(new NpmPackageListHandler(runner))
             .Build();
     }
 

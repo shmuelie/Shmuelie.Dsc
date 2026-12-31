@@ -1,9 +1,9 @@
 using System.Text.Json;
 using Shmuelie.Dsc.Hosting;
-using Shmuelie.Dsc.Resources.Shmuelie.DevTools;
-using Shmuelie.Dsc.Tools.DevTools;
+using Shmuelie.Dsc.Resources.Shmuelie.Npm;
+using Shmuelie.Dsc.Tools.Npm;
 
-namespace Shmuelie.Dsc.DevTools.Tests;
+namespace Shmuelie.Dsc.Npm.Tests;
 
 public sealed class NpmPackageHandlerTests
 {
@@ -51,14 +51,14 @@ public sealed class NpmPackageHandlerTests
             .EnqueueResult(0, SampleListJson)
             .EnqueueResult(0, "removed 1 package\n");
 
-        DscResourceHost host = DevToolsHostFactory.Create(runner);
+        DscResourceHost host = NpmHostFactory.Create(runner);
         NpmPackageProperties desired = new()
         {
             Name = "@libredsc/dsc-language-server",
             Version = "1.2.3",
             Registry = "https://registry.npmjs.org/",
         };
-        string payload = JsonSerializer.Serialize(desired, ShmuelieDevToolsResourcesJsonSerializerContext.Default.NpmPackageProperties);
+        string payload = JsonSerializer.Serialize(desired, ShmuelieNpmResourcesJsonSerializerContext.Default.NpmPackageProperties);
 
         // Test absent
         StringWriter testOut = new();
@@ -78,7 +78,7 @@ public sealed class NpmPackageHandlerTests
         Assert.Contains(runner.Invocations, inv => inv.Arguments.SequenceEqual(["install", "-g", "--registry", "https://registry.npmjs.org/", "@libredsc/dsc-language-server@1.2.3"]));
 
         // Unpinned test passes for any installed version
-        string unpinnedPayload = JsonSerializer.Serialize(new NpmPackageProperties { Name = "typescript" }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.NpmPackageProperties);
+        string unpinnedPayload = JsonSerializer.Serialize(new NpmPackageProperties { Name = "typescript" }, ShmuelieNpmResourcesJsonSerializerContext.Default.NpmPackageProperties);
         StringWriter unpinnedOut = new();
         Assert.Equal(DscHostExitCodes.Success, await host.RunAsync(["npm-package", "test"], new StringReader(unpinnedPayload), unpinnedOut, new StringWriter(), TestContext.Current.CancellationToken));
         Assert.Equal("[]", unpinnedOut.ToString().Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)[1]);
@@ -99,8 +99,8 @@ public sealed class NpmPackageHandlerTests
     public async Task MissingNpm_GetReportsAbsent_SetFailsClosed()
     {
         FakeProcessRunner runner = new();
-        DscResourceHost host = DevToolsHostFactory.Create(runner);
-        string payload = JsonSerializer.Serialize(new NpmPackageProperties { Name = "typescript" }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.NpmPackageProperties);
+        DscResourceHost host = NpmHostFactory.Create(runner);
+        string payload = JsonSerializer.Serialize(new NpmPackageProperties { Name = "typescript" }, ShmuelieNpmResourcesJsonSerializerContext.Default.NpmPackageProperties);
 
         StringWriter getOut = new();
         Assert.Equal(DscHostExitCodes.Success, await host.RunAsync(["npm-package", "get"], new StringReader(payload), getOut, new StringWriter(), TestContext.Current.CancellationToken));
@@ -115,7 +115,7 @@ public sealed class NpmPackageHandlerTests
     public async Task RejectsOptionLikePackageName()
     {
         FakeProcessRunner runner = new FakeProcessRunner().WithCommand("npm", "/usr/bin/npm");
-        DscResourceHost host = DevToolsHostFactory.Create(runner);
+        DscResourceHost host = NpmHostFactory.Create(runner);
         string payload = """{"name":"--global"}""";
 
         Assert.Equal(DscHostExitCodes.InvalidInput, await host.RunAsync(["npm-package", "get"], new StringReader(payload), new StringWriter(), new StringWriter(), TestContext.Current.CancellationToken));
