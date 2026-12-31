@@ -28,12 +28,30 @@ internal sealed partial class SavePSResourceHandler(
         string modulesRoot,
         string moduleName,
         string? minimumVersion,
-        bool includePrerelease)
+        bool includePrerelease,
+        string? exactVersion = null)
     {
         string moduleDir = Path.Combine(modulesRoot, moduleName);
         if (!Directory.Exists(moduleDir))
         {
             return false;
+        }
+
+        if (!string.IsNullOrWhiteSpace(exactVersion))
+        {
+            if (!TryParsePsVersion(exactVersion, out PsVersion parsedExact))
+            {
+                return false;
+            }
+
+            string exactDir = Path.Combine(moduleDir, exactVersion.Trim());
+            if (!Directory.Exists(exactDir))
+            {
+                return false;
+            }
+
+            string exactManifestPath = Path.Combine(exactDir, $"{moduleName}.psd1");
+            return PsModuleManifestValidator.IsManifestValidOnDisk(exactManifestPath, parsedExact);
         }
 
         PsVersion? minVer = null;
@@ -60,13 +78,23 @@ internal sealed partial class SavePSResourceHandler(
                 continue;
             }
 
-            string manifestPath = Path.Combine(versionDir, $"{moduleName}.psd1");
-            if (!File.Exists(manifestPath))
+            if (minVer is not null && foundVer.CompareTo(minVer.Value) < 0)
             {
                 continue;
             }
 
-            if (minVer is null || foundVer.CompareTo(minVer.Value) >= 0)
+            string manifestPath = Path.Combine(versionDir, $"{moduleName}.psd1");
+            if (PsModuleManifestValidator.IsManifestValidOnDisk(manifestPath, foundVer))
+            {
+                return true;
+            }
+        }
+
+        // Accept flat <path>/<name>/<name>.psd1 layout when neither exact version nor minimumVersion requires a version folder
+        if (minVer is null)
+        {
+            string flatManifestPath = Path.Combine(moduleDir, $"{moduleName}.psd1");
+            if (PsModuleManifestValidator.IsManifestValidOnDisk(flatManifestPath, expectedDirectoryVersion: null))
             {
                 return true;
             }
@@ -139,7 +167,9 @@ internal sealed partial class SavePSResourceHandler(
             Path = desired.Path,
             Names = desired.Names,
             Repository = desired.Repository,
+            Version = desired.Version,
             MinimumVersion = desired.MinimumVersion,
+            IncludeXml = desired.IncludeXml ?? true,
             Prerelease = desired.Prerelease ?? false,
             TrustRepository = desired.TrustRepository ?? true,
             AcceptLicense = desired.AcceptLicense ?? true,
@@ -148,6 +178,7 @@ internal sealed partial class SavePSResourceHandler(
             SkipIfUnauthenticated = desired.SkipIfUnauthenticated ?? false,
             SkipIfUnreachable = desired.SkipIfUnreachable ?? false,
             InSync = missing.Count == 0,
+            MissingModules = missing,
         });
     }
 
@@ -192,7 +223,7 @@ internal sealed partial class SavePSResourceHandler(
 
         if (context.ExecutionType == DscExecutionKind.WhatIf)
         {
-            SavePSResourceProperties simulated = before with { InSync = true };
+            SavePSResourceProperties simulated = before with { InSync = true, MissingModules = [] };
             return new DscResourceSetResult<SavePSResourceProperties>(before, simulated, ["inSync"]);
         }
 
@@ -321,9 +352,15 @@ internal sealed partial class SavePSResourceHandler(
     {
         bool prerelease = desired.Prerelease ?? false;
         List<string> missing = [];
+        HashSet<string> seen = new(StringComparer.OrdinalIgnoreCase);
         foreach (string name in desired.Names)
         {
-            if (!IsModuleSatisfiedOnDisk(rootPath, name, desired.MinimumVersion, prerelease))
+            if (!seen.Add(name))
+            {
+                continue;
+            }
+
+            if (!IsModuleSatisfiedOnDisk(rootPath, name, desired.MinimumVersion, prerelease, desired.Version))
             {
                 missing.Add(name);
             }
@@ -357,9 +394,18 @@ internal sealed partial class SavePSResourceHandler(
         sb.Append("Path = ").Append(QuotePsString(rootPath)).Append("; ");
         sb.Append("Repository = ").Append(QuotePsString(desired.Repository)).Append("; ");
 
-        if (!string.IsNullOrWhiteSpace(desired.MinimumVersion))
+        if (!string.IsNullOrWhiteSpace(desired.Version))
+        {
+            sb.Append("Version = ").Append(QuotePsString(desired.Version.Trim())).Append("; ");
+        }
+        else if (!string.IsNullOrWhiteSpace(desired.MinimumVersion))
         {
             sb.Append("Version = ").Append(QuotePsString($"[{desired.MinimumVersion}, )")).Append("; ");
+        }
+
+        if (desired.IncludeXml ?? true)
+        {
+            sb.Append("IncludeXml = $true; ");
         }
 
         if (desired.Prerelease == true)
@@ -411,6 +457,24 @@ internal sealed partial class SavePSResourceHandler(
         foreach (string name in desired.Names)
         {
             ValidateNonOption(name, "names");
+        }
+
+        if (desired.Version is not null && desired.MinimumVersion is not null)
+        {
+            throw new DscResourceInputException("Parameters 'version' and 'minimumVersion' cannot both be specified.");
+        }
+
+        if (desired.Version is not null)
+        {
+            if (desired.Names.Count > 1)
+            {
+                throw new DscResourceInputException("Parameter 'version' can only be specified when 'names' contains a single module.");
+            }
+
+            if (!TryParsePsVersion(desired.Version, out _))
+            {
+                throw new DscResourceInputException($"Parameter 'version' value '{desired.Version}' is not a valid version.");
+            }
         }
 
         if (desired.MinimumVersion is not null && !TryParsePsVersion(desired.MinimumVersion, out _))

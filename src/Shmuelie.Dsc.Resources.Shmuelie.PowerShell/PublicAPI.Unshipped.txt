@@ -30,6 +30,12 @@ Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListResource.Meta
 Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListResource.Properties.get -> Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListProperties?
 Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListResource.Properties.init -> void
 Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListResource.PSResourceRepositoryListResource() -> void
+Shmuelie.Dsc.Resources.Shmuelie.PowerShell.SavePSResourceProperties.IncludeXml.get -> bool?
+Shmuelie.Dsc.Resources.Shmuelie.PowerShell.SavePSResourceProperties.IncludeXml.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.PowerShell.SavePSResourceProperties.MissingModules.get -> System.Collections.Generic.IReadOnlyList<string!>?
+Shmuelie.Dsc.Resources.Shmuelie.PowerShell.SavePSResourceProperties.MissingModules.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.PowerShell.SavePSResourceProperties.Version.get -> string?
+Shmuelie.Dsc.Resources.Shmuelie.PowerShell.SavePSResourceProperties.Version.init -> void
 static Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListProperties.JsonSchema.get -> string!
 static Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListProperties.operator !=(Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListProperties? left, Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListProperties? right) -> bool
 static Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListProperties.operator ==(Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListProperties? left, Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListProperties? right) -> bool

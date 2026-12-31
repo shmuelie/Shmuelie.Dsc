@@ -429,4 +429,134 @@ public sealed class PowerShellHandlerTests : IDisposable
 
         await serverTask;
     }
+
+    [Fact]
+    public async Task SavePSResource_ExactVersion_IncludeXml_ManifestValidation_FlatLayout_AndMissingModules()
+    {
+        string storePath = Path.Combine(_root, "save-parity-repos.xml");
+        string modulesDir = Path.Combine(_root, "ModulesParity");
+        Directory.CreateDirectory(modulesDir);
+
+        // 1. Flat layout (<path>/<name>/<name>.psd1) accepted when unversioned, rejected when exact version or minimumVersion specified
+        string flatDir = Path.Combine(modulesDir, "FlatMod");
+        Directory.CreateDirectory(flatDir);
+        await File.WriteAllTextAsync(Path.Combine(flatDir, "FlatMod.psm1"), "function Get-Flat {}", TestContext.Current.CancellationToken);
+        await File.WriteAllTextAsync(
+            Path.Combine(flatDir, "FlatMod.psd1"),
+            """
+            @{
+                ModuleVersion = '1.0'
+                RootModule = 'FlatMod.psm1'
+                RequiredAssemblies = @('System.Xml.Linq')
+            }
+            """,
+            TestContext.Current.CancellationToken);
+
+        Assert.True(SavePSResourceHandler.IsModuleSatisfiedOnDisk(modulesDir, "FlatMod", null, false, null));
+        Assert.False(SavePSResourceHandler.IsModuleSatisfiedOnDisk(modulesDir, "FlatMod", "1.0.0", false, null));
+        Assert.False(SavePSResourceHandler.IsModuleSatisfiedOnDisk(modulesDir, "FlatMod", null, false, "1.0.0"));
+
+        // 2. Versioned layout validates ModuleVersion (omitted patch/rev treated as 0) + local files + blocks path traversal
+        string goodDir = Path.Combine(modulesDir, "GoodMod", "2.1.0");
+        Directory.CreateDirectory(Path.Combine(goodDir, "lib"));
+        await File.WriteAllTextAsync(Path.Combine(goodDir, "GoodMod.psm1"), "function Get-Good {}", TestContext.Current.CancellationToken);
+        await File.WriteAllTextAsync(Path.Combine(goodDir, "init.ps1"), "# init", TestContext.Current.CancellationToken);
+        await File.WriteAllTextAsync(Path.Combine(goodDir, "types.ps1xml"), "<Types />", TestContext.Current.CancellationToken);
+        await File.WriteAllTextAsync(Path.Combine(goodDir, "formats.ps1xml"), "<Configuration />", TestContext.Current.CancellationToken);
+        await File.WriteAllTextAsync(Path.Combine(goodDir, "nested.psm1"), "# nested", TestContext.Current.CancellationToken);
+        await File.WriteAllTextAsync(Path.Combine(goodDir, "lib", "helper.dll"), "MZ", TestContext.Current.CancellationToken);
+        await File.WriteAllTextAsync(
+            Path.Combine(goodDir, "GoodMod.psd1"),
+            """
+            @{
+                # Leading comment
+                ModuleVersion = '2.1'
+                RootModule = 'GoodMod'
+                ScriptsToProcess = @('init.ps1')
+                TypesToProcess = 'types.ps1xml'
+                FormatsToProcess = @('formats.ps1xml')
+                NestedModules = @('nested.psm1', @{ ModuleName = 'ExternalMod'; ModuleVersion = '1.0' })
+                RequiredAssemblies = @('lib\helper.dll', 'System.Runtime')
+            }
+            """,
+            TestContext.Current.CancellationToken);
+        Assert.True(SavePSResourceHandler.IsModuleSatisfiedOnDisk(modulesDir, "GoodMod", null, false, "2.1.0"));
+
+        // Mismatched ModuleVersion fails
+        string mismatchDir = Path.Combine(modulesDir, "MismatchMod", "2.1.0");
+        Directory.CreateDirectory(mismatchDir);
+        await File.WriteAllTextAsync(Path.Combine(mismatchDir, "MismatchMod.psd1"), "@{ ModuleVersion = '2.2.0' }", TestContext.Current.CancellationToken);
+        Assert.False(SavePSResourceHandler.IsModuleSatisfiedOnDisk(modulesDir, "MismatchMod", null, false, "2.1.0"));
+
+        // Missing declared RootModule fails
+        string missingRootDir = Path.Combine(modulesDir, "MissingRoot", "1.0.0");
+        Directory.CreateDirectory(missingRootDir);
+        await File.WriteAllTextAsync(Path.Combine(missingRootDir, "MissingRoot.psd1"), "@{ ModuleVersion = '1.0.0'; RootModule = 'MissingRoot.psm1' }", TestContext.Current.CancellationToken);
+        Assert.False(SavePSResourceHandler.IsModuleSatisfiedOnDisk(modulesDir, "MissingRoot", null, false, "1.0.0"));
+
+        // Path traversal in RootModule fails even if outside file exists
+        await File.WriteAllTextAsync(Path.Combine(modulesDir, "outside.psm1"), "# outside", TestContext.Current.CancellationToken);
+        string traversalDir = Path.Combine(modulesDir, "TraversalMod", "1.0.0");
+        Directory.CreateDirectory(traversalDir);
+        await File.WriteAllTextAsync(Path.Combine(traversalDir, "TraversalMod.psd1"), "@{ ModuleVersion = '1.0.0'; RootModule = '..\\..\\outside.psm1' }", TestContext.Current.CancellationToken);
+        Assert.False(SavePSResourceHandler.IsModuleSatisfiedOnDisk(modulesDir, "TraversalMod", null, false, "1.0.0"));
+
+        // Malformed manifest fails cleanly
+        string malformedDir = Path.Combine(modulesDir, "BadSyntax", "1.0.0");
+        Directory.CreateDirectory(malformedDir);
+        await File.WriteAllTextAsync(Path.Combine(malformedDir, "BadSyntax.psd1"), "not a hashtable", TestContext.Current.CancellationToken);
+        Assert.False(SavePSResourceHandler.IsModuleSatisfiedOnDisk(modulesDir, "BadSyntax", null, false, "1.0.0"));
+
+        // 3. missingModules reports missing/invalid modules in declared order (deduplicated case-insensitively)
+        DscResourceHost host = PowerShellHostFactory.Create(new FakeProcessRunner(), storePath);
+        string diagPayload = JsonSerializer.Serialize(
+            new SavePSResourceProperties
+            {
+                Path = modulesDir,
+                Names = ["GoodMod", "MissingRoot", "missingroot", "AbsentMod"],
+                Repository = "PSGallery",
+            },
+            ShmueliePowerShellResourcesJsonSerializerContext.Default.SavePSResourceProperties);
+        StringWriter getOut = new();
+        Assert.Equal(DscHostExitCodes.Success, await host.RunAsync(["save-ps-resource", "get"], new StringReader(diagPayload), getOut, new StringWriter(), TestContext.Current.CancellationToken));
+        SavePSResourceProperties? getProps = JsonSerializer.Deserialize(getOut.ToString(), ShmueliePowerShellResourcesJsonSerializerContext.Default.SavePSResourceProperties);
+        Assert.NotNull(getProps);
+        Assert.False(getProps.InSync);
+        Assert.True(getProps.IncludeXml);
+        Assert.Equal(["MissingRoot", "AbsentMod"], getProps.MissingModules);
+
+        // 4. Validation rejects version + minimumVersion and version + multiple names
+        string bothVersionsPayload = JsonSerializer.Serialize(
+            new SavePSResourceProperties { Path = modulesDir, Names = ["ModX"], Repository = "PSGallery", Version = "1.0.0", MinimumVersion = "1.0.0" },
+            ShmueliePowerShellResourcesJsonSerializerContext.Default.SavePSResourceProperties);
+        Assert.Equal(DscHostExitCodes.InvalidInput, await host.RunAsync(["save-ps-resource", "test"], new StringReader(bothVersionsPayload), new StringWriter(), new StringWriter(), TestContext.Current.CancellationToken));
+
+        string multiVersionPayload = JsonSerializer.Serialize(
+            new SavePSResourceProperties { Path = modulesDir, Names = ["ModX", "ModY"], Repository = "PSGallery", Version = "1.0.0" },
+            ShmueliePowerShellResourcesJsonSerializerContext.Default.SavePSResourceProperties);
+        Assert.Equal(DscHostExitCodes.InvalidInput, await host.RunAsync(["save-ps-resource", "test"], new StringReader(multiVersionPayload), new StringWriter(), new StringWriter(), TestContext.Current.CancellationToken));
+
+        // 5. Exact version pin and includeXml script generation + set/what-if
+        SavePSResourceProperties exactProps = new()
+        {
+            Path = modulesDir,
+            Names = ["PinnedMod"],
+            Repository = "PSGallery",
+            Version = "3.4.5",
+            IncludeXml = true,
+        };
+        string exactScript = SavePSResourceHandler.BuildSaveScript(modulesDir, ["PinnedMod"], exactProps, null);
+        Assert.Contains("Version = '3.4.5';", exactScript, StringComparison.Ordinal);
+        Assert.DoesNotContain("[3.4.5, )", exactScript, StringComparison.Ordinal);
+        Assert.Contains("IncludeXml = $true;", exactScript, StringComparison.Ordinal);
+
+        string noXmlScript = SavePSResourceHandler.BuildSaveScript(modulesDir, ["PinnedMod"], exactProps with { IncludeXml = false }, null);
+        Assert.DoesNotContain("IncludeXml", noXmlScript, StringComparison.Ordinal);
+
+        string exactPayload = JsonSerializer.Serialize(exactProps, ShmueliePowerShellResourcesJsonSerializerContext.Default.SavePSResourceProperties);
+        StringWriter whatIfOut = new();
+        Assert.Equal(DscHostExitCodes.Success, await host.RunAsync(["save-ps-resource", "set", "--what-if"], new StringReader(exactPayload), whatIfOut, new StringWriter(), TestContext.Current.CancellationToken));
+        Assert.Contains("\"inSync\":true", whatIfOut.ToString(), StringComparison.Ordinal);
+        Assert.Contains("\"missingModules\":[]", whatIfOut.ToString(), StringComparison.Ordinal);
+    }
 }
