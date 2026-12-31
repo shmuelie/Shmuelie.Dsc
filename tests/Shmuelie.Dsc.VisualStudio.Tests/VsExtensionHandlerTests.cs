@@ -2,10 +2,10 @@ using System.Net;
 using System.Text;
 using System.Text.Json;
 using Shmuelie.Dsc.Hosting;
-using Shmuelie.Dsc.Resources.Shmuelie.Windows;
-using Shmuelie.Dsc.Tools.Windows;
+using Shmuelie.Dsc.Resources.Shmuelie.VisualStudio;
+using Shmuelie.Dsc.Tools.VisualStudio;
 
-namespace Shmuelie.Dsc.Windows.Tests;
+namespace Shmuelie.Dsc.VisualStudio.Tests;
 
 public sealed class VsExtensionHandlerTests : IDisposable
 {
@@ -103,8 +103,8 @@ public sealed class VsExtensionHandlerTests : IDisposable
             .EnqueueResult(0, vsWhereJson)
             .EnqueueResult(0, "");
 
-        DscResourceHost host = WindowsHostFactory.Create(
-            platform: new FakeWindowsPlatform(true),
+        DscResourceHost host = VisualStudioHostFactory.Create(
+            platform: new FakeVisualStudioPlatform(true),
             processRunner: runner,
             vsEnvironment: new FakeVsEnvironment(@"C:\vswhere.exe", devenvRunning: false, localAppDataDir: localAppData),
             httpClient: httpClient);
@@ -112,7 +112,7 @@ public sealed class VsExtensionHandlerTests : IDisposable
         // 1. WhatIf does not invoke VSIXInstaller
         string localPayload = JsonSerializer.Serialize(
             new VsExtensionProperties { ExtensionId = "Contoso.LocalExt", VsixPath = localVsix, ChannelId = "18" },
-            ShmuelieWindowsResourcesJsonSerializerContext.Default.VsExtensionProperties);
+            ShmuelieVisualStudioResourcesJsonSerializerContext.Default.VsExtensionProperties);
         Assert.Equal(DscHostExitCodes.Success, await host.RunAsync(["vs-extension", "set", "--what-if"], new StringReader(localPayload), new StringWriter(), new StringWriter(), TestContext.Current.CancellationToken));
         Assert.Single(runner.Invocations);
 
@@ -123,7 +123,7 @@ public sealed class VsExtensionHandlerTests : IDisposable
         // 3. Marketplace install resolves payload URL and handles exit code 1001
         string marketPayload = JsonSerializer.Serialize(
             new VsExtensionProperties { ExtensionId = "Contoso.MarketExt", MarketplaceName = "Contoso.MarketExt", ProductId = "Microsoft.VisualStudio.Product.Enterprise", ChannelId = "18" },
-            ShmuelieWindowsResourcesJsonSerializerContext.Default.VsExtensionProperties);
+            ShmuelieVisualStudioResourcesJsonSerializerContext.Default.VsExtensionProperties);
         Assert.Equal(DscHostExitCodes.Success, await host.RunAsync(["vs-extension", "set"], new StringReader(marketPayload), new StringWriter(), new StringWriter(), TestContext.Current.CancellationToken));
         Assert.Contains("https://marketplace.example.test/ext.vsix", httpHandler.RequestedUrls);
 
@@ -138,12 +138,12 @@ public sealed class VsExtensionHandlerTests : IDisposable
         // 5. Mutual exclusivity validation
         string badPayload = JsonSerializer.Serialize(
             new VsExtensionProperties { ExtensionId = "Contoso.Bad", MarketplaceName = "Contoso.Bad", VsixPath = localVsix },
-            ShmuelieWindowsResourcesJsonSerializerContext.Default.VsExtensionProperties);
+            ShmuelieVisualStudioResourcesJsonSerializerContext.Default.VsExtensionProperties);
         Assert.Equal(DscHostExitCodes.InvalidInput, await host.RunAsync(["vs-extension", "get"], new StringReader(badPayload), new StringWriter(), new StringWriter(), TestContext.Current.CancellationToken));
 
         // 6. Model round-trip
         VsExtensionResource model = new() { Name = "vse", Properties = new VsExtensionProperties { ExtensionId = "Contoso.Ext", ChannelId = "18", Exist = true, InstalledVersion = "1.0.0" } };
-        Assert.Equal(model, JsonSerializer.Deserialize(JsonSerializer.Serialize(model, ShmuelieWindowsResourcesJsonSerializerContext.Default.VsExtensionResource), ShmuelieWindowsResourcesJsonSerializerContext.Default.VsExtensionResource));
+        Assert.Equal(model, JsonSerializer.Deserialize(JsonSerializer.Serialize(model, ShmuelieVisualStudioResourcesJsonSerializerContext.Default.VsExtensionResource), ShmuelieVisualStudioResourcesJsonSerializerContext.Default.VsExtensionResource));
     }
 
     private sealed class StubHttpHandler(Dictionary<string, (HttpStatusCode Status, byte[] Body)> responses) : HttpMessageHandler

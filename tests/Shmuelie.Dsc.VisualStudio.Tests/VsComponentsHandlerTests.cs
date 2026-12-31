@@ -4,10 +4,10 @@ using Shmuelie.Dsc.Hosting;
 using Shmuelie.Dsc.Json;
 using Shmuelie.Dsc.JsonRpc.Client;
 using Shmuelie.Dsc.JsonRpc.Server;
-using Shmuelie.Dsc.Resources.Shmuelie.Windows;
-using Shmuelie.Dsc.Tools.Windows;
+using Shmuelie.Dsc.Resources.Shmuelie.VisualStudio;
+using Shmuelie.Dsc.Tools.VisualStudio;
 
-namespace Shmuelie.Dsc.Windows.Tests;
+namespace Shmuelie.Dsc.VisualStudio.Tests;
 
 public sealed class VsComponentsHandlerTests : IDisposable
 {
@@ -113,8 +113,8 @@ public sealed class VsComponentsHandlerTests : IDisposable
             // 7. second set (no-op: vswhere only, no vs_installer.exe)
             .EnqueueResult(0, vsWhereJson);
 
-        DscResourceHost host = WindowsHostFactory.Create(
-            platform: new FakeWindowsPlatform(true),
+        DscResourceHost host = VisualStudioHostFactory.Create(
+            platform: new FakeVisualStudioPlatform(true),
             processRunner: runner,
             vsEnvironment: new FakeVsEnvironment(
                 @"C:\vswhere.exe",
@@ -130,13 +130,13 @@ public sealed class VsComponentsHandlerTests : IDisposable
                 ChannelId = "18",
                 VsConfigFile = vsConfigPath,
             },
-            ShmuelieWindowsResourcesJsonSerializerContext.Default.VsComponentsProperties);
+            ShmuelieVisualStudioResourcesJsonSerializerContext.Default.VsComponentsProperties);
 
         // 1. get
         StringWriter getOut = new();
         int getExit = await host.RunAsync(["vs-components", "get"], new StringReader(input), getOut, new StringWriter(), TestContext.Current.CancellationToken);
         Assert.Equal(DscHostExitCodes.Success, getExit);
-        VsComponentsProperties? getState = JsonSerializer.Deserialize(getOut.ToString(), ShmuelieWindowsResourcesJsonSerializerContext.Default.VsComponentsProperties);
+        VsComponentsProperties? getState = JsonSerializer.Deserialize(getOut.ToString(), ShmuelieVisualStudioResourcesJsonSerializerContext.Default.VsComponentsProperties);
         Assert.NotNull(getState);
         Assert.False(getState.Configured);
         Assert.Equal(["Microsoft.VisualStudio.Workload.ManagedDesktop", "Microsoft.VisualStudio.Component.Git"], getState.MissingComponents);
@@ -157,7 +157,7 @@ public sealed class VsComponentsHandlerTests : IDisposable
         int whatIfExit = await host.RunAsync(["vs-components", "set", "--what-if"], new StringReader(input), whatIfOut, new StringWriter(), TestContext.Current.CancellationToken);
         Assert.Equal(DscHostExitCodes.Success, whatIfExit);
         string[] whatIfLines = whatIfOut.ToString().Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
-        VsComponentsProperties? simulated = JsonSerializer.Deserialize(whatIfLines[0], ShmuelieWindowsResourcesJsonSerializerContext.Default.VsComponentsProperties);
+        VsComponentsProperties? simulated = JsonSerializer.Deserialize(whatIfLines[0], ShmuelieVisualStudioResourcesJsonSerializerContext.Default.VsComponentsProperties);
         Assert.NotNull(simulated);
         Assert.True(simulated.Configured);
         Assert.Empty(simulated.MissingComponents!);
@@ -168,7 +168,7 @@ public sealed class VsComponentsHandlerTests : IDisposable
         int setExit = await host.RunAsync(["vs-components", "set"], new StringReader(input), setOut, new StringWriter(), TestContext.Current.CancellationToken);
         Assert.Equal(DscHostExitCodes.Success, setExit);
         string[] setLines = setOut.ToString().Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
-        VsComponentsProperties? after = JsonSerializer.Deserialize(setLines[0], ShmuelieWindowsResourcesJsonSerializerContext.Default.VsComponentsProperties);
+        VsComponentsProperties? after = JsonSerializer.Deserialize(setLines[0], ShmuelieVisualStudioResourcesJsonSerializerContext.Default.VsComponentsProperties);
         Assert.NotNull(after);
         Assert.True(after.Configured);
         Assert.Empty(after.MissingComponents!);
@@ -227,8 +227,8 @@ public sealed class VsComponentsHandlerTests : IDisposable
             })
             .EnqueueResult(0, vsWhereJson);
 
-        DscResourceHost host = WindowsHostFactory.Create(
-            platform: new FakeWindowsPlatform(true),
+        DscResourceHost host = VisualStudioHostFactory.Create(
+            platform: new FakeVisualStudioPlatform(true),
             processRunner: runner,
             vsEnvironment: new FakeVsEnvironment(
                 @"C:\vswhere.exe",
@@ -245,14 +245,14 @@ public sealed class VsComponentsHandlerTests : IDisposable
                 IncludeRecommended = false,
                 IncludeOptional = true,
             },
-            ShmuelieWindowsResourcesJsonSerializerContext.Default.VsComponentsProperties);
+            ShmuelieVisualStudioResourcesJsonSerializerContext.Default.VsComponentsProperties);
 
         StringWriter setOut = new();
         int exit = await host.RunAsync(["vs-components", "set"], new StringReader(input), setOut, new StringWriter(), TestContext.Current.CancellationToken);
         Assert.Equal(DscHostExitCodes.Success, exit);
 
         string[] lines = setOut.ToString().Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
-        VsComponentsProperties? after = JsonSerializer.Deserialize(lines[0], ShmuelieWindowsResourcesJsonSerializerContext.Default.VsComponentsProperties);
+        VsComponentsProperties? after = JsonSerializer.Deserialize(lines[0], ShmuelieVisualStudioResourcesJsonSerializerContext.Default.VsComponentsProperties);
         Assert.NotNull(after);
         Assert.True(after.Configured);
         Assert.Empty(after.MissingComponents!);
@@ -283,8 +283,8 @@ public sealed class VsComponentsHandlerTests : IDisposable
             .EnqueueResult(0, "[]")
             .EnqueueResult(0, "[]");
 
-        DscResourceHost host = WindowsHostFactory.Create(
-            platform: new FakeWindowsPlatform(true),
+        DscResourceHost host = VisualStudioHostFactory.Create(
+            platform: new FakeVisualStudioPlatform(true),
             processRunner: runner,
             vsEnvironment: new FakeVsEnvironment(
                 @"C:\vswhere.exe",
@@ -299,12 +299,12 @@ public sealed class VsComponentsHandlerTests : IDisposable
                 ChannelId = "18",
                 Components = ["Microsoft.VisualStudio.Workload.ManagedDesktop"],
             },
-            ShmuelieWindowsResourcesJsonSerializerContext.Default.VsComponentsProperties);
+            ShmuelieVisualStudioResourcesJsonSerializerContext.Default.VsComponentsProperties);
 
         StringWriter getOut = new();
         int getExit = await host.RunAsync(["vs-components", "get"], new StringReader(input), getOut, new StringWriter(), TestContext.Current.CancellationToken);
         Assert.Equal(DscHostExitCodes.Success, getExit);
-        VsComponentsProperties? state = JsonSerializer.Deserialize(getOut.ToString(), ShmuelieWindowsResourcesJsonSerializerContext.Default.VsComponentsProperties);
+        VsComponentsProperties? state = JsonSerializer.Deserialize(getOut.ToString(), ShmuelieVisualStudioResourcesJsonSerializerContext.Default.VsComponentsProperties);
         Assert.NotNull(state);
         Assert.False(state.Configured);
         Assert.Equal(["Microsoft.VisualStudio.Workload.ManagedDesktop"], state.MissingComponents);
@@ -318,22 +318,22 @@ public sealed class VsComponentsHandlerTests : IDisposable
     [Fact]
     public async Task MissingInputAndNonWindows_ReturnExpectedExitCodes()
     {
-        DscResourceHost winHost = WindowsHostFactory.Create(
-            platform: new FakeWindowsPlatform(true),
+        DscResourceHost winHost = VisualStudioHostFactory.Create(
+            platform: new FakeVisualStudioPlatform(true),
             processRunner: new FakeProcessRunner(),
             vsEnvironment: new FakeVsEnvironment(@"C:\vswhere.exe", false, _root));
 
         int inputExit = await winHost.RunAsync(["vs-components", "get"], new StringReader("{}"), new StringWriter(), new StringWriter(), TestContext.Current.CancellationToken);
         Assert.Equal(DscHostExitCodes.InvalidInput, inputExit);
 
-        DscResourceHost nonWinHost = WindowsHostFactory.Create(
-            platform: new FakeWindowsPlatform(false),
+        DscResourceHost nonWinHost = VisualStudioHostFactory.Create(
+            platform: new FakeVisualStudioPlatform(false),
             processRunner: new FakeProcessRunner(),
             vsEnvironment: new FakeVsEnvironment(@"C:\vswhere.exe", false, _root));
 
         string validInput = JsonSerializer.Serialize(
             new VsComponentsProperties { Components = ["Microsoft.VisualStudio.Component.Git"] },
-            ShmuelieWindowsResourcesJsonSerializerContext.Default.VsComponentsProperties);
+            ShmuelieVisualStudioResourcesJsonSerializerContext.Default.VsComponentsProperties);
 
         int unsupportedExit = await nonWinHost.RunAsync(["vs-components", "get"], new StringReader(validInput), new StringWriter(), new StringWriter(), TestContext.Current.CancellationToken);
         Assert.Equal(DscHostExitCodes.Unsupported, unsupportedExit);
@@ -354,8 +354,8 @@ public sealed class VsComponentsHandlerTests : IDisposable
             .EnqueueResult(0, string.Empty)
             .EnqueueResult(0, vsWhereJson);
 
-        DscResourceHost host = WindowsHostFactory.Create(
-            platform: new FakeWindowsPlatform(true),
+        DscResourceHost host = VisualStudioHostFactory.Create(
+            platform: new FakeVisualStudioPlatform(true),
             processRunner: runner,
             vsEnvironment: new FakeVsEnvironment(
                 @"C:\vswhere.exe",
@@ -366,7 +366,7 @@ public sealed class VsComponentsHandlerTests : IDisposable
 
         string input = JsonSerializer.Serialize(
             new VsComponentsProperties { Components = ["Microsoft.VisualStudio.Component.Missing"] },
-            ShmuelieWindowsResourcesJsonSerializerContext.Default.VsComponentsProperties);
+            ShmuelieVisualStudioResourcesJsonSerializerContext.Default.VsComponentsProperties);
 
         StringWriter setErr = new();
         int setExit = await host.RunAsync(["vs-components", "set"], new StringReader(input), new StringWriter(), setErr, TestContext.Current.CancellationToken);
@@ -391,8 +391,8 @@ public sealed class VsComponentsHandlerTests : IDisposable
             .EnqueueResult(0, vsWhereJson)
             .EnqueueResult(0, vsWhereJson);
 
-        DscResourceHost host = WindowsHostFactory.Create(
-            platform: new FakeWindowsPlatform(true),
+        DscResourceHost host = VisualStudioHostFactory.Create(
+            platform: new FakeVisualStudioPlatform(true),
             processRunner: runner,
             vsEnvironment: new FakeVsEnvironment(
                 @"C:\vswhere.exe",
@@ -416,14 +416,14 @@ public sealed class VsComponentsHandlerTests : IDisposable
             DscGetResponse getResponse = await client.ResourceGetAsync(
                 VsComponentsResource.ResourceType,
                 new VsComponentsProperties { Components = ["Microsoft.VisualStudio.Component.Git"] },
-                ShmuelieWindowsResourcesJsonSerializerContext.Default.VsComponentsProperties,
+                ShmuelieVisualStudioResourcesJsonSerializerContext.Default.VsComponentsProperties,
                 TestContext.Current.CancellationToken);
             Assert.True(getResponse.ActualState.GetProperty("configured").GetBoolean());
 
             DscSetResponse whatIfResponse = await client.ResourceSetAsync(
                 VsComponentsResource.ResourceType,
                 new VsComponentsProperties { Components = ["Microsoft.VisualStudio.Component.Git", "Microsoft.VisualStudio.Workload.ManagedDesktop"] },
-                ShmuelieWindowsResourcesJsonSerializerContext.Default.VsComponentsProperties,
+                ShmuelieVisualStudioResourcesJsonSerializerContext.Default.VsComponentsProperties,
                 whatIf: true,
                 TestContext.Current.CancellationToken);
             Assert.True(whatIfResponse.AfterState.GetProperty("configured").GetBoolean());

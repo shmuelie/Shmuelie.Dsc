@@ -2,16 +2,16 @@ using System.Text.Json;
 using System.Text.RegularExpressions;
 using Shmuelie.Dsc.Hosting;
 using Shmuelie.Dsc.Json;
-using Shmuelie.Dsc.Resources.Shmuelie.Windows;
+using Shmuelie.Dsc.Resources.Shmuelie.VisualStudio;
 
-namespace Shmuelie.Dsc.Tools.Windows;
+namespace Shmuelie.Dsc.Tools.VisualStudio;
 
 internal sealed partial class VsSettingsHandler(
-    IWindowsPlatform platform,
+    IVisualStudioPlatform platform,
     IDscToolProcessRunner processRunner,
     IVsEnvironment vsEnvironment)
     : DscSchemaResourceHandlerBase<VsSettingsProperties>(
-        ShmuelieWindowsResourcesJsonSerializerContext.Default.VsSettingsProperties)
+        ShmuelieVisualStudioResourcesJsonSerializerContext.Default.VsSettingsProperties)
 {
     private const int DefaultTimeoutSeconds = 180;
 
@@ -123,7 +123,7 @@ internal sealed partial class VsSettingsHandler(
         DscResourceContext context,
         CancellationToken cancellationToken)
     {
-        WindowsHostFactory.EnsureWindows(platform, ResourceType);
+        VisualStudioHostFactory.EnsureWindows(platform, ResourceType);
         ValidateInput(desired);
         bool inSync = await EvaluateInSyncAsync(desired, context, cancellationToken).ConfigureAwait(false);
 
@@ -156,7 +156,7 @@ internal sealed partial class VsSettingsHandler(
         DscResourceContext context,
         CancellationToken cancellationToken)
     {
-        WindowsHostFactory.EnsureWindows(platform, ResourceType);
+        VisualStudioHostFactory.EnsureWindows(platform, ResourceType);
         int timeoutSeconds = ValidateInput(desired);
 
         string resolvedSettings = Path.GetFullPath(desired.SettingsFile);
@@ -283,7 +283,7 @@ internal sealed partial class VsSettingsHandler(
         if (!result.Found || result.ExitCode != 0)
         {
             throw new InvalidOperationException(
-                $"Visual Studio instance discovery failed (exit {result.ExitCode}): {WindowsHostFactory.CombineOutput(result).Trim()}");
+                $"Visual Studio instance discovery failed (exit {result.ExitCode}): {VisualStudioHostFactory.CombineOutput(result).Trim()}");
         }
 
         return SelectBestInstance(result.StandardOutput, channelId);
