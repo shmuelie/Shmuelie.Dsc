@@ -13,6 +13,7 @@ using Shmuelie.Dsc.Resources.Shmuelie.Npm;
 using Shmuelie.Dsc.Resources.Shmuelie.PowerShell;
 using Shmuelie.Dsc.Resources.Shmuelie.Python;
 using Shmuelie.Dsc.Resources.Shmuelie.Store;
+using Shmuelie.Dsc.Resources.Shmuelie.VisualStudio;
 using Shmuelie.Dsc.Resources.Shmuelie.Windows;
 using Shmuelie.Dsc.Resources.Shmuelie.WinGet;
 using Shmuelie.Dsc.Tools.Chocolatey;
@@ -25,6 +26,7 @@ using Shmuelie.Dsc.Tools.Npm;
 using Shmuelie.Dsc.Tools.PowerShell;
 using Shmuelie.Dsc.Tools.Python;
 using Shmuelie.Dsc.Tools.Store;
+using Shmuelie.Dsc.Tools.VisualStudio;
 using Shmuelie.Dsc.Tools.Windows;
 using Shmuelie.Dsc.Tools.WinGet;
 using FileSystemProgram = Shmuelie.Dsc.Tools.FileSystem.Program;
@@ -54,6 +56,7 @@ public sealed class ShmuelieDomainResourcesConformanceTests
             CopilotHostFactory.Create(),
             PythonHostFactory.Create(),
             NpmHostFactory.Create(),
+            VisualStudioHostFactory.Create(),
         ];
 
         HashSet<string> resourceTypes = new(StringComparer.Ordinal);
@@ -204,6 +207,7 @@ public sealed class ShmuelieDomainResourcesConformanceTests
         DscResourceHost copilotHost = CopilotHostFactory.Create();
         DscResourceHost pythonHost = PythonHostFactory.Create();
         DscResourceHost npmHost = NpmHostFactory.Create();
+        DscResourceHost vsHost = VisualStudioHostFactory.Create();
 
         (DscResourceHost Host, string Command, string ValidJson, string InvalidJson)[] cases =
         [
@@ -288,7 +292,7 @@ public sealed class ShmuelieDomainResourcesConformanceTests
                 JsonSerializer.Serialize(new EdgeLocalStateFlagsProperties { LocalStatePath = "/tmp/Local State", FlagsFile = "/tmp/flags.json", InSync = true }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.EdgeLocalStateFlagsProperties),
                 """{"localStatePath":"/tmp/Local State"}"""),
 
-            // Windows (4)
+            // Windows (5)
             (winHost, "registry-json-string",
                 JsonSerializer.Serialize(new RegistryJsonStringProperties { KeyPath = @"HKCU:\Software\Example", ValueName = "Layout", JsonFile = "layout.json", InSync = true }, ShmuelieWindowsResourcesJsonSerializerContext.Default.RegistryJsonStringProperties),
                 """{"keyPath":"HKCU:\\Software\\Example"}"""),
@@ -298,20 +302,22 @@ public sealed class ShmuelieDomainResourcesConformanceTests
             (winHost, "local-group-member",
                 JsonSerializer.Serialize(new LocalGroupMemberProperties { GroupName = "Hyper-V Administrators", Members = ["alice"], CurrentMembers = [@"PC\alice"] }, ShmuelieWindowsResourcesJsonSerializerContext.Default.LocalGroupMemberProperties),
                 """{"groupName":"Hyper-V Administrators","members":[]}"""),
-            (winHost, "vs-settings",
-                JsonSerializer.Serialize(new VsSettingsProperties { ProductId = "Microsoft.VisualStudio.Product.Enterprise", ChannelId = "18", SettingsFile = "vs.vssettings", TimeoutSeconds = 180, LocalAppDataDir = @"C:\Temp", InSync = true }, ShmuelieWindowsResourcesJsonSerializerContext.Default.VsSettingsProperties),
-                """{"productId":"P","channelId":"18","settingsFile":"vs.vssettings","timeoutSeconds":0}"""),
             (winHost, "environment-path",
                 JsonSerializer.Serialize(new EnvironmentPathProperties { Entry = @"C:\Tools\bin", Scope = "Machine", Position = "Append", Exist = true }, ShmuelieWindowsResourcesJsonSerializerContext.Default.EnvironmentPathProperties),
                 """{"entry":"C:\\Tools","scope":"InvalidScope"}"""),
             (winHost, "dev-drive-filters",
                 JsonSerializer.Serialize(new DevDriveFiltersProperties { DriveLetter = "D", Filters = ["PrjFlt"], Mode = "Merge", AllowedFilters = ["PrjFlt"] }, ShmuelieWindowsResourcesJsonSerializerContext.Default.DevDriveFiltersProperties),
                 """{"filters":[],"mode":"Merge"}"""),
-            (winHost, "vs-extension",
-                JsonSerializer.Serialize(new VsExtensionProperties { ExtensionId = "Contoso.Ext", ChannelId = "18", Exist = true, InstalledVersion = "1.0.0" }, ShmuelieWindowsResourcesJsonSerializerContext.Default.VsExtensionProperties),
+
+            // VisualStudio (3)
+            (vsHost, "vs-settings",
+                JsonSerializer.Serialize(new VsSettingsProperties { ProductId = "Microsoft.VisualStudio.Product.Enterprise", ChannelId = "18", SettingsFile = "vs.vssettings", TimeoutSeconds = 180, LocalAppDataDir = @"C:\Temp", InSync = true }, ShmuelieVisualStudioResourcesJsonSerializerContext.Default.VsSettingsProperties),
+                """{"productId":"P","channelId":"18","settingsFile":"vs.vssettings","timeoutSeconds":0}"""),
+            (vsHost, "vs-extension",
+                JsonSerializer.Serialize(new VsExtensionProperties { ExtensionId = "Contoso.Ext", ChannelId = "18", Exist = true, InstalledVersion = "1.0.0" }, ShmuelieVisualStudioResourcesJsonSerializerContext.Default.VsExtensionProperties),
                 """{"extensionId":""}"""),
-            (winHost, "vs-components",
-                JsonSerializer.Serialize(new VsComponentsProperties { ProductId = "Microsoft.VisualStudio.Product.Enterprise", ChannelId = "18", Components = ["Microsoft.VisualStudio.Workload.ManagedDesktop"], IncludeRecommended = true, IncludeOptional = false, Configured = true, MissingComponents = [] }, ShmuelieWindowsResourcesJsonSerializerContext.Default.VsComponentsProperties),
+            (vsHost, "vs-components",
+                JsonSerializer.Serialize(new VsComponentsProperties { ProductId = "Microsoft.VisualStudio.Product.Enterprise", ChannelId = "18", Components = ["Microsoft.VisualStudio.Workload.ManagedDesktop"], IncludeRecommended = true, IncludeOptional = false, Configured = true, MissingComponents = [] }, ShmuelieVisualStudioResourcesJsonSerializerContext.Default.VsComponentsProperties),
                 """{"components":[],"timeoutSeconds":0}"""),
 
             // Store (2)
@@ -404,11 +410,11 @@ public sealed class ShmuelieDomainResourcesConformanceTests
                 DscConfigurationResource.FromResource(new RegistryJsonStringResource { Name = "r21", Properties = new RegistryJsonStringProperties { KeyPath = @"HKCU:\Software\Example", ValueName = "V", JsonFile = "a.json" } }, ShmuelieWindowsResourcesJsonSerializerContext.Default.RegistryJsonStringResource),
                 DscConfigurationResource.FromResource(new ScheduledTaskResource { Name = "r22", Properties = new ScheduledTaskProperties { Name = "Task1", Execute = "cmd.exe" } }, ShmuelieWindowsResourcesJsonSerializerContext.Default.ScheduledTaskResource),
                 DscConfigurationResource.FromResource(new LocalGroupMemberResource { Name = "r23", Properties = new LocalGroupMemberProperties { GroupName = "Administrators", Members = ["alice"] } }, ShmuelieWindowsResourcesJsonSerializerContext.Default.LocalGroupMemberResource),
-                DscConfigurationResource.FromResource(new VsSettingsResource { Name = "r24", Properties = new VsSettingsProperties { ProductId = "Microsoft.VisualStudio.Product.Enterprise", ChannelId = "18", SettingsFile = "vs.vssettings" } }, ShmuelieWindowsResourcesJsonSerializerContext.Default.VsSettingsResource),
+                DscConfigurationResource.FromResource(new VsSettingsResource { Name = "r24", Properties = new VsSettingsProperties { ProductId = "Microsoft.VisualStudio.Product.Enterprise", ChannelId = "18", SettingsFile = "vs.vssettings" } }, ShmuelieVisualStudioResourcesJsonSerializerContext.Default.VsSettingsResource),
                 DscConfigurationResource.FromResource(new EnvironmentPathResource { Name = "r25", Properties = new EnvironmentPathProperties { Entry = @"C:\Tools\bin", Scope = "Machine" } }, ShmuelieWindowsResourcesJsonSerializerContext.Default.EnvironmentPathResource),
                 DscConfigurationResource.FromResource(new DevDriveFiltersResource { Name = "r26", Properties = new DevDriveFiltersProperties { DriveLetter = "D", Filters = ["PrjFlt"] } }, ShmuelieWindowsResourcesJsonSerializerContext.Default.DevDriveFiltersResource),
-                DscConfigurationResource.FromResource(new VsExtensionResource { Name = "r27", Properties = new VsExtensionProperties { ExtensionId = "Contoso.Ext", ChannelId = "18" } }, ShmuelieWindowsResourcesJsonSerializerContext.Default.VsExtensionResource),
-                DscConfigurationResource.FromResource(new VsComponentsResource { Name = "r39", Properties = new VsComponentsProperties { ChannelId = "18", Components = ["Microsoft.VisualStudio.Workload.ManagedDesktop"] } }, ShmuelieWindowsResourcesJsonSerializerContext.Default.VsComponentsResource),
+                DscConfigurationResource.FromResource(new VsExtensionResource { Name = "r27", Properties = new VsExtensionProperties { ExtensionId = "Contoso.Ext", ChannelId = "18" } }, ShmuelieVisualStudioResourcesJsonSerializerContext.Default.VsExtensionResource),
+                DscConfigurationResource.FromResource(new VsComponentsResource { Name = "r39", Properties = new VsComponentsProperties { ChannelId = "18", Components = ["Microsoft.VisualStudio.Workload.ManagedDesktop"] } }, ShmuelieVisualStudioResourcesJsonSerializerContext.Default.VsComponentsResource),
                 DscConfigurationResource.FromResource(new StoreAppResource { Name = "r28", Properties = new StoreAppProperties { Product = "9N0DX20HK701" } }, ShmuelieStoreResourcesJsonSerializerContext.Default.StoreAppResource),
                 DscConfigurationResource.FromResource(new StoreAppUpdatesResource { Name = "r29", Properties = new StoreAppUpdatesProperties { Filter = "Microsoft" } }, ShmuelieStoreResourcesJsonSerializerContext.Default.StoreAppUpdatesResource),
                 DscConfigurationResource.FromResource(new GitRepositoryResource { Name = "r30", Properties = new GitRepositoryProperties { Path = "/tmp/repo", Url = "https://github.com/shmuelie/demo.git" } }, ShmuelieGitResourcesJsonSerializerContext.Default.GitRepositoryResource),
@@ -463,8 +469,11 @@ public sealed class ShmuelieDomainResourcesConformanceTests
                 localGroupStore: new EmptyLocalGroupStore(),
                 scheduledTaskStore: new EmptyScheduledTaskStore(),
                 processRunner: absentRunner,
-                vsEnvironment: new EmptyVsEnvironment(Path.Combine(tempRoot, "vs-localappdata")),
                 environmentPathStore: new EmptyEnvironmentPathStore());
+            DscResourceHost vsHost = VisualStudioHostFactory.Create(
+                platform: new FakeVisualStudioPlatform(),
+                processRunner: absentRunner,
+                vsEnvironment: new EmptyVsEnvironment(Path.Combine(tempRoot, "vs-localappdata")));
             DscResourceHost storeHost = StoreHostFactory.Create(
                 platform: new FakeStorePlatform(),
                 processRunner: absentRunner);
@@ -538,23 +547,25 @@ public sealed class ShmuelieDomainResourcesConformanceTests
                 (devHost, "edge-local-state-flags",
                     JsonSerializer.Serialize(new EdgeLocalStateFlagsProperties { LocalStatePath = Path.Combine(tempRoot, "missing-local-state"), FlagsFile = sampleFlagsJson }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.EdgeLocalStateFlagsProperties)),
 
-                // Windows (4)
+                // Windows (5)
                 (winHost, "registry-json-string",
                     JsonSerializer.Serialize(new RegistryJsonStringProperties { KeyPath = @"HKCU:\Software\ShmuelieAbsentTest", ValueName = "Layout", JsonFile = sampleJson }, ShmuelieWindowsResourcesJsonSerializerContext.Default.RegistryJsonStringProperties)),
                 (winHost, "scheduled-task",
                     JsonSerializer.Serialize(new ScheduledTaskProperties { Name = "ShmuelieAbsentTask", Execute = "cmd.exe" }, ShmuelieWindowsResourcesJsonSerializerContext.Default.ScheduledTaskProperties)),
                 (winHost, "local-group-member",
                     JsonSerializer.Serialize(new LocalGroupMemberProperties { GroupName = "Hyper-V Administrators", Members = ["alice"] }, ShmuelieWindowsResourcesJsonSerializerContext.Default.LocalGroupMemberProperties)),
-                (winHost, "vs-settings",
-                    JsonSerializer.Serialize(new VsSettingsProperties { ProductId = "Microsoft.VisualStudio.Product.Enterprise", ChannelId = "18", SettingsFile = sampleVsSettings, LocalAppDataDir = Path.Combine(tempRoot, "vs-localappdata") }, ShmuelieWindowsResourcesJsonSerializerContext.Default.VsSettingsProperties)),
                 (winHost, "environment-path",
                     JsonSerializer.Serialize(new EnvironmentPathProperties { Entry = @"C:\MissingTools\bin", Scope = "User" }, ShmuelieWindowsResourcesJsonSerializerContext.Default.EnvironmentPathProperties)),
                 (winHost, "dev-drive-filters",
                     JsonSerializer.Serialize(new DevDriveFiltersProperties { DriveLetter = "D", Filters = ["PrjFlt"] }, ShmuelieWindowsResourcesJsonSerializerContext.Default.DevDriveFiltersProperties)),
-                (winHost, "vs-extension",
-                    JsonSerializer.Serialize(new VsExtensionProperties { ExtensionId = "Contoso.MissingExt", ChannelId = "18" }, ShmuelieWindowsResourcesJsonSerializerContext.Default.VsExtensionProperties)),
-                (winHost, "vs-components",
-                    JsonSerializer.Serialize(new VsComponentsProperties { ChannelId = "18", Components = ["Microsoft.VisualStudio.Workload.ManagedDesktop"] }, ShmuelieWindowsResourcesJsonSerializerContext.Default.VsComponentsProperties)),
+
+                // VisualStudio (3)
+                (vsHost, "vs-settings",
+                    JsonSerializer.Serialize(new VsSettingsProperties { ProductId = "Microsoft.VisualStudio.Product.Enterprise", ChannelId = "18", SettingsFile = sampleVsSettings, LocalAppDataDir = Path.Combine(tempRoot, "vs-localappdata") }, ShmuelieVisualStudioResourcesJsonSerializerContext.Default.VsSettingsProperties)),
+                (vsHost, "vs-extension",
+                    JsonSerializer.Serialize(new VsExtensionProperties { ExtensionId = "Contoso.MissingExt", ChannelId = "18" }, ShmuelieVisualStudioResourcesJsonSerializerContext.Default.VsExtensionProperties)),
+                (vsHost, "vs-components",
+                    JsonSerializer.Serialize(new VsComponentsProperties { ChannelId = "18", Components = ["Microsoft.VisualStudio.Workload.ManagedDesktop"] }, ShmuelieVisualStudioResourcesJsonSerializerContext.Default.VsComponentsProperties)),
 
                 // Store (2)
                 (storeHost, "app",
@@ -635,6 +646,11 @@ public sealed class ShmuelieDomainResourcesConformanceTests
     }
 
     private sealed class FakeWindowsPlatform : IWindowsPlatform
+    {
+        public bool IsWindows => true;
+    }
+
+    private sealed class FakeVisualStudioPlatform : IVisualStudioPlatform
     {
         public bool IsWindows => true;
     }

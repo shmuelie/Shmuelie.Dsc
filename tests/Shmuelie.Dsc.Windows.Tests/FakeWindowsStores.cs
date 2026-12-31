@@ -92,24 +92,6 @@ internal sealed class FakeScheduledTaskStore : IScheduledTaskStore
     }
 }
 
-internal sealed class FakeVsEnvironment(
-    string? vsWherePath,
-    bool devenvRunning,
-    string localAppDataDir,
-    string? vsInstallerPath = null,
-    string? vsInstancesRootPath = null) : IVsEnvironment
-{
-    public string? ResolveVsWherePath() => vsWherePath;
-
-    public string? ResolveVsInstallerPath() => vsInstallerPath;
-
-    public string GetVsInstancesRootPath() => vsInstancesRootPath ?? Path.Combine(localAppDataDir, "_Instances");
-
-    public bool IsDevenvRunning(string devenvPath) => devenvRunning;
-
-    public string GetDefaultLocalAppDataDir() => localAppDataDir;
-}
-
 internal sealed class FakeProcessRunner : IDscToolProcessRunner
 {
     private readonly Queue<Func<string, IReadOnlyList<string>, TimeSpan?, DscToolProcessResult>> _handlers = new();

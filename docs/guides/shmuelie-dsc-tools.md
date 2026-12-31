@@ -209,3 +209,14 @@ Expand-Archive .\shmuelie-dsc-fs-win-x64.zip -DestinationPath C:\Tools\DscResour
 | `Shmuelie.Dsc.Npm/NpmUserConfig` | `npm-user-config` | Manage `.npmrc` registry and scoped auth lines while preserving unrelated directives (`path`, `registry`, `authLines`, `inSync`). |
 | `Shmuelie.Dsc.Npm/NpmPackage` | `npm-package` | Manage a single global npm package (`name`, `version`, `registry`, `_exist`, `installedVersion`; supports `delete` & `export`). |
 | `Shmuelie.Dsc.Npm/NpmPackageList` | `npm-package-list` | Reconcile multiple global npm packages in a single `npm list -g --depth=0 --json` probe and `npm install -g` call (`packages`, `registry`, read-only `inSync` & `missingPackages`). |
+
+## Visual Studio (`Shmuelie.Dsc.VisualStudio/*`)
+
+- **Tool:** `Shmuelie.Dsc.Tools.VisualStudio` (`shmuelie-dsc-vs`, Windows runtime; builds/packs cross-platform and returns exit code `3` / `Unsupported` on non-Windows)
+- **Provider Models:** `Shmuelie.Dsc.Resources.Shmuelie.VisualStudio` (cross-platform `net10.0` / `net11.0`)
+
+| Resource Type | Subcommand | Description |
+| --- | --- | --- |
+| `Shmuelie.Dsc.VisualStudio/VsSettings` | `vs-settings` | Idempotently import a `.vssettings` file into a Visual Studio instance discovered via `vswhere.exe` with running-`devenv.exe` protection, bounded timeout, and SHA-256 stamp tracking (`productId`, `channelId`, `settingsFile`). |
+| `Shmuelie.Dsc.VisualStudio/VsExtension` | `vs-extension` | Install and uninstall Visual Studio Marketplace or local `.vsix` extensions via `vswhere.exe` and `VSIXInstaller.exe` (`extensionId`, `marketplaceName`, `vsixPath`, `productId`, `channelId`, `_exist`, `installedVersion`; supports `delete`). |
+| `Shmuelie.Dsc.VisualStudio/VsComponents` | `vs-components` | Converge Visual Studio workloads and components from a `.vsconfig` file or explicit component list via `vswhere.exe`, instance `state.json`, and `vs_installer.exe modify` (`productId`, `channelId`, `installationPath`, `vsConfigFile`, `components`, `includeRecommended`, `includeOptional`, `timeoutSeconds`, `configured`, `missingComponents`, `_restartRequired`). |

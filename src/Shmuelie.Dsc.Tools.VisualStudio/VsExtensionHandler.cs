@@ -5,9 +5,9 @@ using System.Text.Json.Serialization;
 using System.Xml.Linq;
 using Shmuelie.Dsc.Hosting;
 using Shmuelie.Dsc.Json;
-using Shmuelie.Dsc.Resources.Shmuelie.Windows;
+using Shmuelie.Dsc.Resources.Shmuelie.VisualStudio;
 
-namespace Shmuelie.Dsc.Tools.Windows;
+namespace Shmuelie.Dsc.Tools.VisualStudio;
 
 internal sealed class VsGalleryQueryRequest
 {
@@ -72,12 +72,12 @@ internal sealed class VsGalleryFile
 internal sealed partial class VsGalleryJsonSerializerContext : JsonSerializerContext;
 
 internal sealed class VsExtensionHandler(
-    IWindowsPlatform platform,
+    IVisualStudioPlatform platform,
     IDscToolProcessRunner processRunner,
     IVsEnvironment vsEnvironment,
     HttpClient? httpClient = null)
     : DscSchemaResourceHandlerBase<VsExtensionProperties>(
-        ShmuelieWindowsResourcesJsonSerializerContext.Default.VsExtensionProperties)
+        ShmuelieVisualStudioResourcesJsonSerializerContext.Default.VsExtensionProperties)
 {
     private const string MarketplaceQueryUrl = "https://marketplace.visualstudio.com/_apis/public/gallery/extensionquery?api-version=7.2-preview.1";
     private const int ExitAlreadyInstalled = 1001;
@@ -182,7 +182,7 @@ internal sealed class VsExtensionHandler(
         DscResourceContext context,
         CancellationToken cancellationToken)
     {
-        WindowsHostFactory.EnsureWindows(platform, ResourceType);
+        VisualStudioHostFactory.EnsureWindows(platform, ResourceType);
         ValidateInput(desired);
 
         VsSettingsHandler.VsInstanceInfo? instance = await ResolveInstanceAsync(desired, cancellationToken).ConfigureAwait(false);
@@ -233,7 +233,7 @@ internal sealed class VsExtensionHandler(
         DscResourceContext context,
         CancellationToken cancellationToken)
     {
-        WindowsHostFactory.EnsureWindows(platform, ResourceType);
+        VisualStudioHostFactory.EnsureWindows(platform, ResourceType);
         ValidateInput(desired);
         DscResourceTestResult<VsExtensionProperties> test = await TestCoreAsync(desired, context, cancellationToken).ConfigureAwait(false);
         if (test.InDesiredState)
@@ -270,7 +270,7 @@ internal sealed class VsExtensionHandler(
         DscResourceContext context,
         CancellationToken cancellationToken)
     {
-        WindowsHostFactory.EnsureWindows(platform, ResourceType);
+        VisualStudioHostFactory.EnsureWindows(platform, ResourceType);
         ValidateInput(desired);
         VsExtensionProperties actual = await GetCoreAsync(desired, context, cancellationToken).ConfigureAwait(false);
         if (actual.Exist != true)
@@ -346,7 +346,7 @@ internal sealed class VsExtensionHandler(
             }
 
             throw new InvalidOperationException(
-                $"VSIXInstaller failed installing '{desired.ExtensionId}' (exit {result.ExitCode}): {WindowsHostFactory.CombineOutput(result).Trim()}");
+                $"VSIXInstaller failed installing '{desired.ExtensionId}' (exit {result.ExitCode}): {VisualStudioHostFactory.CombineOutput(result).Trim()}");
         }
         finally
         {
@@ -387,7 +387,7 @@ internal sealed class VsExtensionHandler(
         }
 
         throw new InvalidOperationException(
-            $"VSIXInstaller failed uninstalling '{extensionId}' (exit {result.ExitCode}): {WindowsHostFactory.CombineOutput(result).Trim()}");
+            $"VSIXInstaller failed uninstalling '{extensionId}' (exit {result.ExitCode}): {VisualStudioHostFactory.CombineOutput(result).Trim()}");
     }
 
     private async Task<string> ResolveMarketplaceVsixUrlAsync(string itemName, CancellationToken cancellationToken)

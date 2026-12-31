@@ -2,16 +2,16 @@ using System.Text.Json;
 using System.Text.RegularExpressions;
 using Shmuelie.Dsc.Hosting;
 using Shmuelie.Dsc.Json;
-using Shmuelie.Dsc.Resources.Shmuelie.Windows;
+using Shmuelie.Dsc.Resources.Shmuelie.VisualStudio;
 
-namespace Shmuelie.Dsc.Tools.Windows;
+namespace Shmuelie.Dsc.Tools.VisualStudio;
 
 internal sealed partial class VsComponentsHandler(
-    IWindowsPlatform platform,
+    IVisualStudioPlatform platform,
     IDscToolProcessRunner processRunner,
     IVsEnvironment vsEnvironment)
     : DscSchemaResourceHandlerBase<VsComponentsProperties>(
-        ShmuelieWindowsResourcesJsonSerializerContext.Default.VsComponentsProperties)
+        ShmuelieVisualStudioResourcesJsonSerializerContext.Default.VsComponentsProperties)
 {
     private const int DefaultTimeoutSeconds = 1800;
     private const int ExitCodeRebootRequired = 3010;
@@ -148,7 +148,7 @@ internal sealed partial class VsComponentsHandler(
         DscResourceContext context,
         CancellationToken cancellationToken)
     {
-        WindowsHostFactory.EnsureWindows(platform, ResourceType);
+        VisualStudioHostFactory.EnsureWindows(platform, ResourceType);
         ValidatedRequest request = ValidateAndResolveRequest(desired);
 
         (VsSettingsHandler.VsInstanceInfo? instance, HashSet<string> vsWherePackages) =
@@ -191,7 +191,7 @@ internal sealed partial class VsComponentsHandler(
         DscResourceContext context,
         CancellationToken cancellationToken)
     {
-        WindowsHostFactory.EnsureWindows(platform, ResourceType);
+        VisualStudioHostFactory.EnsureWindows(platform, ResourceType);
         ValidatedRequest request = ValidateAndResolveRequest(desired);
 
         (VsSettingsHandler.VsInstanceInfo? instance, HashSet<string> vsWherePackages) =
@@ -261,7 +261,7 @@ internal sealed partial class VsComponentsHandler(
         if (!result.Found || (result.ExitCode != 0 && result.ExitCode != ExitCodeRebootRequired))
         {
             throw new InvalidOperationException(
-                $"vs_installer.exe modify failed (exit {result.ExitCode}): {WindowsHostFactory.CombineOutput(result).Trim()}");
+                $"vs_installer.exe modify failed (exit {result.ExitCode}): {VisualStudioHostFactory.CombineOutput(result).Trim()}");
         }
 
         bool rebootRequired = result.ExitCode == ExitCodeRebootRequired;

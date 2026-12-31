@@ -43,6 +43,7 @@
     <Version_Shmuelie_Dsc_Resources_Shmuelie_Copilot Condition="'$(Version_Shmuelie_Dsc_Resources_Shmuelie_Copilot)' == ''">$(DscPackageVersion)</Version_Shmuelie_Dsc_Resources_Shmuelie_Copilot>
     <Version_Shmuelie_Dsc_Resources_Shmuelie_Python Condition="'$(Version_Shmuelie_Dsc_Resources_Shmuelie_Python)' == ''">$(DscPackageVersion)</Version_Shmuelie_Dsc_Resources_Shmuelie_Python>
     <Version_Shmuelie_Dsc_Resources_Shmuelie_Npm Condition="'$(Version_Shmuelie_Dsc_Resources_Shmuelie_Npm)' == ''">$(DscPackageVersion)</Version_Shmuelie_Dsc_Resources_Shmuelie_Npm>
+    <Version_Shmuelie_Dsc_Resources_Shmuelie_VisualStudio Condition="'$(Version_Shmuelie_Dsc_Resources_Shmuelie_VisualStudio)' == ''">$(DscPackageVersion)</Version_Shmuelie_Dsc_Resources_Shmuelie_VisualStudio>
     <Version_Shmuelie_Dsc_SchemaGen Condition="'$(Version_Shmuelie_Dsc_SchemaGen)' == ''">$(DscPackageVersion)</Version_Shmuelie_Dsc_SchemaGen>
   </PropertyGroup>
 
@@ -76,6 +77,7 @@
     <PackageReference Include="Shmuelie.Dsc.Resources.Shmuelie.Copilot" Version="$(Version_Shmuelie_Dsc_Resources_Shmuelie_Copilot)" />
     <PackageReference Include="Shmuelie.Dsc.Resources.Shmuelie.Python" Version="$(Version_Shmuelie_Dsc_Resources_Shmuelie_Python)" />
     <PackageReference Include="Shmuelie.Dsc.Resources.Shmuelie.Npm" Version="$(Version_Shmuelie_Dsc_Resources_Shmuelie_Npm)" />
+    <PackageReference Include="Shmuelie.Dsc.Resources.Shmuelie.VisualStudio" Version="$(Version_Shmuelie_Dsc_Resources_Shmuelie_VisualStudio)" />
     <PackageReference Include="Shmuelie.Dsc.SchemaGen" Version="$(Version_Shmuelie_Dsc_SchemaGen)" PrivateAssets="all" />
   </ItemGroup>
 

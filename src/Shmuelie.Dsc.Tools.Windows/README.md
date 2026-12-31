@@ -22,8 +22,5 @@ shmuelie-dsc-windows manifest export --dir ./manifests
 - `Shmuelie.Dsc.Windows/RegistryJsonString` (`registry-json-string`)
 - `Shmuelie.Dsc.Windows/ScheduledTask` (`scheduled-task`)
 - `Shmuelie.Dsc.Windows/LocalGroupMember` (`local-group-member`)
-- `Shmuelie.Dsc.Windows/VsSettings` (`vs-settings`)
 - `Shmuelie.Dsc.Windows/EnvironmentPath` (`environment-path`)
 - `Shmuelie.Dsc.Windows/DevDriveFilters` (`dev-drive-filters`)
-- `Shmuelie.Dsc.Windows/VsExtension` (`vs-extension`)
-- `Shmuelie.Dsc.Windows/VsComponents` (`vs-components`)
