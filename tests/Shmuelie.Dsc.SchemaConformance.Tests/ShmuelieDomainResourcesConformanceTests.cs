@@ -2,6 +2,7 @@ using System.Text.Json;
 using Corvus.Text.Json.Validator;
 using Shmuelie.Dsc.Hosting;
 using Shmuelie.Dsc.Json;
+using Shmuelie.Dsc.Resources.Shmuelie.Chocolatey;
 using Shmuelie.Dsc.Resources.Shmuelie.DevTools;
 using Shmuelie.Dsc.Resources.Shmuelie.DotNet;
 using Shmuelie.Dsc.Resources.Shmuelie.FileSystem;
@@ -10,6 +11,7 @@ using Shmuelie.Dsc.Resources.Shmuelie.PowerShell;
 using Shmuelie.Dsc.Resources.Shmuelie.Store;
 using Shmuelie.Dsc.Resources.Shmuelie.Windows;
 using Shmuelie.Dsc.Resources.Shmuelie.WinGet;
+using Shmuelie.Dsc.Tools.Chocolatey;
 using Shmuelie.Dsc.Tools.DevTools;
 using Shmuelie.Dsc.Tools.DotNet;
 using Shmuelie.Dsc.Tools.Git;
@@ -39,6 +41,7 @@ public sealed class ShmuelieDomainResourcesConformanceTests
             PowerShellHostFactory.Create(),
             WinGetHostFactory.Create(),
             DotNetHostFactory.Create(),
+            ChocolateyHostFactory.Create(),
         ];
 
         HashSet<string> resourceTypes = new(StringComparer.Ordinal);
@@ -170,7 +173,7 @@ public sealed class ShmuelieDomainResourcesConformanceTests
             }
         }
 
-        Assert.Equal(39, resourceTypes.Count);
+        Assert.Equal(40, resourceTypes.Count);
     }
 
     [Fact]
@@ -184,6 +187,7 @@ public sealed class ShmuelieDomainResourcesConformanceTests
         DscResourceHost psHost = PowerShellHostFactory.Create();
         DscResourceHost wingetHost = WinGetHostFactory.Create();
         DscResourceHost dotnetHost = DotNetHostFactory.Create();
+        DscResourceHost chocoHost = ChocolateyHostFactory.Create();
 
         (DscResourceHost Host, string Command, string ValidJson, string InvalidJson)[] cases =
         [
@@ -319,9 +323,14 @@ public sealed class ShmuelieDomainResourcesConformanceTests
             (dotnetHost, "dotnet-tool",
                 JsonSerializer.Serialize(new DotNetToolProperties { PackageId = "dotnet-ef", Version = "9.0.1", Exist = true, InstalledVersion = "9.0.1", InSync = true, MissingTools = [] }, ShmuelieDotNetResourcesJsonSerializerContext.Default.DotNetToolProperties),
                 """{"packageId":"","tools":[]}"""),
+
+            // Chocolatey (1)
+            (chocoHost, "choco-installer",
+                JsonSerializer.Serialize(new ChocoInstallerProperties { InstallDirectory = ChocoInstallerProperties.DefaultInstallDirectory, Version = "2.4.1", Installed = true, ExecutablePath = @"C:\ProgramData\chocolatey\bin\choco.exe", InstalledVersion = "2.4.1" }, ShmuelieChocolateyResourcesJsonSerializerContext.Default.ChocoInstallerProperties),
+                """{"installDirectory":"","unknownProp":true}"""),
         ];
 
-        Assert.Equal(39, cases.Length);
+        Assert.Equal(40, cases.Length);
 
         foreach ((DscResourceHost host, string command, string validJson, string invalidJson) in cases)
         {
@@ -387,6 +396,7 @@ public sealed class ShmuelieDomainResourcesConformanceTests
                 DscConfigurationResource.FromResource(new UvToolListResource { Name = "r36", Properties = new UvToolListProperties { Tools = [new UvToolListEntry { Name = "ruff" }] } }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.UvToolListResource),
                 DscConfigurationResource.FromResource(new NpmPackageListResource { Name = "r37", Properties = new NpmPackageListProperties { Packages = [new NpmPackageListEntry { Name = "@scope/tool" }] } }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.NpmPackageListResource),
                 DscConfigurationResource.FromResource(new DotNetToolResource { Name = "r38", Properties = new DotNetToolProperties { PackageId = "dotnet-ef", Version = "9.0.1" } }, ShmuelieDotNetResourcesJsonSerializerContext.Default.DotNetToolResource),
+                DscConfigurationResource.FromResource(new ChocoInstallerResource { Name = "r40", Properties = new ChocoInstallerProperties { InstallDirectory = ChocoInstallerProperties.DefaultInstallDirectory } }, ShmuelieChocolateyResourcesJsonSerializerContext.Default.ChocoInstallerResource),
             ],
         };
 
@@ -438,6 +448,7 @@ public sealed class ShmuelieDomainResourcesConformanceTests
             DscResourceHost psHost = PowerShellHostFactory.Create(absentRunner, Path.Combine(tempRoot, "missing-ps-repos.xml"));
             DscResourceHost wingetHost = WinGetHostFactory.Create(new FakeWinGetPlatform(), absentRunner);
             DscResourceHost dotnetHost = DotNetHostFactory.Create(absentRunner);
+            DscResourceHost chocoHost = ChocolateyHostFactory.Create(new FakeChocolateyPlatform(), absentRunner);
 
             (DscResourceHost Host, string Command, string InputJson)[] cases =
             [
@@ -534,9 +545,13 @@ public sealed class ShmuelieDomainResourcesConformanceTests
                 // DotNet (1)
                 (dotnetHost, "dotnet-tool",
                     JsonSerializer.Serialize(new DotNetToolProperties { PackageId = "dotnet-ef" }, ShmuelieDotNetResourcesJsonSerializerContext.Default.DotNetToolProperties)),
+
+                // Chocolatey (1)
+                (chocoHost, "choco-installer",
+                    JsonSerializer.Serialize(new ChocoInstallerProperties(), ShmuelieChocolateyResourcesJsonSerializerContext.Default.ChocoInstallerProperties)),
             ];
 
-            Assert.Equal(39, cases.Length);
+            Assert.Equal(40, cases.Length);
 
             foreach ((DscResourceHost host, string command, string inputJson) in cases)
             {
@@ -596,6 +611,19 @@ public sealed class ShmuelieDomainResourcesConformanceTests
     private sealed class FakeWinGetPlatform : IWinGetPlatform
     {
         public bool IsWindows => true;
+    }
+
+    private sealed class FakeChocolateyPlatform : IChocolateyPlatform
+    {
+        public bool IsWindows => true;
+
+        public string? GetEnvironmentVariable(string name, EnvironmentVariableTarget target) => null;
+
+        public void SetEnvironmentVariable(string name, string? value, EnvironmentVariableTarget target)
+        {
+        }
+
+        public bool FileExists(string path) => false;
     }
 
     private sealed class EmptyRegistryStore : IWindowsRegistryStore

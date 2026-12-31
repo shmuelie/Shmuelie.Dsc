@@ -38,6 +38,7 @@
     <Version_Shmuelie_Dsc_Resources_Shmuelie_PowerShell Condition="'$(Version_Shmuelie_Dsc_Resources_Shmuelie_PowerShell)' == ''">$(DscPackageVersion)</Version_Shmuelie_Dsc_Resources_Shmuelie_PowerShell>
     <Version_Shmuelie_Dsc_Resources_Shmuelie_WinGet Condition="'$(Version_Shmuelie_Dsc_Resources_Shmuelie_WinGet)' == ''">$(DscPackageVersion)</Version_Shmuelie_Dsc_Resources_Shmuelie_WinGet>
     <Version_Shmuelie_Dsc_Resources_Shmuelie_DotNet Condition="'$(Version_Shmuelie_Dsc_Resources_Shmuelie_DotNet)' == ''">$(DscPackageVersion)</Version_Shmuelie_Dsc_Resources_Shmuelie_DotNet>
+    <Version_Shmuelie_Dsc_Resources_Shmuelie_Chocolatey Condition="'$(Version_Shmuelie_Dsc_Resources_Shmuelie_Chocolatey)' == ''">$(DscPackageVersion)</Version_Shmuelie_Dsc_Resources_Shmuelie_Chocolatey>
     <Version_Shmuelie_Dsc_SchemaGen Condition="'$(Version_Shmuelie_Dsc_SchemaGen)' == ''">$(DscPackageVersion)</Version_Shmuelie_Dsc_SchemaGen>
   </PropertyGroup>
 
@@ -66,6 +67,7 @@
     <PackageReference Include="Shmuelie.Dsc.Resources.Shmuelie.PowerShell" Version="$(Version_Shmuelie_Dsc_Resources_Shmuelie_PowerShell)" />
     <PackageReference Include="Shmuelie.Dsc.Resources.Shmuelie.WinGet" Version="$(Version_Shmuelie_Dsc_Resources_Shmuelie_WinGet)" />
     <PackageReference Include="Shmuelie.Dsc.Resources.Shmuelie.DotNet" Version="$(Version_Shmuelie_Dsc_Resources_Shmuelie_DotNet)" />
+    <PackageReference Include="Shmuelie.Dsc.Resources.Shmuelie.Chocolatey" Version="$(Version_Shmuelie_Dsc_Resources_Shmuelie_Chocolatey)" />
     <PackageReference Include="Shmuelie.Dsc.SchemaGen" Version="$(Version_Shmuelie_Dsc_SchemaGen)" PrivateAssets="all" />
   </ItemGroup>
 
