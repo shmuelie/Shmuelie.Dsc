@@ -92,15 +92,6 @@ internal sealed class FakeScheduledTaskStore : IScheduledTaskStore
     }
 }
 
-internal sealed class FakeVsEnvironment(string? vsWherePath, bool devenvRunning, string localAppDataDir) : IVsEnvironment
-{
-    public string? ResolveVsWherePath() => vsWherePath;
-
-    public bool IsDevenvRunning(string devenvPath) => devenvRunning;
-
-    public string GetDefaultLocalAppDataDir() => localAppDataDir;
-}
-
 internal sealed class FakeProcessRunner : IDscToolProcessRunner
 {
     private readonly Queue<Func<string, IReadOnlyList<string>, TimeSpan?, DscToolProcessResult>> _handlers = new();
@@ -110,6 +101,12 @@ internal sealed class FakeProcessRunner : IDscToolProcessRunner
     public FakeProcessRunner EnqueueResult(int exitCode, string stdout = "", string stderr = "", bool found = true)
     {
         _handlers.Enqueue((_, _, _) => new DscToolProcessResult(exitCode, stdout, stderr, found));
+        return this;
+    }
+
+    public FakeProcessRunner EnqueueHandler(Func<string, IReadOnlyList<string>, TimeSpan?, DscToolProcessResult> handler)
+    {
+        _handlers.Enqueue(handler);
         return this;
     }
 

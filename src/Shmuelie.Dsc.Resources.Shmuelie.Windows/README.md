@@ -7,7 +7,5 @@ Strongly-typed, NativeAOT-compatible .NET 10 & .NET 11 DSC v3 resource models an
 - `RegistryJsonStringResource` / `RegistryJsonStringProperties` (`Shmuelie.Dsc.Windows/RegistryJsonString`)
 - `ScheduledTaskResource` / `ScheduledTaskProperties` (`Shmuelie.Dsc.Windows/ScheduledTask`)
 - `LocalGroupMemberResource` / `LocalGroupMemberProperties` (`Shmuelie.Dsc.Windows/LocalGroupMember`)
-- `VsSettingsResource` / `VsSettingsProperties` (`Shmuelie.Dsc.Windows/VsSettings`)
 - `EnvironmentPathResource` / `EnvironmentPathProperties` (`Shmuelie.Dsc.Windows/EnvironmentPath`)
 - `DevDriveFiltersResource` / `DevDriveFiltersProperties` (`Shmuelie.Dsc.Windows/DevDriveFilters`)
-- `VsExtensionResource` / `VsExtensionProperties` (`Shmuelie.Dsc.Windows/VsExtension`)

@@ -52,15 +52,6 @@ internal interface IWindowsPrincipalResolver
     string? TryResolveToSid(string principal);
 }
 
-internal interface IVsEnvironment
-{
-    string? ResolveVsWherePath();
-
-    bool IsDevenvRunning(string devenvPath);
-
-    string GetDefaultLocalAppDataDir();
-}
-
 internal interface IEnvironmentPathStore
 {
     string? GetRawPath(string scope);
@@ -81,30 +72,25 @@ internal static class WindowsHostFactory
         ILocalGroupStore? localGroupStore = null,
         IScheduledTaskStore? scheduledTaskStore = null,
         IDscToolProcessRunner? processRunner = null,
-        IVsEnvironment? vsEnvironment = null,
         IWindowsPrincipalResolver? principalResolver = null,
-        IEnvironmentPathStore? environmentPathStore = null,
-        HttpClient? httpClient = null)
+        IEnvironmentPathStore? environmentPathStore = null)
     {
         IWindowsPlatform effectivePlatform = platform ?? DefaultWindowsPlatform.Shared;
         IDscToolProcessRunner effectiveRunner = processRunner ?? DscToolProcessRunner.Shared;
         IWindowsRegistryStore effectiveRegistry = registryStore ?? NativeWindowsRegistryStore.Shared;
         ILocalGroupStore effectiveGroups = localGroupStore ?? NativeLocalGroupStore.Shared;
         IScheduledTaskStore effectiveTasks = scheduledTaskStore ?? new SchtasksScheduledTaskStore(effectiveRunner);
-        IVsEnvironment effectiveVsEnv = vsEnvironment ?? new DefaultVsEnvironment(effectiveRunner);
         IWindowsPrincipalResolver effectivePrincipals = principalResolver ?? NativeWindowsPrincipalResolver.Shared;
         IEnvironmentPathStore effectiveEnvPath = environmentPathStore ?? NativeEnvironmentPathStore.Shared;
 
-        string version = typeof(WindowsHostFactory).Assembly.GetName().Version?.ToString(3) ?? "1.0.0";
+        string version = typeof(WindowsHostFactory).Assembly.GetName().Version?.ToString(3) ?? "2.0.0";
 
         return new DscResourceHostBuilder(ExecutableName, version)
             .AddResource(new RegistryJsonStringHandler(effectivePlatform, effectiveRegistry))
             .AddResource(new ScheduledTaskHandler(effectivePlatform, effectiveTasks, effectivePrincipals))
             .AddResource(new LocalGroupMemberHandler(effectivePlatform, effectiveGroups))
-            .AddResource(new VsSettingsHandler(effectivePlatform, effectiveRunner, effectiveVsEnv))
             .AddResource(new EnvironmentPathHandler(effectivePlatform, effectiveEnvPath))
             .AddResource(new DevDriveFiltersHandler(effectivePlatform, effectiveRunner))
-            .AddResource(new VsExtensionHandler(effectivePlatform, effectiveRunner, effectiveVsEnv, httpClient))
             .Build();
     }
 

@@ -1,5 +1,4 @@
 using System.ComponentModel;
-using System.Diagnostics;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Xml;
@@ -649,67 +648,4 @@ internal sealed partial class NativeWindowsPrincipalResolver : IWindowsPrincipal
 
     [LibraryImport("kernel32.dll")]
     private static partial nint LocalFree(nint hMem);
-}
-
-internal sealed class DefaultVsEnvironment(IDscToolProcessRunner processRunner) : IVsEnvironment
-{
-    public string? ResolveVsWherePath()
-    {
-        string? programFilesX86 = Environment.GetEnvironmentVariable("ProgramFiles(x86)");
-        if (!string.IsNullOrWhiteSpace(programFilesX86))
-        {
-            string candidate = Path.Combine(programFilesX86, "Microsoft Visual Studio", "Installer", "vswhere.exe");
-            if (File.Exists(candidate))
-            {
-                return candidate;
-            }
-        }
-
-        string? resolved = processRunner.ResolveExecutable("vswhere");
-        if (resolved is not null)
-        {
-            return resolved;
-        }
-
-        processRunner.RefreshProcessPath();
-        return processRunner.ResolveExecutable("vswhere");
-    }
-
-    public bool IsDevenvRunning(string devenvPath)
-    {
-        string targetFull = Path.GetFullPath(devenvPath);
-        foreach (Process proc in Process.GetProcessesByName("devenv"))
-        {
-            try
-            {
-                string? procPath = proc.MainModule?.FileName;
-                if (!string.IsNullOrWhiteSpace(procPath)
-                    && string.Equals(Path.GetFullPath(procPath), targetFull, StringComparison.OrdinalIgnoreCase))
-                {
-                    return true;
-                }
-            }
-            catch
-            {
-                // Ignore inaccessible processes owned by other sessions.
-            }
-            finally
-            {
-                proc.Dispose();
-            }
-        }
-
-        return false;
-    }
-
-    public string GetDefaultLocalAppDataDir()
-    {
-        string? envVal = Environment.GetEnvironmentVariable("LOCALAPPDATA");
-        if (!string.IsNullOrWhiteSpace(envVal))
-        {
-            return envVal;
-        }
-
-        return Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
-    }
 }

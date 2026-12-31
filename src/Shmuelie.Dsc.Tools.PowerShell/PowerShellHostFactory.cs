@@ -19,6 +19,7 @@ internal static class PowerShellHostFactory
 
         return new DscResourceHostBuilder(ExecutableName, version)
             .AddResource(new PSResourceRepositoryHandler(store))
+            .AddResource(new PSResourceRepositoryListHandler(store))
             .AddResource(new SavePSResourceHandler(runner, store))
             .Build();
     }

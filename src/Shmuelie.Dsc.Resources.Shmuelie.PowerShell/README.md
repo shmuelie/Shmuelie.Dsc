@@ -5,4 +5,5 @@ Strongly-typed, NativeAOT-compatible .NET 10 & .NET 11 DSC v3 resource models an
 ## Resource Types
 
 - `PSResourceRepositoryResource` / `PSResourceRepositoryProperties` (`Shmuelie.Dsc.PowerShell/PSResourceRepository`)
+- `PSResourceRepositoryListResource` / `PSResourceRepositoryListProperties` (`Shmuelie.Dsc.PowerShell/PSResourceRepositoryList`)
 - `SavePSResourceResource` / `SavePSResourceProperties` (`Shmuelie.Dsc.PowerShell/SavePSResource`)

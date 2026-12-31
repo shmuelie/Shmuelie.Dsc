@@ -1,1 +1,43 @@
 #nullable enable
+~Shmuelie.Dsc.Resources.Shmuelie.PowerShell.ShmueliePowerShellResourcesJsonSerializerContext.DscTypedConfigurationDocumentPSResourceRepositoryListResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscTypedConfigurationDocument<Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListResource>>
+~Shmuelie.Dsc.Resources.Shmuelie.PowerShell.ShmueliePowerShellResourcesJsonSerializerContext.IReadOnlyListPSResourceRepositoryListResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListResource>>
+~Shmuelie.Dsc.Resources.Shmuelie.PowerShell.ShmueliePowerShellResourcesJsonSerializerContext.IReadOnlyListPSResourceRepositoryProperties.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryProperties>>
+~Shmuelie.Dsc.Resources.Shmuelie.PowerShell.ShmueliePowerShellResourcesJsonSerializerContext.PSResourceRepositoryListProperties.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListProperties>
+~Shmuelie.Dsc.Resources.Shmuelie.PowerShell.ShmueliePowerShellResourcesJsonSerializerContext.PSResourceRepositoryListResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListResource>
+const Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListResource.ResourceType = "Shmuelie.Dsc.PowerShell/PSResourceRepositoryList" -> string!
+override sealed Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListResource.Equals(Shmuelie.Dsc.Json.DscConfigurationResourceBase? other) -> bool
+override Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListProperties.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListProperties.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListProperties.ToString() -> string!
+override Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListResource.<Clone>$() -> Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListResource!
+override Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListResource.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListResource.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListResource.ToString() -> string!
+Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListProperties
+Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListProperties.<Clone>$() -> Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListProperties!
+Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListProperties.DriftedRepositories.get -> System.Collections.Generic.IReadOnlyList<string!>?
+Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListProperties.DriftedRepositories.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListProperties.Equals(Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListProperties? other) -> bool
+Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListProperties.InSync.get -> bool?
+Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListProperties.InSync.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListProperties.PSResourceRepositoryListProperties() -> void
+Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListProperties.Repositories.get -> System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryProperties!>!
+Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListProperties.Repositories.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListResource
+Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListResource.Equals(Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListResource? other) -> bool
+Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListResource.Metadata.get -> Shmuelie.Dsc.Json.DscMetadata?
+Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListResource.Metadata.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListResource.Properties.get -> Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListProperties?
+Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListResource.Properties.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListResource.PSResourceRepositoryListResource() -> void
+Shmuelie.Dsc.Resources.Shmuelie.PowerShell.SavePSResourceProperties.IncludeXml.get -> bool?
+Shmuelie.Dsc.Resources.Shmuelie.PowerShell.SavePSResourceProperties.IncludeXml.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.PowerShell.SavePSResourceProperties.MissingModules.get -> System.Collections.Generic.IReadOnlyList<string!>?
+Shmuelie.Dsc.Resources.Shmuelie.PowerShell.SavePSResourceProperties.MissingModules.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.PowerShell.SavePSResourceProperties.Version.get -> string?
+Shmuelie.Dsc.Resources.Shmuelie.PowerShell.SavePSResourceProperties.Version.init -> void
+static Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListProperties.JsonSchema.get -> string!
+static Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListProperties.operator !=(Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListProperties? left, Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListProperties? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListProperties.operator ==(Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListProperties? left, Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListProperties? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListResource.operator !=(Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListResource? left, Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListResource? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListResource.operator ==(Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListResource? left, Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListResource? right) -> bool

@@ -642,6 +642,258 @@
     "standaloneRids": ["win-x64", "win-arm64"]
   },
   {
+    "packageId": "Shmuelie.Dsc.Resources.Shmuelie.DotNet",
+    "kind": "library",
+    "repository": "shmuelie/Shmuelie.Dsc",
+    "authors": "Shmueli Englard",
+    "license": { "type": "expression", "value": "MIT" },
+    "icon": "icon.png",
+    "requirePublicApi": true,
+    "frameworks": [
+      {
+        "tfm": "net10.0",
+        "assemblies": ["Shmuelie.Dsc.Resources.Shmuelie.DotNet"],
+        "dependencies": [
+          { "id": "Shmuelie.Dsc.Json", "version": "{{version}}", "include": "", "exclude": "Build,Analyzers" }
+        ]
+      },
+      {
+        "tfm": "net11.0",
+        "assemblies": ["Shmuelie.Dsc.Resources.Shmuelie.DotNet"],
+        "dependencies": [
+          { "id": "Shmuelie.Dsc.Json", "version": "{{version}}", "include": "", "exclude": "Build,Analyzers" }
+        ]
+      }
+    ]
+  },
+  {
+    "packageId": "Shmuelie.Dsc.Tools.DotNet",
+    "kind": "dotnetTool",
+    "repository": "shmuelie/Shmuelie.Dsc",
+    "authors": "Shmueli Englard",
+    "license": { "type": "expression", "value": "MIT" },
+    "icon": "icon.png",
+    "toolCommandName": "shmuelie-dsc-dotnet",
+    "tfm": "net11.0",
+    "standaloneRids": ["win-x64", "win-arm64", "linux-x64", "linux-arm64", "osx-arm64"]
+  },
+  {
+    "packageId": "Shmuelie.Dsc.Resources.Shmuelie.Chocolatey",
+    "kind": "library",
+    "repository": "shmuelie/Shmuelie.Dsc",
+    "authors": "Shmueli Englard",
+    "license": { "type": "expression", "value": "MIT" },
+    "icon": "icon.png",
+    "requirePublicApi": true,
+    "frameworks": [
+      {
+        "tfm": "net10.0",
+        "assemblies": ["Shmuelie.Dsc.Resources.Shmuelie.Chocolatey"],
+        "dependencies": [
+          { "id": "Shmuelie.Dsc.Json", "version": "{{version}}", "include": "", "exclude": "Build,Analyzers" }
+        ]
+      },
+      {
+        "tfm": "net11.0",
+        "assemblies": ["Shmuelie.Dsc.Resources.Shmuelie.Chocolatey"],
+        "dependencies": [
+          { "id": "Shmuelie.Dsc.Json", "version": "{{version}}", "include": "", "exclude": "Build,Analyzers" }
+        ]
+      }
+    ]
+  },
+  {
+    "packageId": "Shmuelie.Dsc.Tools.Chocolatey",
+    "kind": "dotnetTool",
+    "repository": "shmuelie/Shmuelie.Dsc",
+    "authors": "Shmueli Englard",
+    "license": { "type": "expression", "value": "MIT" },
+    "icon": "icon.png",
+    "toolCommandName": "shmuelie-dsc-chocolatey",
+    "tfm": "net11.0",
+    "standaloneRids": ["win-x64", "win-arm64"]
+  },
+  {
+    "packageId": "Shmuelie.Dsc.Resources.Shmuelie.GitHub",
+    "kind": "library",
+    "repository": "shmuelie/Shmuelie.Dsc",
+    "authors": "Shmueli Englard",
+    "license": { "type": "expression", "value": "MIT" },
+    "icon": "icon.png",
+    "requirePublicApi": true,
+    "frameworks": [
+      {
+        "tfm": "net10.0",
+        "assemblies": ["Shmuelie.Dsc.Resources.Shmuelie.GitHub"],
+        "dependencies": [
+          { "id": "Shmuelie.Dsc.Json", "version": "{{version}}", "include": "", "exclude": "Build,Analyzers" }
+        ]
+      },
+      {
+        "tfm": "net11.0",
+        "assemblies": ["Shmuelie.Dsc.Resources.Shmuelie.GitHub"],
+        "dependencies": [
+          { "id": "Shmuelie.Dsc.Json", "version": "{{version}}", "include": "", "exclude": "Build,Analyzers" }
+        ]
+      }
+    ]
+  },
+  {
+    "packageId": "Shmuelie.Dsc.Tools.GitHub",
+    "kind": "dotnetTool",
+    "repository": "shmuelie/Shmuelie.Dsc",
+    "authors": "Shmueli Englard",
+    "license": { "type": "expression", "value": "MIT" },
+    "icon": "icon.png",
+    "toolCommandName": "shmuelie-dsc-github",
+    "tfm": "net11.0",
+    "standaloneRids": ["win-x64", "win-arm64", "linux-x64", "linux-arm64", "osx-arm64"]
+  },
+  {
+    "packageId": "Shmuelie.Dsc.Resources.Shmuelie.Copilot",
+    "kind": "library",
+    "repository": "shmuelie/Shmuelie.Dsc",
+    "authors": "Shmueli Englard",
+    "license": { "type": "expression", "value": "MIT" },
+    "icon": "icon.png",
+    "requirePublicApi": true,
+    "frameworks": [
+      {
+        "tfm": "net10.0",
+        "assemblies": ["Shmuelie.Dsc.Resources.Shmuelie.Copilot"],
+        "dependencies": [
+          { "id": "Shmuelie.Dsc.Json", "version": "{{version}}", "include": "", "exclude": "Build,Analyzers" }
+        ]
+      },
+      {
+        "tfm": "net11.0",
+        "assemblies": ["Shmuelie.Dsc.Resources.Shmuelie.Copilot"],
+        "dependencies": [
+          { "id": "Shmuelie.Dsc.Json", "version": "{{version}}", "include": "", "exclude": "Build,Analyzers" }
+        ]
+      }
+    ]
+  },
+  {
+    "packageId": "Shmuelie.Dsc.Tools.Copilot",
+    "kind": "dotnetTool",
+    "repository": "shmuelie/Shmuelie.Dsc",
+    "authors": "Shmueli Englard",
+    "license": { "type": "expression", "value": "MIT" },
+    "icon": "icon.png",
+    "toolCommandName": "shmuelie-dsc-copilot",
+    "tfm": "net11.0",
+    "standaloneRids": ["win-x64", "win-arm64", "linux-x64", "linux-arm64", "osx-arm64"]
+  },
+  {
+    "packageId": "Shmuelie.Dsc.Resources.Shmuelie.Python",
+    "kind": "library",
+    "repository": "shmuelie/Shmuelie.Dsc",
+    "authors": "Shmueli Englard",
+    "license": { "type": "expression", "value": "MIT" },
+    "icon": "icon.png",
+    "requirePublicApi": true,
+    "frameworks": [
+      {
+        "tfm": "net10.0",
+        "assemblies": ["Shmuelie.Dsc.Resources.Shmuelie.Python"],
+        "dependencies": [
+          { "id": "Shmuelie.Dsc.Json", "version": "{{version}}", "include": "", "exclude": "Build,Analyzers" }
+        ]
+      },
+      {
+        "tfm": "net11.0",
+        "assemblies": ["Shmuelie.Dsc.Resources.Shmuelie.Python"],
+        "dependencies": [
+          { "id": "Shmuelie.Dsc.Json", "version": "{{version}}", "include": "", "exclude": "Build,Analyzers" }
+        ]
+      }
+    ]
+  },
+  {
+    "packageId": "Shmuelie.Dsc.Tools.Python",
+    "kind": "dotnetTool",
+    "repository": "shmuelie/Shmuelie.Dsc",
+    "authors": "Shmueli Englard",
+    "license": { "type": "expression", "value": "MIT" },
+    "icon": "icon.png",
+    "toolCommandName": "shmuelie-dsc-python",
+    "tfm": "net11.0",
+    "standaloneRids": ["win-x64", "win-arm64", "linux-x64", "linux-arm64", "osx-arm64"]
+  },
+  {
+    "packageId": "Shmuelie.Dsc.Resources.Shmuelie.Npm",
+    "kind": "library",
+    "repository": "shmuelie/Shmuelie.Dsc",
+    "authors": "Shmueli Englard",
+    "license": { "type": "expression", "value": "MIT" },
+    "icon": "icon.png",
+    "requirePublicApi": true,
+    "frameworks": [
+      {
+        "tfm": "net10.0",
+        "assemblies": ["Shmuelie.Dsc.Resources.Shmuelie.Npm"],
+        "dependencies": [
+          { "id": "Shmuelie.Dsc.Json", "version": "{{version}}", "include": "", "exclude": "Build,Analyzers" }
+        ]
+      },
+      {
+        "tfm": "net11.0",
+        "assemblies": ["Shmuelie.Dsc.Resources.Shmuelie.Npm"],
+        "dependencies": [
+          { "id": "Shmuelie.Dsc.Json", "version": "{{version}}", "include": "", "exclude": "Build,Analyzers" }
+        ]
+      }
+    ]
+  },
+  {
+    "packageId": "Shmuelie.Dsc.Tools.Npm",
+    "kind": "dotnetTool",
+    "repository": "shmuelie/Shmuelie.Dsc",
+    "authors": "Shmueli Englard",
+    "license": { "type": "expression", "value": "MIT" },
+    "icon": "icon.png",
+    "toolCommandName": "shmuelie-dsc-npm",
+    "tfm": "net11.0",
+    "standaloneRids": ["win-x64", "win-arm64", "linux-x64", "linux-arm64", "osx-arm64"]
+  },
+  {
+    "packageId": "Shmuelie.Dsc.Resources.Shmuelie.VisualStudio",
+    "kind": "library",
+    "repository": "shmuelie/Shmuelie.Dsc",
+    "authors": "Shmueli Englard",
+    "license": { "type": "expression", "value": "MIT" },
+    "icon": "icon.png",
+    "requirePublicApi": true,
+    "frameworks": [
+      {
+        "tfm": "net10.0",
+        "assemblies": ["Shmuelie.Dsc.Resources.Shmuelie.VisualStudio"],
+        "dependencies": [
+          { "id": "Shmuelie.Dsc.Json", "version": "{{version}}", "include": "", "exclude": "Build,Analyzers" }
+        ]
+      },
+      {
+        "tfm": "net11.0",
+        "assemblies": ["Shmuelie.Dsc.Resources.Shmuelie.VisualStudio"],
+        "dependencies": [
+          { "id": "Shmuelie.Dsc.Json", "version": "{{version}}", "include": "", "exclude": "Build,Analyzers" }
+        ]
+      }
+    ]
+  },
+  {
+    "packageId": "Shmuelie.Dsc.Tools.VisualStudio",
+    "kind": "dotnetTool",
+    "repository": "shmuelie/Shmuelie.Dsc",
+    "authors": "Shmueli Englard",
+    "license": { "type": "expression", "value": "MIT" },
+    "icon": "icon.png",
+    "toolCommandName": "shmuelie-dsc-vs",
+    "tfm": "net11.0",
+    "standaloneRids": ["win-x64", "win-arm64"]
+  },
+  {
     "packageId": "Shmuelie.Dsc.ResourceGen",
     "kind": "dotnetTool",
     "repository": "shmuelie/Shmuelie.Dsc",

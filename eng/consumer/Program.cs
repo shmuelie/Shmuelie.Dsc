@@ -11,11 +11,18 @@ using Shmuelie.Dsc.Resources.Appx;
 using Shmuelie.Dsc.Resources.FileSystem;
 using Shmuelie.Dsc.Resources.Git;
 using Shmuelie.Dsc.Resources.PSResourceGet;
+using Shmuelie.Dsc.Resources.Shmuelie.Chocolatey;
+using Shmuelie.Dsc.Resources.Shmuelie.Copilot;
 using Shmuelie.Dsc.Resources.Shmuelie.DevTools;
+using Shmuelie.Dsc.Resources.Shmuelie.DotNet;
 using Shmuelie.Dsc.Resources.Shmuelie.FileSystem;
 using Shmuelie.Dsc.Resources.Shmuelie.Git;
+using Shmuelie.Dsc.Resources.Shmuelie.GitHub;
+using Shmuelie.Dsc.Resources.Shmuelie.Npm;
 using Shmuelie.Dsc.Resources.Shmuelie.PowerShell;
+using Shmuelie.Dsc.Resources.Shmuelie.Python;
 using Shmuelie.Dsc.Resources.Shmuelie.Store;
+using Shmuelie.Dsc.Resources.Shmuelie.VisualStudio;
 using Shmuelie.Dsc.Resources.Shmuelie.Windows;
 using Shmuelie.Dsc.Resources.Shmuelie.WinGet;
 using Shmuelie.Dsc.Resources.VisualStudio;
@@ -99,6 +106,12 @@ DirectoryResource shmuelieDir = new()
     Properties = new DirectoryProperties { Path = "/tmp/workspace", Ensure = true }
 };
 
+NuGetSourceResource nugetSource = new()
+{
+    Name = "NuGetOrg",
+    Properties = new NuGetSourceProperties { Name = "nuget.org", Source = "https://api.nuget.org/v3/index.json" }
+};
+
 UvToolResource uvTool = new()
 {
     Name = "RuffTool",
@@ -135,6 +148,42 @@ WinGetPinResource shmuelieWinGetPin = new()
     Properties = new WinGetPinProperties { Id = "Git.Git", Source = "winget", PinType = "Blocking" }
 };
 
+DotNetToolResource shmuelieDotNetTool = new()
+{
+    Name = "DotNetEf",
+    Properties = new DotNetToolProperties { PackageId = "dotnet-ef", Version = "9.0.1" }
+};
+
+ChocoInstallerResource shmuelieChocoInstaller = new()
+{
+    Name = "Choco",
+    Properties = new ChocoInstallerProperties { InstallDirectory = ChocoInstallerProperties.DefaultInstallDirectory }
+};
+
+GitHubCliConfigResource shmuelieGitHubConfig = new()
+{
+    Name = "GhConfig",
+    Properties = new GitHubCliConfigProperties { Key = "git_protocol", Value = "ssh" }
+};
+
+CopilotConfigResource shmuelieCopilotConfig = new()
+{
+    Name = "CopilotCfg",
+    Properties = new CopilotConfigProperties { Key = "theme", Value = "dark" }
+};
+
+NpmPackageResource shmuelieNpmPkg = new()
+{
+    Name = "NpmTool",
+    Properties = new NpmPackageProperties { Name = "@scope/tool", Version = "1.0.0" }
+};
+
+VsComponentsResource shmuelieVsComp = new()
+{
+    Name = "VsWorkloads",
+    Properties = new VsComponentsProperties { ChannelId = "18", Components = ["Microsoft.VisualStudio.Workload.ManagedDesktop"] }
+};
+
 DscConfigurationDocument doc = new()
 {
     Schema = schema,
@@ -150,12 +199,19 @@ DscConfigurationDocument doc = new()
         DscConfigurationResource.FromResource(updates, WindowsUpdateResourcesJsonSerializerContext.Default.UpdateListResource),
         DscConfigurationResource.FromResource(explorer, WindowsDeveloperResourcesJsonSerializerContext.Default.WindowsExplorerResource),
         DscConfigurationResource.FromResource(shmuelieDir, ShmuelieFileSystemResourcesJsonSerializerContext.Default.DirectoryResource),
-        DscConfigurationResource.FromResource(uvTool, ShmuelieDevToolsResourcesJsonSerializerContext.Default.UvToolResource),
+        DscConfigurationResource.FromResource(nugetSource, ShmuelieDevToolsResourcesJsonSerializerContext.Default.NuGetSourceResource),
+        DscConfigurationResource.FromResource(uvTool, ShmueliePythonResourcesJsonSerializerContext.Default.UvToolResource),
         DscConfigurationResource.FromResource(regJson, ShmuelieWindowsResourcesJsonSerializerContext.Default.RegistryJsonStringResource),
         DscConfigurationResource.FromResource(storeApp, ShmuelieStoreResourcesJsonSerializerContext.Default.StoreAppResource),
         DscConfigurationResource.FromResource(shmuelieGit, ShmuelieGitResourcesJsonSerializerContext.Default.GitRepositoryResource),
         DscConfigurationResource.FromResource(shmueliePsRepo, ShmueliePowerShellResourcesJsonSerializerContext.Default.PSResourceRepositoryResource),
-        DscConfigurationResource.FromResource(shmuelieWinGetPin, ShmuelieWinGetResourcesJsonSerializerContext.Default.WinGetPinResource)
+        DscConfigurationResource.FromResource(shmuelieWinGetPin, ShmuelieWinGetResourcesJsonSerializerContext.Default.WinGetPinResource),
+        DscConfigurationResource.FromResource(shmuelieDotNetTool, ShmuelieDotNetResourcesJsonSerializerContext.Default.DotNetToolResource),
+        DscConfigurationResource.FromResource(shmuelieChocoInstaller, ShmuelieChocolateyResourcesJsonSerializerContext.Default.ChocoInstallerResource),
+        DscConfigurationResource.FromResource(shmuelieGitHubConfig, ShmuelieGitHubResourcesJsonSerializerContext.Default.GitHubCliConfigResource),
+        DscConfigurationResource.FromResource(shmuelieCopilotConfig, ShmuelieCopilotResourcesJsonSerializerContext.Default.CopilotConfigResource),
+        DscConfigurationResource.FromResource(shmuelieNpmPkg, ShmuelieNpmResourcesJsonSerializerContext.Default.NpmPackageResource),
+        DscConfigurationResource.FromResource(shmuelieVsComp, ShmuelieVisualStudioResourcesJsonSerializerContext.Default.VsComponentsResource)
     ]
 };
 
@@ -166,12 +222,12 @@ DscExportSelectionResult match = DscExportMatcher.SelectBestMatch(
     doc,
     [new DscExportCandidate("self", reparsed)]);
 
-if (match.BestMatch.Score < 0.999 || match.BestMatch.MatchedResourceCount != 16)
+if (match.BestMatch.Score < 0.999 || match.BestMatch.MatchedResourceCount != 23)
 {
-    throw new InvalidOperationException($"Expected perfect 16-resource match, got score={match.BestMatch.Score}, matched={match.BestMatch.MatchedResourceCount}.");
+    throw new InvalidOperationException($"Expected perfect 23-resource match, got score={match.BestMatch.Score}, matched={match.BestMatch.MatchedResourceCount}.");
 }
 
-Console.WriteLine($"Package smoke passed: {match.BestMatch.MatchedResourceCount}/16 resources matched (score {match.BestMatch.Score:F4}).");
+Console.WriteLine($"Package smoke passed: {match.BestMatch.MatchedResourceCount}/23 resources matched (score {match.BestMatch.Score:F4}).");
 
 DscCliClient cli = new(
     new DscCliOptions { ExecutablePath = "dsc", TraceLevel = DscTraceLevel.Warn },
@@ -210,12 +266,20 @@ await using (DscJsonRpcClient rpcClient = new(serverToClientIn, clientToServerOu
 }
 await serverTask;
 
+SmokeHostedResource smokeResource = new();
 DscResourceHost hosted = new DscResourceHostBuilder("smoke-host", "1.0.0")
-    .AddResource(new SmokeHostedResource())
+    .AddResource(smokeResource)
     .Build();
+DscResourceManifest embeddedManifest = hosted.CreateManifest(smokeResource);
+DscResourceManifest commandManifest = hosted.CreateManifest(smokeResource, DscManifestTransport.Cli, DscManifestSchemaMode.Command);
 StringWriter hostOut = new();
 int hostExit = await hosted.RunAsync(["manifest", "print"], new StringReader(string.Empty), hostOut, new StringWriter(), CancellationToken.None);
-if (hostExit != 0 || !hostOut.ToString().Contains("Contoso/HostedSmoke", StringComparison.Ordinal))
+if (hostExit != 0
+    || !hostOut.ToString().Contains("Contoso/HostedSmoke", StringComparison.Ordinal)
+    || embeddedManifest.ResourceSchema?.Embedded is null
+    || embeddedManifest.ResourceSchema.Command is not null
+    || commandManifest.ResourceSchema?.Command is null
+    || commandManifest.ResourceSchema.Embedded is not null)
 {
     throw new InvalidOperationException("Shmuelie.Dsc.Hosting smoke check failed.");
 }

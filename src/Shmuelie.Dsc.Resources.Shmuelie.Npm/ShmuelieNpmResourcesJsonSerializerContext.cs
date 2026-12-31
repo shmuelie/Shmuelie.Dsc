@@ -1,0 +1,25 @@
+using System.Text.Json;
+using System.Text.Json.Serialization;
+using Shmuelie.Dsc.Json;
+
+namespace Shmuelie.Dsc.Resources.Shmuelie.Npm;
+
+/// <summary>
+/// Source-generated <see cref="JsonSerializerContext"/> providing reflection-free serialization and deserialization
+/// metadata for <c>Shmuelie.Dsc.Npm</c> DSC resource types.
+/// </summary>
+[JsonSourceGenerationOptions(
+    AllowTrailingCommas = false,
+    ReadCommentHandling = JsonCommentHandling.Disallow,
+    RespectNullableAnnotations = true)]
+[JsonSerializable(typeof(NpmUserConfigResource))]
+[JsonSerializable(typeof(NpmUserConfigProperties))]
+[JsonSerializable(typeof(DscTypedConfigurationDocument<NpmUserConfigResource>))]
+[JsonSerializable(typeof(NpmPackageResource))]
+[JsonSerializable(typeof(NpmPackageProperties))]
+[JsonSerializable(typeof(DscTypedConfigurationDocument<NpmPackageResource>))]
+[JsonSerializable(typeof(NpmPackageListResource))]
+[JsonSerializable(typeof(NpmPackageListProperties))]
+[JsonSerializable(typeof(NpmPackageListEntry))]
+[JsonSerializable(typeof(DscTypedConfigurationDocument<NpmPackageListResource>))]
+public sealed partial class ShmuelieNpmResourcesJsonSerializerContext : JsonSerializerContext;

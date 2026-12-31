@@ -7,30 +7,16 @@ internal static class DevToolsHostFactory
     public const string ExecutableName = "shmuelie-dsc-devtools";
 
     public static DscResourceHost Create(
-        IDscToolProcessRunner? processRunner = null,
-        HttpClient? httpClient = null)
+        IDscToolProcessRunner? processRunner = null)
     {
         IDscToolProcessRunner runner = processRunner ?? DscToolProcessRunner.Shared;
-        string version = typeof(DevToolsHostFactory).Assembly.GetName().Version?.ToString(3) ?? "1.0.0";
+        string version = typeof(DevToolsHostFactory).Assembly.GetName().Version?.ToString(3) ?? "2.0.0";
 
         return new DscResourceHostBuilder(ExecutableName, version)
-            .AddResource(new CopilotPluginHandler(runner))
-            .AddResource(new CopilotMarketplaceHandler(runner))
-            .AddResource(new UvToolHandler(runner))
             .AddResource(new NuGetSourceHandler(runner))
-            .AddResource(new PythonRuntimeHandler(runner))
             .AddResource(new ClaudeMcpServersHandler(runner))
             .AddResource(new VsCodeUserProfileHandler())
             .AddResource(new EdgeLocalStateFlagsHandler())
-            .AddResource(new NpmUserConfigHandler())
-            .AddResource(new GitHubCliConfigHandler(runner))
-            .AddResource(new GitHubCliExtensionHandler(runner))
-            .AddResource(new GitHubCliAliasHandler(runner))
-            .AddResource(new GitHubCliGitCredentialHandler(runner))
-            .AddResource(new NpmPackageHandler(runner))
-            .AddResource(new PipPackageHandler(runner))
-            .AddResource(new CopilotConfigHandler(runner))
-            .AddResource(new GitHubReleaseAssetHandler(runner, httpClient))
             .Build();
     }
 

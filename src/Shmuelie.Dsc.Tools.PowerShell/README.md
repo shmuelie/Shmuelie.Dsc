@@ -20,4 +20,5 @@ shmuelie-dsc-powershell manifest export --dir ./manifests
 ## Resources
 
 - `Shmuelie.Dsc.PowerShell/PSResourceRepository` (`ps-resource-repository`) — Manage `Microsoft.PowerShell.PSResourceGet` repository registrations (`PSResourceRepository.xml`).
+- `Shmuelie.Dsc.PowerShell/PSResourceRepositoryList` (`ps-resource-repository-list`) — Reconcile multiple `Microsoft.PowerShell.PSResourceGet` repository registrations in a single batched pass.
 - `Shmuelie.Dsc.PowerShell/SavePSResource` (`save-ps-resource`) — Save one or more PowerShell modules to a target directory via `Save-PSResource`.

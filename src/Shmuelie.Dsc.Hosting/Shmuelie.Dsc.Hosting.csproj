@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <Version>1.5.0</Version>
+    <Version>1.6.0</Version>
     <PackageValidationBaselineVersion>1.5.0</PackageValidationBaselineVersion>
     <RootNamespace>Shmuelie.Dsc.Hosting</RootNamespace>
     <Description>NativeAOT-compatible .NET 10 &amp; .NET 11 hosting library for building dual-transport (CLI and JSON-RPC 2.0) DSC v3 resource executables and .NET tools.</Description>
