@@ -291,7 +291,7 @@ public sealed class ShmuelieDomainResourcesConformanceTests
                 JsonSerializer.Serialize(new PSResourceRepositoryListProperties { Repositories = [new PSResourceRepositoryProperties { Name = "PSGallery", Uri = "https://www.powershellgallery.com/api/v2", Trusted = true, Priority = 50, ApiVersion = "V2", Exist = true }], InSync = true, DriftedRepositories = [] }, ShmueliePowerShellResourcesJsonSerializerContext.Default.PSResourceRepositoryListProperties),
                 """{"repositories":[]}"""),
             (psHost, "save-ps-resource",
-                JsonSerializer.Serialize(new SavePSResourceProperties { Path = "/tmp/modules", Names = ["Pester"], Repository = "PSGallery", MinimumVersion = "5.0.0", InSync = true }, ShmueliePowerShellResourcesJsonSerializerContext.Default.SavePSResourceProperties),
+                JsonSerializer.Serialize(new SavePSResourceProperties { Path = "/tmp/modules", Names = ["Pester"], Repository = "PSGallery", MinimumVersion = "5.0.0", IncludeXml = true, InSync = true, MissingModules = [] }, ShmueliePowerShellResourcesJsonSerializerContext.Default.SavePSResourceProperties),
                 """{"path":"/tmp/modules","names":[],"repository":"PSGallery"}"""),
 
             // WinGet (1)

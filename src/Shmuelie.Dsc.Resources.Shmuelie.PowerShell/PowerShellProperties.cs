@@ -134,12 +134,28 @@ public sealed partial record SavePSResourceProperties
     public required string Repository { get; init; }
 
     /// <summary>
+    /// Gets an optional exact module version to pin (mutually exclusive with <see cref="MinimumVersion"/> and single-module only).
+    /// </summary>
+    [JsonPropertyName("version")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [DscSchemaProperty(MinLength = 1)]
+    public string? Version { get; init; }
+
+    /// <summary>
     /// Gets an optional minimum installed version floor.
     /// </summary>
     [JsonPropertyName("minimumVersion")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [DscSchemaProperty(MinLength = 1)]
     public string? MinimumVersion { get; init; }
+
+    /// <summary>
+    /// Gets a value indicating whether <c>-IncludeXml</c> is passed to <c>Save-PSResource</c> (defaults to <see langword="true"/>).
+    /// </summary>
+    [JsonPropertyName("includeXml")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [DefaultValue(true)]
+    public bool? IncludeXml { get; init; }
 
     /// <summary>
     /// Gets a value indicating whether prerelease versions are included (<c>-Prerelease</c>).
@@ -198,12 +214,20 @@ public sealed partial record SavePSResourceProperties
     public bool? SkipIfUnreachable { get; init; }
 
     /// <summary>
-    /// Gets a read-only value reporting whether all requested modules are present and satisfy <see cref="MinimumVersion"/>.
+    /// Gets a read-only value reporting whether all requested modules are present and satisfy version and manifest checks.
     /// </summary>
     [JsonPropertyName("inSync")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [DscSchemaProperty(ReadOnly = true)]
     public bool? InSync { get; init; }
+
+    /// <summary>
+    /// Gets an ordered, case-insensitively deduplicated read-only list of requested module names that are missing or invalid on disk.
+    /// </summary>
+    [JsonPropertyName("missingModules")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [DscSchemaProperty(ReadOnly = true)]
+    public IReadOnlyList<string>? MissingModules { get; init; }
 
     /// <inheritdoc/>
     public bool Equals(SavePSResourceProperties? other)
@@ -217,7 +241,9 @@ public sealed partial record SavePSResourceProperties
             && StringComparer.Ordinal.Equals(Path, other.Path)
             && ListsEqual(Names, other.Names)
             && StringComparer.Ordinal.Equals(Repository, other.Repository)
+            && StringComparer.Ordinal.Equals(Version, other.Version)
             && StringComparer.Ordinal.Equals(MinimumVersion, other.MinimumVersion)
+            && IncludeXml == other.IncludeXml
             && Prerelease == other.Prerelease
             && TrustRepository == other.TrustRepository
             && AcceptLicense == other.AcceptLicense
@@ -225,7 +251,8 @@ public sealed partial record SavePSResourceProperties
             && StringComparer.Ordinal.Equals(GitHubAuthUser, other.GitHubAuthUser)
             && SkipIfUnauthenticated == other.SkipIfUnauthenticated
             && SkipIfUnreachable == other.SkipIfUnreachable
-            && InSync == other.InSync;
+            && InSync == other.InSync
+            && ListsEqual(MissingModules, other.MissingModules);
     }
 
     /// <inheritdoc/>
@@ -243,7 +270,9 @@ public sealed partial record SavePSResourceProperties
         }
 
         hash.Add(Repository, StringComparer.Ordinal);
+        hash.Add(Version, StringComparer.Ordinal);
         hash.Add(MinimumVersion, StringComparer.Ordinal);
+        hash.Add(IncludeXml);
         hash.Add(Prerelease);
         hash.Add(TrustRepository);
         hash.Add(AcceptLicense);
@@ -252,6 +281,15 @@ public sealed partial record SavePSResourceProperties
         hash.Add(SkipIfUnauthenticated);
         hash.Add(SkipIfUnreachable);
         hash.Add(InSync);
+        if (MissingModules is not null)
+        {
+            hash.Add(MissingModules.Count);
+            foreach (string name in MissingModules)
+            {
+                hash.Add(name, StringComparer.Ordinal);
+            }
+        }
+
         return hash.ToHashCode();
     }
 

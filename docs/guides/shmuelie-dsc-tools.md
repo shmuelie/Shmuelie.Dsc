@@ -128,7 +128,7 @@ Expand-Archive .\shmuelie-dsc-fs-win-x64.zip -DestinationPath C:\Tools\DscResour
 | --- | --- | --- |
 | `Shmuelie.Dsc.PowerShell/PSResourceRepository` | `ps-resource-repository` | Manage `Microsoft.PowerShell.PSResourceGet` repository registrations in `PSResourceRepository.xml` (`name`, `uri`, `trusted`, `priority`, `apiVersion`, `credentialProvider`, `preserveExistingOptions`, `_exist`; supports `delete` & `export`). |
 | `Shmuelie.Dsc.PowerShell/PSResourceRepositoryList` | `ps-resource-repository-list` | Reconcile multiple `Microsoft.PowerShell.PSResourceGet` repository registrations in a single batched read/write pass (`repositories`, read-only `inSync` & `driftedRepositories`). |
-| `Shmuelie.Dsc.PowerShell/SavePSResource` | `save-ps-resource` | Save one or more PowerShell modules into a target directory via `Save-PSResource` with fast filesystem `test`, optional `gh auth token` credentials, and offline/unauthenticated skip guards (`path`, `names`, `repository`, `minimumVersion`, `prerelease`, `gitHubAuthUser`, `skipIfUnauthenticated`, `skipIfUnreachable`). |
+| `Shmuelie.Dsc.PowerShell/SavePSResource` | `save-ps-resource` | Save one or more PowerShell modules into a target directory via `Save-PSResource` with zero-PowerShell flat/versioned `.psd1` manifest & local-file validation, exact `version` pinning, `includeXml` (default `true`), read-only `missingModules`, optional `gh auth token` credentials, and offline/unauthenticated skip guards (`path`, `names`, `repository`, `version`, `minimumVersion`, `includeXml`, `prerelease`, `gitHubAuthUser`, `skipIfUnauthenticated`, `skipIfUnreachable`). |
 
 ## WinGet (`Shmuelie.Dsc.WinGet/*`)
 
