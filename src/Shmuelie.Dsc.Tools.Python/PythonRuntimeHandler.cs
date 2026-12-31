@@ -2,13 +2,13 @@ using System.Text.Json;
 using System.Text.RegularExpressions;
 using Shmuelie.Dsc.Hosting;
 using Shmuelie.Dsc.Json;
-using Shmuelie.Dsc.Resources.Shmuelie.DevTools;
+using Shmuelie.Dsc.Resources.Shmuelie.Python;
 
-namespace Shmuelie.Dsc.Tools.DevTools;
+namespace Shmuelie.Dsc.Tools.Python;
 
 internal sealed partial class PythonRuntimeHandler(IDscToolProcessRunner processRunner)
     : DscSchemaResourceHandlerBase<PythonRuntimeProperties>(
-        ShmuelieDevToolsResourcesJsonSerializerContext.Default.PythonRuntimeProperties)
+        ShmueliePythonResourcesJsonSerializerContext.Default.PythonRuntimeProperties)
 {
     public override string ResourceType => PythonRuntimeResource.ResourceType;
 
@@ -125,7 +125,7 @@ internal sealed partial class PythonRuntimeHandler(IDscToolProcessRunner process
             return new DscResourceSetResult<PythonRuntimeProperties>(before, before, ["executable"]);
         }
 
-        string pymanager = DevToolsHostFactory.ResolveWithRefresh(processRunner, "pymanager")
+        string pymanager = PythonHostFactory.ResolveWithRefresh(processRunner, "pymanager")
             ?? throw new InvalidOperationException(
                 "Python Install Manager ('pymanager') is not installed or not found on PATH.");
 
@@ -138,7 +138,7 @@ internal sealed partial class PythonRuntimeHandler(IDscToolProcessRunner process
         if (!installResult.Found || installResult.ExitCode != 0)
         {
             throw new InvalidOperationException(
-                $"pymanager install -y {desired.Version} failed (exit {installResult.ExitCode}): {DevToolsHostFactory.CombineOutput(installResult).Trim()}");
+                $"pymanager install -y {desired.Version} failed (exit {installResult.ExitCode}): {PythonHostFactory.CombineOutput(installResult).Trim()}");
         }
 
         string? verifiedExecutable = await QueryManagedExecutableAsync(desired.Version, context, cancellationToken).ConfigureAwait(false);
@@ -162,7 +162,7 @@ internal sealed partial class PythonRuntimeHandler(IDscToolProcessRunner process
         DscResourceContext context,
         CancellationToken cancellationToken)
     {
-        string? pymanager = DevToolsHostFactory.ResolveWithRefresh(processRunner, "pymanager");
+        string? pymanager = PythonHostFactory.ResolveWithRefresh(processRunner, "pymanager");
         if (pymanager is null)
         {
             await context.TraceAsync(DscMessageLevel.Information, "pymanager CLI was not found on PATH; reporting runtime absent.", cancellationToken).ConfigureAwait(false);
@@ -178,7 +178,7 @@ internal sealed partial class PythonRuntimeHandler(IDscToolProcessRunner process
         if (!result.Found || result.ExitCode != 0)
         {
             throw new InvalidOperationException(
-                $"pymanager list --only-managed -f=jsonl {version} failed (exit {result.ExitCode}): {DevToolsHostFactory.CombineOutput(result).Trim()}");
+                $"pymanager list --only-managed -f=jsonl {version} failed (exit {result.ExitCode}): {PythonHostFactory.CombineOutput(result).Trim()}");
         }
 
         return ParseManagedExecutable(result.StandardOutput, version);

@@ -1,9 +1,9 @@
 using System.Text.Json;
 using Shmuelie.Dsc.Hosting;
-using Shmuelie.Dsc.Resources.Shmuelie.DevTools;
-using Shmuelie.Dsc.Tools.DevTools;
+using Shmuelie.Dsc.Resources.Shmuelie.Python;
+using Shmuelie.Dsc.Tools.Python;
 
-namespace Shmuelie.Dsc.DevTools.Tests;
+namespace Shmuelie.Dsc.Python.Tests;
 
 public sealed class PipPackageHandlerTests
 {
@@ -45,16 +45,16 @@ public sealed class PipPackageHandlerTests
             .EnqueueResult(0, "Successfully uninstalled PyYAML-6.0.2\n")
             .EnqueueResult(0, """[{"name":"typing_extensions","version":"4.12.2"}]""");
 
-        DscResourceHost host = DevToolsHostFactory.Create(runner);
+        DscResourceHost host = PythonHostFactory.Create(runner);
 
         // PEP 503 unpinned match
-        string pepPayload = JsonSerializer.Serialize(new PipPackageProperties { Name = "typing-extensions" }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.PipPackageProperties);
+        string pepPayload = JsonSerializer.Serialize(new PipPackageProperties { Name = "typing-extensions" }, ShmueliePythonResourcesJsonSerializerContext.Default.PipPackageProperties);
         StringWriter pepOut = new();
         Assert.Equal(DscHostExitCodes.Success, await host.RunAsync(["pip-package", "test"], new StringReader(pepPayload), pepOut, new StringWriter(), TestContext.Current.CancellationToken));
         Assert.Equal("[]", pepOut.ToString().Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)[1]);
 
         // Pinned version mismatch
-        string mismatchPayload = JsonSerializer.Serialize(new PipPackageProperties { Name = "pyyaml", Version = "6.0.1" }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.PipPackageProperties);
+        string mismatchPayload = JsonSerializer.Serialize(new PipPackageProperties { Name = "pyyaml", Version = "6.0.1" }, ShmueliePythonResourcesJsonSerializerContext.Default.PipPackageProperties);
         StringWriter mismatchOut = new();
         Assert.Equal(DscHostExitCodes.Success, await host.RunAsync(["pip-package", "test"], new StringReader(mismatchPayload), mismatchOut, new StringWriter(), TestContext.Current.CancellationToken));
         Assert.Contains("[\"version\"]", mismatchOut.ToString(), StringComparison.Ordinal);
@@ -66,7 +66,7 @@ public sealed class PipPackageHandlerTests
             Version = "2.32.3",
             IndexUrl = "https://pypi.example.org/simple",
         };
-        string installPayload = JsonSerializer.Serialize(installProps, ShmuelieDevToolsResourcesJsonSerializerContext.Default.PipPackageProperties);
+        string installPayload = JsonSerializer.Serialize(installProps, ShmueliePythonResourcesJsonSerializerContext.Default.PipPackageProperties);
         int countBeforeWhatIf = runner.Invocations.Count;
         Assert.Equal(DscHostExitCodes.Success, await host.RunAsync(["pip-package", "set", "--what-if"], new StringReader(installPayload), new StringWriter(), new StringWriter(), TestContext.Current.CancellationToken));
         Assert.Equal(countBeforeWhatIf + 1, runner.Invocations.Count);
@@ -82,7 +82,7 @@ public sealed class PipPackageHandlerTests
         Assert.Contains("typing_extensions", exportOut.ToString(), StringComparison.Ordinal);
 
         // Removal via _exist: false
-        string removePayload = JsonSerializer.Serialize(new PipPackageProperties { Name = "pyyaml", Exist = false }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.PipPackageProperties);
+        string removePayload = JsonSerializer.Serialize(new PipPackageProperties { Name = "pyyaml", Exist = false }, ShmueliePythonResourcesJsonSerializerContext.Default.PipPackageProperties);
         Assert.Equal(DscHostExitCodes.Success, await host.RunAsync(["pip-package", "set"], new StringReader(removePayload), new StringWriter(), new StringWriter(), TestContext.Current.CancellationToken));
         Assert.Contains(runner.Invocations, inv => inv.Arguments.SequenceEqual(["-m", "pip", "uninstall", "-y", "pyyaml"]));
     }
@@ -91,8 +91,8 @@ public sealed class PipPackageHandlerTests
     public async Task MissingPythonOrPip_GetReportsAbsent_SetFailsClosed()
     {
         FakeProcessRunner noPython = new();
-        DscResourceHost host = DevToolsHostFactory.Create(noPython);
-        string payload = JsonSerializer.Serialize(new PipPackageProperties { Name = "requests" }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.PipPackageProperties);
+        DscResourceHost host = PythonHostFactory.Create(noPython);
+        string payload = JsonSerializer.Serialize(new PipPackageProperties { Name = "requests" }, ShmueliePythonResourcesJsonSerializerContext.Default.PipPackageProperties);
 
         StringWriter getOut = new();
         Assert.Equal(DscHostExitCodes.Success, await host.RunAsync(["pip-package", "get"], new StringReader(payload), getOut, new StringWriter(), TestContext.Current.CancellationToken));
@@ -106,7 +106,7 @@ public sealed class PipPackageHandlerTests
             .WithCommand("python", "/usr/bin/python3")
             .WithCommand("python3", "/usr/bin/python3")
             .EnqueueResult(1, "", "/usr/bin/python3: No module named pip");
-        DscResourceHost hostNoPip = DevToolsHostFactory.Create(noPip);
+        DscResourceHost hostNoPip = PythonHostFactory.Create(noPip);
         StringWriter noPipOut = new();
         Assert.Equal(DscHostExitCodes.Success, await hostNoPip.RunAsync(["pip-package", "get"], new StringReader(payload), noPipOut, new StringWriter(), TestContext.Current.CancellationToken));
         Assert.Contains("\"_exist\":false", noPipOut.ToString(), StringComparison.Ordinal);

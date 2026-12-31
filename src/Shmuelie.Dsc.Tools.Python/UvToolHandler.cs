@@ -1,12 +1,12 @@
 using Shmuelie.Dsc.Hosting;
 using Shmuelie.Dsc.Json;
-using Shmuelie.Dsc.Resources.Shmuelie.DevTools;
+using Shmuelie.Dsc.Resources.Shmuelie.Python;
 
-namespace Shmuelie.Dsc.Tools.DevTools;
+namespace Shmuelie.Dsc.Tools.Python;
 
 internal sealed class UvToolHandler(IDscToolProcessRunner processRunner)
     : DscSchemaResourceHandlerBase<UvToolProperties>(
-        ShmuelieDevToolsResourcesJsonSerializerContext.Default.UvToolProperties)
+        ShmueliePythonResourcesJsonSerializerContext.Default.UvToolProperties)
 {
     public override string ResourceType => UvToolResource.ResourceType;
 
@@ -26,7 +26,7 @@ internal sealed class UvToolHandler(IDscToolProcessRunner processRunner)
     {
         ValidateInput(desired);
 
-        string? uv = DevToolsHostFactory.ResolveWithRefresh(processRunner, "uv");
+        string? uv = PythonHostFactory.ResolveWithRefresh(processRunner, "uv");
         if (uv is null)
         {
             await context.TraceAsync(DscMessageLevel.Information, "uv CLI was not found on PATH; reporting installed=false.", cancellationToken).ConfigureAwait(false);
@@ -43,7 +43,7 @@ internal sealed class UvToolHandler(IDscToolProcessRunner processRunner)
             timeout: null,
             cancellationToken).ConfigureAwait(false);
 
-        string combined = DevToolsHostFactory.CombineOutput(result);
+        string combined = PythonHostFactory.CombineOutput(result);
         if (!result.Found || result.ExitCode != 0)
         {
             throw new InvalidOperationException(
@@ -95,7 +95,7 @@ internal sealed class UvToolHandler(IDscToolProcessRunner processRunner)
             return new DscResourceSetResult<UvToolProperties>(before, after, ["installed"]);
         }
 
-        string uv = DevToolsHostFactory.ResolveWithRefresh(processRunner, "uv")
+        string uv = PythonHostFactory.ResolveWithRefresh(processRunner, "uv")
             ?? throw new InvalidOperationException("uv CLI is not installed or not found on PATH.");
 
         DscToolProcessResult result = await processRunner.RunAsync(
@@ -107,7 +107,7 @@ internal sealed class UvToolHandler(IDscToolProcessRunner processRunner)
         if (!result.Found || result.ExitCode != 0)
         {
             throw new InvalidOperationException(
-                $"uv tool install '{desired.Name}' failed (exit {result.ExitCode}): {DevToolsHostFactory.CombineOutput(result).Trim()}");
+                $"uv tool install '{desired.Name}' failed (exit {result.ExitCode}): {PythonHostFactory.CombineOutput(result).Trim()}");
         }
 
         return new DscResourceSetResult<UvToolProperties>(before, after, ["installed"]);

@@ -1,12 +1,12 @@
 using Shmuelie.Dsc.Hosting;
 using Shmuelie.Dsc.Json;
-using Shmuelie.Dsc.Resources.Shmuelie.DevTools;
+using Shmuelie.Dsc.Resources.Shmuelie.Python;
 
-namespace Shmuelie.Dsc.Tools.DevTools;
+namespace Shmuelie.Dsc.Tools.Python;
 
 internal sealed class PipPackageListHandler(IDscToolProcessRunner processRunner)
     : DscSchemaResourceHandlerBase<PipPackageListProperties>(
-        ShmuelieDevToolsResourcesJsonSerializerContext.Default.PipPackageListProperties)
+        ShmueliePythonResourcesJsonSerializerContext.Default.PipPackageListProperties)
 {
     public override string ResourceType => PipPackageListResource.ResourceType;
 
@@ -89,7 +89,7 @@ internal sealed class PipPackageListHandler(IDscToolProcessRunner processRunner)
             if (!installResult.Found || installResult.ExitCode != 0)
             {
                 throw new InvalidOperationException(
-                    $"pip install failed (exit {installResult.ExitCode}): {DevToolsHostFactory.CombineOutput(installResult).Trim()}");
+                    $"pip install failed (exit {installResult.ExitCode}): {PythonHostFactory.CombineOutput(installResult).Trim()}");
             }
         }
 
@@ -100,7 +100,7 @@ internal sealed class PipPackageListHandler(IDscToolProcessRunner processRunner)
             if (!uninstallResult.Found || uninstallResult.ExitCode != 0)
             {
                 throw new InvalidOperationException(
-                    $"pip uninstall failed (exit {uninstallResult.ExitCode}): {DevToolsHostFactory.CombineOutput(uninstallResult).Trim()}");
+                    $"pip uninstall failed (exit {uninstallResult.ExitCode}): {PythonHostFactory.CombineOutput(uninstallResult).Trim()}");
             }
         }
 
@@ -200,7 +200,7 @@ internal sealed class PipPackageListHandler(IDscToolProcessRunner processRunner)
             PipPackageHandler.ValidatePackageName(entry.Name);
             if (entry.Version is not null)
             {
-                GitHubCliUtilities.ValidateIdentifier(entry.Version, "version");
+                PythonHostFactory.ValidateIdentifier(entry.Version, "version");
             }
 
             string normalized = PipPackageHandler.NormalizePep503Name(entry.Name);

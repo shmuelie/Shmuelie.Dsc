@@ -19,6 +19,7 @@ using Shmuelie.Dsc.Resources.Shmuelie.FileSystem;
 using Shmuelie.Dsc.Resources.Shmuelie.Git;
 using Shmuelie.Dsc.Resources.Shmuelie.GitHub;
 using Shmuelie.Dsc.Resources.Shmuelie.PowerShell;
+using Shmuelie.Dsc.Resources.Shmuelie.Python;
 using Shmuelie.Dsc.Resources.Shmuelie.Store;
 using Shmuelie.Dsc.Resources.Shmuelie.Windows;
 using Shmuelie.Dsc.Resources.Shmuelie.WinGet;
@@ -103,6 +104,12 @@ DirectoryResource shmuelieDir = new()
     Properties = new DirectoryProperties { Path = "/tmp/workspace", Ensure = true }
 };
 
+NuGetSourceResource nugetSource = new()
+{
+    Name = "NuGetOrg",
+    Properties = new NuGetSourceProperties { Name = "nuget.org", Source = "https://api.nuget.org/v3/index.json" }
+};
+
 UvToolResource uvTool = new()
 {
     Name = "RuffTool",
@@ -178,7 +185,8 @@ DscConfigurationDocument doc = new()
         DscConfigurationResource.FromResource(updates, WindowsUpdateResourcesJsonSerializerContext.Default.UpdateListResource),
         DscConfigurationResource.FromResource(explorer, WindowsDeveloperResourcesJsonSerializerContext.Default.WindowsExplorerResource),
         DscConfigurationResource.FromResource(shmuelieDir, ShmuelieFileSystemResourcesJsonSerializerContext.Default.DirectoryResource),
-        DscConfigurationResource.FromResource(uvTool, ShmuelieDevToolsResourcesJsonSerializerContext.Default.UvToolResource),
+        DscConfigurationResource.FromResource(nugetSource, ShmuelieDevToolsResourcesJsonSerializerContext.Default.NuGetSourceResource),
+        DscConfigurationResource.FromResource(uvTool, ShmueliePythonResourcesJsonSerializerContext.Default.UvToolResource),
         DscConfigurationResource.FromResource(regJson, ShmuelieWindowsResourcesJsonSerializerContext.Default.RegistryJsonStringResource),
         DscConfigurationResource.FromResource(storeApp, ShmuelieStoreResourcesJsonSerializerContext.Default.StoreAppResource),
         DscConfigurationResource.FromResource(shmuelieGit, ShmuelieGitResourcesJsonSerializerContext.Default.GitRepositoryResource),
@@ -198,12 +206,12 @@ DscExportSelectionResult match = DscExportMatcher.SelectBestMatch(
     doc,
     [new DscExportCandidate("self", reparsed)]);
 
-if (match.BestMatch.Score < 0.999 || match.BestMatch.MatchedResourceCount != 20)
+if (match.BestMatch.Score < 0.999 || match.BestMatch.MatchedResourceCount != 21)
 {
-    throw new InvalidOperationException($"Expected perfect 20-resource match, got score={match.BestMatch.Score}, matched={match.BestMatch.MatchedResourceCount}.");
+    throw new InvalidOperationException($"Expected perfect 21-resource match, got score={match.BestMatch.Score}, matched={match.BestMatch.MatchedResourceCount}.");
 }
 
-Console.WriteLine($"Package smoke passed: {match.BestMatch.MatchedResourceCount}/20 resources matched (score {match.BestMatch.Score:F4}).");
+Console.WriteLine($"Package smoke passed: {match.BestMatch.MatchedResourceCount}/21 resources matched (score {match.BestMatch.Score:F4}).");
 
 DscCliClient cli = new(
     new DscCliOptions { ExecutablePath = "dsc", TraceLevel = DscTraceLevel.Warn },

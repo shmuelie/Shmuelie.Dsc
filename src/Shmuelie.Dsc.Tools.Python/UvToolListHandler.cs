@@ -1,12 +1,12 @@
 using Shmuelie.Dsc.Hosting;
 using Shmuelie.Dsc.Json;
-using Shmuelie.Dsc.Resources.Shmuelie.DevTools;
+using Shmuelie.Dsc.Resources.Shmuelie.Python;
 
-namespace Shmuelie.Dsc.Tools.DevTools;
+namespace Shmuelie.Dsc.Tools.Python;
 
 internal sealed class UvToolListHandler(IDscToolProcessRunner processRunner)
     : DscSchemaResourceHandlerBase<UvToolListProperties>(
-        ShmuelieDevToolsResourcesJsonSerializerContext.Default.UvToolListProperties)
+        ShmueliePythonResourcesJsonSerializerContext.Default.UvToolListProperties)
 {
     public override string ResourceType => UvToolListResource.ResourceType;
 
@@ -104,7 +104,7 @@ internal sealed class UvToolListHandler(IDscToolProcessRunner processRunner)
             return new DscResourceSetResult<UvToolListProperties>(before, CreateState(desired, []), ["tools"]);
         }
 
-        string uv = DevToolsHostFactory.ResolveWithRefresh(processRunner, "uv")
+        string uv = PythonHostFactory.ResolveWithRefresh(processRunner, "uv")
             ?? throw new InvalidOperationException("uv CLI is not installed or not found on PATH.");
 
         foreach ((UvToolListEntry entry, bool needsForce) in toInstall)
@@ -128,7 +128,7 @@ internal sealed class UvToolListHandler(IDscToolProcessRunner processRunner)
             if (!result.Found || result.ExitCode != 0)
             {
                 throw new InvalidOperationException(
-                    $"uv tool install '{spec}' failed (exit {result.ExitCode}): {DevToolsHostFactory.CombineOutput(result).Trim()}");
+                    $"uv tool install '{spec}' failed (exit {result.ExitCode}): {PythonHostFactory.CombineOutput(result).Trim()}");
             }
         }
 
@@ -142,7 +142,7 @@ internal sealed class UvToolListHandler(IDscToolProcessRunner processRunner)
         CancellationToken cancellationToken)
     {
         Dictionary<string, string> installedByName = new(StringComparer.Ordinal);
-        string? uv = DevToolsHostFactory.ResolveWithRefresh(processRunner, "uv");
+        string? uv = PythonHostFactory.ResolveWithRefresh(processRunner, "uv");
         if (uv is not null)
         {
             DscToolProcessResult result = await processRunner.RunAsync(
@@ -151,7 +151,7 @@ internal sealed class UvToolListHandler(IDscToolProcessRunner processRunner)
                 timeout: null,
                 cancellationToken).ConfigureAwait(false);
 
-            string combined = DevToolsHostFactory.CombineOutput(result);
+            string combined = PythonHostFactory.CombineOutput(result);
             if (!result.Found || result.ExitCode != 0)
             {
                 throw new InvalidOperationException($"uv tool list failed (exit {result.ExitCode}): {combined.Trim()}");
@@ -212,12 +212,12 @@ internal sealed class UvToolListHandler(IDscToolProcessRunner processRunner)
             PipPackageHandler.ValidatePackageName(entry.Name);
             if (entry.Version is not null)
             {
-                GitHubCliUtilities.ValidateIdentifier(entry.Version, "version");
+                PythonHostFactory.ValidateIdentifier(entry.Version, "version");
             }
 
             if (entry.Python is not null)
             {
-                GitHubCliUtilities.ValidateSingleLineValue(entry.Python, "python", allowEmpty: false);
+                PythonHostFactory.ValidateSingleLineValue(entry.Python, "python", allowEmpty: false);
                 if (entry.Python.Trim().StartsWith('-'))
                 {
                     throw new DscResourceInputException("Parameter 'python' cannot start with '-'.");
