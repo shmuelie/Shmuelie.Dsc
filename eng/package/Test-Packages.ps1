@@ -3,7 +3,7 @@
 param(
     [ValidateSet('Debug', 'Release')][string]$Configuration = 'Release',
     [string]$Commit,
-    [string]$Version,
+    [hashtable]$VersionOverrides,
     [switch]$SkipAot,
     [string]$AotPackageCache
 )
@@ -18,6 +18,7 @@ $ownsAotCache = [string]::IsNullOrWhiteSpace($AotPackageCache)
 $aotCache = if ($ownsAotCache) { Join-Path $root 'artifacts' 'aot-cache' $runId } else { [IO.Path]::GetFullPath($AotPackageCache) }
 $aotOut = Join-Path $root 'artifacts' 'aot-smoke' $runId
 $toolDir = Join-Path $root 'artifacts' 'tool-smoke' $runId
+$versionsPropsPath = Join-Path $cache 'package-versions.props'
 
 Push-Location $root
 try {
@@ -26,14 +27,10 @@ try {
         if ($LASTEXITCODE -ne 0) { throw 'Cannot determine the source commit.' }
     }
 
-    if ([string]::IsNullOrEmpty($Version)) {
-        $jsonProj = Join-Path $root 'src' 'Shmuelie.Dsc.Json' 'Shmuelie.Dsc.Json.csproj'
-        $Version = (& dotnet msbuild $jsonProj `
-            -nologo "-p:Configuration=$Configuration" -getProperty:PackageVersion).Trim()
-        if ($LASTEXITCODE -ne 0 -or [string]::IsNullOrWhiteSpace($Version)) {
-            throw 'Cannot determine the project-owned package version.'
-        }
-    }
+    $packageVersions = & (Join-Path $PSScriptRoot 'Get-PackageVersions.ps1') `
+        -RepositoryRoot $root `
+        -Configuration $Configuration `
+        -Overrides $VersionOverrides
 
     $policyPath = Join-Path $root 'package-policy.json'
     $policies = @(Get-Content -LiteralPath $policyPath -Raw | ConvertFrom-Json)
@@ -41,9 +38,10 @@ try {
 
     $expectedFiles = @(
         foreach ($policy in $policies) {
-            "$($policy.packageId).$Version.nupkg"
+            $pkgVer = [string]$packageVersions[$policy.packageId]
+            "$($policy.packageId).$pkgVer.nupkg"
             if ($policy.kind -ceq 'library') {
-                "$($policy.packageId).$Version.snupkg"
+                "$($policy.packageId).$pkgVer.snupkg"
             }
         }
     )
@@ -53,17 +51,31 @@ try {
 
     if ((($actualFiles | Sort-Object -CaseSensitive) -join "`n") -cne
         (($expectedFiles | Sort-Object -CaseSensitive) -join "`n")) {
-        throw "Expected exact package/symbol set for version '$Version'. Remove stale archives and repack.`nExpected:`n$($expectedFiles | Sort-Object | Out-String)`nActual:`n$($actualFiles | Sort-Object | Out-String)"
+        throw "Expected exact package/symbol set for resolved package versions. Remove stale archives and repack.`nExpected:`n$($expectedFiles | Sort-Object | Out-String)`nActual:`n$($actualFiles | Sort-Object | Out-String)"
     }
 
     foreach ($policy in $policies) {
+        $pkgVer = [string]$packageVersions[$policy.packageId]
         & (Join-Path $PSScriptRoot 'Test-LibraryPackage.ps1') `
             -ArtifactDirectory $artifacts `
             -PolicyPath $policyPath `
             -Commit $Commit `
             -PackageId $policy.packageId `
-            -ExpectedVersion $Version
+            -ExpectedVersion $pkgVer `
+            -PackageVersions $packageVersions
     }
+
+    New-Item -ItemType Directory -Force -Path $cache | Out-Null
+    $propsLines = [Collections.Generic.List[string]]::new()
+    $propsLines.Add('<Project>')
+    $propsLines.Add('  <PropertyGroup>')
+    foreach ($entry in $packageVersions.GetEnumerator()) {
+        $propName = 'Version_' + ($entry.Key -replace '[.-]', '_')
+        $propsLines.Add("    <$propName>$($entry.Value)</$propName>")
+    }
+    $propsLines.Add('  </PropertyGroup>')
+    $propsLines.Add('</Project>')
+    [IO.File]::WriteAllText($versionsPropsPath, ($propsLines -join "`n") + "`n", [Text.UTF8Encoding]::new($false))
 
     # Isolated library consumer smoke test (local feed only)
     $consumerDir = Join-Path $root 'eng' 'consumer'
@@ -72,11 +84,11 @@ try {
     $aotNuGetConfig = Join-Path $consumerDir 'NuGet.Aot.Config'
     $consumerAssetsPath = Join-Path $consumerDir 'obj' 'project.assets.json'
 
-    & dotnet restore $consumer --configfile $consumerNuGetConfig --packages $cache "-p:DscPackageVersion=$Version"
+    & dotnet restore $consumer --configfile $consumerNuGetConfig --packages $cache "-p:DscPackageVersionsProps=$versionsPropsPath"
     if ($LASTEXITCODE -ne 0) { throw 'Local-package consumer restore failed.' }
 
     $assets = Get-Content -LiteralPath $consumerAssetsPath -Raw | ConvertFrom-Json
-    $expectedLibraries = @($policies | Where-Object { $_.kind -ceq 'library' -or $_.kind -ceq 'analyzer' } | ForEach-Object { "$($_.packageId)/$Version" })
+    $expectedLibraries = @($policies | Where-Object { $_.kind -ceq 'library' -or $_.kind -ceq 'analyzer' } | ForEach-Object { "$($_.packageId)/$($packageVersions[$_.packageId])" })
     $actualLibraries = @($assets.libraries.PSObject.Properties.Name)
     if ((($actualLibraries | Sort-Object -CaseSensitive) -join "`n") -cne
         (($expectedLibraries | Sort-Object -CaseSensitive) -join "`n")) {
@@ -89,7 +101,7 @@ try {
     }
 
     foreach ($consumerTfm in @('net10.0', 'net11.0')) {
-        & dotnet run --project $consumer --framework $consumerTfm --configuration $Configuration --no-restore "-p:DscPackageVersion=$Version"
+        & dotnet run --project $consumer --framework $consumerTfm --configuration $Configuration --no-restore "-p:DscPackageVersionsProps=$versionsPropsPath"
         if ($LASTEXITCODE -ne 0) { throw "Local-package consumer execution failed for '$consumerTfm'." }
     }
 
@@ -103,7 +115,7 @@ try {
             '--runtime', $rid,
             '-p:TargetFramework=net11.0',
             '-p:PublishAot=true',
-            "-p:DscPackageVersion=$Version"
+            "-p:DscPackageVersionsProps=$versionsPropsPath"
         )
         if (-not $ownsAotCache) {
             $aotRestoreArgs += '-p:NuGetAudit=false'
@@ -113,13 +125,14 @@ try {
 
         $aotAssets = Get-Content -LiteralPath $consumerAssetsPath -Raw | ConvertFrom-Json
         foreach ($policy in ($policies | Where-Object kind -CEQ 'library')) {
-            $libKey = "$($policy.packageId)/$Version"
+            $pkgVer = [string]$packageVersions[$policy.packageId]
+            $libKey = "$($policy.packageId)/$pkgVer"
             $libProp = $aotAssets.libraries.PSObject.Properties[$libKey]
             if ($null -eq $libProp -or $libProp.Value.type -cne 'package') {
                 throw "NativeAOT consumer did not resolve local library package '$libKey'."
             }
 
-            $nupkgPath = Join-Path $artifacts "$($policy.packageId).$Version.nupkg"
+            $nupkgPath = Join-Path $artifacts "$($policy.packageId).$pkgVer.nupkg"
             $expectedHash = [Convert]::ToBase64String([Security.Cryptography.SHA512]::HashData([IO.File]::ReadAllBytes($nupkgPath)))
             if ($libProp.Value.sha512 -cne $expectedHash) {
                 throw "NativeAOT consumer resolved '$libKey' with mismatched SHA-512 hash (stale cache entry)."
@@ -135,7 +148,7 @@ try {
             '-p:PublishAot=true' `
             '-p:TreatWarningsAsErrors=true' `
             '-p:TrimmerSingleWarn=false' `
-            "-p:DscPackageVersion=$Version" `
+            "-p:DscPackageVersionsProps=$versionsPropsPath" `
             --output $aotOut
         if ($LASTEXITCODE -ne 0) { throw "NativeAOT publish failed for RID '$rid'." }
 
@@ -158,8 +171,9 @@ try {
 
     # Isolated .NET tool install & execution smoke test
     New-Item -ItemType Directory -Force -Path $toolDir | Out-Null
+    $resourceGenVersion = [string]$packageVersions['Shmuelie.Dsc.ResourceGen']
     & dotnet tool install Shmuelie.Dsc.ResourceGen `
-        --version $Version `
+        --version $resourceGenVersion `
         --tool-path $toolDir `
         --configfile $consumerNuGetConfig
     if ($LASTEXITCODE -ne 0) { throw 'Local-package dotnet tool install failed.' }
@@ -182,8 +196,9 @@ try {
     foreach ($toolPolicy in $hostedTools) {
         $subToolDir = Join-Path $toolDir $toolPolicy.toolCommandName
         New-Item -ItemType Directory -Force -Path $subToolDir | Out-Null
+        $toolVersion = [string]$packageVersions[$toolPolicy.packageId]
         & dotnet tool install $toolPolicy.packageId `
-            --version $Version `
+            --version $toolVersion `
             --tool-path $subToolDir `
             --configfile $consumerNuGetConfig
         if ($LASTEXITCODE -ne 0) { throw "Local-package dotnet tool install failed for '$($toolPolicy.packageId)'." }
@@ -216,10 +231,10 @@ try {
     $msbuildConsumer = Join-Path $msbuildConsumerDir 'Shmuelie.Dsc.ResourceGenBuildSmoke.csproj'
     $msbuildCache = Join-Path $root 'artifacts' 'msbuild-consumer-cache' $runId
     try {
-        & dotnet restore $msbuildConsumer --configfile $consumerNuGetConfig --packages $msbuildCache "-p:DscPackageVersion=$Version"
+        & dotnet restore $msbuildConsumer --configfile $consumerNuGetConfig --packages $msbuildCache "-p:DscPackageVersionsProps=$versionsPropsPath"
         if ($LASTEXITCODE -ne 0) { throw 'Local-package MSBuild consumer restore failed.' }
 
-        & dotnet run --project $msbuildConsumer --configuration $Configuration --no-restore --disable-build-servers "-p:DscPackageVersion=$Version"
+        & dotnet run --project $msbuildConsumer --configuration $Configuration --no-restore --disable-build-servers "-p:DscPackageVersionsProps=$versionsPropsPath"
         if ($LASTEXITCODE -ne 0) { throw 'Local-package MSBuild consumer execution failed.' }
     } finally {
         if (Test-Path -LiteralPath $msbuildCache) {

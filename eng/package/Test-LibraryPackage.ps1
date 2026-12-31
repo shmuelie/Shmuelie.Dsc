@@ -5,7 +5,8 @@ param(
     [Parameter(Mandatory)][string]$PolicyPath,
     [Parameter(Mandatory)][string]$Commit,
     [Parameter(Mandatory)][string]$PackageId,
-    [Parameter(Mandatory)][string]$ExpectedVersion
+    [Parameter(Mandatory)][string]$ExpectedVersion,
+    [System.Collections.IDictionary]$PackageVersions
 )
 
 Set-StrictMode -Version Latest
@@ -131,7 +132,7 @@ function Assert-CommonMetadata {
     }
 
     $releaseNotes = Get-RequiredMetadata $metadata 'releaseNotes'
-    $expectedReleaseNotes = "https://github.com/$($Policy.repository)/releases/tag/v$ExpectedVersion"
+    $expectedReleaseNotes = "https://github.com/$($Policy.repository)/releases/tag/$($Policy.packageId)/v$ExpectedVersion"
     if ($releaseNotes -cne $expectedReleaseNotes) {
         throw "Package releaseNotes '$releaseNotes' does not match expected '$expectedReleaseNotes'."
     }
@@ -309,7 +310,12 @@ try {
             "$($_.GetAttribute('id'))|$($_.GetAttribute('version'))|$($_.GetAttribute('include'))|$($_.GetAttribute('exclude'))"
         })
         $expectedDependencies = @($framework.dependencies | ForEach-Object {
-            $depVersion = $_.version.Replace('{{version}}', $ExpectedVersion)
+            $depExpectedVersion = if ($null -ne $PackageVersions -and $PackageVersions.Contains($_.id)) {
+                [string]$PackageVersions[$_.id]
+            } else {
+                $ExpectedVersion
+            }
+            $depVersion = $_.version.Replace('{{version}}', $depExpectedVersion)
             "$($_.id)|$depVersion|$($_.include)|$($_.exclude)"
         })
         if ((($actualDependencies | Sort-Object -CaseSensitive) -join "`n") -cne

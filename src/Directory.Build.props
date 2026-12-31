@@ -16,7 +16,6 @@
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageIcon>icon.png</PackageIcon>
     <PackageReadmeFile>README.md</PackageReadmeFile>
-    <PackageReleaseNotes>https://github.com/shmuelie/Shmuelie.Dsc/releases/tag/v$(Version)</PackageReleaseNotes>
     <PackageTags>DSC;DSC-v3;DesiredStateConfiguration;dotnet;aot</PackageTags>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <DebugType>portable</DebugType>

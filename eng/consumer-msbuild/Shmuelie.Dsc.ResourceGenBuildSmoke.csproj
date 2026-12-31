@@ -7,14 +7,21 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <JsonSerializerIsReflectionEnabledByDefault>false</JsonSerializerIsReflectionEnabledByDefault>
-    <DscPackageVersion Condition="'$(DscPackageVersion)' == ''">1.0.0</DscPackageVersion>
+    <DscPackageVersion Condition="'$(DscPackageVersion)' == ''">1.5.0</DscPackageVersion>
     <DscResourceGenRootNamespace>BuildSmoke.Dsc</DscResourceGenRootNamespace>
     <DscResourceGenContextName>GeneratedWidgetJsonContext</DscResourceGenContextName>
   </PropertyGroup>
 
+  <Import Project="$(DscPackageVersionsProps)" Condition="'$(DscPackageVersionsProps)' != '' and Exists('$(DscPackageVersionsProps)')" />
+
+  <PropertyGroup>
+    <Version_Shmuelie_Dsc_Json Condition="'$(Version_Shmuelie_Dsc_Json)' == ''">$(DscPackageVersion)</Version_Shmuelie_Dsc_Json>
+    <Version_Shmuelie_Dsc_ResourceGen_Build Condition="'$(Version_Shmuelie_Dsc_ResourceGen_Build)' == ''">$(DscPackageVersion)</Version_Shmuelie_Dsc_ResourceGen_Build>
+  </PropertyGroup>
+
   <ItemGroup>
-    <PackageReference Include="Shmuelie.Dsc.Json" Version="$(DscPackageVersion)" />
-    <PackageReference Include="Shmuelie.Dsc.ResourceGen.Build" Version="$(DscPackageVersion)" PrivateAssets="all" />
+    <PackageReference Include="Shmuelie.Dsc.Json" Version="$(Version_Shmuelie_Dsc_Json)" />
+    <PackageReference Include="Shmuelie.Dsc.ResourceGen.Build" Version="$(Version_Shmuelie_Dsc_ResourceGen_Build)" PrivateAssets="all" />
   </ItemGroup>
 
   <ItemGroup>

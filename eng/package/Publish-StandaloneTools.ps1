@@ -8,6 +8,8 @@ param(
     [ValidateSet('Debug', 'Release')]
     [string]$Configuration = 'Release',
 
+    [string[]]$PackageIds,
+
     [string]$Version,
 
     [string]$OutputDirectory,
@@ -74,38 +76,47 @@ function Invoke-NativeTool {
 
 Push-Location $root
 try {
-    if ([string]::IsNullOrWhiteSpace($Version)) {
-        $jsonProj = Join-Path $root 'src' 'Shmuelie.Dsc.Json' 'Shmuelie.Dsc.Json.csproj'
-        $Version = (& dotnet msbuild $jsonProj -nologo "-p:Configuration=$Configuration" -getProperty:Version).Trim()
-        if ($LASTEXITCODE -ne 0 -or [string]::IsNullOrWhiteSpace($Version)) {
-            throw 'Cannot determine the repository Version property.'
-        }
-    }
-
     $policyPath = Join-Path $root 'package-policy.json'
     $policies = @(Get-Content -LiteralPath $policyPath -Raw | ConvertFrom-Json)
     $tools = @(
         $policies | Where-Object {
             $_.kind -ceq 'dotnetTool' `
                 -and $null -ne $_.PSObject.Properties['standaloneRids'] `
-                -and ($_.standaloneRids -contains $Runtime)
+                -and ($_.standaloneRids -contains $Runtime) `
+                -and ($null -eq $PackageIds -or $PackageIds.Count -eq 0 -or ($PackageIds -contains $_.packageId))
         }
     )
 
     if ($tools.Count -eq 0) {
-        throw "No hosted DSC tools in package-policy.json declare standalone support for runtime '$Runtime'."
+        $filterNote = if ($null -ne $PackageIds -and $PackageIds.Count -gt 0) { " matching PackageIds '$($PackageIds -join ', ')'" } else { '' }
+        throw "No hosted DSC tools in package-policy.json declare standalone support for runtime '$Runtime'$filterNote."
     }
+
+    if (-not [string]::IsNullOrWhiteSpace($Version) -and $tools.Count -gt 1) {
+        throw 'Parameter -Version override can only be used when publishing a single package via -PackageIds.'
+    }
+
+    $overrides = $null
+    if (-not [string]::IsNullOrWhiteSpace($Version)) {
+        $overrides = @{ $tools[0].packageId = $Version }
+    }
+
+    $packageVersions = & (Join-Path $PSScriptRoot 'Get-PackageVersions.ps1') `
+        -RepositoryRoot $root `
+        -Configuration $Configuration `
+        -Overrides $overrides
 
     New-Item -ItemType Directory -Force -Path $outDir | Out-Null
     New-Item -ItemType Directory -Force -Path $workDir | Out-Null
 
     $isWindowsRid = $Runtime.StartsWith('win-', [StringComparison]::OrdinalIgnoreCase)
     $licensePath = Join-Path $root 'LICENSE'
-    $expectedShortVersion = ($Version -split '[-+]')[0]
 
     foreach ($tool in $tools) {
         $packageId = $tool.packageId
         $cmdName = $tool.toolCommandName
+        $toolVersion = [string]$packageVersions[$packageId]
+        $expectedShortVersion = ($toolVersion -split '[-+]')[0]
         $projDir = Join-Path $root 'src' $packageId
         $csproj = Join-Path $projDir "$packageId.csproj"
         $readmePath = Join-Path $projDir 'README.md'
@@ -119,13 +130,13 @@ try {
         New-Item -ItemType Directory -Force -Path $publishDir | Out-Null
         New-Item -ItemType Directory -Force -Path $stageDir | Out-Null
 
-        Write-Host "Publishing NativeAOT standalone binary for $packageId ($cmdName) [$Runtime] v$Version..."
+        Write-Host "Publishing NativeAOT standalone binary for $packageId ($cmdName) [$Runtime] v$toolVersion..."
         & dotnet publish $csproj `
             --configuration $Configuration `
             --runtime $Runtime `
             --disable-build-servers `
             '-p:StandaloneAot=true' `
-            "-p:Version=$Version" `
+            "-p:Version=$toolVersion" `
             '-p:DebugType=none' `
             '-p:DebugSymbols=false' `
             '-p:StripSymbols=true' `
