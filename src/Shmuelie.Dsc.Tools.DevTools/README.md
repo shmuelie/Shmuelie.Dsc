@@ -34,6 +34,7 @@ shmuelie-dsc-devtools manifest export --dir ./manifests
 - `Shmuelie.Dsc.DevTools/GitHubCliAlias` (`github-cli-alias`)
 - `Shmuelie.Dsc.DevTools/GitHubCliGitCredential` (`github-cli-git-credential`)
 - `Shmuelie.Dsc.DevTools/NpmPackage` (`npm-package`)
+- `Shmuelie.Dsc.DevTools/NpmPackageList` (`npm-package-list`)
 - `Shmuelie.Dsc.DevTools/PipPackage` (`pip-package`)
 - `Shmuelie.Dsc.DevTools/PipPackageList` (`pip-package-list`)
 - `Shmuelie.Dsc.DevTools/CopilotConfig` (`copilot-config`)

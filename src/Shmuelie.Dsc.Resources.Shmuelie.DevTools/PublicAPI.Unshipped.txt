@@ -1,20 +1,38 @@
 #nullable enable
+~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.DscTypedConfigurationDocumentNpmPackageListResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscTypedConfigurationDocument<Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmPackageListResource>>
 ~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.DscTypedConfigurationDocumentPipPackageListResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscTypedConfigurationDocument<Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageListResource>>
 ~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.DscTypedConfigurationDocumentUvToolListResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscTypedConfigurationDocument<Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolListResource>>
+~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.IReadOnlyListNpmPackageListEntry.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmPackageListEntry>>
+~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.IReadOnlyListNpmPackageListResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmPackageListResource>>
 ~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.IReadOnlyListPipPackageListEntry.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageListEntry>>
 ~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.IReadOnlyListPipPackageListResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageListResource>>
 ~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.IReadOnlyListUvToolListEntry.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolListEntry>>
 ~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.IReadOnlyListUvToolListResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolListResource>>
+~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.NpmPackageListEntry.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmPackageListEntry>
+~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.NpmPackageListProperties.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmPackageListProperties>
+~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.NpmPackageListResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmPackageListResource>
 ~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.PipPackageListEntry.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageListEntry>
 ~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.PipPackageListProperties.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageListProperties>
 ~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.PipPackageListResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageListResource>
 ~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.UvToolListEntry.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolListEntry>
 ~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.UvToolListProperties.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolListProperties>
 ~Shmuelie.Dsc.Resources.Shmuelie.DevTools.ShmuelieDevToolsResourcesJsonSerializerContext.UvToolListResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolListResource>
+const Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmPackageListResource.ResourceType = "Shmuelie.Dsc.DevTools/NpmPackageList" -> string!
 const Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageListResource.ResourceType = "Shmuelie.Dsc.DevTools/PipPackageList" -> string!
 const Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolListResource.ResourceType = "Shmuelie.Dsc.DevTools/UvToolList" -> string!
+override sealed Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmPackageListResource.Equals(Shmuelie.Dsc.Json.DscConfigurationResourceBase? other) -> bool
 override sealed Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageListResource.Equals(Shmuelie.Dsc.Json.DscConfigurationResourceBase? other) -> bool
 override sealed Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolListResource.Equals(Shmuelie.Dsc.Json.DscConfigurationResourceBase? other) -> bool
+override Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmPackageListEntry.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmPackageListEntry.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmPackageListEntry.ToString() -> string!
+override Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmPackageListProperties.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmPackageListProperties.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmPackageListProperties.ToString() -> string!
+override Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmPackageListResource.<Clone>$() -> Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmPackageListResource!
+override Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmPackageListResource.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmPackageListResource.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmPackageListResource.ToString() -> string!
 override Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageListEntry.Equals(object? obj) -> bool
 override Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageListEntry.GetHashCode() -> int
 override Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageListEntry.ToString() -> string!
@@ -35,6 +53,35 @@ override Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolListResource.<Clone>$() 
 override Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolListResource.Equals(object? obj) -> bool
 override Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolListResource.GetHashCode() -> int
 override Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolListResource.ToString() -> string!
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmPackageListEntry
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmPackageListEntry.<Clone>$() -> Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmPackageListEntry!
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmPackageListEntry.Equals(Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmPackageListEntry? other) -> bool
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmPackageListEntry.Exist.get -> bool?
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmPackageListEntry.Exist.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmPackageListEntry.Name.get -> string!
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmPackageListEntry.Name.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmPackageListEntry.NpmPackageListEntry() -> void
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmPackageListEntry.Version.get -> string?
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmPackageListEntry.Version.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmPackageListProperties
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmPackageListProperties.<Clone>$() -> Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmPackageListProperties!
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmPackageListProperties.Equals(Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmPackageListProperties? other) -> bool
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmPackageListProperties.InSync.get -> bool?
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmPackageListProperties.InSync.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmPackageListProperties.MissingPackages.get -> System.Collections.Generic.IReadOnlyList<string!>?
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmPackageListProperties.MissingPackages.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmPackageListProperties.NpmPackageListProperties() -> void
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmPackageListProperties.Packages.get -> System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmPackageListEntry!>!
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmPackageListProperties.Packages.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmPackageListProperties.Registry.get -> string?
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmPackageListProperties.Registry.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmPackageListResource
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmPackageListResource.Equals(Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmPackageListResource? other) -> bool
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmPackageListResource.Metadata.get -> Shmuelie.Dsc.Json.DscMetadata?
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmPackageListResource.Metadata.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmPackageListResource.NpmPackageListResource() -> void
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmPackageListResource.Properties.get -> Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmPackageListProperties?
+Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmPackageListResource.Properties.init -> void
 Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageListEntry
 Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageListEntry.<Clone>$() -> Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageListEntry!
 Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageListEntry.Equals(Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageListEntry? other) -> bool
@@ -93,6 +140,13 @@ Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolListResource.Metadata.init -> voi
 Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolListResource.Properties.get -> Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolListProperties?
 Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolListResource.Properties.init -> void
 Shmuelie.Dsc.Resources.Shmuelie.DevTools.UvToolListResource.UvToolListResource() -> void
+static Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmPackageListEntry.operator !=(Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmPackageListEntry? left, Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmPackageListEntry? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmPackageListEntry.operator ==(Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmPackageListEntry? left, Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmPackageListEntry? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmPackageListProperties.JsonSchema.get -> string!
+static Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmPackageListProperties.operator !=(Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmPackageListProperties? left, Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmPackageListProperties? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmPackageListProperties.operator ==(Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmPackageListProperties? left, Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmPackageListProperties? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmPackageListResource.operator !=(Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmPackageListResource? left, Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmPackageListResource? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmPackageListResource.operator ==(Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmPackageListResource? left, Shmuelie.Dsc.Resources.Shmuelie.DevTools.NpmPackageListResource? right) -> bool
 static Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageListEntry.operator !=(Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageListEntry? left, Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageListEntry? right) -> bool
 static Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageListEntry.operator ==(Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageListEntry? left, Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageListEntry? right) -> bool
 static Shmuelie.Dsc.Resources.Shmuelie.DevTools.PipPackageListProperties.JsonSchema.get -> string!

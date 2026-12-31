@@ -650,3 +650,37 @@ public sealed record UvToolListResource : DscConfigurationResourceBase
             : JsonSerializer.SerializeToElement(Properties, ShmuelieDevToolsResourcesJsonSerializerContext.Default.UvToolListProperties);
     }
 }
+
+/// <summary>
+/// Represents a <c>Shmuelie.Dsc.DevTools/NpmPackageList</c> resource instance.
+/// </summary>
+public sealed record NpmPackageListResource : DscConfigurationResourceBase
+{
+    /// <summary>The canonical DSC resource type identifier for batched global npm packages.</summary>
+    public const string ResourceType = "Shmuelie.Dsc.DevTools/NpmPackageList";
+
+    /// <summary>Initializes a new instance of the <see cref="NpmPackageListResource"/> record.</summary>
+    [SetsRequiredMembers]
+    public NpmPackageListResource()
+    {
+        Type = ResourceType;
+    }
+
+    /// <summary>Gets the batched npm package properties, if present.</summary>
+    [JsonPropertyName("properties")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public NpmPackageListProperties? Properties { get; init; }
+
+    /// <summary>Gets the metadata object attached to this resource, if present.</summary>
+    [JsonPropertyName("metadata")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public DscMetadata? Metadata { get; init; }
+
+    /// <inheritdoc/>
+    protected override JsonElement? GetProperties()
+    {
+        return Properties is null
+            ? null
+            : JsonSerializer.SerializeToElement(Properties, ShmuelieDevToolsResourcesJsonSerializerContext.Default.NpmPackageListProperties);
+    }
+}

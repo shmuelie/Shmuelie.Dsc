@@ -71,4 +71,8 @@ namespace Shmuelie.Dsc.Resources.Shmuelie.DevTools;
 [JsonSerializable(typeof(UvToolListProperties))]
 [JsonSerializable(typeof(UvToolListEntry))]
 [JsonSerializable(typeof(DscTypedConfigurationDocument<UvToolListResource>))]
+[JsonSerializable(typeof(NpmPackageListResource))]
+[JsonSerializable(typeof(NpmPackageListProperties))]
+[JsonSerializable(typeof(NpmPackageListEntry))]
+[JsonSerializable(typeof(DscTypedConfigurationDocument<NpmPackageListResource>))]
 public sealed partial class ShmuelieDevToolsResourcesJsonSerializerContext : JsonSerializerContext;

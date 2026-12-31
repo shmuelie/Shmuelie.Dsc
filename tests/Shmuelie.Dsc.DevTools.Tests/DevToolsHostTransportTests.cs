@@ -25,7 +25,7 @@ public sealed class DevToolsHostTransportTests
             stdout.ToString(),
             DscJsonSerializerContext.Default.DscResourceManifestList);
         Assert.NotNull(list);
-        Assert.Equal(19, list.Resources.Count);
+        Assert.Equal(20, list.Resources.Count);
         Assert.All(list.Resources, manifest =>
         {
             Assert.Null(manifest.JsonRpc);
@@ -46,7 +46,7 @@ public sealed class DevToolsHostTransportTests
             bothOut.ToString(),
             DscJsonSerializerContext.Default.DscResourceManifestList);
         Assert.NotNull(bothList);
-        Assert.Equal(19, bothList.Resources.Count);
+        Assert.Equal(20, bothList.Resources.Count);
         Assert.All(bothList.Resources, manifest =>
         {
             Assert.NotNull(manifest.JsonRpc);
@@ -131,6 +131,7 @@ public sealed class DevToolsHostTransportTests
         GitHubReleaseAssetResource ghRel = new() { Name = "ghr", Properties = new GitHubReleaseAssetProperties { Repository = "example/tool", AssetPattern = "tool-*.zip", Destination = "/tmp/tool", Tag = "v1.0.0", Extract = true, InstalledVersion = "v1.0.0" } };
         PipPackageListResource pipList = new() { Name = "pipl", Properties = new PipPackageListProperties { Packages = [new PipPackageListEntry { Name = "requests", Version = "2.32.0" }], InSync = true, MissingPackages = [] } };
         UvToolListResource uvList = new() { Name = "uvl", Properties = new UvToolListProperties { Tools = [new UvToolListEntry { Name = "ruff", Version = "0.8.4" }], InSync = true, MissingTools = [] } };
+        NpmPackageListResource npmList = new() { Name = "npml", Properties = new NpmPackageListProperties { Packages = [new NpmPackageListEntry { Name = "@scope/tool", Version = "1.2.3" }], InSync = true, MissingPackages = [] } };
 
         Assert.Equal(plugin, JsonSerializer.Deserialize(JsonSerializer.Serialize(plugin, ShmuelieDevToolsResourcesJsonSerializerContext.Default.CopilotPluginResource), ShmuelieDevToolsResourcesJsonSerializerContext.Default.CopilotPluginResource));
         Assert.Equal(market, JsonSerializer.Deserialize(JsonSerializer.Serialize(market, ShmuelieDevToolsResourcesJsonSerializerContext.Default.CopilotMarketplaceResource), ShmuelieDevToolsResourcesJsonSerializerContext.Default.CopilotMarketplaceResource));
@@ -151,6 +152,7 @@ public sealed class DevToolsHostTransportTests
         Assert.Equal(ghRel, JsonSerializer.Deserialize(JsonSerializer.Serialize(ghRel, ShmuelieDevToolsResourcesJsonSerializerContext.Default.GitHubReleaseAssetResource), ShmuelieDevToolsResourcesJsonSerializerContext.Default.GitHubReleaseAssetResource));
         Assert.Equal(pipList, JsonSerializer.Deserialize(JsonSerializer.Serialize(pipList, ShmuelieDevToolsResourcesJsonSerializerContext.Default.PipPackageListResource), ShmuelieDevToolsResourcesJsonSerializerContext.Default.PipPackageListResource));
         Assert.Equal(uvList, JsonSerializer.Deserialize(JsonSerializer.Serialize(uvList, ShmuelieDevToolsResourcesJsonSerializerContext.Default.UvToolListResource), ShmuelieDevToolsResourcesJsonSerializerContext.Default.UvToolListResource));
+        Assert.Equal(npmList, JsonSerializer.Deserialize(JsonSerializer.Serialize(npmList, ShmuelieDevToolsResourcesJsonSerializerContext.Default.NpmPackageListResource), ShmuelieDevToolsResourcesJsonSerializerContext.Default.NpmPackageListResource));
 
         DscConfigurationResource untyped = DscConfigurationResource.FromResource(
             nuget,

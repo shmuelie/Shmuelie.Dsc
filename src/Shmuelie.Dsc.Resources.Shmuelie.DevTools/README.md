@@ -19,6 +19,7 @@ Strongly-typed, NativeAOT-compatible .NET 10 & .NET 11 DSC v3 resource models an
 - `GitHubCliAliasResource` / `GitHubCliAliasProperties` (`Shmuelie.Dsc.DevTools/GitHubCliAlias`)
 - `GitHubCliGitCredentialResource` / `GitHubCliGitCredentialProperties` (`Shmuelie.Dsc.DevTools/GitHubCliGitCredential`)
 - `NpmPackageResource` / `NpmPackageProperties` (`Shmuelie.Dsc.DevTools/NpmPackage`)
+- `NpmPackageListResource` / `NpmPackageListProperties` (`Shmuelie.Dsc.DevTools/NpmPackageList`)
 - `PipPackageResource` / `PipPackageProperties` (`Shmuelie.Dsc.DevTools/PipPackage`)
 - `PipPackageListResource` / `PipPackageListProperties` (`Shmuelie.Dsc.DevTools/PipPackageList`)
 - `CopilotConfigResource` / `CopilotConfigProperties` (`Shmuelie.Dsc.DevTools/CopilotConfig`)

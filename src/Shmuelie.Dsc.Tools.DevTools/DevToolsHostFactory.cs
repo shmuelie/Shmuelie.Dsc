@@ -29,6 +29,7 @@ internal static class DevToolsHostFactory
             .AddResource(new GitHubCliAliasHandler(runner))
             .AddResource(new GitHubCliGitCredentialHandler(runner))
             .AddResource(new NpmPackageHandler(runner))
+            .AddResource(new NpmPackageListHandler(runner))
             .AddResource(new PipPackageHandler(runner))
             .AddResource(new PipPackageListHandler(runner))
             .AddResource(new CopilotConfigHandler(runner))
