@@ -167,7 +167,7 @@ public sealed class ShmuelieDomainResourcesConformanceTests
             }
         }
 
-        Assert.Equal(36, resourceTypes.Count);
+        Assert.Equal(37, resourceTypes.Count);
     }
 
     [Fact]
@@ -240,6 +240,9 @@ public sealed class ShmuelieDomainResourcesConformanceTests
             (devHost, "npm-package",
                 JsonSerializer.Serialize(new NpmPackageProperties { Name = "@scope/tool", Version = "1.2.3", Registry = "https://registry.npmjs.org/", Exist = true, InstalledVersion = "1.2.3" }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.NpmPackageProperties),
                 """{"name":""}"""),
+            (devHost, "npm-package-list",
+                JsonSerializer.Serialize(new NpmPackageListProperties { Packages = [new NpmPackageListEntry { Name = "@scope/tool", Version = "1.2.3" }], Registry = "https://registry.npmjs.org/", InSync = true, MissingPackages = [] }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.NpmPackageListProperties),
+                """{"packages":[]}"""),
             (devHost, "pip-package",
                 JsonSerializer.Serialize(new PipPackageProperties { Name = "requests", Version = "2.32.0", IndexUrl = "https://pypi.org/simple", PythonExecutable = "/usr/bin/python3", Exist = true, InstalledVersion = "2.32.0" }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.PipPackageProperties),
                 """{"name":""}"""),
@@ -306,7 +309,7 @@ public sealed class ShmuelieDomainResourcesConformanceTests
                 """{"id":"Git.Git","pinType":"InvalidPinType"}"""),
         ];
 
-        Assert.Equal(36, cases.Length);
+        Assert.Equal(37, cases.Length);
 
         foreach ((DscResourceHost host, string command, string validJson, string invalidJson) in cases)
         {
@@ -369,6 +372,7 @@ public sealed class ShmuelieDomainResourcesConformanceTests
                 DscConfigurationResource.FromResource(new WinGetPinResource { Name = "r34", Properties = new WinGetPinProperties { Id = "Git.Git", PinType = "Blocking" } }, ShmuelieWinGetResourcesJsonSerializerContext.Default.WinGetPinResource),
                 DscConfigurationResource.FromResource(new PipPackageListResource { Name = "r35", Properties = new PipPackageListProperties { Packages = [new PipPackageListEntry { Name = "requests" }] } }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.PipPackageListResource),
                 DscConfigurationResource.FromResource(new UvToolListResource { Name = "r36", Properties = new UvToolListProperties { Tools = [new UvToolListEntry { Name = "ruff" }] } }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.UvToolListResource),
+                DscConfigurationResource.FromResource(new NpmPackageListResource { Name = "r37", Properties = new NpmPackageListProperties { Packages = [new NpmPackageListEntry { Name = "@scope/tool" }] } }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.NpmPackageListResource),
             ],
         };
 
@@ -461,6 +465,8 @@ public sealed class ShmuelieDomainResourcesConformanceTests
                     JsonSerializer.Serialize(new GitHubCliGitCredentialProperties { Hostname = "github.com" }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.GitHubCliGitCredentialProperties)),
                 (devHost, "npm-package",
                     JsonSerializer.Serialize(new NpmPackageProperties { Name = "@scope/tool" }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.NpmPackageProperties)),
+                (devHost, "npm-package-list",
+                    JsonSerializer.Serialize(new NpmPackageListProperties { Packages = [new NpmPackageListEntry { Name = "@scope/tool" }] }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.NpmPackageListProperties)),
                 (devHost, "pip-package",
                     JsonSerializer.Serialize(new PipPackageProperties { Name = "requests" }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.PipPackageProperties)),
                 (devHost, "pip-package-list",
@@ -509,7 +515,7 @@ public sealed class ShmuelieDomainResourcesConformanceTests
                     JsonSerializer.Serialize(new WinGetPinProperties { Id = "Git.Git", PinType = "Blocking" }, ShmuelieWinGetResourcesJsonSerializerContext.Default.WinGetPinProperties)),
             ];
 
-            Assert.Equal(36, cases.Length);
+            Assert.Equal(37, cases.Length);
 
             foreach ((DscResourceHost host, string command, string inputJson) in cases)
             {

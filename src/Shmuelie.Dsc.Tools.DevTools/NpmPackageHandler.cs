@@ -327,7 +327,8 @@ internal sealed partial class NpmPackageHandler(IDscToolProcessRunner processRun
             ShmuelieDevToolsResourcesJsonSerializerContext.Default.NpmPackageResource);
     }
 
-    private async Task<IReadOnlyDictionary<string, string>> ListGlobalPackagesAsync(
+    internal static async Task<IReadOnlyDictionary<string, string>> ListGlobalPackagesAsync(
+        IDscToolProcessRunner processRunner,
         string npm,
         CancellationToken cancellationToken)
     {
@@ -363,6 +364,11 @@ internal sealed partial class NpmPackageHandler(IDscToolProcessRunner processRun
             throw new InvalidOperationException($"Failed to parse JSON output from npm list -g (exit {result.ExitCode}): {ex.Message}", ex);
         }
     }
+
+    private Task<IReadOnlyDictionary<string, string>> ListGlobalPackagesAsync(
+        string npm,
+        CancellationToken cancellationToken) =>
+        ListGlobalPackagesAsync(processRunner, npm, cancellationToken);
 
     private async Task InstallAsync(
         string npm,
@@ -403,7 +409,7 @@ internal sealed partial class NpmPackageHandler(IDscToolProcessRunner processRun
         }
     }
 
-    private string? ResolveNpm()
+    internal static string? ResolveNpm(IDscToolProcessRunner processRunner)
     {
         if (OperatingSystem.IsWindows())
         {
@@ -420,36 +426,53 @@ internal sealed partial class NpmPackageHandler(IDscToolProcessRunner processRun
         return DevToolsHostFactory.ResolveWithRefresh(processRunner, "npm");
     }
 
+    private string? ResolveNpm() => ResolveNpm(processRunner);
+
+    internal static void ValidatePackageName(string name)
+    {
+        GitHubCliUtilities.ValidateIdentifier(name, "name");
+        DscToolProcessRunner.ValidateShellSafeArgument(name, "name");
+        if (!NpmPackageNameRegex().IsMatch(name))
+        {
+            throw new DscResourceInputException($"Parameter 'name' value '{name}' is not a valid npm package name.");
+        }
+    }
+
+    internal static void ValidateVersion(string version)
+    {
+        GitHubCliUtilities.ValidateSingleLineValue(version, "version", allowEmpty: false);
+        string trimmedVersion = version.Trim();
+        if (trimmedVersion.StartsWith('-'))
+        {
+            throw new DscResourceInputException("Parameter 'version' cannot start with '-'.");
+        }
+
+        DscToolProcessRunner.ValidateShellSafeArgument(version, "version");
+    }
+
+    internal static void ValidateRegistry(string registry)
+    {
+        GitHubCliUtilities.ValidateIdentifier(registry, "registry");
+        DscToolProcessRunner.ValidateShellSafeArgument(registry, "registry");
+        if (!Uri.TryCreate(registry, UriKind.Absolute, out Uri? uri)
+            || (uri.Scheme != Uri.UriSchemeHttp && uri.Scheme != Uri.UriSchemeHttps))
+        {
+            throw new DscResourceInputException($"Parameter 'registry' value '{registry}' must be an absolute HTTP or HTTPS URL.");
+        }
+    }
+
     private static void ValidateInput(NpmPackageProperties desired)
     {
-        GitHubCliUtilities.ValidateIdentifier(desired.Name, "name");
-        DscToolProcessRunner.ValidateShellSafeArgument(desired.Name, "name");
-        if (!NpmPackageNameRegex().IsMatch(desired.Name))
-        {
-            throw new DscResourceInputException($"Parameter 'name' value '{desired.Name}' is not a valid npm package name.");
-        }
+        ValidatePackageName(desired.Name);
 
         if (desired.Version is not null)
         {
-            GitHubCliUtilities.ValidateSingleLineValue(desired.Version, "version", allowEmpty: false);
-            string trimmedVersion = desired.Version.Trim();
-            if (trimmedVersion.StartsWith('-'))
-            {
-                throw new DscResourceInputException("Parameter 'version' cannot start with '-'.");
-            }
-
-            DscToolProcessRunner.ValidateShellSafeArgument(desired.Version, "version");
+            ValidateVersion(desired.Version);
         }
 
         if (desired.Registry is not null)
         {
-            GitHubCliUtilities.ValidateIdentifier(desired.Registry, "registry");
-            DscToolProcessRunner.ValidateShellSafeArgument(desired.Registry, "registry");
-            if (!Uri.TryCreate(desired.Registry, UriKind.Absolute, out Uri? uri)
-                || (uri.Scheme != Uri.UriSchemeHttp && uri.Scheme != Uri.UriSchemeHttps))
-            {
-                throw new DscResourceInputException($"Parameter 'registry' value '{desired.Registry}' must be an absolute HTTP or HTTPS URL.");
-            }
+            ValidateRegistry(desired.Registry);
         }
     }
 
