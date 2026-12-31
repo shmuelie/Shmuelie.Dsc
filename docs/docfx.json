@@ -28,7 +28,8 @@
             "Shmuelie.Dsc.Resources.Shmuelie.Store/Shmuelie.Dsc.Resources.Shmuelie.Store.csproj",
             "Shmuelie.Dsc.Resources.Shmuelie.Git/Shmuelie.Dsc.Resources.Shmuelie.Git.csproj",
             "Shmuelie.Dsc.Resources.Shmuelie.PowerShell/Shmuelie.Dsc.Resources.Shmuelie.PowerShell.csproj",
-            "Shmuelie.Dsc.Resources.Shmuelie.WinGet/Shmuelie.Dsc.Resources.Shmuelie.WinGet.csproj"
+            "Shmuelie.Dsc.Resources.Shmuelie.WinGet/Shmuelie.Dsc.Resources.Shmuelie.WinGet.csproj",
+            "Shmuelie.Dsc.Resources.Shmuelie.DotNet/Shmuelie.Dsc.Resources.Shmuelie.DotNet.csproj"
           ]
         }
       ],

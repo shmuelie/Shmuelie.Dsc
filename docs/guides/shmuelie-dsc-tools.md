@@ -38,6 +38,7 @@ Every GitHub Release also publishes self-contained **NativeAOT** archives alongs
 | `shmuelie-dsc-git` | `win-x64.zip`, `win-arm64.zip`, `linux-x64.tar.gz`, `linux-arm64.tar.gz`, `osx-arm64.tar.gz` |
 | `shmuelie-dsc-powershell` | `win-x64.zip`, `win-arm64.zip`, `linux-x64.tar.gz`, `linux-arm64.tar.gz`, `osx-arm64.tar.gz` |
 | `shmuelie-dsc-winget` | `win-x64.zip`, `win-arm64.zip` |
+| `shmuelie-dsc-dotnet` | `win-x64.zip`, `win-arm64.zip`, `linux-x64.tar.gz`, `linux-arm64.tar.gz`, `osx-arm64.tar.gz` |
 
 Each archive contains the native executable plus pre-exported individual DSC 3.3-compatible `*.dsc.resource.json` manifests (as well as `README.md` and `LICENSE`). Verify downloads against the release `SHA256SUMS.txt` file, extract into a directory on `PATH` (or configured in `dsc.settings.json` `resourcePath`), and `dsc` discovers the resources immediately:
 
@@ -141,3 +142,12 @@ Expand-Archive .\shmuelie-dsc-fs-win-x64.zip -DestinationPath C:\Tools\DscResour
 | Resource Type | Subcommand | Description |
 | --- | --- | --- |
 | `Shmuelie.Dsc.WinGet/WinGetPin` | `winget-pin` | Manage `winget pin` (`Pinning`, `Blocking`, `Gating`) rules (`id`, `source`, `pinType`, `version`, `installed`, `_exist`; supports `delete` & `export`). |
+
+## DotNet (`Shmuelie.Dsc.DotNet/*`)
+
+- **Tool:** `Shmuelie.Dsc.Tools.DotNet` (`shmuelie-dsc-dotnet`, cross-platform)
+- **Provider Models:** `Shmuelie.Dsc.Resources.Shmuelie.DotNet`
+
+| Resource Type | Subcommand | Description |
+| --- | --- | --- |
+| `Shmuelie.Dsc.DotNet/DotNetTool` | `dotnet-tool` | Manage single or batched .NET global/tool-path CLI tools via `dotnet tool` with a single `dotnet tool list` probe (`packageId` or `tools`, `version`, `prerelease`, `addSource`, `configFile`, `toolPath`, `interactive`, `maxConcurrency`, `_exist`; supports `delete` & `export`). |
