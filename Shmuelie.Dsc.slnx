@@ -34,6 +34,10 @@
     <Project Path="src/Shmuelie.Dsc.Tools.DotNet/Shmuelie.Dsc.Tools.DotNet.csproj" />
     <Project Path="src/Shmuelie.Dsc.Resources.Shmuelie.Chocolatey/Shmuelie.Dsc.Resources.Shmuelie.Chocolatey.csproj" />
     <Project Path="src/Shmuelie.Dsc.Tools.Chocolatey/Shmuelie.Dsc.Tools.Chocolatey.csproj" />
+    <Project Path="src/Shmuelie.Dsc.Resources.Shmuelie.GitHub/Shmuelie.Dsc.Resources.Shmuelie.GitHub.csproj" />
+    <Project Path="src/Shmuelie.Dsc.Tools.GitHub/Shmuelie.Dsc.Tools.GitHub.csproj" />
+    <Project Path="src/Shmuelie.Dsc.Resources.Shmuelie.Copilot/Shmuelie.Dsc.Resources.Shmuelie.Copilot.csproj" />
+    <Project Path="src/Shmuelie.Dsc.Tools.Copilot/Shmuelie.Dsc.Tools.Copilot.csproj" />
     <Project Path="src/Shmuelie.Dsc.ResourceGen/Shmuelie.Dsc.ResourceGen.csproj" />
     <Project Path="src/Shmuelie.Dsc.ResourceGen.Build/Shmuelie.Dsc.ResourceGen.Build.csproj" />
     <Project Path="src/Shmuelie.Dsc.SchemaGen/Shmuelie.Dsc.SchemaGen.csproj" />
@@ -63,6 +67,8 @@
     <Project Path="tests/Shmuelie.Dsc.WinGet.Tests/Shmuelie.Dsc.WinGet.Tests.csproj" />
     <Project Path="tests/Shmuelie.Dsc.DotNet.Tests/Shmuelie.Dsc.DotNet.Tests.csproj" />
     <Project Path="tests/Shmuelie.Dsc.Chocolatey.Tests/Shmuelie.Dsc.Chocolatey.Tests.csproj" />
+    <Project Path="tests/Shmuelie.Dsc.GitHub.Tests/Shmuelie.Dsc.GitHub.Tests.csproj" />
+    <Project Path="tests/Shmuelie.Dsc.Copilot.Tests/Shmuelie.Dsc.Copilot.Tests.csproj" />
     <Project Path="tests/Shmuelie.Dsc.ResourceGen.Tests/Shmuelie.Dsc.ResourceGen.Tests.csproj" />
     <Project Path="tests/Shmuelie.Dsc.ResourceGen.Build.Tests/Shmuelie.Dsc.ResourceGen.Build.Tests.csproj" />
     <Project Path="tests/Shmuelie.Dsc.SchemaGen.Tests/Shmuelie.Dsc.SchemaGen.Tests.csproj" />

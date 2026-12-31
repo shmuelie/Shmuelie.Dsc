@@ -1,13 +1,13 @@
 using System.Text.Json;
 using Shmuelie.Dsc.Hosting;
 using Shmuelie.Dsc.Json;
-using Shmuelie.Dsc.Resources.Shmuelie.DevTools;
+using Shmuelie.Dsc.Resources.Shmuelie.GitHub;
 
-namespace Shmuelie.Dsc.Tools.DevTools;
+namespace Shmuelie.Dsc.Tools.GitHub;
 
 internal sealed class GitHubCliConfigHandler(IDscToolProcessRunner processRunner)
     : DscSchemaResourceHandlerBase<GitHubCliConfigProperties>(
-        ShmuelieDevToolsResourcesJsonSerializerContext.Default.GitHubCliConfigProperties),
+        ShmuelieGitHubResourcesJsonSerializerContext.Default.GitHubCliConfigProperties),
       IDscResourceHandler
 {
     public override string ResourceType => GitHubCliConfigResource.ResourceType;
@@ -85,7 +85,7 @@ internal sealed class GitHubCliConfigHandler(IDscToolProcessRunner processRunner
         }
 
         DscToolProcessResult result = await processRunner.RunAsync(gh, args, timeout: null, cancellationToken).ConfigureAwait(false);
-        string combined = DevToolsHostFactory.CombineOutput(result);
+        string combined = GitHubHostFactory.CombineOutput(result);
         if (!result.Found)
         {
             throw new InvalidOperationException($"Failed to invoke gh CLI: {combined.Trim()}");
@@ -259,7 +259,7 @@ internal sealed class GitHubCliConfigHandler(IDscToolProcessRunner processRunner
         }
 
         DscToolProcessResult result = await processRunner.RunAsync(gh, args, timeout: null, cancellationToken).ConfigureAwait(false);
-        string combined = DevToolsHostFactory.CombineOutput(result);
+        string combined = GitHubHostFactory.CombineOutput(result);
         if (!result.Found || result.ExitCode != 0)
         {
             throw new InvalidOperationException($"gh config list failed (exit {result.ExitCode}): {combined.Trim()}");
@@ -284,7 +284,7 @@ internal sealed class GitHubCliConfigHandler(IDscToolProcessRunner processRunner
 
         return GitHubCliUtilities.CreateExportDocument(
             resources,
-            ShmuelieDevToolsResourcesJsonSerializerContext.Default.GitHubCliConfigResource);
+            ShmuelieGitHubResourcesJsonSerializerContext.Default.GitHubCliConfigResource);
     }
 
     private async Task RunConfigSetAsync(string key, string value, string? host, bool clearing, CancellationToken cancellationToken)
@@ -300,7 +300,7 @@ internal sealed class GitHubCliConfigHandler(IDscToolProcessRunner processRunner
         }
 
         DscToolProcessResult result = await processRunner.RunAsync(gh, args, timeout: null, cancellationToken).ConfigureAwait(false);
-        string combined = DevToolsHostFactory.CombineOutput(result);
+        string combined = GitHubHostFactory.CombineOutput(result);
         if (!result.Found || result.ExitCode != 0)
         {
             string action = clearing ? $"clear GitHub CLI config key '{key}'" : $"set GitHub CLI config key '{key}'";

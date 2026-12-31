@@ -1,13 +1,13 @@
 using System.Text.RegularExpressions;
 using Shmuelie.Dsc.Hosting;
 using Shmuelie.Dsc.Json;
-using Shmuelie.Dsc.Resources.Shmuelie.DevTools;
+using Shmuelie.Dsc.Resources.Shmuelie.GitHub;
 
-namespace Shmuelie.Dsc.Tools.DevTools;
+namespace Shmuelie.Dsc.Tools.GitHub;
 
 internal sealed partial class GitHubCliGitCredentialHandler(IDscToolProcessRunner processRunner)
     : DscSchemaResourceHandlerBase<GitHubCliGitCredentialProperties>(
-        ShmuelieDevToolsResourcesJsonSerializerContext.Default.GitHubCliGitCredentialProperties)
+        ShmuelieGitHubResourcesJsonSerializerContext.Default.GitHubCliGitCredentialProperties)
 {
     public const string DefaultHostname = "github.com";
     private const string GistHostname = "gist.github.com";
@@ -176,7 +176,7 @@ internal sealed partial class GitHubCliGitCredentialHandler(IDscToolProcessRunne
             }
 
             DscToolProcessResult result = await processRunner.RunAsync(gh, args, timeout: null, cancellationToken).ConfigureAwait(false);
-            string combined = DevToolsHostFactory.CombineOutput(result);
+            string combined = GitHubHostFactory.CombineOutput(result);
             if (!result.Found || result.ExitCode != 0)
             {
                 throw new InvalidOperationException(
@@ -231,7 +231,7 @@ internal sealed partial class GitHubCliGitCredentialHandler(IDscToolProcessRunne
 
         if (result.ExitCode != 0)
         {
-            string combined = DevToolsHostFactory.CombineOutput(result);
+            string combined = GitHubHostFactory.CombineOutput(result);
             throw new InvalidOperationException($"git config --get-regexp failed (exit {result.ExitCode}): {combined.Trim()}");
         }
 
@@ -252,7 +252,7 @@ internal sealed partial class GitHubCliGitCredentialHandler(IDscToolProcessRunne
 
         return GitHubCliUtilities.CreateExportDocument(
             resources,
-            ShmuelieDevToolsResourcesJsonSerializerContext.Default.GitHubCliGitCredentialResource);
+            ShmuelieGitHubResourcesJsonSerializerContext.Default.GitHubCliGitCredentialResource);
     }
 
     private async Task<IReadOnlyList<string>> GetGlobalCredentialHelpersAsync(string git, string hostname, CancellationToken cancellationToken)
@@ -276,7 +276,7 @@ internal sealed partial class GitHubCliGitCredentialHandler(IDscToolProcessRunne
 
         if (result.ExitCode != 0)
         {
-            string combined = DevToolsHostFactory.CombineOutput(result);
+            string combined = GitHubHostFactory.CombineOutput(result);
             throw new InvalidOperationException($"git config --get-all '{key}' failed (exit {result.ExitCode}): {combined.Trim()}");
         }
 
@@ -345,7 +345,7 @@ internal sealed partial class GitHubCliGitCredentialHandler(IDscToolProcessRunne
             cancellationToken).ConfigureAwait(false);
         if (!unsetGh.Found || (unsetGh.ExitCode != 0 && unsetGh.ExitCode != 5))
         {
-            string combined = DevToolsHostFactory.CombineOutput(unsetGh);
+            string combined = GitHubHostFactory.CombineOutput(unsetGh);
             throw new InvalidOperationException($"git config --unset-all '{key}' failed (exit {unsetGh.ExitCode}): {combined.Trim()}");
         }
 
@@ -359,7 +359,7 @@ internal sealed partial class GitHubCliGitCredentialHandler(IDscToolProcessRunne
                 cancellationToken).ConfigureAwait(false);
             if (!unsetEmpty.Found || (unsetEmpty.ExitCode != 0 && unsetEmpty.ExitCode != 5))
             {
-                string combined = DevToolsHostFactory.CombineOutput(unsetEmpty);
+                string combined = GitHubHostFactory.CombineOutput(unsetEmpty);
                 throw new InvalidOperationException($"git config --unset-all '{key}' empty reset entry failed (exit {unsetEmpty.ExitCode}): {combined.Trim()}");
             }
         }

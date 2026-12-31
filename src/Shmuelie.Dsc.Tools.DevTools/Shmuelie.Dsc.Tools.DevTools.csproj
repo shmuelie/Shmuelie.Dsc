@@ -1,14 +1,14 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <Version>1.6.0</Version>
+    <Version>2.0.0</Version>
     <TargetFrameworks />
     <TargetFramework>net11.0</TargetFramework>
     <OutputType>Exe</OutputType>
     <ToolCommandName>shmuelie-dsc-devtools</ToolCommandName>
     <RootNamespace>Shmuelie.Dsc.Tools.DevTools</RootNamespace>
-    <Description>Cross-platform DSC v3 CLI and JSON-RPC 2.0 resource tool hosting Shmuelie.Dsc.DevTools resources (CopilotPlugin, CopilotMarketplace, CopilotConfig, UvTool, NuGetSource, PythonRuntime, PipPackage, ClaudeMcpServers, VsCodeUserProfile, EdgeLocalStateFlags, NpmUserConfig, NpmPackage, GitHubCliConfig, GitHubCliExtension, GitHubCliAlias, GitHubCliGitCredential, GitHubReleaseAsset).</Description>
-    <PackageTags>$(PackageTags);Tool;DevTools;Copilot;Uv;NuGet;Python;Pip;Claude;VsCode;Edge;Npm;GitHub;GitHubCli;JsonRpc</PackageTags>
+    <Description>Cross-platform DSC v3 CLI and JSON-RPC 2.0 resource tool hosting Shmuelie.Dsc.DevTools resources (UvTool, UvToolList, NuGetSource, PythonRuntime, PipPackage, PipPackageList, ClaudeMcpServers, VsCodeUserProfile, EdgeLocalStateFlags, NpmUserConfig, NpmPackage, NpmPackageList).</Description>
+    <PackageTags>$(PackageTags);Tool;DevTools;Uv;NuGet;Python;Pip;Claude;VsCode;Edge;Npm;JsonRpc</PackageTags>
     <PublishAot Condition="'$(StandaloneAot)' == 'true'">true</PublishAot>
     <PublishAot Condition="'$(StandaloneAot)' != 'true'">false</PublishAot>
     <PackAsTool Condition="'$(StandaloneAot)' != 'true'">true</PackAsTool>
@@ -24,7 +24,6 @@
   <ItemGroup>
     <ProjectReference Include="..\Shmuelie.Dsc.Hosting\Shmuelie.Dsc.Hosting.csproj" />
     <ProjectReference Include="..\Shmuelie.Dsc.Resources.Shmuelie.DevTools\Shmuelie.Dsc.Resources.Shmuelie.DevTools.csproj" />
-    <ProjectReference Include="..\Shmuelie.Dsc.Yaml\Shmuelie.Dsc.Yaml.csproj" />
   </ItemGroup>
 
   <ItemGroup>

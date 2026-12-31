@@ -1,12 +1,12 @@
 using Shmuelie.Dsc.Hosting;
 using Shmuelie.Dsc.Json;
-using Shmuelie.Dsc.Resources.Shmuelie.DevTools;
+using Shmuelie.Dsc.Resources.Shmuelie.GitHub;
 
-namespace Shmuelie.Dsc.Tools.DevTools;
+namespace Shmuelie.Dsc.Tools.GitHub;
 
 internal sealed class GitHubCliExtensionHandler(IDscToolProcessRunner processRunner)
     : DscSchemaResourceHandlerBase<GitHubCliExtensionProperties>(
-        ShmuelieDevToolsResourcesJsonSerializerContext.Default.GitHubCliExtensionProperties)
+        ShmuelieGitHubResourcesJsonSerializerContext.Default.GitHubCliExtensionProperties)
 {
     internal sealed record InstalledExtension(string ShortName, string Repository, string? Version);
 
@@ -223,7 +223,7 @@ internal sealed class GitHubCliExtensionHandler(IDscToolProcessRunner processRun
             }
 
             DscToolProcessResult installResult = await processRunner.RunAsync(gh, args, timeout: null, cancellationToken).ConfigureAwait(false);
-            string combined = DevToolsHostFactory.CombineOutput(installResult);
+            string combined = GitHubHostFactory.CombineOutput(installResult);
             if (!installResult.Found || installResult.ExitCode != 0)
             {
                 throw new InvalidOperationException(
@@ -288,13 +288,13 @@ internal sealed class GitHubCliExtensionHandler(IDscToolProcessRunner processRun
 
         return GitHubCliUtilities.CreateExportDocument(
             resources,
-            ShmuelieDevToolsResourcesJsonSerializerContext.Default.GitHubCliExtensionResource);
+            ShmuelieGitHubResourcesJsonSerializerContext.Default.GitHubCliExtensionResource);
     }
 
     private async Task<IReadOnlyList<InstalledExtension>> ListExtensionsAsync(string gh, CancellationToken cancellationToken)
     {
         DscToolProcessResult result = await processRunner.RunAsync(gh, ["extension", "list"], timeout: null, cancellationToken).ConfigureAwait(false);
-        string combined = DevToolsHostFactory.CombineOutput(result);
+        string combined = GitHubHostFactory.CombineOutput(result);
         if (!result.Found || result.ExitCode != 0)
         {
             throw new InvalidOperationException($"gh extension list failed (exit {result.ExitCode}): {combined.Trim()}");
@@ -306,7 +306,7 @@ internal sealed class GitHubCliExtensionHandler(IDscToolProcessRunner processRun
     private async Task RemoveExtensionAsync(string gh, string shortName, CancellationToken cancellationToken)
     {
         DscToolProcessResult result = await processRunner.RunAsync(gh, ["extension", "remove", shortName], timeout: null, cancellationToken).ConfigureAwait(false);
-        string combined = DevToolsHostFactory.CombineOutput(result);
+        string combined = GitHubHostFactory.CombineOutput(result);
         if (!result.Found || result.ExitCode != 0)
         {
             throw new InvalidOperationException($"gh extension remove '{shortName}' failed (exit {result.ExitCode}): {combined.Trim()}");

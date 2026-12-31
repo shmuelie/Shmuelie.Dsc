@@ -1,12 +1,12 @@
 using Shmuelie.Dsc.Hosting;
 using Shmuelie.Dsc.Json;
-using Shmuelie.Dsc.Resources.Shmuelie.DevTools;
+using Shmuelie.Dsc.Resources.Shmuelie.Copilot;
 
-namespace Shmuelie.Dsc.Tools.DevTools;
+namespace Shmuelie.Dsc.Tools.Copilot;
 
 internal sealed class CopilotPluginHandler(IDscToolProcessRunner processRunner)
     : DscSchemaResourceHandlerBase<CopilotPluginProperties>(
-        ShmuelieDevToolsResourcesJsonSerializerContext.Default.CopilotPluginProperties)
+        ShmuelieCopilotResourcesJsonSerializerContext.Default.CopilotPluginProperties)
 {
     public override string ResourceType => CopilotPluginResource.ResourceType;
 
@@ -45,7 +45,7 @@ internal sealed class CopilotPluginHandler(IDscToolProcessRunner processRunner)
         ValidateInput(desired);
         string resolvedName = ResolvePluginName(desired.Source, desired.Name);
 
-        string? copilot = DevToolsHostFactory.ResolveWithRefresh(processRunner, "copilot");
+        string? copilot = CopilotHostFactory.ResolveWithRefresh(processRunner, "copilot");
         if (copilot is null)
         {
             await context.TraceAsync(DscMessageLevel.Information, "copilot CLI was not found on PATH; reporting installed=false.", cancellationToken).ConfigureAwait(false);
@@ -63,7 +63,7 @@ internal sealed class CopilotPluginHandler(IDscToolProcessRunner processRunner)
             timeout: null,
             cancellationToken).ConfigureAwait(false);
 
-        string combined = DevToolsHostFactory.CombineOutput(result);
+        string combined = CopilotHostFactory.CombineOutput(result);
         if (!result.Found || result.ExitCode != 0)
         {
             throw new InvalidOperationException(
@@ -117,7 +117,7 @@ internal sealed class CopilotPluginHandler(IDscToolProcessRunner processRunner)
             return new DscResourceSetResult<CopilotPluginProperties>(before, after, ["installed"]);
         }
 
-        string copilot = DevToolsHostFactory.ResolveWithRefresh(processRunner, "copilot")
+        string copilot = CopilotHostFactory.ResolveWithRefresh(processRunner, "copilot")
             ?? throw new InvalidOperationException("copilot CLI is not installed or not found on PATH.");
 
         DscToolProcessResult result = await processRunner.RunAsync(
@@ -129,7 +129,7 @@ internal sealed class CopilotPluginHandler(IDscToolProcessRunner processRunner)
         if (!result.Found || result.ExitCode != 0)
         {
             throw new InvalidOperationException(
-                $"copilot plugin install '{desired.Source}' failed (exit {result.ExitCode}): {DevToolsHostFactory.CombineOutput(result).Trim()}");
+                $"copilot plugin install '{desired.Source}' failed (exit {result.ExitCode}): {CopilotHostFactory.CombineOutput(result).Trim()}");
         }
 
         return new DscResourceSetResult<CopilotPluginProperties>(before, after, ["installed"]);

@@ -1,9 +1,9 @@
 using System.Text.Json;
 using Shmuelie.Dsc.Hosting;
-using Shmuelie.Dsc.Resources.Shmuelie.DevTools;
-using Shmuelie.Dsc.Tools.DevTools;
+using Shmuelie.Dsc.Resources.Shmuelie.Copilot;
+using Shmuelie.Dsc.Tools.Copilot;
 
-namespace Shmuelie.Dsc.DevTools.Tests;
+namespace Shmuelie.Dsc.Copilot.Tests;
 
 public sealed class CopilotConfigHandlerTests
 {
@@ -52,12 +52,12 @@ public sealed class CopilotConfigHandlerTests
             // 5. Export reads --list --json
             .EnqueueResult(0, """{"theme":"dark","dynamicRetrieval":{"skills":true}}""");
 
-        DscResourceHost host = DevToolsHostFactory.Create(runner);
+        DscResourceHost host = CopilotHostFactory.Create(runner);
 
         // Boolean alias match
         string boolPayload = JsonSerializer.Serialize(
             new CopilotConfigProperties { Key = "dynamicRetrieval.skills", Value = "on" },
-            ShmuelieDevToolsResourcesJsonSerializerContext.Default.CopilotConfigProperties);
+            ShmuelieCopilotResourcesJsonSerializerContext.Default.CopilotConfigProperties);
         StringWriter boolOut = new();
         Assert.Equal(DscHostExitCodes.Success, await host.RunAsync(["copilot-config", "test"], new StringReader(boolPayload), boolOut, new StringWriter(), TestContext.Current.CancellationToken));
         Assert.Equal("[]", boolOut.ToString().Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)[1]);
@@ -65,7 +65,7 @@ public sealed class CopilotConfigHandlerTests
         // Dash-prefixed value: what-if then actual set
         string dashPayload = JsonSerializer.Serialize(
             new CopilotConfigProperties { Key = "custom.arg", Value = "--custom-flag" },
-            ShmuelieDevToolsResourcesJsonSerializerContext.Default.CopilotConfigProperties);
+            ShmuelieCopilotResourcesJsonSerializerContext.Default.CopilotConfigProperties);
         int countBeforeWhatIf = runner.Invocations.Count;
         Assert.Equal(DscHostExitCodes.Success, await host.RunAsync(["copilot-config", "set", "--what-if"], new StringReader(dashPayload), new StringWriter(), new StringWriter(), TestContext.Current.CancellationToken));
         Assert.Equal(countBeforeWhatIf + 1, runner.Invocations.Count);
@@ -88,10 +88,10 @@ public sealed class CopilotConfigHandlerTests
     public async Task MissingCopilot_GetReportsAbsent_SetFailsClosed()
     {
         FakeProcessRunner runner = new();
-        DscResourceHost host = DevToolsHostFactory.Create(runner);
+        DscResourceHost host = CopilotHostFactory.Create(runner);
         string payload = JsonSerializer.Serialize(
             new CopilotConfigProperties { Key = "theme", Value = "dark" },
-            ShmuelieDevToolsResourcesJsonSerializerContext.Default.CopilotConfigProperties);
+            ShmuelieCopilotResourcesJsonSerializerContext.Default.CopilotConfigProperties);
 
         StringWriter getOut = new();
         Assert.Equal(DscHostExitCodes.Success, await host.RunAsync(["copilot-config", "get"], new StringReader(payload), getOut, new StringWriter(), TestContext.Current.CancellationToken));

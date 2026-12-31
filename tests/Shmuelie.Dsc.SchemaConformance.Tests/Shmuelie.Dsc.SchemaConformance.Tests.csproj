@@ -31,6 +31,8 @@
     <ProjectReference Include="..\..\src\Shmuelie.Dsc.Resources.Shmuelie.WinGet\Shmuelie.Dsc.Resources.Shmuelie.WinGet.csproj" />
     <ProjectReference Include="..\..\src\Shmuelie.Dsc.Resources.Shmuelie.DotNet\Shmuelie.Dsc.Resources.Shmuelie.DotNet.csproj" />
     <ProjectReference Include="..\..\src\Shmuelie.Dsc.Resources.Shmuelie.Chocolatey\Shmuelie.Dsc.Resources.Shmuelie.Chocolatey.csproj" />
+    <ProjectReference Include="..\..\src\Shmuelie.Dsc.Resources.Shmuelie.GitHub\Shmuelie.Dsc.Resources.Shmuelie.GitHub.csproj" />
+    <ProjectReference Include="..\..\src\Shmuelie.Dsc.Resources.Shmuelie.Copilot\Shmuelie.Dsc.Resources.Shmuelie.Copilot.csproj" />
     <ProjectReference Include="..\..\src\Shmuelie.Dsc.Tools.FileSystem\Shmuelie.Dsc.Tools.FileSystem.csproj" />
     <ProjectReference Include="..\..\src\Shmuelie.Dsc.Tools.DevTools\Shmuelie.Dsc.Tools.DevTools.csproj" />
     <ProjectReference Include="..\..\src\Shmuelie.Dsc.Tools.Windows\Shmuelie.Dsc.Tools.Windows.csproj" />
@@ -40,6 +42,8 @@
     <ProjectReference Include="..\..\src\Shmuelie.Dsc.Tools.WinGet\Shmuelie.Dsc.Tools.WinGet.csproj" />
     <ProjectReference Include="..\..\src\Shmuelie.Dsc.Tools.DotNet\Shmuelie.Dsc.Tools.DotNet.csproj" />
     <ProjectReference Include="..\..\src\Shmuelie.Dsc.Tools.Chocolatey\Shmuelie.Dsc.Tools.Chocolatey.csproj" />
+    <ProjectReference Include="..\..\src\Shmuelie.Dsc.Tools.GitHub\Shmuelie.Dsc.Tools.GitHub.csproj" />
+    <ProjectReference Include="..\..\src\Shmuelie.Dsc.Tools.Copilot\Shmuelie.Dsc.Tools.Copilot.csproj" />
   </ItemGroup>
 
   <ItemGroup>

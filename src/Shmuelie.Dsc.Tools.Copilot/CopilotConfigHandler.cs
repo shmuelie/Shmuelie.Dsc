@@ -1,13 +1,13 @@
 using System.Text.Json;
 using Shmuelie.Dsc.Hosting;
 using Shmuelie.Dsc.Json;
-using Shmuelie.Dsc.Resources.Shmuelie.DevTools;
+using Shmuelie.Dsc.Resources.Shmuelie.Copilot;
 
-namespace Shmuelie.Dsc.Tools.DevTools;
+namespace Shmuelie.Dsc.Tools.Copilot;
 
 internal sealed class CopilotConfigHandler(IDscToolProcessRunner processRunner)
     : DscSchemaResourceHandlerBase<CopilotConfigProperties>(
-        ShmuelieDevToolsResourcesJsonSerializerContext.Default.CopilotConfigProperties),
+        ShmuelieCopilotResourcesJsonSerializerContext.Default.CopilotConfigProperties),
       IDscResourceHandler
 {
     private static readonly string[] SecretKeyMarkers =
@@ -119,7 +119,7 @@ internal sealed class CopilotConfigHandler(IDscToolProcessRunner processRunner)
             timeout: null,
             cancellationToken).ConfigureAwait(false);
 
-        string combined = DevToolsHostFactory.CombineOutput(result);
+        string combined = CopilotHostFactory.CombineOutput(result);
         if (!result.Found)
         {
             throw new InvalidOperationException($"Failed to invoke copilot CLI: {combined.Trim()}");
@@ -267,7 +267,7 @@ internal sealed class CopilotConfigHandler(IDscToolProcessRunner processRunner)
         if (copilot is null)
         {
             await context.TraceAsync(DscMessageLevel.Information, "copilot CLI was not found on PATH; exporting 0 config entries.", cancellationToken).ConfigureAwait(false);
-            return GitHubCliUtilities.EmptyExportDocument();
+            return CopilotHostFactory.EmptyExportDocument();
         }
 
         DscToolProcessResult result = await processRunner.RunAsync(
@@ -276,7 +276,7 @@ internal sealed class CopilotConfigHandler(IDscToolProcessRunner processRunner)
             timeout: null,
             cancellationToken).ConfigureAwait(false);
 
-        string combined = DevToolsHostFactory.CombineOutput(result);
+        string combined = CopilotHostFactory.CombineOutput(result);
         if (!result.Found || result.ExitCode != 0)
         {
             throw new InvalidOperationException($"copilot config --list --json failed (exit {result.ExitCode}): {combined.Trim()}");
@@ -298,9 +298,9 @@ internal sealed class CopilotConfigHandler(IDscToolProcessRunner processRunner)
             });
         }
 
-        return GitHubCliUtilities.CreateExportDocument(
+        return CopilotHostFactory.CreateExportDocument(
             resources,
-            ShmuelieDevToolsResourcesJsonSerializerContext.Default.CopilotConfigResource);
+            ShmuelieCopilotResourcesJsonSerializerContext.Default.CopilotConfigResource);
     }
 
     private async Task SetKeyAsync(string key, string value, CancellationToken cancellationToken)
@@ -320,7 +320,7 @@ internal sealed class CopilotConfigHandler(IDscToolProcessRunner processRunner)
         if (!result.Found || result.ExitCode != 0)
         {
             throw new InvalidOperationException(
-                $"Failed to set Copilot CLI config key '{key}' (exit {result.ExitCode}): {DevToolsHostFactory.CombineOutput(result).Trim()}");
+                $"Failed to set Copilot CLI config key '{key}' (exit {result.ExitCode}): {CopilotHostFactory.CombineOutput(result).Trim()}");
         }
     }
 
@@ -337,13 +337,13 @@ internal sealed class CopilotConfigHandler(IDscToolProcessRunner processRunner)
         if (!result.Found || result.ExitCode != 0)
         {
             throw new InvalidOperationException(
-                $"Failed to remove Copilot CLI config key '{key}' (exit {result.ExitCode}): {DevToolsHostFactory.CombineOutput(result).Trim()}");
+                $"Failed to remove Copilot CLI config key '{key}' (exit {result.ExitCode}): {CopilotHostFactory.CombineOutput(result).Trim()}");
         }
     }
 
     private string? ResolveCopilot()
     {
-        string? resolved = DevToolsHostFactory.ResolveWithRefresh(processRunner, "copilot");
+        string? resolved = CopilotHostFactory.ResolveWithRefresh(processRunner, "copilot");
         if (resolved is not null || !OperatingSystem.IsWindows())
         {
             return resolved;
@@ -417,7 +417,7 @@ internal sealed class CopilotConfigHandler(IDscToolProcessRunner processRunner)
 
     private static void ValidateKey(string key)
     {
-        GitHubCliUtilities.ValidateIdentifier(key, "key");
+        CopilotHostFactory.ValidateIdentifier(key, "key");
     }
 
     private static void ValidateForDesiredState(CopilotConfigProperties desired)
@@ -431,7 +431,7 @@ internal sealed class CopilotConfigHandler(IDscToolProcessRunner processRunner)
                 throw new DscResourceInputException("Parameter 'value' is required when '_exist' is true.");
             }
 
-            GitHubCliUtilities.ValidateSingleLineValue(desired.Value, "value", allowEmpty: false);
+            CopilotHostFactory.ValidateSingleLineValue(desired.Value, "value", allowEmpty: false);
         }
     }
 }

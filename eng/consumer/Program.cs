@@ -12,10 +12,12 @@ using Shmuelie.Dsc.Resources.FileSystem;
 using Shmuelie.Dsc.Resources.Git;
 using Shmuelie.Dsc.Resources.PSResourceGet;
 using Shmuelie.Dsc.Resources.Shmuelie.Chocolatey;
+using Shmuelie.Dsc.Resources.Shmuelie.Copilot;
 using Shmuelie.Dsc.Resources.Shmuelie.DevTools;
 using Shmuelie.Dsc.Resources.Shmuelie.DotNet;
 using Shmuelie.Dsc.Resources.Shmuelie.FileSystem;
 using Shmuelie.Dsc.Resources.Shmuelie.Git;
+using Shmuelie.Dsc.Resources.Shmuelie.GitHub;
 using Shmuelie.Dsc.Resources.Shmuelie.PowerShell;
 using Shmuelie.Dsc.Resources.Shmuelie.Store;
 using Shmuelie.Dsc.Resources.Shmuelie.Windows;
@@ -149,6 +151,18 @@ ChocoInstallerResource shmuelieChocoInstaller = new()
     Properties = new ChocoInstallerProperties { InstallDirectory = ChocoInstallerProperties.DefaultInstallDirectory }
 };
 
+GitHubCliConfigResource shmuelieGitHubConfig = new()
+{
+    Name = "GhConfig",
+    Properties = new GitHubCliConfigProperties { Key = "git_protocol", Value = "ssh" }
+};
+
+CopilotConfigResource shmuelieCopilotConfig = new()
+{
+    Name = "CopilotCfg",
+    Properties = new CopilotConfigProperties { Key = "theme", Value = "dark" }
+};
+
 DscConfigurationDocument doc = new()
 {
     Schema = schema,
@@ -171,7 +185,9 @@ DscConfigurationDocument doc = new()
         DscConfigurationResource.FromResource(shmueliePsRepo, ShmueliePowerShellResourcesJsonSerializerContext.Default.PSResourceRepositoryResource),
         DscConfigurationResource.FromResource(shmuelieWinGetPin, ShmuelieWinGetResourcesJsonSerializerContext.Default.WinGetPinResource),
         DscConfigurationResource.FromResource(shmuelieDotNetTool, ShmuelieDotNetResourcesJsonSerializerContext.Default.DotNetToolResource),
-        DscConfigurationResource.FromResource(shmuelieChocoInstaller, ShmuelieChocolateyResourcesJsonSerializerContext.Default.ChocoInstallerResource)
+        DscConfigurationResource.FromResource(shmuelieChocoInstaller, ShmuelieChocolateyResourcesJsonSerializerContext.Default.ChocoInstallerResource),
+        DscConfigurationResource.FromResource(shmuelieGitHubConfig, ShmuelieGitHubResourcesJsonSerializerContext.Default.GitHubCliConfigResource),
+        DscConfigurationResource.FromResource(shmuelieCopilotConfig, ShmuelieCopilotResourcesJsonSerializerContext.Default.CopilotConfigResource)
     ]
 };
 
@@ -182,12 +198,12 @@ DscExportSelectionResult match = DscExportMatcher.SelectBestMatch(
     doc,
     [new DscExportCandidate("self", reparsed)]);
 
-if (match.BestMatch.Score < 0.999 || match.BestMatch.MatchedResourceCount != 18)
+if (match.BestMatch.Score < 0.999 || match.BestMatch.MatchedResourceCount != 20)
 {
-    throw new InvalidOperationException($"Expected perfect 18-resource match, got score={match.BestMatch.Score}, matched={match.BestMatch.MatchedResourceCount}.");
+    throw new InvalidOperationException($"Expected perfect 20-resource match, got score={match.BestMatch.Score}, matched={match.BestMatch.MatchedResourceCount}.");
 }
 
-Console.WriteLine($"Package smoke passed: {match.BestMatch.MatchedResourceCount}/18 resources matched (score {match.BestMatch.Score:F4}).");
+Console.WriteLine($"Package smoke passed: {match.BestMatch.MatchedResourceCount}/20 resources matched (score {match.BestMatch.Score:F4}).");
 
 DscCliClient cli = new(
     new DscCliOptions { ExecutablePath = "dsc", TraceLevel = DscTraceLevel.Warn },

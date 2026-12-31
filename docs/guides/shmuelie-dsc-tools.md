@@ -161,3 +161,27 @@ Expand-Archive .\shmuelie-dsc-fs-win-x64.zip -DestinationPath C:\Tools\DscResour
 | Resource Type | Subcommand | Description |
 | --- | --- | --- |
 | `Shmuelie.Dsc.Chocolatey/ChocoInstaller` | `choco-installer` | Ensure Chocolatey CLI (`choco.exe`) is installed with zero-PowerShell `get`/`test` detection, `Machine`-scope `ChocolateyInstall` persistence for custom `installDirectory`, optional `version`, `installScriptUrl`, and `packageSource`. |
+
+## GitHub (`Shmuelie.Dsc.GitHub/*`)
+
+- **Tool:** `Shmuelie.Dsc.Tools.GitHub` (`shmuelie-dsc-github`, cross-platform)
+- **Provider Models:** `Shmuelie.Dsc.Resources.Shmuelie.GitHub`
+
+| Resource Type | Subcommand | Description |
+| --- | --- | --- |
+| `Shmuelie.Dsc.GitHub/GitHubCliConfig` | `github-cli-config` | Manage GitHub CLI (`gh config`) settings (`key`, `value`, `host`, `_exist`; supports `delete` & `export`). |
+| `Shmuelie.Dsc.GitHub/GitHubCliExtension` | `github-cli-extension` | Manage GitHub CLI extensions (`repository`, `name`, `pin`, `_exist`; supports `delete` & `export`). |
+| `Shmuelie.Dsc.GitHub/GitHubCliAlias` | `github-cli-alias` | Manage GitHub CLI aliases (`name`, `expansion`, `shell`, `_exist`; supports `delete` & `export`). |
+| `Shmuelie.Dsc.GitHub/GitHubCliGitCredential` | `github-cli-git-credential` | Ensure `gh auth setup-git` credential helper integration (`hostname`, `force`, `_exist`). |
+| `Shmuelie.Dsc.GitHub/GitHubReleaseAsset` | `github-release-asset` | Download and optionally extract GitHub Release assets with SHA-256/version tracking (`repository`, `assetPattern`, `destination`, `tag`, `extract`, `installedVersion`). |
+
+## Copilot (`Shmuelie.Dsc.Copilot/*`)
+
+- **Tool:** `Shmuelie.Dsc.Tools.Copilot` (`shmuelie-dsc-copilot`, cross-platform)
+- **Provider Models:** `Shmuelie.Dsc.Resources.Shmuelie.Copilot`
+
+| Resource Type | Subcommand | Description |
+| --- | --- | --- |
+| `Shmuelie.Dsc.Copilot/CopilotPlugin` | `copilot-plugin` | Manage GitHub Copilot CLI plugins (`source`, `name`, `installed`). |
+| `Shmuelie.Dsc.Copilot/CopilotMarketplace` | `copilot-marketplace` | Manage GitHub Copilot CLI plugin marketplaces (`name`, `repository`, `installed`). |
+| `Shmuelie.Dsc.Copilot/CopilotConfig` | `copilot-config` | Manage GitHub Copilot CLI configuration settings (`key`, `value`, `_exist`; supports `delete` & `export`). |
