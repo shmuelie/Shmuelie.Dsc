@@ -1,10 +1,10 @@
 using System.Text.Json;
 using Shmuelie.Dsc.Hosting;
 using Shmuelie.Dsc.Json;
-using Shmuelie.Dsc.Resources.Shmuelie.DevTools;
-using Shmuelie.Dsc.Tools.DevTools;
+using Shmuelie.Dsc.Resources.Shmuelie.GitHub;
+using Shmuelie.Dsc.Tools.GitHub;
 
-namespace Shmuelie.Dsc.DevTools.Tests;
+namespace Shmuelie.Dsc.GitHub.Tests;
 
 public sealed class GitHubCliHandlerTests
 {
@@ -36,7 +36,7 @@ public sealed class GitHubCliHandlerTests
         GitHubCliConfigHandler handler = new(runner);
         JsonElement input = JsonSerializer.SerializeToElement(
             new GitHubCliConfigProperties { Key = "git_protocol", Value = "ssh", Host = "github.com" },
-            ShmuelieDevToolsResourcesJsonSerializerContext.Default.GitHubCliConfigProperties);
+            ShmuelieGitHubResourcesJsonSerializerContext.Default.GitHubCliConfigProperties);
 
         DscSetResponse setResult = await handler.SetAsync(input, ActualContext, TestContext.Current.CancellationToken);
         Assert.Equal("https", setResult.BeforeState.GetProperty("value").GetString());
@@ -60,7 +60,7 @@ public sealed class GitHubCliHandlerTests
         GitHubCliConfigHandler handler = new(runner);
         JsonElement input = JsonSerializer.SerializeToElement(
             new GitHubCliConfigProperties { Key = "editor", Value = "code --wait" },
-            ShmuelieDevToolsResourcesJsonSerializerContext.Default.GitHubCliConfigProperties);
+            ShmuelieGitHubResourcesJsonSerializerContext.Default.GitHubCliConfigProperties);
 
         DscSetResponse whatIf = await handler.SetAsync(input, WhatIfContext, TestContext.Current.CancellationToken);
         Assert.False(whatIf.BeforeState.GetProperty("_exist").GetBoolean());
@@ -88,7 +88,7 @@ public sealed class GitHubCliHandlerTests
         GitHubCliConfigHandler handler = new(runner);
         JsonElement clearInput = JsonSerializer.SerializeToElement(
             new GitHubCliConfigProperties { Key = "editor", Exist = false },
-            ShmuelieDevToolsResourcesJsonSerializerContext.Default.GitHubCliConfigProperties);
+            ShmuelieGitHubResourcesJsonSerializerContext.Default.GitHubCliConfigProperties);
 
         DscSetResponse cleared = await handler.SetAsync(clearInput, ActualContext, TestContext.Current.CancellationToken);
         Assert.True(cleared.BeforeState.GetProperty("_exist").GetBoolean());
@@ -130,7 +130,7 @@ public sealed class GitHubCliHandlerTests
         GitHubCliConfigHandler handler = new(runner);
         JsonElement input = JsonSerializer.SerializeToElement(
             new GitHubCliConfigProperties { Key = "prompt", Value = "disabled" },
-            ShmuelieDevToolsResourcesJsonSerializerContext.Default.GitHubCliConfigProperties);
+            ShmuelieGitHubResourcesJsonSerializerContext.Default.GitHubCliConfigProperties);
 
         DscGetResponse get = await handler.GetAsync(input, ActualContext, TestContext.Current.CancellationToken);
         Assert.False(get.ActualState.GetProperty("_exist").GetBoolean());
@@ -147,13 +147,13 @@ public sealed class GitHubCliHandlerTests
 
         JsonElement flagKey = JsonSerializer.SerializeToElement(
             new GitHubCliConfigProperties { Key = "--host", Value = "x" },
-            ShmuelieDevToolsResourcesJsonSerializerContext.Default.GitHubCliConfigProperties);
+            ShmuelieGitHubResourcesJsonSerializerContext.Default.GitHubCliConfigProperties);
         await Assert.ThrowsAsync<DscResourceInputException>(() =>
             handler.GetAsync(flagKey, ActualContext, TestContext.Current.CancellationToken));
 
         JsonElement missingValue = JsonSerializer.SerializeToElement(
             new GitHubCliConfigProperties { Key = "editor" },
-            ShmuelieDevToolsResourcesJsonSerializerContext.Default.GitHubCliConfigProperties);
+            ShmuelieGitHubResourcesJsonSerializerContext.Default.GitHubCliConfigProperties);
         await Assert.ThrowsAsync<DscResourceInputException>(() =>
             handler.TestAsync(missingValue, ActualContext, TestContext.Current.CancellationToken));
     }
@@ -184,7 +184,7 @@ public sealed class GitHubCliHandlerTests
 
         JsonElement installInput = JsonSerializer.SerializeToElement(
             new GitHubCliExtensionProperties { Repository = "github/gh-copilot", Pin = "v1.0.0" },
-            ShmuelieDevToolsResourcesJsonSerializerContext.Default.GitHubCliExtensionProperties);
+            ShmuelieGitHubResourcesJsonSerializerContext.Default.GitHubCliExtensionProperties);
         DscSetResponse installed = await handler.SetAsync(installInput, ActualContext, TestContext.Current.CancellationToken);
         Assert.False(installed.BeforeState.GetProperty("_exist").GetBoolean());
         Assert.True(installed.AfterState.GetProperty("_exist").GetBoolean());
@@ -193,7 +193,7 @@ public sealed class GitHubCliHandlerTests
 
         JsonElement repinInput = JsonSerializer.SerializeToElement(
             new GitHubCliExtensionProperties { Repository = "github/gh-copilot", Pin = "v1.1.1" },
-            ShmuelieDevToolsResourcesJsonSerializerContext.Default.GitHubCliExtensionProperties);
+            ShmuelieGitHubResourcesJsonSerializerContext.Default.GitHubCliExtensionProperties);
         DscSetResponse repinned = await handler.SetAsync(repinInput, ActualContext, TestContext.Current.CancellationToken);
         Assert.Equal(["pin"], repinned.ChangedProperties);
         Assert.Equal("v1.1.1", repinned.AfterState.GetProperty("version").GetString());
@@ -201,7 +201,7 @@ public sealed class GitHubCliHandlerTests
 
         JsonElement removeInput = JsonSerializer.SerializeToElement(
             new GitHubCliExtensionProperties { Repository = "github/gh-copilot", Exist = false },
-            ShmuelieDevToolsResourcesJsonSerializerContext.Default.GitHubCliExtensionProperties);
+            ShmuelieGitHubResourcesJsonSerializerContext.Default.GitHubCliExtensionProperties);
         DscSetResponse removed = await handler.SetAsync(removeInput, ActualContext, TestContext.Current.CancellationToken);
         Assert.False(removed.AfterState.GetProperty("_exist").GetBoolean());
         Assert.Equal(["extension", "remove", "copilot"], runner.Invocations[7].Arguments);
@@ -226,7 +226,7 @@ public sealed class GitHubCliHandlerTests
 
         JsonElement deleteInput = JsonSerializer.SerializeToElement(
             new GitHubCliExtensionProperties { Repository = "dlvh/gh-dash" },
-            ShmuelieDevToolsResourcesJsonSerializerContext.Default.GitHubCliExtensionProperties);
+            ShmuelieGitHubResourcesJsonSerializerContext.Default.GitHubCliExtensionProperties);
         await handler.DeleteAsync(deleteInput, ActualContext, TestContext.Current.CancellationToken);
         Assert.Equal(["extension", "remove", "dash"], runner.Invocations[2].Arguments);
     }
@@ -264,13 +264,13 @@ public sealed class GitHubCliHandlerTests
 
         JsonElement subcommandInput = JsonSerializer.SerializeToElement(
             new GitHubCliAliasProperties { Name = "issue mine", Expansion = "issue list --assignee \"@me\"" },
-            ShmuelieDevToolsResourcesJsonSerializerContext.Default.GitHubCliAliasProperties);
+            ShmuelieGitHubResourcesJsonSerializerContext.Default.GitHubCliAliasProperties);
         DscTestResponse subTest = await handler.TestAsync(subcommandInput, ActualContext, TestContext.Current.CancellationToken);
         Assert.True(subTest.InDesiredState);
 
         JsonElement bangShellInput = JsonSerializer.SerializeToElement(
             new GitHubCliAliasProperties { Name = "igrep", Expansion = "!gh issue list --label=\"$1\" | grep \"$2\"" },
-            ShmuelieDevToolsResourcesJsonSerializerContext.Default.GitHubCliAliasProperties);
+            ShmuelieGitHubResourcesJsonSerializerContext.Default.GitHubCliAliasProperties);
         DscTestResponse shellTest = await handler.TestAsync(bangShellInput, ActualContext, TestContext.Current.CancellationToken);
         Assert.True(shellTest.InDesiredState);
         Assert.True(shellTest.ActualState.GetProperty("shell").GetBoolean());
@@ -278,7 +278,7 @@ public sealed class GitHubCliHandlerTests
 
         JsonElement newShellInput = JsonSerializer.SerializeToElement(
             new GitHubCliAliasProperties { Name = "whoami", Expansion = "gh api user --jq .login", Shell = true },
-            ShmuelieDevToolsResourcesJsonSerializerContext.Default.GitHubCliAliasProperties);
+            ShmuelieGitHubResourcesJsonSerializerContext.Default.GitHubCliAliasProperties);
         DscSetResponse setResult = await handler.SetAsync(newShellInput, ActualContext, TestContext.Current.CancellationToken);
         Assert.True(setResult.AfterState.GetProperty("_exist").GetBoolean());
         Assert.True(setResult.AfterState.GetProperty("shell").GetBoolean());
@@ -286,7 +286,7 @@ public sealed class GitHubCliHandlerTests
 
         JsonElement deleteInput = JsonSerializer.SerializeToElement(
             new GitHubCliAliasProperties { Name = "co" },
-            ShmuelieDevToolsResourcesJsonSerializerContext.Default.GitHubCliAliasProperties);
+            ShmuelieGitHubResourcesJsonSerializerContext.Default.GitHubCliAliasProperties);
         await handler.DeleteAsync(deleteInput, ActualContext, TestContext.Current.CancellationToken);
         Assert.Equal(["alias", "delete", "co"], runner.Invocations[6].Arguments);
 
@@ -300,7 +300,7 @@ public sealed class GitHubCliHandlerTests
         GitHubCliAliasHandler handler = new(new FakeProcessRunner());
         JsonElement multiline = JsonSerializer.SerializeToElement(
             new GitHubCliAliasProperties { Name = "multi", Expansion = "echo one\necho two", Shell = true },
-            ShmuelieDevToolsResourcesJsonSerializerContext.Default.GitHubCliAliasProperties);
+            ShmuelieGitHubResourcesJsonSerializerContext.Default.GitHubCliAliasProperties);
 
         await Assert.ThrowsAsync<DscResourceInputException>(() =>
             handler.TestAsync(multiline, ActualContext, TestContext.Current.CancellationToken));
@@ -332,7 +332,7 @@ public sealed class GitHubCliHandlerTests
 
         JsonElement defaultHost = JsonSerializer.SerializeToElement(
             new GitHubCliGitCredentialProperties(),
-            ShmuelieDevToolsResourcesJsonSerializerContext.Default.GitHubCliGitCredentialProperties);
+            ShmuelieGitHubResourcesJsonSerializerContext.Default.GitHubCliGitCredentialProperties);
         DscSetResponse defaultSet = await handler.SetAsync(defaultHost, ActualContext, TestContext.Current.CancellationToken);
         Assert.False(defaultSet.BeforeState.GetProperty("_exist").GetBoolean());
         Assert.True(defaultSet.AfterState.GetProperty("_exist").GetBoolean());
@@ -341,7 +341,7 @@ public sealed class GitHubCliHandlerTests
 
         JsonElement gheHost = JsonSerializer.SerializeToElement(
             new GitHubCliGitCredentialProperties { Hostname = "ghe.example.com", Force = true },
-            ShmuelieDevToolsResourcesJsonSerializerContext.Default.GitHubCliGitCredentialProperties);
+            ShmuelieGitHubResourcesJsonSerializerContext.Default.GitHubCliGitCredentialProperties);
         DscSetResponse gheSet = await handler.SetAsync(gheHost, ActualContext, TestContext.Current.CancellationToken);
         Assert.True(gheSet.AfterState.GetProperty("_exist").GetBoolean());
         Assert.Equal(["auth", "setup-git", "--hostname", "ghe.example.com", "--force"], runner.Invocations[5].Arguments);
@@ -364,7 +364,7 @@ public sealed class GitHubCliHandlerTests
 
         JsonElement hostOnlyGh = JsonSerializer.SerializeToElement(
             new GitHubCliGitCredentialProperties { Hostname = "solo.example.com" },
-            ShmuelieDevToolsResourcesJsonSerializerContext.Default.GitHubCliGitCredentialProperties);
+            ShmuelieGitHubResourcesJsonSerializerContext.Default.GitHubCliGitCredentialProperties);
         await handler.DeleteAsync(hostOnlyGh, ActualContext, TestContext.Current.CancellationToken);
         Assert.Equal(3, runner.Invocations.Count);
         Assert.Equal(["config", "--global", "--unset-all", "credential.https://solo.example.com.helper", @"auth[[:space:]]+git-credential"], runner.Invocations[1].Arguments);
@@ -372,7 +372,7 @@ public sealed class GitHubCliHandlerTests
 
         JsonElement hostShared = JsonSerializer.SerializeToElement(
             new GitHubCliGitCredentialProperties { Hostname = "shared.example.com" },
-            ShmuelieDevToolsResourcesJsonSerializerContext.Default.GitHubCliGitCredentialProperties);
+            ShmuelieGitHubResourcesJsonSerializerContext.Default.GitHubCliGitCredentialProperties);
         await handler.DeleteAsync(hostShared, ActualContext, TestContext.Current.CancellationToken);
         Assert.Equal(5, runner.Invocations.Count);
         Assert.Equal(["config", "--global", "--unset-all", "credential.https://shared.example.com.helper", @"auth[[:space:]]+git-credential"], runner.Invocations[4].Arguments);

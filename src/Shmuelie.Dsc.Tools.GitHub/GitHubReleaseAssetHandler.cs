@@ -9,9 +9,9 @@ using System.Text.Json.Serialization;
 using System.Text.RegularExpressions;
 using Shmuelie.Dsc.Hosting;
 using Shmuelie.Dsc.Json;
-using Shmuelie.Dsc.Resources.Shmuelie.DevTools;
+using Shmuelie.Dsc.Resources.Shmuelie.GitHub;
 
-namespace Shmuelie.Dsc.Tools.DevTools;
+namespace Shmuelie.Dsc.Tools.GitHub;
 
 internal sealed class GitHubReleaseDto
 {
@@ -39,7 +39,7 @@ internal sealed partial class GitHubReleaseAssetHandler(
     IDscToolProcessRunner processRunner,
     HttpClient? httpClient = null)
     : DscSchemaResourceHandlerBase<GitHubReleaseAssetProperties>(
-        ShmuelieDevToolsResourcesJsonSerializerContext.Default.GitHubReleaseAssetProperties)
+        ShmuelieGitHubResourcesJsonSerializerContext.Default.GitHubReleaseAssetProperties)
 {
     private const string DirectorySidecarFileName = ".shmuelie-dsc-release-version";
     private const string FileSidecarSuffix = ".shmuelie-dsc-version";
@@ -349,14 +349,14 @@ internal sealed partial class GitHubReleaseAssetHandler(
                 ? (File.Exists(exe) ? exe : null)
                 : (extract && File.Exists(Path.Combine(destPath, exe))
                     ? Path.Combine(destPath, exe)
-                    : DevToolsHostFactory.ResolveWithRefresh(processRunner, exe));
+                    : GitHubHostFactory.ResolveWithRefresh(processRunner, exe));
             if (resolved is not null)
             {
                 string[] args = cmd.Count > 1 ? cmd.Skip(1).ToArray() : [];
                 DscToolProcessResult result = await processRunner.RunAsync(resolved, args, TimeSpan.FromSeconds(15), cancellationToken).ConfigureAwait(false);
                 if (result.Found && result.ExitCode == 0)
                 {
-                    string combined = DevToolsHostFactory.CombineOutput(result);
+                    string combined = GitHubHostFactory.CombineOutput(result);
                     string? parsed = ExtractVersionToken(combined);
                     if (!string.IsNullOrEmpty(parsed))
                     {
@@ -495,7 +495,7 @@ internal sealed partial class GitHubReleaseAssetHandler(
     private static HttpRequestMessage CreateGitHubRequest(string url, bool acceptJson)
     {
         HttpRequestMessage request = new(HttpMethod.Get, url);
-        request.Headers.UserAgent.Add(new ProductInfoHeaderValue("Shmuelie.Dsc.Tools.DevTools", "1.0"));
+        request.Headers.UserAgent.Add(new ProductInfoHeaderValue("Shmuelie.Dsc.Tools.GitHub", "1.0"));
         if (acceptJson)
         {
             request.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("application/vnd.github+json"));

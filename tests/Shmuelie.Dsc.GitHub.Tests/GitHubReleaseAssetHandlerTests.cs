@@ -5,10 +5,10 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 using Shmuelie.Dsc.Hosting;
-using Shmuelie.Dsc.Resources.Shmuelie.DevTools;
-using Shmuelie.Dsc.Tools.DevTools;
+using Shmuelie.Dsc.Resources.Shmuelie.GitHub;
+using Shmuelie.Dsc.Tools.GitHub;
 
-namespace Shmuelie.Dsc.DevTools.Tests;
+namespace Shmuelie.Dsc.GitHub.Tests;
 
 public sealed class GitHubReleaseAssetHandlerTests : IDisposable
 {
@@ -65,7 +65,7 @@ public sealed class GitHubReleaseAssetHandlerTests : IDisposable
         });
 
         using HttpClient httpClient = new(httpHandler);
-        DscResourceHost host = DevToolsHostFactory.Create(new FakeProcessRunner(), httpClient);
+        DscResourceHost host = GitHubHostFactory.Create(new FakeProcessRunner(), httpClient);
         string destFile = Path.Combine(_root, "bin", "mytool.exe");
 
         GitHubReleaseAssetProperties desired = new()
@@ -76,7 +76,7 @@ public sealed class GitHubReleaseAssetHandlerTests : IDisposable
             Tag = "v1.4.1",
             ChecksumAsset = "SHA256SUMS.txt",
         };
-        string payload = JsonSerializer.Serialize(desired, ShmuelieDevToolsResourcesJsonSerializerContext.Default.GitHubReleaseAssetProperties);
+        string payload = JsonSerializer.Serialize(desired, ShmuelieGitHubResourcesJsonSerializerContext.Default.GitHubReleaseAssetProperties);
 
         // WhatIf should not download or create destination
         Assert.Equal(DscHostExitCodes.Success, await host.RunAsync(["github-release-asset", "set", "--what-if"], new StringReader(payload), new StringWriter(), new StringWriter(), TestContext.Current.CancellationToken));
@@ -118,7 +118,7 @@ public sealed class GitHubReleaseAssetHandlerTests : IDisposable
         });
 
         using HttpClient httpClient = new(httpHandler);
-        DscResourceHost host = DevToolsHostFactory.Create(new FakeProcessRunner(), httpClient);
+        DscResourceHost host = GitHubHostFactory.Create(new FakeProcessRunner(), httpClient);
         string destFile = Path.Combine(_root, "app.bin");
 
         GitHubReleaseAssetProperties desired = new()
@@ -128,7 +128,7 @@ public sealed class GitHubReleaseAssetHandlerTests : IDisposable
             Destination = destFile,
             Sha256 = new string('a', 64),
         };
-        string payload = JsonSerializer.Serialize(desired, ShmuelieDevToolsResourcesJsonSerializerContext.Default.GitHubReleaseAssetProperties);
+        string payload = JsonSerializer.Serialize(desired, ShmuelieGitHubResourcesJsonSerializerContext.Default.GitHubReleaseAssetProperties);
 
         StringWriter stderr = new();
         Assert.Equal(DscHostExitCodes.Error, await host.RunAsync(["github-release-asset", "set"], new StringReader(payload), new StringWriter(), stderr, TestContext.Current.CancellationToken));
@@ -194,7 +194,7 @@ public sealed class GitHubReleaseAssetHandlerTests : IDisposable
             .EnqueueResult(0, "mytool 1.5.0\n");
 
         using HttpClient httpClient = new(httpHandler);
-        DscResourceHost host = DevToolsHostFactory.Create(runner, httpClient);
+        DscResourceHost host = GitHubHostFactory.Create(runner, httpClient);
 
         // Extract ZIP
         string zipDest = Path.Combine(_root, "zip-out");
@@ -208,7 +208,7 @@ public sealed class GitHubReleaseAssetHandlerTests : IDisposable
                 Sha256 = zipHash,
                 MinimumVersion = "1.4.0",
             },
-            ShmuelieDevToolsResourcesJsonSerializerContext.Default.GitHubReleaseAssetProperties);
+            ShmuelieGitHubResourcesJsonSerializerContext.Default.GitHubReleaseAssetProperties);
         Assert.Equal(DscHostExitCodes.Success, await host.RunAsync(["github-release-asset", "set"], new StringReader(zipPayload), new StringWriter(), new StringWriter(), TestContext.Current.CancellationToken));
         Assert.Equal("from-zip", await File.ReadAllTextAsync(Path.Combine(zipDest, "sub", "hello.txt"), TestContext.Current.CancellationToken));
 
@@ -223,7 +223,7 @@ public sealed class GitHubReleaseAssetHandlerTests : IDisposable
                 MinimumVersion = "1.5.0",
                 VersionCommand = ["mytool", "--version"],
             },
-            ShmuelieDevToolsResourcesJsonSerializerContext.Default.GitHubReleaseAssetProperties);
+            ShmuelieGitHubResourcesJsonSerializerContext.Default.GitHubReleaseAssetProperties);
         StringWriter verTestOut = new();
         Assert.Equal(DscHostExitCodes.Success, await host.RunAsync(["github-release-asset", "test"], new StringReader(verCheckPayload), verTestOut, new StringWriter(), TestContext.Current.CancellationToken));
         Assert.Equal("[]", verTestOut.ToString().Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)[1]);
@@ -239,7 +239,7 @@ public sealed class GitHubReleaseAssetHandlerTests : IDisposable
                 Extract = true,
                 Sha256 = tarHash,
             },
-            ShmuelieDevToolsResourcesJsonSerializerContext.Default.GitHubReleaseAssetProperties);
+            ShmuelieGitHubResourcesJsonSerializerContext.Default.GitHubReleaseAssetProperties);
         Assert.Equal(DscHostExitCodes.Success, await host.RunAsync(["github-release-asset", "set"], new StringReader(tarPayload), new StringWriter(), new StringWriter(), TestContext.Current.CancellationToken));
         Assert.Equal("from-targz", await File.ReadAllTextAsync(Path.Combine(tarDest, "bin", "tool.txt"), TestContext.Current.CancellationToken));
     }

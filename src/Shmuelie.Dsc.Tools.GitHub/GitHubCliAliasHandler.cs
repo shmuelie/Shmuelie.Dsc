@@ -1,14 +1,14 @@
 using System.Text.Json;
 using Shmuelie.Dsc.Hosting;
 using Shmuelie.Dsc.Json;
-using Shmuelie.Dsc.Resources.Shmuelie.DevTools;
+using Shmuelie.Dsc.Resources.Shmuelie.GitHub;
 using Shmuelie.Dsc.Yaml;
 
-namespace Shmuelie.Dsc.Tools.DevTools;
+namespace Shmuelie.Dsc.Tools.GitHub;
 
 internal sealed class GitHubCliAliasHandler(IDscToolProcessRunner processRunner)
     : DscSchemaResourceHandlerBase<GitHubCliAliasProperties>(
-        ShmuelieDevToolsResourcesJsonSerializerContext.Default.GitHubCliAliasProperties)
+        ShmuelieGitHubResourcesJsonSerializerContext.Default.GitHubCliAliasProperties)
 {
     internal sealed record ParsedAlias(string Name, string Expansion, bool Shell);
 
@@ -201,7 +201,7 @@ internal sealed class GitHubCliAliasHandler(IDscToolProcessRunner processRunner)
             }
 
             DscToolProcessResult setResult = await processRunner.RunAsync(gh, args, timeout: null, cancellationToken).ConfigureAwait(false);
-            string combined = DevToolsHostFactory.CombineOutput(setResult);
+            string combined = GitHubHostFactory.CombineOutput(setResult);
             if (!setResult.Found || setResult.ExitCode != 0)
             {
                 throw new InvalidOperationException($"gh alias set '{desired.Name}' failed (exit {setResult.ExitCode}): {combined.Trim()}");
@@ -264,13 +264,13 @@ internal sealed class GitHubCliAliasHandler(IDscToolProcessRunner processRunner)
 
         return GitHubCliUtilities.CreateExportDocument(
             resources,
-            ShmuelieDevToolsResourcesJsonSerializerContext.Default.GitHubCliAliasResource);
+            ShmuelieGitHubResourcesJsonSerializerContext.Default.GitHubCliAliasResource);
     }
 
     private async Task<IReadOnlyList<ParsedAlias>> ListAliasesAsync(string gh, CancellationToken cancellationToken)
     {
         DscToolProcessResult result = await processRunner.RunAsync(gh, ["alias", "list"], timeout: null, cancellationToken).ConfigureAwait(false);
-        string combined = DevToolsHostFactory.CombineOutput(result);
+        string combined = GitHubHostFactory.CombineOutput(result);
         if (!result.Found || result.ExitCode != 0)
         {
             throw new InvalidOperationException($"gh alias list failed (exit {result.ExitCode}): {combined.Trim()}");
@@ -282,7 +282,7 @@ internal sealed class GitHubCliAliasHandler(IDscToolProcessRunner processRunner)
     private async Task DeleteAliasAsync(string gh, string name, CancellationToken cancellationToken)
     {
         DscToolProcessResult result = await processRunner.RunAsync(gh, ["alias", "delete", name], timeout: null, cancellationToken).ConfigureAwait(false);
-        string combined = DevToolsHostFactory.CombineOutput(result);
+        string combined = GitHubHostFactory.CombineOutput(result);
         if (!result.Found || result.ExitCode != 0)
         {
             throw new InvalidOperationException($"gh alias delete '{name}' failed (exit {result.ExitCode}): {combined.Trim()}");

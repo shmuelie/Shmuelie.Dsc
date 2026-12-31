@@ -30,7 +30,9 @@
             "Shmuelie.Dsc.Resources.Shmuelie.PowerShell/Shmuelie.Dsc.Resources.Shmuelie.PowerShell.csproj",
             "Shmuelie.Dsc.Resources.Shmuelie.WinGet/Shmuelie.Dsc.Resources.Shmuelie.WinGet.csproj",
             "Shmuelie.Dsc.Resources.Shmuelie.DotNet/Shmuelie.Dsc.Resources.Shmuelie.DotNet.csproj",
-            "Shmuelie.Dsc.Resources.Shmuelie.Chocolatey/Shmuelie.Dsc.Resources.Shmuelie.Chocolatey.csproj"
+            "Shmuelie.Dsc.Resources.Shmuelie.Chocolatey/Shmuelie.Dsc.Resources.Shmuelie.Chocolatey.csproj",
+            "Shmuelie.Dsc.Resources.Shmuelie.GitHub/Shmuelie.Dsc.Resources.Shmuelie.GitHub.csproj",
+            "Shmuelie.Dsc.Resources.Shmuelie.Copilot/Shmuelie.Dsc.Resources.Shmuelie.Copilot.csproj"
           ]
         }
       ],

@@ -3,18 +3,22 @@ using Corvus.Text.Json.Validator;
 using Shmuelie.Dsc.Hosting;
 using Shmuelie.Dsc.Json;
 using Shmuelie.Dsc.Resources.Shmuelie.Chocolatey;
+using Shmuelie.Dsc.Resources.Shmuelie.Copilot;
 using Shmuelie.Dsc.Resources.Shmuelie.DevTools;
 using Shmuelie.Dsc.Resources.Shmuelie.DotNet;
 using Shmuelie.Dsc.Resources.Shmuelie.FileSystem;
 using Shmuelie.Dsc.Resources.Shmuelie.Git;
+using Shmuelie.Dsc.Resources.Shmuelie.GitHub;
 using Shmuelie.Dsc.Resources.Shmuelie.PowerShell;
 using Shmuelie.Dsc.Resources.Shmuelie.Store;
 using Shmuelie.Dsc.Resources.Shmuelie.Windows;
 using Shmuelie.Dsc.Resources.Shmuelie.WinGet;
 using Shmuelie.Dsc.Tools.Chocolatey;
+using Shmuelie.Dsc.Tools.Copilot;
 using Shmuelie.Dsc.Tools.DevTools;
 using Shmuelie.Dsc.Tools.DotNet;
 using Shmuelie.Dsc.Tools.Git;
+using Shmuelie.Dsc.Tools.GitHub;
 using Shmuelie.Dsc.Tools.PowerShell;
 using Shmuelie.Dsc.Tools.Store;
 using Shmuelie.Dsc.Tools.Windows;
@@ -42,6 +46,8 @@ public sealed class ShmuelieDomainResourcesConformanceTests
             WinGetHostFactory.Create(),
             DotNetHostFactory.Create(),
             ChocolateyHostFactory.Create(),
+            GitHubHostFactory.Create(),
+            CopilotHostFactory.Create(),
         ];
 
         HashSet<string> resourceTypes = new(StringComparer.Ordinal);
@@ -188,6 +194,8 @@ public sealed class ShmuelieDomainResourcesConformanceTests
         DscResourceHost wingetHost = WinGetHostFactory.Create();
         DscResourceHost dotnetHost = DotNetHostFactory.Create();
         DscResourceHost chocoHost = ChocolateyHostFactory.Create();
+        DscResourceHost githubHost = GitHubHostFactory.Create();
+        DscResourceHost copilotHost = CopilotHostFactory.Create();
 
         (DscResourceHost Host, string Command, string ValidJson, string InvalidJson)[] cases =
         [
@@ -202,13 +210,35 @@ public sealed class ShmuelieDomainResourcesConformanceTests
                 JsonSerializer.Serialize(new SymbolicLinkProperties { Path = "/tmp/link", Target = "/tmp/target", BackupExisting = true }, ShmuelieFileSystemResourcesJsonSerializerContext.Default.SymbolicLinkProperties),
                 """{"path":"/tmp/link","extra":1}"""),
 
-            // DevTools (9)
-            (devHost, "copilot-plugin",
-                JsonSerializer.Serialize(new CopilotPluginProperties { Source = "shmuelie/demo", Name = "demo", Installed = true }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.CopilotPluginProperties),
+            // Copilot (3)
+            (copilotHost, "copilot-plugin",
+                JsonSerializer.Serialize(new CopilotPluginProperties { Source = "shmuelie/demo", Name = "demo", Installed = true }, ShmuelieCopilotResourcesJsonSerializerContext.Default.CopilotPluginProperties),
                 """{"name":"missing-source"}"""),
-            (devHost, "copilot-marketplace",
-                JsonSerializer.Serialize(new CopilotMarketplaceProperties { Name = "skills", Repository = "shmuelie/skills", Installed = true }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.CopilotMarketplaceProperties),
+            (copilotHost, "copilot-marketplace",
+                JsonSerializer.Serialize(new CopilotMarketplaceProperties { Name = "skills", Repository = "shmuelie/skills", Installed = true }, ShmuelieCopilotResourcesJsonSerializerContext.Default.CopilotMarketplaceProperties),
                 """{"name":"skills"}"""),
+            (copilotHost, "copilot-config",
+                JsonSerializer.Serialize(new CopilotConfigProperties { Key = "dynamicRetrieval.skills", Value = "on", Exist = true }, ShmuelieCopilotResourcesJsonSerializerContext.Default.CopilotConfigProperties),
+                """{"key":""}"""),
+
+            // GitHub (5)
+            (githubHost, "github-cli-config",
+                JsonSerializer.Serialize(new GitHubCliConfigProperties { Key = "git_protocol", Value = "ssh", Host = "github.com", Exist = true }, ShmuelieGitHubResourcesJsonSerializerContext.Default.GitHubCliConfigProperties),
+                """{"key":""}"""),
+            (githubHost, "github-cli-extension",
+                JsonSerializer.Serialize(new GitHubCliExtensionProperties { Repository = "github/gh-copilot", Name = "copilot", Pin = "v1.1.1", Exist = true, Version = "v1.1.1" }, ShmuelieGitHubResourcesJsonSerializerContext.Default.GitHubCliExtensionProperties),
+                """{"name":"missing-repo"}"""),
+            (githubHost, "github-cli-alias",
+                JsonSerializer.Serialize(new GitHubCliAliasProperties { Name = "co", Expansion = "pr checkout", Shell = false, Exist = true }, ShmuelieGitHubResourcesJsonSerializerContext.Default.GitHubCliAliasProperties),
+                """{"name":""}"""),
+            (githubHost, "github-cli-git-credential",
+                JsonSerializer.Serialize(new GitHubCliGitCredentialProperties { Hostname = "github.com", Force = false, Exist = true }, ShmuelieGitHubResourcesJsonSerializerContext.Default.GitHubCliGitCredentialProperties),
+                """{"hostname":""}"""),
+            (githubHost, "github-release-asset",
+                JsonSerializer.Serialize(new GitHubReleaseAssetProperties { Repository = "example/tool", AssetPattern = "tool-*.zip", Destination = "/tmp/tool", Tag = "v1.0.0", Extract = true, InstalledVersion = "v1.0.0" }, ShmuelieGitHubResourcesJsonSerializerContext.Default.GitHubReleaseAssetProperties),
+                """{"repository":"","assetPattern":"a","destination":"/tmp/a"}"""),
+
+            // DevTools (12)
             (devHost, "uv-tool",
                 JsonSerializer.Serialize(new UvToolProperties { Name = "ruff", Installed = true }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.UvToolProperties),
                 """{"name":""}"""),
@@ -233,18 +263,6 @@ public sealed class ShmuelieDomainResourcesConformanceTests
             (devHost, "npm-user-config",
                 JsonSerializer.Serialize(new NpmUserConfigProperties { Path = "/tmp/.npmrc", Registry = "https://registry.npmjs.org/", AuthLines = ["@scope:registry=https://example.org/"], InSync = true }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.NpmUserConfigProperties),
                 """{"path":"/tmp/.npmrc"}"""),
-            (devHost, "github-cli-config",
-                JsonSerializer.Serialize(new GitHubCliConfigProperties { Key = "git_protocol", Value = "ssh", Host = "github.com", Exist = true }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.GitHubCliConfigProperties),
-                """{"key":""}"""),
-            (devHost, "github-cli-extension",
-                JsonSerializer.Serialize(new GitHubCliExtensionProperties { Repository = "github/gh-copilot", Name = "copilot", Pin = "v1.1.1", Exist = true, Version = "v1.1.1" }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.GitHubCliExtensionProperties),
-                """{"name":"missing-repo"}"""),
-            (devHost, "github-cli-alias",
-                JsonSerializer.Serialize(new GitHubCliAliasProperties { Name = "co", Expansion = "pr checkout", Shell = false, Exist = true }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.GitHubCliAliasProperties),
-                """{"name":""}"""),
-            (devHost, "github-cli-git-credential",
-                JsonSerializer.Serialize(new GitHubCliGitCredentialProperties { Hostname = "github.com", Force = false, Exist = true }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.GitHubCliGitCredentialProperties),
-                """{"hostname":""}"""),
             (devHost, "npm-package",
                 JsonSerializer.Serialize(new NpmPackageProperties { Name = "@scope/tool", Version = "1.2.3", Registry = "https://registry.npmjs.org/", Exist = true, InstalledVersion = "1.2.3" }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.NpmPackageProperties),
                 """{"name":""}"""),
@@ -257,12 +275,6 @@ public sealed class ShmuelieDomainResourcesConformanceTests
             (devHost, "pip-package-list",
                 JsonSerializer.Serialize(new PipPackageListProperties { Packages = [new PipPackageListEntry { Name = "requests", Version = "2.32.0" }], IndexUrl = "https://pypi.org/simple", InSync = true, MissingPackages = [] }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.PipPackageListProperties),
                 """{"packages":[]}"""),
-            (devHost, "copilot-config",
-                JsonSerializer.Serialize(new CopilotConfigProperties { Key = "dynamicRetrieval.skills", Value = "on", Exist = true }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.CopilotConfigProperties),
-                """{"key":""}"""),
-            (devHost, "github-release-asset",
-                JsonSerializer.Serialize(new GitHubReleaseAssetProperties { Repository = "example/tool", AssetPattern = "tool-*.zip", Destination = "/tmp/tool", Tag = "v1.0.0", Extract = true, InstalledVersion = "v1.0.0" }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.GitHubReleaseAssetProperties),
-                """{"repository":"","assetPattern":"a","destination":"/tmp/a"}"""),
 
             // Windows (4)
             (winHost, "registry-json-string",
@@ -360,8 +372,8 @@ public sealed class ShmuelieDomainResourcesConformanceTests
                 DscConfigurationResource.FromResource(new DirectoryResource { Name = "r01", Properties = new DirectoryProperties { Path = "/tmp/d", Ensure = true } }, ShmuelieFileSystemResourcesJsonSerializerContext.Default.DirectoryResource),
                 DscConfigurationResource.FromResource(new FileCopyResource { Name = "r02", Properties = new FileCopyProperties { Destination = "/tmp/b", Source = "/tmp/a" } }, ShmuelieFileSystemResourcesJsonSerializerContext.Default.FileCopyResource),
                 DscConfigurationResource.FromResource(new SymbolicLinkResource { Name = "r03", Properties = new SymbolicLinkProperties { Path = "/tmp/l", Target = "/tmp/b" } }, ShmuelieFileSystemResourcesJsonSerializerContext.Default.SymbolicLinkResource),
-                DscConfigurationResource.FromResource(new CopilotPluginResource { Name = "r04", Properties = new CopilotPluginProperties { Source = "shmuelie/demo" } }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.CopilotPluginResource),
-                DscConfigurationResource.FromResource(new CopilotMarketplaceResource { Name = "r05", Properties = new CopilotMarketplaceProperties { Name = "skills", Repository = "shmuelie/skills" } }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.CopilotMarketplaceResource),
+                DscConfigurationResource.FromResource(new CopilotPluginResource { Name = "r04", Properties = new CopilotPluginProperties { Source = "shmuelie/demo" } }, ShmuelieCopilotResourcesJsonSerializerContext.Default.CopilotPluginResource),
+                DscConfigurationResource.FromResource(new CopilotMarketplaceResource { Name = "r05", Properties = new CopilotMarketplaceProperties { Name = "skills", Repository = "shmuelie/skills" } }, ShmuelieCopilotResourcesJsonSerializerContext.Default.CopilotMarketplaceResource),
                 DscConfigurationResource.FromResource(new UvToolResource { Name = "r06", Properties = new UvToolProperties { Name = "ruff" } }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.UvToolResource),
                 DscConfigurationResource.FromResource(new NuGetSourceResource { Name = "r07", Properties = new NuGetSourceProperties { Name = "nuget.org", Source = "https://api.nuget.org/v3/index.json" } }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.NuGetSourceResource),
                 DscConfigurationResource.FromResource(new PythonRuntimeResource { Name = "r08", Properties = new PythonRuntimeProperties { Version = "3.14" } }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.PythonRuntimeResource),
@@ -369,14 +381,14 @@ public sealed class ShmuelieDomainResourcesConformanceTests
                 DscConfigurationResource.FromResource(new VsCodeUserProfileResource { Name = "r10", Properties = new VsCodeUserProfileProperties { Name = "Work", SourceDir = "/tmp/vsc" } }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.VsCodeUserProfileResource),
                 DscConfigurationResource.FromResource(new EdgeLocalStateFlagsResource { Name = "r11", Properties = new EdgeLocalStateFlagsProperties { LocalStatePath = "/tmp/Local State", FlagsFile = "/tmp/flags.json" } }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.EdgeLocalStateFlagsResource),
                 DscConfigurationResource.FromResource(new NpmUserConfigResource { Name = "r12", Properties = new NpmUserConfigProperties { Path = "/tmp/.npmrc", Registry = "https://registry.npmjs.org/" } }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.NpmUserConfigResource),
-                DscConfigurationResource.FromResource(new GitHubCliConfigResource { Name = "r13", Properties = new GitHubCliConfigProperties { Key = "git_protocol", Value = "ssh" } }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.GitHubCliConfigResource),
-                DscConfigurationResource.FromResource(new GitHubCliExtensionResource { Name = "r14", Properties = new GitHubCliExtensionProperties { Repository = "github/gh-copilot" } }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.GitHubCliExtensionResource),
-                DscConfigurationResource.FromResource(new GitHubCliAliasResource { Name = "r15", Properties = new GitHubCliAliasProperties { Name = "co", Expansion = "pr checkout" } }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.GitHubCliAliasResource),
-                DscConfigurationResource.FromResource(new GitHubCliGitCredentialResource { Name = "r16", Properties = new GitHubCliGitCredentialProperties { Hostname = "github.com" } }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.GitHubCliGitCredentialResource),
+                DscConfigurationResource.FromResource(new GitHubCliConfigResource { Name = "r13", Properties = new GitHubCliConfigProperties { Key = "git_protocol", Value = "ssh" } }, ShmuelieGitHubResourcesJsonSerializerContext.Default.GitHubCliConfigResource),
+                DscConfigurationResource.FromResource(new GitHubCliExtensionResource { Name = "r14", Properties = new GitHubCliExtensionProperties { Repository = "github/gh-copilot" } }, ShmuelieGitHubResourcesJsonSerializerContext.Default.GitHubCliExtensionResource),
+                DscConfigurationResource.FromResource(new GitHubCliAliasResource { Name = "r15", Properties = new GitHubCliAliasProperties { Name = "co", Expansion = "pr checkout" } }, ShmuelieGitHubResourcesJsonSerializerContext.Default.GitHubCliAliasResource),
+                DscConfigurationResource.FromResource(new GitHubCliGitCredentialResource { Name = "r16", Properties = new GitHubCliGitCredentialProperties { Hostname = "github.com" } }, ShmuelieGitHubResourcesJsonSerializerContext.Default.GitHubCliGitCredentialResource),
                 DscConfigurationResource.FromResource(new NpmPackageResource { Name = "r17", Properties = new NpmPackageProperties { Name = "@scope/tool", Version = "1.0.0" } }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.NpmPackageResource),
                 DscConfigurationResource.FromResource(new PipPackageResource { Name = "r18", Properties = new PipPackageProperties { Name = "requests", Version = "2.32.0" } }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.PipPackageResource),
-                DscConfigurationResource.FromResource(new CopilotConfigResource { Name = "r19", Properties = new CopilotConfigProperties { Key = "theme", Value = "dark" } }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.CopilotConfigResource),
-                DscConfigurationResource.FromResource(new GitHubReleaseAssetResource { Name = "r20", Properties = new GitHubReleaseAssetProperties { Repository = "example/tool", AssetPattern = "tool-*.zip", Destination = "/tmp/tool" } }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.GitHubReleaseAssetResource),
+                DscConfigurationResource.FromResource(new CopilotConfigResource { Name = "r19", Properties = new CopilotConfigProperties { Key = "theme", Value = "dark" } }, ShmuelieCopilotResourcesJsonSerializerContext.Default.CopilotConfigResource),
+                DscConfigurationResource.FromResource(new GitHubReleaseAssetResource { Name = "r20", Properties = new GitHubReleaseAssetProperties { Repository = "example/tool", AssetPattern = "tool-*.zip", Destination = "/tmp/tool" } }, ShmuelieGitHubResourcesJsonSerializerContext.Default.GitHubReleaseAssetResource),
                 DscConfigurationResource.FromResource(new RegistryJsonStringResource { Name = "r21", Properties = new RegistryJsonStringProperties { KeyPath = @"HKCU:\Software\Example", ValueName = "V", JsonFile = "a.json" } }, ShmuelieWindowsResourcesJsonSerializerContext.Default.RegistryJsonStringResource),
                 DscConfigurationResource.FromResource(new ScheduledTaskResource { Name = "r22", Properties = new ScheduledTaskProperties { Name = "Task1", Execute = "cmd.exe" } }, ShmuelieWindowsResourcesJsonSerializerContext.Default.ScheduledTaskResource),
                 DscConfigurationResource.FromResource(new LocalGroupMemberResource { Name = "r23", Properties = new LocalGroupMemberProperties { GroupName = "Administrators", Members = ["alice"] } }, ShmuelieWindowsResourcesJsonSerializerContext.Default.LocalGroupMemberResource),
@@ -449,6 +461,8 @@ public sealed class ShmuelieDomainResourcesConformanceTests
             DscResourceHost wingetHost = WinGetHostFactory.Create(new FakeWinGetPlatform(), absentRunner);
             DscResourceHost dotnetHost = DotNetHostFactory.Create(absentRunner);
             DscResourceHost chocoHost = ChocolateyHostFactory.Create(new FakeChocolateyPlatform(), absentRunner);
+            DscResourceHost githubHost = GitHubHostFactory.Create(absentRunner);
+            DscResourceHost copilotHost = CopilotHostFactory.Create(absentRunner);
 
             (DscResourceHost Host, string Command, string InputJson)[] cases =
             [
@@ -460,11 +474,27 @@ public sealed class ShmuelieDomainResourcesConformanceTests
                 (fsHost, "symbolic-link",
                     JsonSerializer.Serialize(new SymbolicLinkProperties { Path = Path.Combine(tempRoot, "missing-link"), Target = sampleText }, ShmuelieFileSystemResourcesJsonSerializerContext.Default.SymbolicLinkProperties)),
 
-                // DevTools (9)
-                (devHost, "copilot-plugin",
-                    JsonSerializer.Serialize(new CopilotPluginProperties { Source = "shmuelie/demo" }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.CopilotPluginProperties)),
-                (devHost, "copilot-marketplace",
-                    JsonSerializer.Serialize(new CopilotMarketplaceProperties { Name = "skills", Repository = "shmuelie/skills" }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.CopilotMarketplaceProperties)),
+                // Copilot (3)
+                (copilotHost, "copilot-plugin",
+                    JsonSerializer.Serialize(new CopilotPluginProperties { Source = "shmuelie/demo" }, ShmuelieCopilotResourcesJsonSerializerContext.Default.CopilotPluginProperties)),
+                (copilotHost, "copilot-marketplace",
+                    JsonSerializer.Serialize(new CopilotMarketplaceProperties { Name = "skills", Repository = "shmuelie/skills" }, ShmuelieCopilotResourcesJsonSerializerContext.Default.CopilotMarketplaceProperties)),
+                (copilotHost, "copilot-config",
+                    JsonSerializer.Serialize(new CopilotConfigProperties { Key = "theme", Value = "dark" }, ShmuelieCopilotResourcesJsonSerializerContext.Default.CopilotConfigProperties)),
+
+                // GitHub (5)
+                (githubHost, "github-cli-config",
+                    JsonSerializer.Serialize(new GitHubCliConfigProperties { Key = "editor", Value = "vim" }, ShmuelieGitHubResourcesJsonSerializerContext.Default.GitHubCliConfigProperties)),
+                (githubHost, "github-cli-extension",
+                    JsonSerializer.Serialize(new GitHubCliExtensionProperties { Repository = "github/gh-copilot" }, ShmuelieGitHubResourcesJsonSerializerContext.Default.GitHubCliExtensionProperties)),
+                (githubHost, "github-cli-alias",
+                    JsonSerializer.Serialize(new GitHubCliAliasProperties { Name = "co", Expansion = "pr checkout" }, ShmuelieGitHubResourcesJsonSerializerContext.Default.GitHubCliAliasProperties)),
+                (githubHost, "github-cli-git-credential",
+                    JsonSerializer.Serialize(new GitHubCliGitCredentialProperties { Hostname = "github.com" }, ShmuelieGitHubResourcesJsonSerializerContext.Default.GitHubCliGitCredentialProperties)),
+                (githubHost, "github-release-asset",
+                    JsonSerializer.Serialize(new GitHubReleaseAssetProperties { Repository = "example/tool", AssetPattern = "tool-*.zip", Destination = Path.Combine(tempRoot, "missing-release-asset") }, ShmuelieGitHubResourcesJsonSerializerContext.Default.GitHubReleaseAssetProperties)),
+
+                // DevTools (12)
                 (devHost, "uv-tool",
                     JsonSerializer.Serialize(new UvToolProperties { Name = "ruff" }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.UvToolProperties)),
                 (devHost, "uv-tool-list",
@@ -481,14 +511,6 @@ public sealed class ShmuelieDomainResourcesConformanceTests
                     JsonSerializer.Serialize(new EdgeLocalStateFlagsProperties { LocalStatePath = Path.Combine(tempRoot, "missing-local-state"), FlagsFile = sampleFlagsJson }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.EdgeLocalStateFlagsProperties)),
                 (devHost, "npm-user-config",
                     JsonSerializer.Serialize(new NpmUserConfigProperties { Path = Path.Combine(tempRoot, "missing.npmrc"), Registry = "https://registry.npmjs.org/" }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.NpmUserConfigProperties)),
-                (devHost, "github-cli-config",
-                    JsonSerializer.Serialize(new GitHubCliConfigProperties { Key = "editor", Value = "vim" }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.GitHubCliConfigProperties)),
-                (devHost, "github-cli-extension",
-                    JsonSerializer.Serialize(new GitHubCliExtensionProperties { Repository = "github/gh-copilot" }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.GitHubCliExtensionProperties)),
-                (devHost, "github-cli-alias",
-                    JsonSerializer.Serialize(new GitHubCliAliasProperties { Name = "co", Expansion = "pr checkout" }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.GitHubCliAliasProperties)),
-                (devHost, "github-cli-git-credential",
-                    JsonSerializer.Serialize(new GitHubCliGitCredentialProperties { Hostname = "github.com" }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.GitHubCliGitCredentialProperties)),
                 (devHost, "npm-package",
                     JsonSerializer.Serialize(new NpmPackageProperties { Name = "@scope/tool" }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.NpmPackageProperties)),
                 (devHost, "npm-package-list",
@@ -497,10 +519,6 @@ public sealed class ShmuelieDomainResourcesConformanceTests
                     JsonSerializer.Serialize(new PipPackageProperties { Name = "requests" }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.PipPackageProperties)),
                 (devHost, "pip-package-list",
                     JsonSerializer.Serialize(new PipPackageListProperties { Packages = [new PipPackageListEntry { Name = "requests" }] }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.PipPackageListProperties)),
-                (devHost, "copilot-config",
-                    JsonSerializer.Serialize(new CopilotConfigProperties { Key = "theme", Value = "dark" }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.CopilotConfigProperties)),
-                (devHost, "github-release-asset",
-                    JsonSerializer.Serialize(new GitHubReleaseAssetProperties { Repository = "example/tool", AssetPattern = "tool-*.zip", Destination = Path.Combine(tempRoot, "missing-release-asset") }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.GitHubReleaseAssetProperties)),
 
                 // Windows (4)
                 (winHost, "registry-json-string",

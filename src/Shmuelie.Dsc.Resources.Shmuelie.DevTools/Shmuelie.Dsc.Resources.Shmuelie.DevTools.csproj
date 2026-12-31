@@ -1,11 +1,11 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <Version>1.6.0</Version>
-    <PackageValidationBaselineVersion>1.5.0</PackageValidationBaselineVersion>
+    <Version>2.0.0</Version>
+    <HasShippedBaseline>false</HasShippedBaseline>
     <RootNamespace>Shmuelie.Dsc.Resources.Shmuelie.DevTools</RootNamespace>
     <Description>Strongly-typed, NativeAOT-compatible .NET 10 &amp; .NET 11 DSC v3 resource models and System.Text.Json serializer context for Shmuelie.Dsc.DevTools resources.</Description>
-    <PackageTags>$(PackageTags);DevTools;Copilot;Uv;NuGet;Python;Pip;Claude;VsCode;Edge;Npm;GitHub;GitHubCli</PackageTags>
+    <PackageTags>$(PackageTags);DevTools;Uv;NuGet;Python;Pip;Claude;VsCode;Edge;Npm</PackageTags>
   </PropertyGroup>
 
   <ItemGroup>
