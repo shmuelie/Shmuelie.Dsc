@@ -17,6 +17,7 @@
 ~Shmuelie.Dsc.Resources.Shmuelie.PowerShell.ShmueliePowerShellResourcesJsonSerializerContext.DscRestartProcess.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscRestartProcess>
 ~Shmuelie.Dsc.Resources.Shmuelie.PowerShell.ShmueliePowerShellResourcesJsonSerializerContext.DscRestartRequired.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscRestartRequired>
 ~Shmuelie.Dsc.Resources.Shmuelie.PowerShell.ShmueliePowerShellResourcesJsonSerializerContext.DscSecurityContextKind.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscSecurityContextKind>
+~Shmuelie.Dsc.Resources.Shmuelie.PowerShell.ShmueliePowerShellResourcesJsonSerializerContext.DscTypedConfigurationDocumentPSResourceRepositoryListResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscTypedConfigurationDocument<Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListResource>>
 ~Shmuelie.Dsc.Resources.Shmuelie.PowerShell.ShmueliePowerShellResourcesJsonSerializerContext.DscTypedConfigurationDocumentPSResourceRepositoryResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscTypedConfigurationDocument<Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryResource>>
 ~Shmuelie.Dsc.Resources.Shmuelie.PowerShell.ShmueliePowerShellResourcesJsonSerializerContext.DscTypedConfigurationDocumentSavePSResourceResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscTypedConfigurationDocument<Shmuelie.Dsc.Resources.Shmuelie.PowerShell.SavePSResourceResource>>
 ~Shmuelie.Dsc.Resources.Shmuelie.PowerShell.ShmueliePowerShellResourcesJsonSerializerContext.DscUserFunction.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscUserFunction>
@@ -33,6 +34,8 @@
 ~Shmuelie.Dsc.Resources.Shmuelie.PowerShell.ShmueliePowerShellResourcesJsonSerializerContext.IReadOnlyListDscUserFunction.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Json.DscUserFunction>>
 ~Shmuelie.Dsc.Resources.Shmuelie.PowerShell.ShmueliePowerShellResourcesJsonSerializerContext.IReadOnlyListDscUserFunctionParameter.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Json.DscUserFunctionParameter>>
 ~Shmuelie.Dsc.Resources.Shmuelie.PowerShell.ShmueliePowerShellResourcesJsonSerializerContext.IReadOnlyListJsonElement.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<System.Text.Json.JsonElement>>
+~Shmuelie.Dsc.Resources.Shmuelie.PowerShell.ShmueliePowerShellResourcesJsonSerializerContext.IReadOnlyListPSResourceRepositoryListResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListResource>>
+~Shmuelie.Dsc.Resources.Shmuelie.PowerShell.ShmueliePowerShellResourcesJsonSerializerContext.IReadOnlyListPSResourceRepositoryProperties.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryProperties>>
 ~Shmuelie.Dsc.Resources.Shmuelie.PowerShell.ShmueliePowerShellResourcesJsonSerializerContext.IReadOnlyListPSResourceRepositoryResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryResource>>
 ~Shmuelie.Dsc.Resources.Shmuelie.PowerShell.ShmueliePowerShellResourcesJsonSerializerContext.IReadOnlyListSavePSResourceResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.Shmuelie.PowerShell.SavePSResourceResource>>
 ~Shmuelie.Dsc.Resources.Shmuelie.PowerShell.ShmueliePowerShellResourcesJsonSerializerContext.IReadOnlyListString.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<string>>
@@ -47,16 +50,27 @@
 ~Shmuelie.Dsc.Resources.Shmuelie.PowerShell.ShmueliePowerShellResourcesJsonSerializerContext.NullableInt32.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<int?>
 ~Shmuelie.Dsc.Resources.Shmuelie.PowerShell.ShmueliePowerShellResourcesJsonSerializerContext.NullableInt64.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<long?>
 ~Shmuelie.Dsc.Resources.Shmuelie.PowerShell.ShmueliePowerShellResourcesJsonSerializerContext.NullableJsonElement.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Text.Json.JsonElement?>
+~Shmuelie.Dsc.Resources.Shmuelie.PowerShell.ShmueliePowerShellResourcesJsonSerializerContext.PSResourceRepositoryListProperties.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListProperties>
+~Shmuelie.Dsc.Resources.Shmuelie.PowerShell.ShmueliePowerShellResourcesJsonSerializerContext.PSResourceRepositoryListResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListResource>
 ~Shmuelie.Dsc.Resources.Shmuelie.PowerShell.ShmueliePowerShellResourcesJsonSerializerContext.PSResourceRepositoryProperties.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryProperties>
 ~Shmuelie.Dsc.Resources.Shmuelie.PowerShell.ShmueliePowerShellResourcesJsonSerializerContext.PSResourceRepositoryResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryResource>
 ~Shmuelie.Dsc.Resources.Shmuelie.PowerShell.ShmueliePowerShellResourcesJsonSerializerContext.SavePSResourceProperties.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Shmuelie.PowerShell.SavePSResourceProperties>
 ~Shmuelie.Dsc.Resources.Shmuelie.PowerShell.ShmueliePowerShellResourcesJsonSerializerContext.SavePSResourceResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Shmuelie.PowerShell.SavePSResourceResource>
 ~Shmuelie.Dsc.Resources.Shmuelie.PowerShell.ShmueliePowerShellResourcesJsonSerializerContext.String.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<string>
 ~Shmuelie.Dsc.Resources.Shmuelie.PowerShell.ShmueliePowerShellResourcesJsonSerializerContext.UInt32.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<uint>
+const Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListResource.ResourceType = "Shmuelie.Dsc.PowerShell/PSResourceRepositoryList" -> string!
 const Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryResource.ResourceType = "Shmuelie.Dsc.PowerShell/PSResourceRepository" -> string!
 const Shmuelie.Dsc.Resources.Shmuelie.PowerShell.SavePSResourceResource.ResourceType = "Shmuelie.Dsc.PowerShell/SavePSResource" -> string!
+override sealed Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListResource.Equals(Shmuelie.Dsc.Json.DscConfigurationResourceBase? other) -> bool
 override sealed Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryResource.Equals(Shmuelie.Dsc.Json.DscConfigurationResourceBase? other) -> bool
 override sealed Shmuelie.Dsc.Resources.Shmuelie.PowerShell.SavePSResourceResource.Equals(Shmuelie.Dsc.Json.DscConfigurationResourceBase? other) -> bool
+override Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListProperties.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListProperties.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListProperties.ToString() -> string!
+override Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListResource.<Clone>$() -> Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListResource!
+override Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListResource.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListResource.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListResource.ToString() -> string!
 override Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryProperties.Equals(object? obj) -> bool
 override Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryProperties.GetHashCode() -> int
 override Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryProperties.ToString() -> string!
@@ -72,6 +86,23 @@ override Shmuelie.Dsc.Resources.Shmuelie.PowerShell.SavePSResourceResource.Equal
 override Shmuelie.Dsc.Resources.Shmuelie.PowerShell.SavePSResourceResource.GetHashCode() -> int
 override Shmuelie.Dsc.Resources.Shmuelie.PowerShell.SavePSResourceResource.ToString() -> string!
 override Shmuelie.Dsc.Resources.Shmuelie.PowerShell.ShmueliePowerShellResourcesJsonSerializerContext.GetTypeInfo(System.Type! type) -> System.Text.Json.Serialization.Metadata.JsonTypeInfo?
+Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListProperties
+Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListProperties.<Clone>$() -> Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListProperties!
+Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListProperties.DriftedRepositories.get -> System.Collections.Generic.IReadOnlyList<string!>?
+Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListProperties.DriftedRepositories.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListProperties.Equals(Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListProperties? other) -> bool
+Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListProperties.InSync.get -> bool?
+Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListProperties.InSync.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListProperties.PSResourceRepositoryListProperties() -> void
+Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListProperties.Repositories.get -> System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryProperties!>!
+Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListProperties.Repositories.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListResource
+Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListResource.Equals(Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListResource? other) -> bool
+Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListResource.Metadata.get -> Shmuelie.Dsc.Json.DscMetadata?
+Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListResource.Metadata.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListResource.Properties.get -> Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListProperties?
+Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListResource.Properties.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListResource.PSResourceRepositoryListResource() -> void
 Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryProperties
 Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryProperties.<Clone>$() -> Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryProperties!
 Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryProperties.ApiVersion.get -> string?
@@ -106,10 +137,14 @@ Shmuelie.Dsc.Resources.Shmuelie.PowerShell.SavePSResourceProperties.AcceptLicens
 Shmuelie.Dsc.Resources.Shmuelie.PowerShell.SavePSResourceProperties.Equals(Shmuelie.Dsc.Resources.Shmuelie.PowerShell.SavePSResourceProperties? other) -> bool
 Shmuelie.Dsc.Resources.Shmuelie.PowerShell.SavePSResourceProperties.GitHubAuthUser.get -> string?
 Shmuelie.Dsc.Resources.Shmuelie.PowerShell.SavePSResourceProperties.GitHubAuthUser.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.PowerShell.SavePSResourceProperties.IncludeXml.get -> bool?
+Shmuelie.Dsc.Resources.Shmuelie.PowerShell.SavePSResourceProperties.IncludeXml.init -> void
 Shmuelie.Dsc.Resources.Shmuelie.PowerShell.SavePSResourceProperties.InSync.get -> bool?
 Shmuelie.Dsc.Resources.Shmuelie.PowerShell.SavePSResourceProperties.InSync.init -> void
 Shmuelie.Dsc.Resources.Shmuelie.PowerShell.SavePSResourceProperties.MinimumVersion.get -> string?
 Shmuelie.Dsc.Resources.Shmuelie.PowerShell.SavePSResourceProperties.MinimumVersion.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.PowerShell.SavePSResourceProperties.MissingModules.get -> System.Collections.Generic.IReadOnlyList<string!>?
+Shmuelie.Dsc.Resources.Shmuelie.PowerShell.SavePSResourceProperties.MissingModules.init -> void
 Shmuelie.Dsc.Resources.Shmuelie.PowerShell.SavePSResourceProperties.Names.get -> System.Collections.Generic.IReadOnlyList<string!>!
 Shmuelie.Dsc.Resources.Shmuelie.PowerShell.SavePSResourceProperties.Names.init -> void
 Shmuelie.Dsc.Resources.Shmuelie.PowerShell.SavePSResourceProperties.Path.get -> string!
@@ -127,6 +162,8 @@ Shmuelie.Dsc.Resources.Shmuelie.PowerShell.SavePSResourceProperties.SkipIfUnreac
 Shmuelie.Dsc.Resources.Shmuelie.PowerShell.SavePSResourceProperties.SkipIfUnreachable.init -> void
 Shmuelie.Dsc.Resources.Shmuelie.PowerShell.SavePSResourceProperties.TrustRepository.get -> bool?
 Shmuelie.Dsc.Resources.Shmuelie.PowerShell.SavePSResourceProperties.TrustRepository.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.PowerShell.SavePSResourceProperties.Version.get -> string?
+Shmuelie.Dsc.Resources.Shmuelie.PowerShell.SavePSResourceProperties.Version.init -> void
 Shmuelie.Dsc.Resources.Shmuelie.PowerShell.SavePSResourceResource
 Shmuelie.Dsc.Resources.Shmuelie.PowerShell.SavePSResourceResource.Equals(Shmuelie.Dsc.Resources.Shmuelie.PowerShell.SavePSResourceResource? other) -> bool
 Shmuelie.Dsc.Resources.Shmuelie.PowerShell.SavePSResourceResource.Metadata.get -> Shmuelie.Dsc.Json.DscMetadata?
@@ -137,6 +174,11 @@ Shmuelie.Dsc.Resources.Shmuelie.PowerShell.SavePSResourceResource.SavePSResource
 Shmuelie.Dsc.Resources.Shmuelie.PowerShell.ShmueliePowerShellResourcesJsonSerializerContext
 Shmuelie.Dsc.Resources.Shmuelie.PowerShell.ShmueliePowerShellResourcesJsonSerializerContext.ShmueliePowerShellResourcesJsonSerializerContext() -> void
 Shmuelie.Dsc.Resources.Shmuelie.PowerShell.ShmueliePowerShellResourcesJsonSerializerContext.ShmueliePowerShellResourcesJsonSerializerContext(System.Text.Json.JsonSerializerOptions! options) -> void
+static Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListProperties.JsonSchema.get -> string!
+static Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListProperties.operator !=(Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListProperties? left, Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListProperties? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListProperties.operator ==(Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListProperties? left, Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListProperties? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListResource.operator !=(Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListResource? left, Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListResource? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListResource.operator ==(Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListResource? left, Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryListResource? right) -> bool
 static Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryProperties.JsonSchema.get -> string!
 static Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryProperties.operator !=(Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryProperties? left, Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryProperties? right) -> bool
 static Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryProperties.operator ==(Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryProperties? left, Shmuelie.Dsc.Resources.Shmuelie.PowerShell.PSResourceRepositoryProperties? right) -> bool

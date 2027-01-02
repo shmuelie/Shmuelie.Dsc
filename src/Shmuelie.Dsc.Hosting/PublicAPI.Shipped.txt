@@ -23,6 +23,9 @@ override Shmuelie.Dsc.Hosting.DscToolProcessResult.GetHashCode() -> int
 override Shmuelie.Dsc.Hosting.DscToolProcessResult.ToString() -> string!
 Shmuelie.Dsc.Hosting.DscFileUtilities
 Shmuelie.Dsc.Hosting.DscHostExitCodes
+Shmuelie.Dsc.Hosting.DscManifestSchemaMode
+Shmuelie.Dsc.Hosting.DscManifestSchemaMode.Command = 1 -> Shmuelie.Dsc.Hosting.DscManifestSchemaMode
+Shmuelie.Dsc.Hosting.DscManifestSchemaMode.Embedded = 0 -> Shmuelie.Dsc.Hosting.DscManifestSchemaMode
 Shmuelie.Dsc.Hosting.DscManifestTransport
 Shmuelie.Dsc.Hosting.DscManifestTransport.Both = 0 -> Shmuelie.Dsc.Hosting.DscManifestTransport
 Shmuelie.Dsc.Hosting.DscManifestTransport.Cli = 1 -> Shmuelie.Dsc.Hosting.DscManifestTransport
@@ -52,9 +55,11 @@ Shmuelie.Dsc.Hosting.DscResourceHandlerBase<TProperties>.SetAsync(System.Text.Js
 Shmuelie.Dsc.Hosting.DscResourceHandlerBase<TProperties>.TestAsync(System.Text.Json.JsonElement? properties, Shmuelie.Dsc.Hosting.DscResourceContext! context, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task<Shmuelie.Dsc.Json.DscTestResponse!>!
 Shmuelie.Dsc.Hosting.DscResourceHost
 Shmuelie.Dsc.Hosting.DscResourceHost.CreateJsonRpcServer() -> Shmuelie.Dsc.JsonRpc.Server.DscJsonRpcServer!
+Shmuelie.Dsc.Hosting.DscResourceHost.CreateManifest(Shmuelie.Dsc.Hosting.IDscResourceHandler! handler, Shmuelie.Dsc.Hosting.DscManifestTransport transport, Shmuelie.Dsc.Hosting.DscManifestSchemaMode schemaMode) -> Shmuelie.Dsc.Json.DscResourceManifest!
 Shmuelie.Dsc.Hosting.DscResourceHost.CreateManifest(Shmuelie.Dsc.Hosting.IDscResourceHandler! handler, Shmuelie.Dsc.Hosting.DscManifestTransport transport) -> Shmuelie.Dsc.Json.DscResourceManifest!
 Shmuelie.Dsc.Hosting.DscResourceHost.CreateManifest(Shmuelie.Dsc.Hosting.IDscResourceHandler! handler) -> Shmuelie.Dsc.Json.DscResourceManifest!
 Shmuelie.Dsc.Hosting.DscResourceHost.CreateManifestList() -> Shmuelie.Dsc.Json.DscResourceManifestList!
+Shmuelie.Dsc.Hosting.DscResourceHost.CreateManifestList(Shmuelie.Dsc.Hosting.DscManifestTransport transport, Shmuelie.Dsc.Hosting.DscManifestSchemaMode schemaMode) -> Shmuelie.Dsc.Json.DscResourceManifestList!
 Shmuelie.Dsc.Hosting.DscResourceHost.CreateManifestList(Shmuelie.Dsc.Hosting.DscManifestTransport transport) -> Shmuelie.Dsc.Json.DscResourceManifestList!
 Shmuelie.Dsc.Hosting.DscResourceHost.Description.get -> string?
 Shmuelie.Dsc.Hosting.DscResourceHost.ExecutableName.get -> string!
@@ -152,6 +157,7 @@ static Shmuelie.Dsc.Hosting.DscToolProcessRunner.StripAnsiSequences(string! text
 static Shmuelie.Dsc.Hosting.DscToolProcessRunner.ValidateShellSafeArgument(string! value, string! parameterName) -> void
 virtual Shmuelie.Dsc.Hosting.DscResourceHandlerBase<TProperties>.Capabilities.get -> Shmuelie.Dsc.Hosting.DscResourceCapabilities
 virtual Shmuelie.Dsc.Hosting.DscResourceHandlerBase<TProperties>.DeleteCoreAsync(TProperties! desired, Shmuelie.Dsc.Hosting.DscResourceContext! context, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task!
+virtual Shmuelie.Dsc.Hosting.DscResourceHandlerBase<TProperties>.DeserializeRequired(System.Text.Json.JsonElement? properties) -> TProperties!
 virtual Shmuelie.Dsc.Hosting.DscResourceHandlerBase<TProperties>.ExportCoreAsync(TProperties? filter, Shmuelie.Dsc.Hosting.DscResourceContext! context, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task<Shmuelie.Dsc.Json.DscConfigurationDocument!>!
 virtual Shmuelie.Dsc.Hosting.DscResourceHandlerBase<TProperties>.HandlesExist.get -> bool
 virtual Shmuelie.Dsc.Hosting.DscResourceHandlerBase<TProperties>.ImplementsPretest.get -> bool
