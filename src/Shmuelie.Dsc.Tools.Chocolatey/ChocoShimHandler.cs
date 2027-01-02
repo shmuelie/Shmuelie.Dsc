@@ -206,16 +206,9 @@ internal sealed class ChocoShimHandler(IChocolateyPlatform platform, IDscToolPro
             if (key.Equals("Target", StringComparison.OrdinalIgnoreCase)
                 || key.Equals("path to executable", StringComparison.OrdinalIgnoreCase))
             {
-                try
+                if (TryNormalizeWindowsPath(value, out string? normalizedTarget))
                 {
-                    if (Path.IsPathFullyQualified(value))
-                    {
-                        target = Path.GetFullPath(value);
-                    }
-                }
-                catch (Exception exception) when (exception is ArgumentException or NotSupportedException or PathTooLongException)
-                {
-                    // Unusable metadata must not prevent existence-only inspection.
+                    target = normalizedTarget;
                 }
             }
             else if (key.Equals("Command", StringComparison.OrdinalIgnoreCase)
@@ -275,7 +268,11 @@ internal sealed class ChocoShimHandler(IChocolateyPlatform platform, IDscToolPro
         }
 
         return new ValidatedInput(
-            root, Path.Combine(root, "bin", name + ".exe"), Path.Combine(root, "tools", "shimgen.exe"), target, exist);
+            root,
+            CombineWindowsPath(root, "bin", name + ".exe"),
+            CombineWindowsPath(root, "tools", "shimgen.exe"),
+            target,
+            exist);
     }
 
     private static void ValidateText(string value, string property)
@@ -288,20 +285,95 @@ internal sealed class ChocoShimHandler(IChocolateyPlatform platform, IDscToolPro
 
     private static string NormalizePath(string path, string property)
     {
-        string trimmed = path.Trim().Replace('/', '\\');
-        if (!Path.IsPathFullyQualified(trimmed))
+        if (!TryNormalizeWindowsPath(path, out string? normalized))
         {
             throw new DscResourceInputException($"Parameter '{property}' must be a fully qualified path.");
         }
 
-        try
+        return normalized!;
+    }
+
+    private static bool TryNormalizeWindowsPath(string path, out string? normalized)
+    {
+        normalized = null;
+        string trimmed = path.Trim().Replace('/', '\\');
+        if (trimmed.Length < 3 || trimmed.Any(char.IsControl))
         {
-            return Path.TrimEndingDirectorySeparator(Path.GetFullPath(trimmed));
+            return false;
         }
-        catch (Exception exception) when (exception is ArgumentException or NotSupportedException or PathTooLongException)
+
+        string prefix;
+        string remainder;
+        bool isUnc = false;
+
+        if (char.IsAsciiLetter(trimmed[0]) && trimmed[1] == ':' && trimmed[2] == '\\')
         {
-            throw new DscResourceInputException($"Parameter '{property}' is not a valid path: {exception.Message}");
+            prefix = $"{trimmed[0]}:\\";
+            remainder = trimmed[3..];
         }
+        else if (trimmed.StartsWith(@"\\", StringComparison.Ordinal))
+        {
+            isUnc = true;
+            string[] uncParts = trimmed[2..].Split('\\', StringSplitOptions.RemoveEmptyEntries);
+            if (uncParts.Length < 2 || uncParts[0] is "." or ".." || uncParts[1] is "." or ".."
+                || HasInvalidWindowsPathChars(uncParts[0]) || HasInvalidWindowsPathChars(uncParts[1]))
+            {
+                return false;
+            }
+
+            prefix = $@"\\{uncParts[0]}\{uncParts[1]}";
+            remainder = uncParts.Length > 2 ? string.Join('\\', uncParts.Skip(2)) : string.Empty;
+        }
+        else
+        {
+            return false;
+        }
+
+        if (HasInvalidWindowsPathChars(remainder))
+        {
+            return false;
+        }
+
+        List<string> segments = [];
+        foreach (string segment in remainder.Split('\\', StringSplitOptions.RemoveEmptyEntries))
+        {
+            if (segment == ".")
+            {
+                continue;
+            }
+
+            if (segment == "..")
+            {
+                if (segments.Count > 0)
+                {
+                    segments.RemoveAt(segments.Count - 1);
+                }
+
+                continue;
+            }
+
+            segments.Add(segment);
+        }
+
+        if (segments.Count == 0)
+        {
+            normalized = prefix;
+            return true;
+        }
+
+        normalized = isUnc
+            ? $"{prefix}\\{string.Join('\\', segments)}"
+            : $"{prefix}{string.Join('\\', segments)}";
+        return true;
+    }
+
+    private static bool HasInvalidWindowsPathChars(string value) =>
+        value.IndexOfAny(['<', '>', '"', '|', '?', '*', ':']) >= 0;
+
+    private static string CombineWindowsPath(string root, params string[] parts)
+    {
+        string trimmedRoot = root.TrimEnd('\\');
+        return $"{trimmedRoot}\\{string.Join('\\', parts)}";
     }
 
     private static ChocoShimProperties CreateState(

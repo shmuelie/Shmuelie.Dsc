@@ -9,8 +9,8 @@ public sealed class ChocoShimHandlerTests
 {
     private const string Root = @"C:\Chocolatey";
     private const string Target = @"C:\Apps\demo.exe";
-    private static readonly string Shim = Path.Combine(Root, "bin", "demo.exe");
-    private static readonly string Shimgen = Path.Combine(Root, "tools", "shimgen.exe");
+    private const string Shim = @"C:\Chocolatey\bin\demo.exe";
+    private const string Shimgen = @"C:\Chocolatey\tools\shimgen.exe";
     private static readonly ChocoShimProperties Desired = new() { Name = "demo", TargetPath = Target, InstallDirectory = Root };
 
     [Theory]
@@ -96,7 +96,7 @@ public sealed class ChocoShimHandlerTests
     public async Task SetAbsentAndDelete_RemoveOnlyTheSelectedShim_AndAreIdempotent(bool delete)
     {
         Fixture fixture = new(existing: true);
-        string unrelated = Path.Combine(Root, "bin", "other.exe");
+        string unrelated = $@"{Root}\bin\other.exe";
         fixture.Platform.Files.Add(unrelated);
         ChocoShimProperties input = Desired with { TargetPath = null, Exist = delete ? null : false };
         Result result = await fixture.RunAsync(delete ? "delete" : "set", input);
@@ -332,7 +332,7 @@ public sealed class ChocoShimHandlerTests
         Result result = await fixture.RunAsync("get", Desired with { InstallDirectory = mode == "explicit" ? Root : null, TargetPath = null });
         Assert.Equal(DscHostExitCodes.Success, result.Exit);
         Assert.Equal(expected, result.State!.InstallDirectory);
-        Assert.Equal(Path.Combine(expected, "bin", "demo.exe"), result.State.ShimPath);
+        Assert.Equal($@"{expected.TrimEnd('\\')}\bin\demo.exe", result.State.ShimPath);
         Assert.False(result.State.Exist);
         Assert.Empty(fixture.Runner.Calls);
     }
