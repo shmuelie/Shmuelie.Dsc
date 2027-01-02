@@ -1,1 +1,247 @@
 #nullable enable
+~Shmuelie.Dsc.Resources.Shmuelie.GitHub.ShmuelieGitHubResourcesJsonSerializerContext.Boolean.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<bool>
+~Shmuelie.Dsc.Resources.Shmuelie.GitHub.ShmuelieGitHubResourcesJsonSerializerContext.DateTimeOffset.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.DateTimeOffset>
+~Shmuelie.Dsc.Resources.Shmuelie.GitHub.ShmuelieGitHubResourcesJsonSerializerContext.DictionaryStringJsonElement.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.Dictionary<string, System.Text.Json.JsonElement>>
+~Shmuelie.Dsc.Resources.Shmuelie.GitHub.ShmuelieGitHubResourcesJsonSerializerContext.DscConfigurationDirectives.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscConfigurationDirectives>
+~Shmuelie.Dsc.Resources.Shmuelie.GitHub.ShmuelieGitHubResourcesJsonSerializerContext.DscCopy.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscCopy>
+~Shmuelie.Dsc.Resources.Shmuelie.GitHub.ShmuelieGitHubResourcesJsonSerializerContext.DscCopyMode.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscCopyMode>
+~Shmuelie.Dsc.Resources.Shmuelie.GitHub.ShmuelieGitHubResourcesJsonSerializerContext.DscDataType.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscDataType>
+~Shmuelie.Dsc.Resources.Shmuelie.GitHub.ShmuelieGitHubResourcesJsonSerializerContext.DscExecutionInformation.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscExecutionInformation>
+~Shmuelie.Dsc.Resources.Shmuelie.GitHub.ShmuelieGitHubResourcesJsonSerializerContext.DscExecutionKind.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscExecutionKind>
+~Shmuelie.Dsc.Resources.Shmuelie.GitHub.ShmuelieGitHubResourcesJsonSerializerContext.DscMetadata.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscMetadata>
+~Shmuelie.Dsc.Resources.Shmuelie.GitHub.ShmuelieGitHubResourcesJsonSerializerContext.DscOperation.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscOperation>
+~Shmuelie.Dsc.Resources.Shmuelie.GitHub.ShmuelieGitHubResourcesJsonSerializerContext.DscOutput.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscOutput>
+~Shmuelie.Dsc.Resources.Shmuelie.GitHub.ShmuelieGitHubResourcesJsonSerializerContext.DscParameter.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscParameter>
+~Shmuelie.Dsc.Resources.Shmuelie.GitHub.ShmuelieGitHubResourcesJsonSerializerContext.DscResourceDirectives.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscResourceDirectives>
+~Shmuelie.Dsc.Resources.Shmuelie.GitHub.ShmuelieGitHubResourcesJsonSerializerContext.DscResourceDiscoveryMode.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscResourceDiscoveryMode>
+~Shmuelie.Dsc.Resources.Shmuelie.GitHub.ShmuelieGitHubResourcesJsonSerializerContext.DscRestartProcess.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscRestartProcess>
+~Shmuelie.Dsc.Resources.Shmuelie.GitHub.ShmuelieGitHubResourcesJsonSerializerContext.DscRestartRequired.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscRestartRequired>
+~Shmuelie.Dsc.Resources.Shmuelie.GitHub.ShmuelieGitHubResourcesJsonSerializerContext.DscSecurityContextKind.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscSecurityContextKind>
+~Shmuelie.Dsc.Resources.Shmuelie.GitHub.ShmuelieGitHubResourcesJsonSerializerContext.DscTypedConfigurationDocumentGitHubCliAliasResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscTypedConfigurationDocument<Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliAliasResource>>
+~Shmuelie.Dsc.Resources.Shmuelie.GitHub.ShmuelieGitHubResourcesJsonSerializerContext.DscTypedConfigurationDocumentGitHubCliConfigResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscTypedConfigurationDocument<Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliConfigResource>>
+~Shmuelie.Dsc.Resources.Shmuelie.GitHub.ShmuelieGitHubResourcesJsonSerializerContext.DscTypedConfigurationDocumentGitHubCliExtensionResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscTypedConfigurationDocument<Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliExtensionResource>>
+~Shmuelie.Dsc.Resources.Shmuelie.GitHub.ShmuelieGitHubResourcesJsonSerializerContext.DscTypedConfigurationDocumentGitHubCliGitCredentialResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscTypedConfigurationDocument<Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliGitCredentialResource>>
+~Shmuelie.Dsc.Resources.Shmuelie.GitHub.ShmuelieGitHubResourcesJsonSerializerContext.DscTypedConfigurationDocumentGitHubReleaseAssetResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscTypedConfigurationDocument<Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubReleaseAssetResource>>
+~Shmuelie.Dsc.Resources.Shmuelie.GitHub.ShmuelieGitHubResourcesJsonSerializerContext.DscUserFunction.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscUserFunction>
+~Shmuelie.Dsc.Resources.Shmuelie.GitHub.ShmuelieGitHubResourcesJsonSerializerContext.DscUserFunctionDefinition.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscUserFunctionDefinition>
+~Shmuelie.Dsc.Resources.Shmuelie.GitHub.ShmuelieGitHubResourcesJsonSerializerContext.DscUserFunctionOutput.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscUserFunctionOutput>
+~Shmuelie.Dsc.Resources.Shmuelie.GitHub.ShmuelieGitHubResourcesJsonSerializerContext.DscUserFunctionParameter.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscUserFunctionParameter>
+~Shmuelie.Dsc.Resources.Shmuelie.GitHub.ShmuelieGitHubResourcesJsonSerializerContext.GitHubCliAliasProperties.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliAliasProperties>
+~Shmuelie.Dsc.Resources.Shmuelie.GitHub.ShmuelieGitHubResourcesJsonSerializerContext.GitHubCliAliasResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliAliasResource>
+~Shmuelie.Dsc.Resources.Shmuelie.GitHub.ShmuelieGitHubResourcesJsonSerializerContext.GitHubCliConfigProperties.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliConfigProperties>
+~Shmuelie.Dsc.Resources.Shmuelie.GitHub.ShmuelieGitHubResourcesJsonSerializerContext.GitHubCliConfigResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliConfigResource>
+~Shmuelie.Dsc.Resources.Shmuelie.GitHub.ShmuelieGitHubResourcesJsonSerializerContext.GitHubCliExtensionProperties.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliExtensionProperties>
+~Shmuelie.Dsc.Resources.Shmuelie.GitHub.ShmuelieGitHubResourcesJsonSerializerContext.GitHubCliExtensionResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliExtensionResource>
+~Shmuelie.Dsc.Resources.Shmuelie.GitHub.ShmuelieGitHubResourcesJsonSerializerContext.GitHubCliGitCredentialProperties.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliGitCredentialProperties>
+~Shmuelie.Dsc.Resources.Shmuelie.GitHub.ShmuelieGitHubResourcesJsonSerializerContext.GitHubCliGitCredentialResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliGitCredentialResource>
+~Shmuelie.Dsc.Resources.Shmuelie.GitHub.ShmuelieGitHubResourcesJsonSerializerContext.GitHubReleaseAssetProperties.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubReleaseAssetProperties>
+~Shmuelie.Dsc.Resources.Shmuelie.GitHub.ShmuelieGitHubResourcesJsonSerializerContext.GitHubReleaseAssetResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubReleaseAssetResource>
+~Shmuelie.Dsc.Resources.Shmuelie.GitHub.ShmuelieGitHubResourcesJsonSerializerContext.Int64.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<long>
+~Shmuelie.Dsc.Resources.Shmuelie.GitHub.ShmuelieGitHubResourcesJsonSerializerContext.IReadOnlyDictionaryStringDscOutput.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyDictionary<string, Shmuelie.Dsc.Json.DscOutput>>
+~Shmuelie.Dsc.Resources.Shmuelie.GitHub.ShmuelieGitHubResourcesJsonSerializerContext.IReadOnlyDictionaryStringDscParameter.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyDictionary<string, Shmuelie.Dsc.Json.DscParameter>>
+~Shmuelie.Dsc.Resources.Shmuelie.GitHub.ShmuelieGitHubResourcesJsonSerializerContext.IReadOnlyDictionaryStringDscUserFunctionDefinition.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyDictionary<string, Shmuelie.Dsc.Json.DscUserFunctionDefinition>>
+~Shmuelie.Dsc.Resources.Shmuelie.GitHub.ShmuelieGitHubResourcesJsonSerializerContext.IReadOnlyDictionaryStringJsonElement.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyDictionary<string, System.Text.Json.JsonElement>>
+~Shmuelie.Dsc.Resources.Shmuelie.GitHub.ShmuelieGitHubResourcesJsonSerializerContext.IReadOnlyListDscRestartRequired.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Json.DscRestartRequired>>
+~Shmuelie.Dsc.Resources.Shmuelie.GitHub.ShmuelieGitHubResourcesJsonSerializerContext.IReadOnlyListDscUserFunction.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Json.DscUserFunction>>
+~Shmuelie.Dsc.Resources.Shmuelie.GitHub.ShmuelieGitHubResourcesJsonSerializerContext.IReadOnlyListDscUserFunctionParameter.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Json.DscUserFunctionParameter>>
+~Shmuelie.Dsc.Resources.Shmuelie.GitHub.ShmuelieGitHubResourcesJsonSerializerContext.IReadOnlyListGitHubCliAliasResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliAliasResource>>
+~Shmuelie.Dsc.Resources.Shmuelie.GitHub.ShmuelieGitHubResourcesJsonSerializerContext.IReadOnlyListGitHubCliConfigResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliConfigResource>>
+~Shmuelie.Dsc.Resources.Shmuelie.GitHub.ShmuelieGitHubResourcesJsonSerializerContext.IReadOnlyListGitHubCliExtensionResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliExtensionResource>>
+~Shmuelie.Dsc.Resources.Shmuelie.GitHub.ShmuelieGitHubResourcesJsonSerializerContext.IReadOnlyListGitHubCliGitCredentialResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliGitCredentialResource>>
+~Shmuelie.Dsc.Resources.Shmuelie.GitHub.ShmuelieGitHubResourcesJsonSerializerContext.IReadOnlyListGitHubReleaseAssetResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubReleaseAssetResource>>
+~Shmuelie.Dsc.Resources.Shmuelie.GitHub.ShmuelieGitHubResourcesJsonSerializerContext.IReadOnlyListJsonElement.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<System.Text.Json.JsonElement>>
+~Shmuelie.Dsc.Resources.Shmuelie.GitHub.ShmuelieGitHubResourcesJsonSerializerContext.IReadOnlyListString.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<string>>
+~Shmuelie.Dsc.Resources.Shmuelie.GitHub.ShmuelieGitHubResourcesJsonSerializerContext.JsonElement.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Text.Json.JsonElement>
+~Shmuelie.Dsc.Resources.Shmuelie.GitHub.ShmuelieGitHubResourcesJsonSerializerContext.NullableBoolean.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<bool?>
+~Shmuelie.Dsc.Resources.Shmuelie.GitHub.ShmuelieGitHubResourcesJsonSerializerContext.NullableDateTimeOffset.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.DateTimeOffset?>
+~Shmuelie.Dsc.Resources.Shmuelie.GitHub.ShmuelieGitHubResourcesJsonSerializerContext.NullableDscCopyMode.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscCopyMode?>
+~Shmuelie.Dsc.Resources.Shmuelie.GitHub.ShmuelieGitHubResourcesJsonSerializerContext.NullableDscExecutionKind.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscExecutionKind?>
+~Shmuelie.Dsc.Resources.Shmuelie.GitHub.ShmuelieGitHubResourcesJsonSerializerContext.NullableDscOperation.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscOperation?>
+~Shmuelie.Dsc.Resources.Shmuelie.GitHub.ShmuelieGitHubResourcesJsonSerializerContext.NullableDscResourceDiscoveryMode.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscResourceDiscoveryMode?>
+~Shmuelie.Dsc.Resources.Shmuelie.GitHub.ShmuelieGitHubResourcesJsonSerializerContext.NullableDscSecurityContextKind.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscSecurityContextKind?>
+~Shmuelie.Dsc.Resources.Shmuelie.GitHub.ShmuelieGitHubResourcesJsonSerializerContext.NullableInt64.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<long?>
+~Shmuelie.Dsc.Resources.Shmuelie.GitHub.ShmuelieGitHubResourcesJsonSerializerContext.NullableJsonElement.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Text.Json.JsonElement?>
+~Shmuelie.Dsc.Resources.Shmuelie.GitHub.ShmuelieGitHubResourcesJsonSerializerContext.String.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<string>
+~Shmuelie.Dsc.Resources.Shmuelie.GitHub.ShmuelieGitHubResourcesJsonSerializerContext.UInt32.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<uint>
+const Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliAliasResource.ResourceType = "Shmuelie.Dsc.GitHub/GitHubCliAlias" -> string!
+const Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliConfigResource.ResourceType = "Shmuelie.Dsc.GitHub/GitHubCliConfig" -> string!
+const Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliExtensionResource.ResourceType = "Shmuelie.Dsc.GitHub/GitHubCliExtension" -> string!
+const Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliGitCredentialResource.ResourceType = "Shmuelie.Dsc.GitHub/GitHubCliGitCredential" -> string!
+const Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubReleaseAssetResource.ResourceType = "Shmuelie.Dsc.GitHub/GitHubReleaseAsset" -> string!
+override sealed Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliAliasResource.Equals(Shmuelie.Dsc.Json.DscConfigurationResourceBase? other) -> bool
+override sealed Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliConfigResource.Equals(Shmuelie.Dsc.Json.DscConfigurationResourceBase? other) -> bool
+override sealed Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliExtensionResource.Equals(Shmuelie.Dsc.Json.DscConfigurationResourceBase? other) -> bool
+override sealed Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliGitCredentialResource.Equals(Shmuelie.Dsc.Json.DscConfigurationResourceBase? other) -> bool
+override sealed Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubReleaseAssetResource.Equals(Shmuelie.Dsc.Json.DscConfigurationResourceBase? other) -> bool
+override Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliAliasProperties.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliAliasProperties.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliAliasProperties.ToString() -> string!
+override Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliAliasResource.<Clone>$() -> Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliAliasResource!
+override Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliAliasResource.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliAliasResource.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliAliasResource.ToString() -> string!
+override Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliConfigProperties.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliConfigProperties.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliConfigProperties.ToString() -> string!
+override Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliConfigResource.<Clone>$() -> Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliConfigResource!
+override Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliConfigResource.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliConfigResource.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliConfigResource.ToString() -> string!
+override Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliExtensionProperties.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliExtensionProperties.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliExtensionProperties.ToString() -> string!
+override Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliExtensionResource.<Clone>$() -> Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliExtensionResource!
+override Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliExtensionResource.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliExtensionResource.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliExtensionResource.ToString() -> string!
+override Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliGitCredentialProperties.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliGitCredentialProperties.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliGitCredentialProperties.ToString() -> string!
+override Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliGitCredentialResource.<Clone>$() -> Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliGitCredentialResource!
+override Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliGitCredentialResource.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliGitCredentialResource.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliGitCredentialResource.ToString() -> string!
+override Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubReleaseAssetProperties.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubReleaseAssetProperties.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubReleaseAssetProperties.ToString() -> string!
+override Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubReleaseAssetResource.<Clone>$() -> Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubReleaseAssetResource!
+override Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubReleaseAssetResource.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubReleaseAssetResource.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubReleaseAssetResource.ToString() -> string!
+override Shmuelie.Dsc.Resources.Shmuelie.GitHub.ShmuelieGitHubResourcesJsonSerializerContext.GetTypeInfo(System.Type! type) -> System.Text.Json.Serialization.Metadata.JsonTypeInfo?
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliAliasProperties
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliAliasProperties.<Clone>$() -> Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliAliasProperties!
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliAliasProperties.Equals(Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliAliasProperties? other) -> bool
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliAliasProperties.Exist.get -> bool?
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliAliasProperties.Exist.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliAliasProperties.Expansion.get -> string?
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliAliasProperties.Expansion.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliAliasProperties.GitHubCliAliasProperties() -> void
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliAliasProperties.Name.get -> string!
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliAliasProperties.Name.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliAliasProperties.Shell.get -> bool?
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliAliasProperties.Shell.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliAliasResource
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliAliasResource.Equals(Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliAliasResource? other) -> bool
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliAliasResource.GitHubCliAliasResource() -> void
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliAliasResource.Metadata.get -> Shmuelie.Dsc.Json.DscMetadata?
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliAliasResource.Metadata.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliAliasResource.Properties.get -> Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliAliasProperties?
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliAliasResource.Properties.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliConfigProperties
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliConfigProperties.<Clone>$() -> Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliConfigProperties!
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliConfigProperties.Equals(Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliConfigProperties? other) -> bool
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliConfigProperties.Exist.get -> bool?
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliConfigProperties.Exist.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliConfigProperties.GitHubCliConfigProperties() -> void
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliConfigProperties.Host.get -> string?
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliConfigProperties.Host.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliConfigProperties.Key.get -> string!
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliConfigProperties.Key.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliConfigProperties.Value.get -> string?
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliConfigProperties.Value.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliConfigResource
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliConfigResource.Equals(Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliConfigResource? other) -> bool
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliConfigResource.GitHubCliConfigResource() -> void
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliConfigResource.Metadata.get -> Shmuelie.Dsc.Json.DscMetadata?
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliConfigResource.Metadata.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliConfigResource.Properties.get -> Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliConfigProperties?
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliConfigResource.Properties.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliExtensionProperties
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliExtensionProperties.<Clone>$() -> Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliExtensionProperties!
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliExtensionProperties.Equals(Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliExtensionProperties? other) -> bool
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliExtensionProperties.Exist.get -> bool?
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliExtensionProperties.Exist.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliExtensionProperties.GitHubCliExtensionProperties() -> void
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliExtensionProperties.Name.get -> string?
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliExtensionProperties.Name.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliExtensionProperties.Pin.get -> string?
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliExtensionProperties.Pin.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliExtensionProperties.Repository.get -> string!
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliExtensionProperties.Repository.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliExtensionProperties.Version.get -> string?
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliExtensionProperties.Version.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliExtensionResource
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliExtensionResource.Equals(Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliExtensionResource? other) -> bool
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliExtensionResource.GitHubCliExtensionResource() -> void
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliExtensionResource.Metadata.get -> Shmuelie.Dsc.Json.DscMetadata?
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliExtensionResource.Metadata.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliExtensionResource.Properties.get -> Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliExtensionProperties?
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliExtensionResource.Properties.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliGitCredentialProperties
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliGitCredentialProperties.<Clone>$() -> Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliGitCredentialProperties!
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliGitCredentialProperties.Equals(Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliGitCredentialProperties? other) -> bool
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliGitCredentialProperties.Exist.get -> bool?
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliGitCredentialProperties.Exist.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliGitCredentialProperties.Force.get -> bool?
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliGitCredentialProperties.Force.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliGitCredentialProperties.GitHubCliGitCredentialProperties() -> void
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliGitCredentialProperties.Hostname.get -> string?
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliGitCredentialProperties.Hostname.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliGitCredentialResource
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliGitCredentialResource.Equals(Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliGitCredentialResource? other) -> bool
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliGitCredentialResource.GitHubCliGitCredentialResource() -> void
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliGitCredentialResource.Metadata.get -> Shmuelie.Dsc.Json.DscMetadata?
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliGitCredentialResource.Metadata.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliGitCredentialResource.Properties.get -> Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliGitCredentialProperties?
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliGitCredentialResource.Properties.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubReleaseAssetProperties
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubReleaseAssetProperties.<Clone>$() -> Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubReleaseAssetProperties!
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubReleaseAssetProperties.AssetPattern.get -> string!
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubReleaseAssetProperties.AssetPattern.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubReleaseAssetProperties.ChecksumAsset.get -> string?
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubReleaseAssetProperties.ChecksumAsset.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubReleaseAssetProperties.Destination.get -> string!
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubReleaseAssetProperties.Destination.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubReleaseAssetProperties.Equals(Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubReleaseAssetProperties? other) -> bool
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubReleaseAssetProperties.Extract.get -> bool?
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubReleaseAssetProperties.Extract.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubReleaseAssetProperties.GitHubReleaseAssetProperties() -> void
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubReleaseAssetProperties.InstalledVersion.get -> string?
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubReleaseAssetProperties.InstalledVersion.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubReleaseAssetProperties.MinimumVersion.get -> string?
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubReleaseAssetProperties.MinimumVersion.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubReleaseAssetProperties.Repository.get -> string!
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubReleaseAssetProperties.Repository.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubReleaseAssetProperties.Sha256.get -> string?
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubReleaseAssetProperties.Sha256.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubReleaseAssetProperties.Tag.get -> string?
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubReleaseAssetProperties.Tag.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubReleaseAssetProperties.VersionCommand.get -> System.Collections.Generic.IReadOnlyList<string!>?
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubReleaseAssetProperties.VersionCommand.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubReleaseAssetResource
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubReleaseAssetResource.Equals(Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubReleaseAssetResource? other) -> bool
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubReleaseAssetResource.GitHubReleaseAssetResource() -> void
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubReleaseAssetResource.Metadata.get -> Shmuelie.Dsc.Json.DscMetadata?
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubReleaseAssetResource.Metadata.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubReleaseAssetResource.Properties.get -> Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubReleaseAssetProperties?
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubReleaseAssetResource.Properties.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.ShmuelieGitHubResourcesJsonSerializerContext
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.ShmuelieGitHubResourcesJsonSerializerContext.ShmuelieGitHubResourcesJsonSerializerContext() -> void
+Shmuelie.Dsc.Resources.Shmuelie.GitHub.ShmuelieGitHubResourcesJsonSerializerContext.ShmuelieGitHubResourcesJsonSerializerContext(System.Text.Json.JsonSerializerOptions! options) -> void
+static Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliAliasProperties.JsonSchema.get -> string!
+static Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliAliasProperties.operator !=(Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliAliasProperties? left, Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliAliasProperties? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliAliasProperties.operator ==(Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliAliasProperties? left, Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliAliasProperties? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliAliasResource.operator !=(Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliAliasResource? left, Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliAliasResource? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliAliasResource.operator ==(Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliAliasResource? left, Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliAliasResource? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliConfigProperties.JsonSchema.get -> string!
+static Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliConfigProperties.operator !=(Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliConfigProperties? left, Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliConfigProperties? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliConfigProperties.operator ==(Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliConfigProperties? left, Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliConfigProperties? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliConfigResource.operator !=(Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliConfigResource? left, Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliConfigResource? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliConfigResource.operator ==(Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliConfigResource? left, Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliConfigResource? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliExtensionProperties.JsonSchema.get -> string!
+static Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliExtensionProperties.operator !=(Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliExtensionProperties? left, Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliExtensionProperties? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliExtensionProperties.operator ==(Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliExtensionProperties? left, Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliExtensionProperties? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliExtensionResource.operator !=(Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliExtensionResource? left, Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliExtensionResource? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliExtensionResource.operator ==(Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliExtensionResource? left, Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliExtensionResource? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliGitCredentialProperties.JsonSchema.get -> string!
+static Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliGitCredentialProperties.operator !=(Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliGitCredentialProperties? left, Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliGitCredentialProperties? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliGitCredentialProperties.operator ==(Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliGitCredentialProperties? left, Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliGitCredentialProperties? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliGitCredentialResource.operator !=(Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliGitCredentialResource? left, Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliGitCredentialResource? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliGitCredentialResource.operator ==(Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliGitCredentialResource? left, Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubCliGitCredentialResource? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubReleaseAssetProperties.JsonSchema.get -> string!
+static Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubReleaseAssetProperties.operator !=(Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubReleaseAssetProperties? left, Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubReleaseAssetProperties? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubReleaseAssetProperties.operator ==(Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubReleaseAssetProperties? left, Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubReleaseAssetProperties? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubReleaseAssetResource.operator !=(Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubReleaseAssetResource? left, Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubReleaseAssetResource? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubReleaseAssetResource.operator ==(Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubReleaseAssetResource? left, Shmuelie.Dsc.Resources.Shmuelie.GitHub.GitHubReleaseAssetResource? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.GitHub.ShmuelieGitHubResourcesJsonSerializerContext.Default.get -> Shmuelie.Dsc.Resources.Shmuelie.GitHub.ShmuelieGitHubResourcesJsonSerializerContext!

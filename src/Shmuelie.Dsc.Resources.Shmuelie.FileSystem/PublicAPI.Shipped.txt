@@ -22,6 +22,7 @@
 ~Shmuelie.Dsc.Resources.Shmuelie.FileSystem.ShmuelieFileSystemResourcesJsonSerializerContext.DscTypedConfigurationDocumentDirectoryResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscTypedConfigurationDocument<Shmuelie.Dsc.Resources.Shmuelie.FileSystem.DirectoryResource>>
 ~Shmuelie.Dsc.Resources.Shmuelie.FileSystem.ShmuelieFileSystemResourcesJsonSerializerContext.DscTypedConfigurationDocumentFileCopyResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscTypedConfigurationDocument<Shmuelie.Dsc.Resources.Shmuelie.FileSystem.FileCopyResource>>
 ~Shmuelie.Dsc.Resources.Shmuelie.FileSystem.ShmuelieFileSystemResourcesJsonSerializerContext.DscTypedConfigurationDocumentSymbolicLinkResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscTypedConfigurationDocument<Shmuelie.Dsc.Resources.Shmuelie.FileSystem.SymbolicLinkResource>>
+~Shmuelie.Dsc.Resources.Shmuelie.FileSystem.ShmuelieFileSystemResourcesJsonSerializerContext.DscTypedConfigurationDocumentTextFileResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscTypedConfigurationDocument<Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileResource>>
 ~Shmuelie.Dsc.Resources.Shmuelie.FileSystem.ShmuelieFileSystemResourcesJsonSerializerContext.DscUserFunction.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscUserFunction>
 ~Shmuelie.Dsc.Resources.Shmuelie.FileSystem.ShmuelieFileSystemResourcesJsonSerializerContext.DscUserFunctionDefinition.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscUserFunctionDefinition>
 ~Shmuelie.Dsc.Resources.Shmuelie.FileSystem.ShmuelieFileSystemResourcesJsonSerializerContext.DscUserFunctionOutput.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscUserFunctionOutput>
@@ -41,6 +42,7 @@
 ~Shmuelie.Dsc.Resources.Shmuelie.FileSystem.ShmuelieFileSystemResourcesJsonSerializerContext.IReadOnlyListJsonElement.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<System.Text.Json.JsonElement>>
 ~Shmuelie.Dsc.Resources.Shmuelie.FileSystem.ShmuelieFileSystemResourcesJsonSerializerContext.IReadOnlyListString.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<string>>
 ~Shmuelie.Dsc.Resources.Shmuelie.FileSystem.ShmuelieFileSystemResourcesJsonSerializerContext.IReadOnlyListSymbolicLinkResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.Shmuelie.FileSystem.SymbolicLinkResource>>
+~Shmuelie.Dsc.Resources.Shmuelie.FileSystem.ShmuelieFileSystemResourcesJsonSerializerContext.IReadOnlyListTextFileResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileResource>>
 ~Shmuelie.Dsc.Resources.Shmuelie.FileSystem.ShmuelieFileSystemResourcesJsonSerializerContext.JsonElement.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Text.Json.JsonElement>
 ~Shmuelie.Dsc.Resources.Shmuelie.FileSystem.ShmuelieFileSystemResourcesJsonSerializerContext.NullableBoolean.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<bool?>
 ~Shmuelie.Dsc.Resources.Shmuelie.FileSystem.ShmuelieFileSystemResourcesJsonSerializerContext.NullableDateTimeOffset.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.DateTimeOffset?>
@@ -54,13 +56,17 @@
 ~Shmuelie.Dsc.Resources.Shmuelie.FileSystem.ShmuelieFileSystemResourcesJsonSerializerContext.String.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<string>
 ~Shmuelie.Dsc.Resources.Shmuelie.FileSystem.ShmuelieFileSystemResourcesJsonSerializerContext.SymbolicLinkProperties.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Shmuelie.FileSystem.SymbolicLinkProperties>
 ~Shmuelie.Dsc.Resources.Shmuelie.FileSystem.ShmuelieFileSystemResourcesJsonSerializerContext.SymbolicLinkResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Shmuelie.FileSystem.SymbolicLinkResource>
+~Shmuelie.Dsc.Resources.Shmuelie.FileSystem.ShmuelieFileSystemResourcesJsonSerializerContext.TextFileProperties.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileProperties>
+~Shmuelie.Dsc.Resources.Shmuelie.FileSystem.ShmuelieFileSystemResourcesJsonSerializerContext.TextFileResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileResource>
 ~Shmuelie.Dsc.Resources.Shmuelie.FileSystem.ShmuelieFileSystemResourcesJsonSerializerContext.UInt32.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<uint>
 const Shmuelie.Dsc.Resources.Shmuelie.FileSystem.DirectoryResource.ResourceType = "Shmuelie.Dsc.FileSystem/Directory" -> string!
 const Shmuelie.Dsc.Resources.Shmuelie.FileSystem.FileCopyResource.ResourceType = "Shmuelie.Dsc.FileSystem/FileCopy" -> string!
 const Shmuelie.Dsc.Resources.Shmuelie.FileSystem.SymbolicLinkResource.ResourceType = "Shmuelie.Dsc.FileSystem/SymbolicLink" -> string!
+const Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileResource.ResourceType = "Shmuelie.Dsc.FileSystem/TextFile" -> string!
 override sealed Shmuelie.Dsc.Resources.Shmuelie.FileSystem.DirectoryResource.Equals(Shmuelie.Dsc.Json.DscConfigurationResourceBase? other) -> bool
 override sealed Shmuelie.Dsc.Resources.Shmuelie.FileSystem.FileCopyResource.Equals(Shmuelie.Dsc.Json.DscConfigurationResourceBase? other) -> bool
 override sealed Shmuelie.Dsc.Resources.Shmuelie.FileSystem.SymbolicLinkResource.Equals(Shmuelie.Dsc.Json.DscConfigurationResourceBase? other) -> bool
+override sealed Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileResource.Equals(Shmuelie.Dsc.Json.DscConfigurationResourceBase? other) -> bool
 override Shmuelie.Dsc.Resources.Shmuelie.FileSystem.DirectoryProperties.Equals(object? obj) -> bool
 override Shmuelie.Dsc.Resources.Shmuelie.FileSystem.DirectoryProperties.GetHashCode() -> int
 override Shmuelie.Dsc.Resources.Shmuelie.FileSystem.DirectoryProperties.ToString() -> string!
@@ -83,6 +89,13 @@ override Shmuelie.Dsc.Resources.Shmuelie.FileSystem.SymbolicLinkResource.<Clone>
 override Shmuelie.Dsc.Resources.Shmuelie.FileSystem.SymbolicLinkResource.Equals(object? obj) -> bool
 override Shmuelie.Dsc.Resources.Shmuelie.FileSystem.SymbolicLinkResource.GetHashCode() -> int
 override Shmuelie.Dsc.Resources.Shmuelie.FileSystem.SymbolicLinkResource.ToString() -> string!
+override Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileProperties.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileProperties.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileProperties.ToString() -> string!
+override Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileResource.<Clone>$() -> Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileResource!
+override Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileResource.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileResource.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileResource.ToString() -> string!
 Shmuelie.Dsc.Resources.Shmuelie.FileSystem.DirectoryProperties
 Shmuelie.Dsc.Resources.Shmuelie.FileSystem.DirectoryProperties.<Clone>$() -> Shmuelie.Dsc.Resources.Shmuelie.FileSystem.DirectoryProperties!
 Shmuelie.Dsc.Resources.Shmuelie.FileSystem.DirectoryProperties.DirectoryProperties() -> void
@@ -139,6 +152,41 @@ Shmuelie.Dsc.Resources.Shmuelie.FileSystem.SymbolicLinkResource.Metadata.init ->
 Shmuelie.Dsc.Resources.Shmuelie.FileSystem.SymbolicLinkResource.Properties.get -> Shmuelie.Dsc.Resources.Shmuelie.FileSystem.SymbolicLinkProperties?
 Shmuelie.Dsc.Resources.Shmuelie.FileSystem.SymbolicLinkResource.Properties.init -> void
 Shmuelie.Dsc.Resources.Shmuelie.FileSystem.SymbolicLinkResource.SymbolicLinkResource() -> void
+Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileProperties
+Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileProperties.<Clone>$() -> Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileProperties!
+Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileProperties.BackupExisting.get -> bool?
+Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileProperties.BackupExisting.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileProperties.Content.get -> string?
+Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileProperties.Content.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileProperties.ContentSha256.get -> string?
+Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileProperties.ContentSha256.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileProperties.Equals(Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileProperties? other) -> bool
+Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileProperties.Exist.get -> bool?
+Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileProperties.Exist.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileProperties.IgnoreLineEndings.get -> bool?
+Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileProperties.IgnoreLineEndings.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileProperties.InSync.get -> bool?
+Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileProperties.InSync.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileProperties.IsSymbolicLink.get -> bool?
+Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileProperties.IsSymbolicLink.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileProperties.KnownFolder.get -> string?
+Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileProperties.KnownFolder.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileProperties.LineEnding.get -> string?
+Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileProperties.LineEnding.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileProperties.Path.get -> string!
+Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileProperties.Path.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileProperties.ReplaceSymlink.get -> bool?
+Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileProperties.ReplaceSymlink.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileProperties.ResolvedPath.get -> string?
+Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileProperties.ResolvedPath.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileProperties.TextFileProperties() -> void
+Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileResource
+Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileResource.Equals(Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileResource? other) -> bool
+Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileResource.Metadata.get -> Shmuelie.Dsc.Json.DscMetadata?
+Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileResource.Metadata.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileResource.Properties.get -> Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileProperties?
+Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileResource.Properties.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileResource.TextFileResource() -> void
 static Shmuelie.Dsc.Resources.Shmuelie.FileSystem.DirectoryProperties.JsonSchema.get -> string!
 static Shmuelie.Dsc.Resources.Shmuelie.FileSystem.DirectoryProperties.operator !=(Shmuelie.Dsc.Resources.Shmuelie.FileSystem.DirectoryProperties? left, Shmuelie.Dsc.Resources.Shmuelie.FileSystem.DirectoryProperties? right) -> bool
 static Shmuelie.Dsc.Resources.Shmuelie.FileSystem.DirectoryProperties.operator ==(Shmuelie.Dsc.Resources.Shmuelie.FileSystem.DirectoryProperties? left, Shmuelie.Dsc.Resources.Shmuelie.FileSystem.DirectoryProperties? right) -> bool
@@ -155,3 +203,8 @@ static Shmuelie.Dsc.Resources.Shmuelie.FileSystem.SymbolicLinkProperties.operato
 static Shmuelie.Dsc.Resources.Shmuelie.FileSystem.SymbolicLinkProperties.operator ==(Shmuelie.Dsc.Resources.Shmuelie.FileSystem.SymbolicLinkProperties? left, Shmuelie.Dsc.Resources.Shmuelie.FileSystem.SymbolicLinkProperties? right) -> bool
 static Shmuelie.Dsc.Resources.Shmuelie.FileSystem.SymbolicLinkResource.operator !=(Shmuelie.Dsc.Resources.Shmuelie.FileSystem.SymbolicLinkResource? left, Shmuelie.Dsc.Resources.Shmuelie.FileSystem.SymbolicLinkResource? right) -> bool
 static Shmuelie.Dsc.Resources.Shmuelie.FileSystem.SymbolicLinkResource.operator ==(Shmuelie.Dsc.Resources.Shmuelie.FileSystem.SymbolicLinkResource? left, Shmuelie.Dsc.Resources.Shmuelie.FileSystem.SymbolicLinkResource? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileProperties.JsonSchema.get -> string!
+static Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileProperties.operator !=(Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileProperties? left, Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileProperties? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileProperties.operator ==(Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileProperties? left, Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileProperties? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileResource.operator !=(Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileResource? left, Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileResource? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileResource.operator ==(Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileResource? left, Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileResource? right) -> bool

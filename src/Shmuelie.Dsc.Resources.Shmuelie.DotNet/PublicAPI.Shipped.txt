@@ -1,1 +1,126 @@
 #nullable enable
+~Shmuelie.Dsc.Resources.Shmuelie.DotNet.ShmuelieDotNetResourcesJsonSerializerContext.Boolean.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<bool>
+~Shmuelie.Dsc.Resources.Shmuelie.DotNet.ShmuelieDotNetResourcesJsonSerializerContext.DateTimeOffset.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.DateTimeOffset>
+~Shmuelie.Dsc.Resources.Shmuelie.DotNet.ShmuelieDotNetResourcesJsonSerializerContext.DictionaryStringJsonElement.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.Dictionary<string, System.Text.Json.JsonElement>>
+~Shmuelie.Dsc.Resources.Shmuelie.DotNet.ShmuelieDotNetResourcesJsonSerializerContext.DotNetToolEntry.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Shmuelie.DotNet.DotNetToolEntry>
+~Shmuelie.Dsc.Resources.Shmuelie.DotNet.ShmuelieDotNetResourcesJsonSerializerContext.DotNetToolProperties.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Shmuelie.DotNet.DotNetToolProperties>
+~Shmuelie.Dsc.Resources.Shmuelie.DotNet.ShmuelieDotNetResourcesJsonSerializerContext.DotNetToolResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Shmuelie.DotNet.DotNetToolResource>
+~Shmuelie.Dsc.Resources.Shmuelie.DotNet.ShmuelieDotNetResourcesJsonSerializerContext.DscConfigurationDirectives.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscConfigurationDirectives>
+~Shmuelie.Dsc.Resources.Shmuelie.DotNet.ShmuelieDotNetResourcesJsonSerializerContext.DscCopy.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscCopy>
+~Shmuelie.Dsc.Resources.Shmuelie.DotNet.ShmuelieDotNetResourcesJsonSerializerContext.DscCopyMode.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscCopyMode>
+~Shmuelie.Dsc.Resources.Shmuelie.DotNet.ShmuelieDotNetResourcesJsonSerializerContext.DscDataType.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscDataType>
+~Shmuelie.Dsc.Resources.Shmuelie.DotNet.ShmuelieDotNetResourcesJsonSerializerContext.DscExecutionInformation.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscExecutionInformation>
+~Shmuelie.Dsc.Resources.Shmuelie.DotNet.ShmuelieDotNetResourcesJsonSerializerContext.DscExecutionKind.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscExecutionKind>
+~Shmuelie.Dsc.Resources.Shmuelie.DotNet.ShmuelieDotNetResourcesJsonSerializerContext.DscMetadata.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscMetadata>
+~Shmuelie.Dsc.Resources.Shmuelie.DotNet.ShmuelieDotNetResourcesJsonSerializerContext.DscOperation.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscOperation>
+~Shmuelie.Dsc.Resources.Shmuelie.DotNet.ShmuelieDotNetResourcesJsonSerializerContext.DscOutput.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscOutput>
+~Shmuelie.Dsc.Resources.Shmuelie.DotNet.ShmuelieDotNetResourcesJsonSerializerContext.DscParameter.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscParameter>
+~Shmuelie.Dsc.Resources.Shmuelie.DotNet.ShmuelieDotNetResourcesJsonSerializerContext.DscResourceDirectives.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscResourceDirectives>
+~Shmuelie.Dsc.Resources.Shmuelie.DotNet.ShmuelieDotNetResourcesJsonSerializerContext.DscResourceDiscoveryMode.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscResourceDiscoveryMode>
+~Shmuelie.Dsc.Resources.Shmuelie.DotNet.ShmuelieDotNetResourcesJsonSerializerContext.DscRestartProcess.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscRestartProcess>
+~Shmuelie.Dsc.Resources.Shmuelie.DotNet.ShmuelieDotNetResourcesJsonSerializerContext.DscRestartRequired.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscRestartRequired>
+~Shmuelie.Dsc.Resources.Shmuelie.DotNet.ShmuelieDotNetResourcesJsonSerializerContext.DscSecurityContextKind.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscSecurityContextKind>
+~Shmuelie.Dsc.Resources.Shmuelie.DotNet.ShmuelieDotNetResourcesJsonSerializerContext.DscTypedConfigurationDocumentDotNetToolResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscTypedConfigurationDocument<Shmuelie.Dsc.Resources.Shmuelie.DotNet.DotNetToolResource>>
+~Shmuelie.Dsc.Resources.Shmuelie.DotNet.ShmuelieDotNetResourcesJsonSerializerContext.DscUserFunction.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscUserFunction>
+~Shmuelie.Dsc.Resources.Shmuelie.DotNet.ShmuelieDotNetResourcesJsonSerializerContext.DscUserFunctionDefinition.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscUserFunctionDefinition>
+~Shmuelie.Dsc.Resources.Shmuelie.DotNet.ShmuelieDotNetResourcesJsonSerializerContext.DscUserFunctionOutput.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscUserFunctionOutput>
+~Shmuelie.Dsc.Resources.Shmuelie.DotNet.ShmuelieDotNetResourcesJsonSerializerContext.DscUserFunctionParameter.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscUserFunctionParameter>
+~Shmuelie.Dsc.Resources.Shmuelie.DotNet.ShmuelieDotNetResourcesJsonSerializerContext.Int32.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<int>
+~Shmuelie.Dsc.Resources.Shmuelie.DotNet.ShmuelieDotNetResourcesJsonSerializerContext.Int64.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<long>
+~Shmuelie.Dsc.Resources.Shmuelie.DotNet.ShmuelieDotNetResourcesJsonSerializerContext.IReadOnlyDictionaryStringDscOutput.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyDictionary<string, Shmuelie.Dsc.Json.DscOutput>>
+~Shmuelie.Dsc.Resources.Shmuelie.DotNet.ShmuelieDotNetResourcesJsonSerializerContext.IReadOnlyDictionaryStringDscParameter.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyDictionary<string, Shmuelie.Dsc.Json.DscParameter>>
+~Shmuelie.Dsc.Resources.Shmuelie.DotNet.ShmuelieDotNetResourcesJsonSerializerContext.IReadOnlyDictionaryStringDscUserFunctionDefinition.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyDictionary<string, Shmuelie.Dsc.Json.DscUserFunctionDefinition>>
+~Shmuelie.Dsc.Resources.Shmuelie.DotNet.ShmuelieDotNetResourcesJsonSerializerContext.IReadOnlyDictionaryStringJsonElement.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyDictionary<string, System.Text.Json.JsonElement>>
+~Shmuelie.Dsc.Resources.Shmuelie.DotNet.ShmuelieDotNetResourcesJsonSerializerContext.IReadOnlyListDotNetToolEntry.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.Shmuelie.DotNet.DotNetToolEntry>>
+~Shmuelie.Dsc.Resources.Shmuelie.DotNet.ShmuelieDotNetResourcesJsonSerializerContext.IReadOnlyListDotNetToolResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.Shmuelie.DotNet.DotNetToolResource>>
+~Shmuelie.Dsc.Resources.Shmuelie.DotNet.ShmuelieDotNetResourcesJsonSerializerContext.IReadOnlyListDscRestartRequired.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Json.DscRestartRequired>>
+~Shmuelie.Dsc.Resources.Shmuelie.DotNet.ShmuelieDotNetResourcesJsonSerializerContext.IReadOnlyListDscUserFunction.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Json.DscUserFunction>>
+~Shmuelie.Dsc.Resources.Shmuelie.DotNet.ShmuelieDotNetResourcesJsonSerializerContext.IReadOnlyListDscUserFunctionParameter.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Json.DscUserFunctionParameter>>
+~Shmuelie.Dsc.Resources.Shmuelie.DotNet.ShmuelieDotNetResourcesJsonSerializerContext.IReadOnlyListJsonElement.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<System.Text.Json.JsonElement>>
+~Shmuelie.Dsc.Resources.Shmuelie.DotNet.ShmuelieDotNetResourcesJsonSerializerContext.IReadOnlyListString.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<string>>
+~Shmuelie.Dsc.Resources.Shmuelie.DotNet.ShmuelieDotNetResourcesJsonSerializerContext.JsonElement.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Text.Json.JsonElement>
+~Shmuelie.Dsc.Resources.Shmuelie.DotNet.ShmuelieDotNetResourcesJsonSerializerContext.NullableBoolean.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<bool?>
+~Shmuelie.Dsc.Resources.Shmuelie.DotNet.ShmuelieDotNetResourcesJsonSerializerContext.NullableDateTimeOffset.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.DateTimeOffset?>
+~Shmuelie.Dsc.Resources.Shmuelie.DotNet.ShmuelieDotNetResourcesJsonSerializerContext.NullableDscCopyMode.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscCopyMode?>
+~Shmuelie.Dsc.Resources.Shmuelie.DotNet.ShmuelieDotNetResourcesJsonSerializerContext.NullableDscExecutionKind.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscExecutionKind?>
+~Shmuelie.Dsc.Resources.Shmuelie.DotNet.ShmuelieDotNetResourcesJsonSerializerContext.NullableDscOperation.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscOperation?>
+~Shmuelie.Dsc.Resources.Shmuelie.DotNet.ShmuelieDotNetResourcesJsonSerializerContext.NullableDscResourceDiscoveryMode.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscResourceDiscoveryMode?>
+~Shmuelie.Dsc.Resources.Shmuelie.DotNet.ShmuelieDotNetResourcesJsonSerializerContext.NullableDscSecurityContextKind.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscSecurityContextKind?>
+~Shmuelie.Dsc.Resources.Shmuelie.DotNet.ShmuelieDotNetResourcesJsonSerializerContext.NullableInt32.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<int?>
+~Shmuelie.Dsc.Resources.Shmuelie.DotNet.ShmuelieDotNetResourcesJsonSerializerContext.NullableInt64.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<long?>
+~Shmuelie.Dsc.Resources.Shmuelie.DotNet.ShmuelieDotNetResourcesJsonSerializerContext.NullableJsonElement.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Text.Json.JsonElement?>
+~Shmuelie.Dsc.Resources.Shmuelie.DotNet.ShmuelieDotNetResourcesJsonSerializerContext.String.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<string>
+~Shmuelie.Dsc.Resources.Shmuelie.DotNet.ShmuelieDotNetResourcesJsonSerializerContext.UInt32.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<uint>
+const Shmuelie.Dsc.Resources.Shmuelie.DotNet.DotNetToolResource.ResourceType = "Shmuelie.Dsc.DotNet/DotNetTool" -> string!
+override sealed Shmuelie.Dsc.Resources.Shmuelie.DotNet.DotNetToolResource.Equals(Shmuelie.Dsc.Json.DscConfigurationResourceBase? other) -> bool
+override Shmuelie.Dsc.Resources.Shmuelie.DotNet.DotNetToolEntry.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.Shmuelie.DotNet.DotNetToolEntry.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.Shmuelie.DotNet.DotNetToolEntry.ToString() -> string!
+override Shmuelie.Dsc.Resources.Shmuelie.DotNet.DotNetToolProperties.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.Shmuelie.DotNet.DotNetToolProperties.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.Shmuelie.DotNet.DotNetToolProperties.ToString() -> string!
+override Shmuelie.Dsc.Resources.Shmuelie.DotNet.DotNetToolResource.<Clone>$() -> Shmuelie.Dsc.Resources.Shmuelie.DotNet.DotNetToolResource!
+override Shmuelie.Dsc.Resources.Shmuelie.DotNet.DotNetToolResource.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.Shmuelie.DotNet.DotNetToolResource.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.Shmuelie.DotNet.DotNetToolResource.ToString() -> string!
+override Shmuelie.Dsc.Resources.Shmuelie.DotNet.ShmuelieDotNetResourcesJsonSerializerContext.GetTypeInfo(System.Type! type) -> System.Text.Json.Serialization.Metadata.JsonTypeInfo?
+Shmuelie.Dsc.Resources.Shmuelie.DotNet.DotNetToolEntry
+Shmuelie.Dsc.Resources.Shmuelie.DotNet.DotNetToolEntry.<Clone>$() -> Shmuelie.Dsc.Resources.Shmuelie.DotNet.DotNetToolEntry!
+Shmuelie.Dsc.Resources.Shmuelie.DotNet.DotNetToolEntry.DotNetToolEntry() -> void
+Shmuelie.Dsc.Resources.Shmuelie.DotNet.DotNetToolEntry.Equals(Shmuelie.Dsc.Resources.Shmuelie.DotNet.DotNetToolEntry? other) -> bool
+Shmuelie.Dsc.Resources.Shmuelie.DotNet.DotNetToolEntry.Exist.get -> bool?
+Shmuelie.Dsc.Resources.Shmuelie.DotNet.DotNetToolEntry.Exist.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.DotNet.DotNetToolEntry.PackageId.get -> string!
+Shmuelie.Dsc.Resources.Shmuelie.DotNet.DotNetToolEntry.PackageId.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.DotNet.DotNetToolEntry.Prerelease.get -> bool?
+Shmuelie.Dsc.Resources.Shmuelie.DotNet.DotNetToolEntry.Prerelease.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.DotNet.DotNetToolEntry.Version.get -> string?
+Shmuelie.Dsc.Resources.Shmuelie.DotNet.DotNetToolEntry.Version.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.DotNet.DotNetToolProperties
+Shmuelie.Dsc.Resources.Shmuelie.DotNet.DotNetToolProperties.<Clone>$() -> Shmuelie.Dsc.Resources.Shmuelie.DotNet.DotNetToolProperties!
+Shmuelie.Dsc.Resources.Shmuelie.DotNet.DotNetToolProperties.AddSource.get -> System.Collections.Generic.IReadOnlyList<string!>?
+Shmuelie.Dsc.Resources.Shmuelie.DotNet.DotNetToolProperties.AddSource.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.DotNet.DotNetToolProperties.ConfigFile.get -> string?
+Shmuelie.Dsc.Resources.Shmuelie.DotNet.DotNetToolProperties.ConfigFile.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.DotNet.DotNetToolProperties.DotNetToolProperties() -> void
+Shmuelie.Dsc.Resources.Shmuelie.DotNet.DotNetToolProperties.Equals(Shmuelie.Dsc.Resources.Shmuelie.DotNet.DotNetToolProperties? other) -> bool
+Shmuelie.Dsc.Resources.Shmuelie.DotNet.DotNetToolProperties.Exist.get -> bool?
+Shmuelie.Dsc.Resources.Shmuelie.DotNet.DotNetToolProperties.Exist.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.DotNet.DotNetToolProperties.InstalledVersion.get -> string?
+Shmuelie.Dsc.Resources.Shmuelie.DotNet.DotNetToolProperties.InstalledVersion.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.DotNet.DotNetToolProperties.InSync.get -> bool?
+Shmuelie.Dsc.Resources.Shmuelie.DotNet.DotNetToolProperties.InSync.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.DotNet.DotNetToolProperties.Interactive.get -> bool?
+Shmuelie.Dsc.Resources.Shmuelie.DotNet.DotNetToolProperties.Interactive.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.DotNet.DotNetToolProperties.MaxConcurrency.get -> int?
+Shmuelie.Dsc.Resources.Shmuelie.DotNet.DotNetToolProperties.MaxConcurrency.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.DotNet.DotNetToolProperties.MissingTools.get -> System.Collections.Generic.IReadOnlyList<string!>?
+Shmuelie.Dsc.Resources.Shmuelie.DotNet.DotNetToolProperties.MissingTools.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.DotNet.DotNetToolProperties.PackageId.get -> string?
+Shmuelie.Dsc.Resources.Shmuelie.DotNet.DotNetToolProperties.PackageId.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.DotNet.DotNetToolProperties.Prerelease.get -> bool?
+Shmuelie.Dsc.Resources.Shmuelie.DotNet.DotNetToolProperties.Prerelease.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.DotNet.DotNetToolProperties.ToolPath.get -> string?
+Shmuelie.Dsc.Resources.Shmuelie.DotNet.DotNetToolProperties.ToolPath.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.DotNet.DotNetToolProperties.Tools.get -> System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.Shmuelie.DotNet.DotNetToolEntry!>?
+Shmuelie.Dsc.Resources.Shmuelie.DotNet.DotNetToolProperties.Tools.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.DotNet.DotNetToolProperties.Version.get -> string?
+Shmuelie.Dsc.Resources.Shmuelie.DotNet.DotNetToolProperties.Version.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.DotNet.DotNetToolResource
+Shmuelie.Dsc.Resources.Shmuelie.DotNet.DotNetToolResource.DotNetToolResource() -> void
+Shmuelie.Dsc.Resources.Shmuelie.DotNet.DotNetToolResource.Equals(Shmuelie.Dsc.Resources.Shmuelie.DotNet.DotNetToolResource? other) -> bool
+Shmuelie.Dsc.Resources.Shmuelie.DotNet.DotNetToolResource.Metadata.get -> Shmuelie.Dsc.Json.DscMetadata?
+Shmuelie.Dsc.Resources.Shmuelie.DotNet.DotNetToolResource.Metadata.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.DotNet.DotNetToolResource.Properties.get -> Shmuelie.Dsc.Resources.Shmuelie.DotNet.DotNetToolProperties?
+Shmuelie.Dsc.Resources.Shmuelie.DotNet.DotNetToolResource.Properties.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.DotNet.ShmuelieDotNetResourcesJsonSerializerContext
+Shmuelie.Dsc.Resources.Shmuelie.DotNet.ShmuelieDotNetResourcesJsonSerializerContext.ShmuelieDotNetResourcesJsonSerializerContext() -> void
+Shmuelie.Dsc.Resources.Shmuelie.DotNet.ShmuelieDotNetResourcesJsonSerializerContext.ShmuelieDotNetResourcesJsonSerializerContext(System.Text.Json.JsonSerializerOptions! options) -> void
+static Shmuelie.Dsc.Resources.Shmuelie.DotNet.DotNetToolEntry.operator !=(Shmuelie.Dsc.Resources.Shmuelie.DotNet.DotNetToolEntry? left, Shmuelie.Dsc.Resources.Shmuelie.DotNet.DotNetToolEntry? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.DotNet.DotNetToolEntry.operator ==(Shmuelie.Dsc.Resources.Shmuelie.DotNet.DotNetToolEntry? left, Shmuelie.Dsc.Resources.Shmuelie.DotNet.DotNetToolEntry? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.DotNet.DotNetToolProperties.JsonSchema.get -> string!
+static Shmuelie.Dsc.Resources.Shmuelie.DotNet.DotNetToolProperties.operator !=(Shmuelie.Dsc.Resources.Shmuelie.DotNet.DotNetToolProperties? left, Shmuelie.Dsc.Resources.Shmuelie.DotNet.DotNetToolProperties? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.DotNet.DotNetToolProperties.operator ==(Shmuelie.Dsc.Resources.Shmuelie.DotNet.DotNetToolProperties? left, Shmuelie.Dsc.Resources.Shmuelie.DotNet.DotNetToolProperties? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.DotNet.DotNetToolResource.operator !=(Shmuelie.Dsc.Resources.Shmuelie.DotNet.DotNetToolResource? left, Shmuelie.Dsc.Resources.Shmuelie.DotNet.DotNetToolResource? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.DotNet.DotNetToolResource.operator ==(Shmuelie.Dsc.Resources.Shmuelie.DotNet.DotNetToolResource? left, Shmuelie.Dsc.Resources.Shmuelie.DotNet.DotNetToolResource? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.DotNet.ShmuelieDotNetResourcesJsonSerializerContext.Default.get -> Shmuelie.Dsc.Resources.Shmuelie.DotNet.ShmuelieDotNetResourcesJsonSerializerContext!

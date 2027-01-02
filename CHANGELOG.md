@@ -7,6 +7,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2027-01-01] — Independent Per-Package Releases
+
+Starting with this release, `Shmuelie.Dsc` publishes packages independently with per-package `<PackageId>/v<Version>` tags (#166).
+
+### Added
+- `Shmuelie.Dsc.Hosting` (`1.6.0`): Default `manifest print` / `manifest export` to embedded JSON Schemas (`schema.embedded` via `DscManifestSchemaMode`, #159, #167) and expose a `DeserializeProperties` hook for custom resource handler base classes (#181, #191).
+- `Shmuelie.Dsc.Settings` (`1.0.0`): New NativeAOT-compatible library providing `JsonSettingsFileStore` (cross-process Windows named `Mutex` + Unix lock file, `AbandonedMutexException` recovery, atomic UTF-8 no-BOM writes, owner-only permissions), non-destructive `JsonSettingsPatcher`, and `JsonSettingsResourceHandlerBase<TProperties>` (#181, #191).
+- `Shmuelie.Dsc.Resources.Shmuelie.FileSystem` / `Shmuelie.Dsc.Tools.FileSystem` (`1.6.0`): Add `Shmuelie.Dsc.FileSystem/TextFile` (`text-file`) supporting inline UTF-8 content, native Windows Known Folder resolution (including OneDrive KFM), symlink- and hardlink-safe atomic replacement, and `backupExisting` drift backups (#186, #189).
+- `Shmuelie.Dsc.Resources.Shmuelie.PowerShell` / `Shmuelie.Dsc.Tools.PowerShell` (`1.6.0`): Add `Shmuelie.Dsc.PowerShell/PSResourceRepositoryList` (`ps-resource-repository-list`), canonical local/UNC/HTTP URI normalization (#163, #164, #168), `SavePSResource` exact version pinning, `includeXml`, manifest validation, and `missingModules` (#165, #169), plus automatic `AzArtifacts` credential provider inference for Azure Artifacts feeds (#194, #195).
+- `Shmuelie.Dsc.Resources.Shmuelie.Windows` / `Shmuelie.Dsc.Tools.Windows` (`2.0.0`): Add `Shmuelie.Dsc.Windows/DevDrive` (`dev-drive`) for non-destructive ReFS Dev Drive provisioning and formatting (#182, #190).
+- `Shmuelie.Dsc.Resources.Shmuelie.DotNet` / `Shmuelie.Dsc.Tools.DotNet` (`1.0.0`): New cross-platform `.NET` tool provider hosting `Shmuelie.Dsc.DotNet/DotNetTool` (#156, #173).
+- `Shmuelie.Dsc.Resources.Shmuelie.Chocolatey` / `Shmuelie.Dsc.Tools.Chocolatey` (`1.0.0`): New Windows Chocolatey provider hosting `Shmuelie.Dsc.Chocolatey/ChocoInstaller` (#176) and `Shmuelie.Dsc.Chocolatey/ChocoShim` (`choco-shim`, #185, #187).
+- `Shmuelie.Dsc.Resources.Shmuelie.GitHub` / `Shmuelie.Dsc.Tools.GitHub` (`1.0.0`) & `Shmuelie.Dsc.Resources.Shmuelie.Copilot` / `Shmuelie.Dsc.Tools.Copilot` (`1.0.0`): Dedicated cross-platform providers extracted from `DevTools` (#177).
+- `Shmuelie.Dsc.Resources.Shmuelie.Python` / `Shmuelie.Dsc.Tools.Python` (`1.0.0`): Dedicated cross-platform Python provider extracted from `DevTools`, including `PipPackageList` and `UvToolList` batch resources (#160, #162, #170, #178).
+- `Shmuelie.Dsc.Resources.Shmuelie.Npm` / `Shmuelie.Dsc.Tools.Npm` (`1.0.0`): Dedicated cross-platform npm provider extracted from `DevTools`, including `NpmPackageList` batch resource (#161, #171, #179).
+- `Shmuelie.Dsc.Resources.Shmuelie.VisualStudio` / `Shmuelie.Dsc.Tools.VisualStudio` (`1.0.0`): Dedicated Windows Visual Studio provider extracted from `Windows`, hosting `VsSettings`, `VsComponents` (#175), `VsInstance` (`vs-instance` via `setup.exe`, #183, #188), `VsExtension` with `allInstances` multi-instance targeting, and `VsExtensionList` (`vs-extension-list` with `.vsext` manifest support, #184, #193).
+- `Shmuelie.Dsc.Tools.{Store,Git,WinGet}` (`1.6.0`): Rebuilt with `Shmuelie.Dsc.Hosting 1.6.0` to ship embedded JSON Schemas (`schema.embedded`) in default manifests (#159, #167).
+
+### Changed
+- **Breaking** `Shmuelie.Dsc.Resources.Shmuelie.DevTools` / `Shmuelie.Dsc.Tools.DevTools` (`2.0.0`): Split GitHub, Copilot, Python, and npm resources into their own dedicated packages (#177, #178, #179).
+- **Breaking** `Shmuelie.Dsc.Resources.Shmuelie.Windows` / `Shmuelie.Dsc.Tools.Windows` (`2.0.0`): Split Visual Studio resources into `Shmuelie.Dsc.Resources.Shmuelie.VisualStudio` and `Shmuelie.Dsc.Tools.VisualStudio` (#180).
+
 ## [1.5.0] - 2026-12-30
 
 ### Added
