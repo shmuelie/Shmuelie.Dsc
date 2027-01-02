@@ -61,6 +61,29 @@ internal interface IEnvironmentPathStore
     void BroadcastEnvironmentChange();
 }
 
+internal sealed record DevDriveVolumeInfo(long SizeBytes, string? FileSystem, bool IsDevDrive, string? Label);
+
+internal sealed record DevDriveDiskInfo(int DiskCount, int DiskNumber, long LargestFreeExtentBytes);
+
+internal sealed record DevDriveSourceInfo(int DiskNumber, long SizeBytes, long FreeBytes, long MinimumSizeBytes);
+
+internal interface IDevDriveStore
+{
+    Task<DevDriveVolumeInfo?> GetVolumeAsync(string driveLetter, CancellationToken cancellationToken);
+
+    Task<DevDriveDiskInfo> GetDiskAsync(CancellationToken cancellationToken);
+
+    Task<DevDriveSourceInfo> GetSourceAsync(string driveLetter, CancellationToken cancellationToken);
+
+    Task ResizeSourceAsync(string driveLetter, long sizeBytes, long minimumFreeSpaceBytes, CancellationToken cancellationToken);
+
+    Task CreatePartitionAsync(int diskNumber, string driveLetter, long sizeBytes, CancellationToken cancellationToken);
+
+    Task FormatAsync(string driveLetter, string? label, CancellationToken cancellationToken);
+
+    Task SetLabelAsync(string driveLetter, string label, CancellationToken cancellationToken);
+}
+
 internal static class WindowsHostFactory
 {
     public const string ExecutableName = "shmuelie-dsc-windows";
@@ -73,7 +96,8 @@ internal static class WindowsHostFactory
         IScheduledTaskStore? scheduledTaskStore = null,
         IDscToolProcessRunner? processRunner = null,
         IWindowsPrincipalResolver? principalResolver = null,
-        IEnvironmentPathStore? environmentPathStore = null)
+        IEnvironmentPathStore? environmentPathStore = null,
+        IDevDriveStore? devDriveStore = null)
     {
         IWindowsPlatform effectivePlatform = platform ?? DefaultWindowsPlatform.Shared;
         IDscToolProcessRunner effectiveRunner = processRunner ?? DscToolProcessRunner.Shared;
@@ -82,6 +106,7 @@ internal static class WindowsHostFactory
         IScheduledTaskStore effectiveTasks = scheduledTaskStore ?? new SchtasksScheduledTaskStore(effectiveRunner);
         IWindowsPrincipalResolver effectivePrincipals = principalResolver ?? NativeWindowsPrincipalResolver.Shared;
         IEnvironmentPathStore effectiveEnvPath = environmentPathStore ?? NativeEnvironmentPathStore.Shared;
+        IDevDriveStore effectiveDevDrive = devDriveStore ?? new NativeDevDriveStore(effectiveRunner);
 
         string version = typeof(WindowsHostFactory).Assembly.GetName().Version?.ToString(3) ?? "2.0.0";
 
@@ -91,6 +116,7 @@ internal static class WindowsHostFactory
             .AddResource(new LocalGroupMemberHandler(effectivePlatform, effectiveGroups))
             .AddResource(new EnvironmentPathHandler(effectivePlatform, effectiveEnvPath))
             .AddResource(new DevDriveFiltersHandler(effectivePlatform, effectiveRunner))
+            .AddResource(new DevDriveHandler(effectivePlatform, effectiveDevDrive))
             .Build();
     }
 

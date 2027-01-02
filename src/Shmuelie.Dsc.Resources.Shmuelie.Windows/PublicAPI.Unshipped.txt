@@ -1,4 +1,53 @@
 #nullable enable
+Shmuelie.Dsc.Resources.Shmuelie.Windows.DevDriveProperties
+Shmuelie.Dsc.Resources.Shmuelie.Windows.DevDriveProperties.<Clone>$() -> Shmuelie.Dsc.Resources.Shmuelie.Windows.DevDriveProperties!
+Shmuelie.Dsc.Resources.Shmuelie.Windows.DevDriveProperties.AutoShrinkSingleDisk.get -> bool?
+Shmuelie.Dsc.Resources.Shmuelie.Windows.DevDriveProperties.AutoShrinkSingleDisk.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.Windows.DevDriveProperties.DevDriveProperties() -> void
+Shmuelie.Dsc.Resources.Shmuelie.Windows.DevDriveProperties.DriveLetter.get -> string!
+Shmuelie.Dsc.Resources.Shmuelie.Windows.DevDriveProperties.DriveLetter.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.Windows.DevDriveProperties.Equals(Shmuelie.Dsc.Resources.Shmuelie.Windows.DevDriveProperties? other) -> bool
+Shmuelie.Dsc.Resources.Shmuelie.Windows.DevDriveProperties.Exists.get -> bool?
+Shmuelie.Dsc.Resources.Shmuelie.Windows.DevDriveProperties.Exists.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.Windows.DevDriveProperties.FileSystem.get -> string?
+Shmuelie.Dsc.Resources.Shmuelie.Windows.DevDriveProperties.FileSystem.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.Windows.DevDriveProperties.IsDevDrive.get -> bool?
+Shmuelie.Dsc.Resources.Shmuelie.Windows.DevDriveProperties.IsDevDrive.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.Windows.DevDriveProperties.Label.get -> string?
+Shmuelie.Dsc.Resources.Shmuelie.Windows.DevDriveProperties.Label.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.Windows.DevDriveProperties.MinimumSizeGb.get -> int?
+Shmuelie.Dsc.Resources.Shmuelie.Windows.DevDriveProperties.MinimumSizeGb.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.Windows.DevDriveProperties.SizeGb.get -> long?
+Shmuelie.Dsc.Resources.Shmuelie.Windows.DevDriveProperties.SizeGb.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.Windows.DevDriveProperties.SourceDriveLetter.get -> string?
+Shmuelie.Dsc.Resources.Shmuelie.Windows.DevDriveProperties.SourceDriveLetter.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.Windows.DevDriveProperties.SourceMinFreeSpaceGb.get -> int?
+Shmuelie.Dsc.Resources.Shmuelie.Windows.DevDriveProperties.SourceMinFreeSpaceGb.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.Windows.DevDriveResource
+Shmuelie.Dsc.Resources.Shmuelie.Windows.DevDriveResource.DevDriveResource() -> void
+Shmuelie.Dsc.Resources.Shmuelie.Windows.DevDriveResource.Equals(Shmuelie.Dsc.Resources.Shmuelie.Windows.DevDriveResource? other) -> bool
+Shmuelie.Dsc.Resources.Shmuelie.Windows.DevDriveResource.Metadata.get -> Shmuelie.Dsc.Json.DscMetadata?
+Shmuelie.Dsc.Resources.Shmuelie.Windows.DevDriveResource.Metadata.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.Windows.DevDriveResource.Properties.get -> Shmuelie.Dsc.Resources.Shmuelie.Windows.DevDriveProperties?
+Shmuelie.Dsc.Resources.Shmuelie.Windows.DevDriveResource.Properties.init -> void
+const Shmuelie.Dsc.Resources.Shmuelie.Windows.DevDriveResource.ResourceType = "Shmuelie.Dsc.Windows/DevDrive" -> string!
+override sealed Shmuelie.Dsc.Resources.Shmuelie.Windows.DevDriveResource.Equals(Shmuelie.Dsc.Json.DscConfigurationResourceBase? other) -> bool
+override Shmuelie.Dsc.Resources.Shmuelie.Windows.DevDriveProperties.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.Shmuelie.Windows.DevDriveProperties.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.Shmuelie.Windows.DevDriveProperties.ToString() -> string!
+override Shmuelie.Dsc.Resources.Shmuelie.Windows.DevDriveResource.<Clone>$() -> Shmuelie.Dsc.Resources.Shmuelie.Windows.DevDriveResource!
+override Shmuelie.Dsc.Resources.Shmuelie.Windows.DevDriveResource.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.Shmuelie.Windows.DevDriveResource.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.Shmuelie.Windows.DevDriveResource.ToString() -> string!
+static Shmuelie.Dsc.Resources.Shmuelie.Windows.DevDriveProperties.JsonSchema.get -> string!
+static Shmuelie.Dsc.Resources.Shmuelie.Windows.DevDriveProperties.operator !=(Shmuelie.Dsc.Resources.Shmuelie.Windows.DevDriveProperties? left, Shmuelie.Dsc.Resources.Shmuelie.Windows.DevDriveProperties? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.Windows.DevDriveProperties.operator ==(Shmuelie.Dsc.Resources.Shmuelie.Windows.DevDriveProperties? left, Shmuelie.Dsc.Resources.Shmuelie.Windows.DevDriveProperties? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.Windows.DevDriveResource.operator !=(Shmuelie.Dsc.Resources.Shmuelie.Windows.DevDriveResource? left, Shmuelie.Dsc.Resources.Shmuelie.Windows.DevDriveResource? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.Windows.DevDriveResource.operator ==(Shmuelie.Dsc.Resources.Shmuelie.Windows.DevDriveResource? left, Shmuelie.Dsc.Resources.Shmuelie.Windows.DevDriveResource? right) -> bool
+~Shmuelie.Dsc.Resources.Shmuelie.Windows.ShmuelieWindowsResourcesJsonSerializerContext.DevDriveProperties.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Shmuelie.Windows.DevDriveProperties>
+~Shmuelie.Dsc.Resources.Shmuelie.Windows.ShmuelieWindowsResourcesJsonSerializerContext.DevDriveResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Shmuelie.Windows.DevDriveResource>
+~Shmuelie.Dsc.Resources.Shmuelie.Windows.ShmuelieWindowsResourcesJsonSerializerContext.DscTypedConfigurationDocumentDevDriveResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscTypedConfigurationDocument<Shmuelie.Dsc.Resources.Shmuelie.Windows.DevDriveResource>>
+~Shmuelie.Dsc.Resources.Shmuelie.Windows.ShmuelieWindowsResourcesJsonSerializerContext.IReadOnlyListDevDriveResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.Shmuelie.Windows.DevDriveResource>>
 Shmuelie.Dsc.Resources.Shmuelie.Windows.DevDriveFiltersProperties
 Shmuelie.Dsc.Resources.Shmuelie.Windows.DevDriveFiltersProperties.<Clone>$() -> Shmuelie.Dsc.Resources.Shmuelie.Windows.DevDriveFiltersProperties!
 Shmuelie.Dsc.Resources.Shmuelie.Windows.DevDriveFiltersProperties.AllowedFilters.get -> System.Collections.Generic.IReadOnlyList<string!>?

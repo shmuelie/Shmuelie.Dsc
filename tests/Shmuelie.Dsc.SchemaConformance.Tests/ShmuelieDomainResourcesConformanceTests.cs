@@ -90,7 +90,7 @@ public sealed class ShmuelieDomainResourcesConformanceTests
     }
 
     [Fact]
-    public async Task AllFortyThreeResources_ManifestsAndSchemas_AreCompleteAndDsc33Conformant()
+    public async Task AllFortyFourResources_ManifestsAndSchemas_AreCompleteAndDsc33Conformant()
     {
         JsonSchema dsc33ManifestSchema = SchemaValidator.LoadSchema("bundled/resource/manifest.json");
         DscResourceHost[] hosts =
@@ -240,11 +240,11 @@ public sealed class ShmuelieDomainResourcesConformanceTests
             }
         }
 
-        Assert.Equal(43, resourceTypes.Count);
+        Assert.Equal(44, resourceTypes.Count);
     }
 
     [Fact]
-    public async Task AllFortyThreeProviderModels_ConformToEmittedResourceSchemas_AndRejectUnknownProperties()
+    public async Task AllFortyFourProviderModels_ConformToEmittedResourceSchemas_AndRejectUnknownProperties()
     {
         DscResourceHost fsHost = FileSystemProgram.CreateHost();
         DscResourceHost devHost = DevToolsHostFactory.Create();
@@ -347,7 +347,7 @@ public sealed class ShmuelieDomainResourcesConformanceTests
                 JsonSerializer.Serialize(new EdgeLocalStateFlagsProperties { LocalStatePath = "/tmp/Local State", FlagsFile = "/tmp/flags.json", InSync = true }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.EdgeLocalStateFlagsProperties),
                 """{"localStatePath":"/tmp/Local State"}"""),
 
-            // Windows (5)
+            // Windows (6)
             (winHost, "registry-json-string",
                 JsonSerializer.Serialize(new RegistryJsonStringProperties { KeyPath = @"HKCU:\Software\Example", ValueName = "Layout", JsonFile = "layout.json", InSync = true }, ShmuelieWindowsResourcesJsonSerializerContext.Default.RegistryJsonStringProperties),
                 """{"keyPath":"HKCU:\\Software\\Example"}"""),
@@ -363,6 +363,9 @@ public sealed class ShmuelieDomainResourcesConformanceTests
             (winHost, "dev-drive-filters",
                 JsonSerializer.Serialize(new DevDriveFiltersProperties { DriveLetter = "D", Filters = ["PrjFlt"], Mode = "Merge", AllowedFilters = ["PrjFlt"] }, ShmuelieWindowsResourcesJsonSerializerContext.Default.DevDriveFiltersProperties),
                 """{"filters":[],"mode":"Merge"}"""),
+            (winHost, "dev-drive",
+                JsonSerializer.Serialize(new DevDriveProperties { DriveLetter = "D", MinimumSizeGb = 50, Exists = true, IsDevDrive = true, FileSystem = "ReFS", SizeGb = 50 }, ShmuelieWindowsResourcesJsonSerializerContext.Default.DevDriveProperties),
+                """{"driveLetter":"D","minimumSizeGb":49,"unknownProperty":true}"""),
 
             // VisualStudio (5)
             (vsHost, "vs-settings",
@@ -421,7 +424,7 @@ public sealed class ShmuelieDomainResourcesConformanceTests
                 """{"installDirectory":"","unknownProp":true}"""),
         ];
 
-        Assert.Equal(43, cases.Length);
+        Assert.Equal(44, cases.Length);
 
         foreach ((DscResourceHost host, string command, string validJson, string invalidJson) in cases)
         {
@@ -441,7 +444,7 @@ public sealed class ShmuelieDomainResourcesConformanceTests
     }
 
     [Fact]
-    public void ConfigurationDocumentWithAllFortyThreeResources_ConformsToDscDocumentSchema()
+    public void ConfigurationDocumentWithAllFortyFourResources_ConformsToDscDocumentSchema()
     {
         DscConfigurationDocument doc = new()
         {
@@ -475,6 +478,7 @@ public sealed class ShmuelieDomainResourcesConformanceTests
                 DscConfigurationResource.FromResource(new VsSettingsResource { Name = "r24", Properties = new VsSettingsProperties { ProductId = "Microsoft.VisualStudio.Product.Enterprise", ChannelId = "18", SettingsFile = "vs.vssettings" } }, ShmuelieVisualStudioResourcesJsonSerializerContext.Default.VsSettingsResource),
                 DscConfigurationResource.FromResource(new EnvironmentPathResource { Name = "r25", Properties = new EnvironmentPathProperties { Entry = @"C:\Tools\bin", Scope = "Machine" } }, ShmuelieWindowsResourcesJsonSerializerContext.Default.EnvironmentPathResource),
                 DscConfigurationResource.FromResource(new DevDriveFiltersResource { Name = "r26", Properties = new DevDriveFiltersProperties { DriveLetter = "D", Filters = ["PrjFlt"] } }, ShmuelieWindowsResourcesJsonSerializerContext.Default.DevDriveFiltersResource),
+                DscConfigurationResource.FromResource(new DevDriveResource { Name = "r44", Properties = new DevDriveProperties { DriveLetter = "D", MinimumSizeGb = 50 } }, ShmuelieWindowsResourcesJsonSerializerContext.Default.DevDriveResource),
                 DscConfigurationResource.FromResource(new VsExtensionResource { Name = "r27", Properties = new VsExtensionProperties { ExtensionId = "Contoso.Ext", ChannelId = "18" } }, ShmuelieVisualStudioResourcesJsonSerializerContext.Default.VsExtensionResource),
                 DscConfigurationResource.FromResource(new VsComponentsResource { Name = "r39", Properties = new VsComponentsProperties { ChannelId = "18", Components = ["Microsoft.VisualStudio.Workload.ManagedDesktop"] } }, ShmuelieVisualStudioResourcesJsonSerializerContext.Default.VsComponentsResource),
                 DscConfigurationResource.FromResource(new VsInstanceResource { Name = "r41", Properties = new VsInstanceProperties { ProductId = "Microsoft.VisualStudio.Product.Enterprise", ChannelId = "VisualStudio.18.Canary" } }, ShmuelieVisualStudioResourcesJsonSerializerContext.Default.VsInstanceResource),
@@ -496,7 +500,49 @@ public sealed class ShmuelieDomainResourcesConformanceTests
 
         string json = JsonSerializer.Serialize(doc, DscJsonSerializerContext.Default.DscConfigurationDocument);
         JsonSchema docSchema = SchemaValidator.LoadSchema("bundled/config/document.json");
-        SchemaValidator.AssertValid(docSchema, json, "ConfigurationDocument with all 43 Shmuelie.Dsc domain resources");
+        SchemaValidator.AssertValid(docSchema, json, "ConfigurationDocument with all 44 Shmuelie.Dsc domain resources");
+    }
+
+    [Fact]
+    public void DevDriveTypedDocument_RoundTripsAndConformsToDscDocumentSchema()
+    {
+        DevDriveProperties properties = new()
+        {
+            DriveLetter = "D",
+            MinimumSizeGb = 50,
+            SourceDriveLetter = "C",
+            SourceMinFreeSpaceGb = 100,
+            AutoShrinkSingleDisk = true,
+            Label = "Development",
+            Exists = true,
+            IsDevDrive = true,
+            FileSystem = "ReFS",
+            SizeGb = 60,
+        };
+        DscTypedConfigurationDocument<DevDriveResource> document = new()
+        {
+            Schema = DocumentSchemaUri,
+            Resources = [new DevDriveResource { Name = "Dev", Properties = properties }],
+        };
+        var typeInfo = ShmuelieWindowsResourcesJsonSerializerContext.Default.DscTypedConfigurationDocumentDevDriveResource;
+        string json = JsonSerializer.Serialize(document, typeInfo);
+        DscTypedConfigurationDocument<DevDriveResource> roundTrip = JsonSerializer.Deserialize(json, typeInfo)!;
+        Assert.Equal(document, roundTrip);
+        Assert.Equal(properties.GetHashCode(), roundTrip.Resources[0].Properties!.GetHashCode());
+        Assert.NotEqual(properties, properties with { SizeGb = 61 });
+        SchemaValidator.AssertValid(SchemaValidator.LoadSchema("bundled/config/document.json"), json, "Typed Dev Drive document");
+    }
+
+    [Theory]
+    [InlineData("""{"minimumSizeGb":50}""")]
+    [InlineData("""{"driveLetter":"DD"}""")]
+    [InlineData("""{"driveLetter":"D","minimumSizeGb":49}""")]
+    [InlineData("""{"driveLetter":"D","sourceMinFreeSpaceGb":-1}""")]
+    [InlineData("""{"driveLetter":"D","unexpected":true}""")]
+    public void DevDriveSchema_RejectsInvalidProperties(string json)
+    {
+        JsonSchema schema = SchemaValidator.LoadSchemaFromText(DevDriveProperties.JsonSchema);
+        SchemaValidator.AssertInvalid(schema, json, "Invalid Dev Drive properties");
     }
 
     [Fact]
@@ -587,7 +633,7 @@ public sealed class ShmuelieDomainResourcesConformanceTests
     }
 
     [Fact]
-    public async Task AllFortyThreeResources_AbsentStateGetAndTest_ConformToEmittedSchemas()
+    public async Task AllFortyFourResources_AbsentStateGetAndTest_ConformToEmittedSchemas()
     {
         string tempRoot = Path.Combine(Path.GetTempPath(), "shmuelie-dsc-absent-check-" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(tempRoot);
@@ -620,7 +666,8 @@ public sealed class ShmuelieDomainResourcesConformanceTests
                 localGroupStore: new EmptyLocalGroupStore(),
                 scheduledTaskStore: new EmptyScheduledTaskStore(),
                 processRunner: absentRunner,
-                environmentPathStore: new EmptyEnvironmentPathStore());
+                environmentPathStore: new EmptyEnvironmentPathStore(),
+                devDriveStore: new EmptyDevDriveStore());
             DscResourceHost vsHost = VisualStudioHostFactory.Create(
                 platform: new FakeVisualStudioPlatform(),
                 processRunner: absentRunner,
@@ -700,7 +747,7 @@ public sealed class ShmuelieDomainResourcesConformanceTests
                 (devHost, "edge-local-state-flags",
                     JsonSerializer.Serialize(new EdgeLocalStateFlagsProperties { LocalStatePath = Path.Combine(tempRoot, "missing-local-state"), FlagsFile = sampleFlagsJson }, ShmuelieDevToolsResourcesJsonSerializerContext.Default.EdgeLocalStateFlagsProperties)),
 
-                // Windows (5)
+                // Windows (6)
                 (winHost, "registry-json-string",
                     JsonSerializer.Serialize(new RegistryJsonStringProperties { KeyPath = @"HKCU:\Software\ShmuelieAbsentTest", ValueName = "Layout", JsonFile = sampleJson }, ShmuelieWindowsResourcesJsonSerializerContext.Default.RegistryJsonStringProperties)),
                 (winHost, "scheduled-task",
@@ -711,6 +758,8 @@ public sealed class ShmuelieDomainResourcesConformanceTests
                     JsonSerializer.Serialize(new EnvironmentPathProperties { Entry = @"C:\MissingTools\bin", Scope = "User" }, ShmuelieWindowsResourcesJsonSerializerContext.Default.EnvironmentPathProperties)),
                 (winHost, "dev-drive-filters",
                     JsonSerializer.Serialize(new DevDriveFiltersProperties { DriveLetter = "D", Filters = ["PrjFlt"] }, ShmuelieWindowsResourcesJsonSerializerContext.Default.DevDriveFiltersProperties)),
+                (winHost, "dev-drive",
+                    JsonSerializer.Serialize(new DevDriveProperties { DriveLetter = "D" }, ShmuelieWindowsResourcesJsonSerializerContext.Default.DevDriveProperties)),
 
                 // VisualStudio (5)
                 (vsHost, "vs-settings",
@@ -755,7 +804,7 @@ public sealed class ShmuelieDomainResourcesConformanceTests
                     JsonSerializer.Serialize(new ChocoInstallerProperties(), ShmuelieChocolateyResourcesJsonSerializerContext.Default.ChocoInstallerProperties)),
             ];
 
-            Assert.Equal(43, cases.Length);
+            Assert.Equal(44, cases.Length);
 
             foreach ((DscResourceHost host, string command, string inputJson) in cases)
             {
@@ -800,6 +849,23 @@ public sealed class ShmuelieDomainResourcesConformanceTests
         {
             return Task.FromResult(new DscToolProcessResult(0, string.Empty, string.Empty, true));
         }
+    }
+
+    private sealed class EmptyDevDriveStore : IDevDriveStore
+    {
+        public Task<DevDriveVolumeInfo?> GetVolumeAsync(string driveLetter, CancellationToken cancellationToken) => Task.FromResult<DevDriveVolumeInfo?>(null);
+
+        public Task<DevDriveDiskInfo> GetDiskAsync(CancellationToken cancellationToken) => throw new NotSupportedException();
+
+        public Task<DevDriveSourceInfo> GetSourceAsync(string driveLetter, CancellationToken cancellationToken) => throw new NotSupportedException();
+
+        public Task ResizeSourceAsync(string driveLetter, long sizeBytes, long minimumFreeSpaceBytes, CancellationToken cancellationToken) => throw new NotSupportedException();
+
+        public Task CreatePartitionAsync(int diskNumber, string driveLetter, long sizeBytes, CancellationToken cancellationToken) => throw new NotSupportedException();
+
+        public Task FormatAsync(string driveLetter, string? label, CancellationToken cancellationToken) => throw new NotSupportedException();
+
+        public Task SetLabelAsync(string driveLetter, string label, CancellationToken cancellationToken) => throw new NotSupportedException();
     }
 
     private sealed class FakeWindowsPlatform : IWindowsPlatform

@@ -103,6 +103,12 @@ WindowsExplorerResource explorer = new()
     Properties = new WindowsExplorerProperties { FileExtensions = WindowsExplorerVisibility.Show }
 };
 
+DevDriveResource devDrive = new()
+{
+    Name = "DevelopmentDrive",
+    Properties = new DevDriveProperties { DriveLetter = "D", MinimumSizeGb = 50, Label = "Development" }
+};
+
 DirectoryResource shmuelieDir = new()
 {
     Name = "WorkspaceDir",
@@ -241,6 +247,7 @@ DscConfigurationDocument doc = new()
         DscConfigurationResource.FromResource(nugetSource, ShmuelieDevToolsResourcesJsonSerializerContext.Default.NuGetSourceResource),
         DscConfigurationResource.FromResource(uvTool, ShmueliePythonResourcesJsonSerializerContext.Default.UvToolResource),
         DscConfigurationResource.FromResource(regJson, ShmuelieWindowsResourcesJsonSerializerContext.Default.RegistryJsonStringResource),
+        DscConfigurationResource.FromResource(devDrive, ShmuelieWindowsResourcesJsonSerializerContext.Default.DevDriveResource),
         DscConfigurationResource.FromResource(storeApp, ShmuelieStoreResourcesJsonSerializerContext.Default.StoreAppResource),
         DscConfigurationResource.FromResource(shmuelieGit, ShmuelieGitResourcesJsonSerializerContext.Default.GitRepositoryResource),
         DscConfigurationResource.FromResource(shmueliePsRepo, ShmueliePowerShellResourcesJsonSerializerContext.Default.PSResourceRepositoryResource),
@@ -263,12 +270,12 @@ DscExportSelectionResult match = DscExportMatcher.SelectBestMatch(
     doc,
     [new DscExportCandidate("self", reparsed)]);
 
-if (match.BestMatch.Score < 0.999 || match.BestMatch.MatchedResourceCount != 26)
+if (match.BestMatch.Score < 0.999 || match.BestMatch.MatchedResourceCount != 27)
 {
-    throw new InvalidOperationException($"Expected perfect 26-resource match, got score={match.BestMatch.Score}, matched={match.BestMatch.MatchedResourceCount}.");
+    throw new InvalidOperationException($"Expected perfect 27-resource match, got score={match.BestMatch.Score}, matched={match.BestMatch.MatchedResourceCount}.");
 }
 
-Console.WriteLine($"Package smoke passed: {match.BestMatch.MatchedResourceCount}/26 resources matched (score {match.BestMatch.Score:F4}).");
+Console.WriteLine($"Package smoke passed: {match.BestMatch.MatchedResourceCount}/27 resources matched (score {match.BestMatch.Score:F4}).");
 
 DscCliClient cli = new(
     new DscCliOptions { ExecutablePath = "dsc", TraceLevel = DscTraceLevel.Warn },

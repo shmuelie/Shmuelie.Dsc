@@ -8,7 +8,7 @@
     <ToolCommandName>shmuelie-dsc-windows</ToolCommandName>
     <RootNamespace>Shmuelie.Dsc.Tools.Windows</RootNamespace>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
-    <Description>Windows DSC v3 CLI and JSON-RPC 2.0 resource tool hosting Shmuelie.Dsc.Windows resources (RegistryJsonString, ScheduledTask, LocalGroupMember, EnvironmentPath, DevDriveFilters).</Description>
+    <Description>Windows DSC v3 CLI and JSON-RPC 2.0 resource tool hosting Shmuelie.Dsc.Windows resources (RegistryJsonString, ScheduledTask, LocalGroupMember, EnvironmentPath, DevDriveFilters, DevDrive).</Description>
     <PackageTags>$(PackageTags);Tool;Windows;Registry;ScheduledTask;LocalGroup;Environment;DevDrive;JsonRpc</PackageTags>
     <PublishAot Condition="'$(StandaloneAot)' == 'true'">true</PublishAot>
     <PublishAot Condition="'$(StandaloneAot)' != 'true'">false</PublishAot>

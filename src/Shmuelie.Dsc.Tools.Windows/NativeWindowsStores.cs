@@ -1,11 +1,239 @@
 using System.ComponentModel;
+using System.Globalization;
 using System.Runtime.InteropServices;
 using System.Text;
+using System.Text.Json;
 using System.Xml;
 using System.Xml.Linq;
 using Shmuelie.Dsc.Hosting;
 
 namespace Shmuelie.Dsc.Tools.Windows;
+
+internal sealed class NativeDevDriveStore(IDscToolProcessRunner processRunner) : IDevDriveStore
+{
+    public async Task<DevDriveVolumeInfo?> GetVolumeAsync(string driveLetter, CancellationToken cancellationToken)
+    {
+        string drive = DevDriveHandler.NormalizeDriveLetter(driveLetter, "driveLetter");
+        string output = await RunStorageAsync($$"""
+            $partitions = @(Get-Partition | Where-Object { $_.DriveLetter -eq '{{drive}}' })
+            $volumes = @(Get-Volume | Where-Object { $_.DriveLetter -eq '{{drive}}' })
+            if ($partitions.Count -eq 0) {
+                if ($volumes.Count -ne 0 -or (Get-PSDrive -Name '{{drive}}' -ErrorAction SilentlyContinue)) {
+                    throw 'Target drive letter is occupied without a manageable partition. Choose an unused drive letter.'
+                }
+                'null'
+            } else {
+                if ($partitions.Count -ne 1 -or $volumes.Count -gt 1) { throw 'Target drive letter is ambiguous.' }
+                if ($volumes.Count -eq 0) { throw 'Cannot determine the target filesystem safely. Inspect it in Disk Management.' }
+                @{ sizeBytes = [long]$partitions[0].Size; fileSystem = [string]$volumes[0].FileSystemType; label = [string]$volumes[0].FileSystemLabel } | ConvertTo-Json -Compress
+            }
+            """, cancellationToken).ConfigureAwait(false);
+        using JsonDocument document = JsonDocument.Parse(output);
+        JsonElement root = document.RootElement;
+        if (root.ValueKind == JsonValueKind.Null)
+        {
+            return null;
+        }
+
+        string? fileSystem = root.GetProperty("fileSystem").GetString();
+        // Storage reports an unformatted partition as Unknown on some Windows versions.
+        if (string.Equals(fileSystem, "Unknown", StringComparison.OrdinalIgnoreCase))
+        {
+            fileSystem = "RAW";
+        }
+
+        bool isDevDrive = false;
+        if (string.Equals(fileSystem, "ReFS", StringComparison.OrdinalIgnoreCase))
+        {
+            string fsutil = ResolveExecutable("fsutil.exe");
+            DscToolProcessResult query = await processRunner.RunAsync(fsutil, ["devdrv", "query", $"{drive}:"],
+                TimeSpan.FromSeconds(30), cancellationToken).ConfigureAwait(false);
+            string text = WindowsHostFactory.CombineOutput(query).Trim();
+            if (!query.Found)
+            {
+                throw new InvalidOperationException("fsutil.exe is required to determine Dev Drive optimization.");
+            }
+
+            if (query.ExitCode != 0)
+            {
+                throw new InvalidOperationException($"fsutil devdrv query {drive}: failed (exit {query.ExitCode}); run elevated on a Dev Drive-capable Windows version. Inspect the volume or choose an unused drive letter; it will never be reformatted: {text}");
+            }
+
+            isDevDrive = ParseDevDriveQuery(text);
+        }
+
+        return new(root.GetProperty("sizeBytes").GetInt64(), fileSystem, isDevDrive, root.GetProperty("label").GetString());
+    }
+
+    internal static bool ParseDevDriveQuery(string text)
+    {
+        string clean = DscToolProcessRunner.StripAnsiSequences(text);
+        foreach (string rawLine in clean.Split(['\r', '\n'], StringSplitOptions.RemoveEmptyEntries))
+        {
+            string line = rawLine.Trim().TrimEnd('.');
+            if (line.Equals("This is a trusted developer volume", StringComparison.OrdinalIgnoreCase)
+                || line.Equals("This is an untrusted developer volume", StringComparison.OrdinalIgnoreCase)
+                || line.Equals("This is a developer volume", StringComparison.OrdinalIgnoreCase))
+            {
+                return true;
+            }
+
+            if (line.Equals("This is not a developer volume", StringComparison.OrdinalIgnoreCase))
+            {
+                return false;
+            }
+        }
+
+        throw new InvalidOperationException("Cannot determine Dev Drive optimization from fsutil devdrv query output. Inspect the volume manually; no formatting is permitted.");
+    }
+
+    public async Task<DevDriveDiskInfo> GetDiskAsync(CancellationToken cancellationToken)
+    {
+        string output = await RunStorageAsync("""
+            $disks = @(Get-Disk)
+            if ($disks.Count -eq 1) {
+                $disk = $disks[0]
+                if ($disk.IsOffline -or $disk.IsReadOnly -or $disk.PartitionStyle -notin @('GPT', 'MBR')) {
+                    throw 'The single disk must be online, writable and already initialized. Prepare the partition manually.'
+                }
+                @{ diskCount = 1; diskNumber = [int]$disk.Number; largestFreeExtentBytes = [long]$disk.LargestFreeExtent } | ConvertTo-Json -Compress
+            } else {
+                @{ diskCount = $disks.Count; diskNumber = -1; largestFreeExtentBytes = 0 } | ConvertTo-Json -Compress
+            }
+            """, cancellationToken).ConfigureAwait(false);
+        using JsonDocument document = JsonDocument.Parse(output);
+        JsonElement root = document.RootElement;
+        return new(root.GetProperty("diskCount").GetInt32(), root.GetProperty("diskNumber").GetInt32(),
+            root.GetProperty("largestFreeExtentBytes").GetInt64());
+    }
+
+    public async Task<DevDriveSourceInfo> GetSourceAsync(string driveLetter, CancellationToken cancellationToken)
+    {
+        string drive = DevDriveHandler.NormalizeDriveLetter(driveLetter, "sourceDriveLetter");
+        string output = await RunStorageAsync($$"""
+            $partition = Get-Partition -DriveLetter '{{drive}}'
+            $volume = Get-Volume -DriveLetter '{{drive}}'
+            $supported = Get-PartitionSupportedSize -DriveLetter '{{drive}}'
+            if ($volume.FileSystemType -ne 'NTFS' -or $volume.HealthStatus -ne 'Healthy') {
+                throw 'The source must be a healthy NTFS volume. Prepare the target partition manually.'
+            }
+            @{ diskNumber = [int]$partition.DiskNumber; sizeBytes = [long]$partition.Size; freeBytes = [long]$volume.SizeRemaining; minimumSizeBytes = [long]$supported.SizeMin } | ConvertTo-Json -Compress
+            """, cancellationToken).ConfigureAwait(false);
+        using JsonDocument document = JsonDocument.Parse(output);
+        JsonElement root = document.RootElement;
+        return new(root.GetProperty("diskNumber").GetInt32(), root.GetProperty("sizeBytes").GetInt64(),
+            root.GetProperty("freeBytes").GetInt64(), root.GetProperty("minimumSizeBytes").GetInt64());
+    }
+
+    public async Task ResizeSourceAsync(string driveLetter, long sizeBytes, long minimumFreeSpaceBytes, CancellationToken cancellationToken)
+    {
+        string drive = DevDriveHandler.NormalizeDriveLetter(driveLetter, "sourceDriveLetter");
+        ValidateSize(sizeBytes);
+        if (minimumFreeSpaceBytes < 0)
+        {
+            throw new DscResourceInputException("Minimum source free space must be nonnegative.");
+        }
+
+        await RunStorageAsync($$"""
+            if (@(Get-Disk).Count -ne 1) { throw 'Disk topology changed; refusing to resize.' }
+            $partition = Get-Partition -DriveLetter '{{drive}}'
+            $volume = Get-Volume -DriveLetter '{{drive}}'
+            $supported = Get-PartitionSupportedSize -DriveLetter '{{drive}}'
+            if ({{Number(sizeBytes)}} -lt $supported.SizeMin -or {{Number(sizeBytes)}} -ge $partition.Size -or
+                $volume.FileSystemType -ne 'NTFS' -or $volume.HealthStatus -ne 'Healthy' -or
+                ($volume.SizeRemaining - ($partition.Size - {{Number(sizeBytes)}})) -lt {{Number(minimumFreeSpaceBytes)}}) {
+                throw 'Source size or free space changed; refusing to resize below the supported minimum or safety margin.'
+            }
+            Resize-Partition -DriveLetter '{{drive}}' -Size {{Number(sizeBytes)}} -Confirm:$false | Out-Null
+            """, cancellationToken).ConfigureAwait(false);
+    }
+
+    public async Task CreatePartitionAsync(int diskNumber, string driveLetter, long sizeBytes, CancellationToken cancellationToken)
+    {
+        string drive = DevDriveHandler.NormalizeDriveLetter(driveLetter, "driveLetter");
+        ValidateSize(sizeBytes);
+        if (diskNumber < 0)
+        {
+            throw new DscResourceInputException("Disk number must be nonnegative.");
+        }
+
+        await RunStorageAsync($$"""
+            if (@(Get-Disk).Count -ne 1) { throw 'Disk topology changed; refusing to create a partition.' }
+            if ((Get-Partition | Where-Object { $_.DriveLetter -eq '{{drive}}' }) -or (Get-Volume | Where-Object { $_.DriveLetter -eq '{{drive}}' }) -or (Get-PSDrive -Name '{{drive}}' -ErrorAction SilentlyContinue)) {
+                throw 'Target drive letter became occupied; refusing to create a partition.'
+            }
+            $disk = Get-Disk -Number {{diskNumber.ToString(CultureInfo.InvariantCulture)}}
+            if ($disk.IsOffline -or $disk.IsReadOnly -or $disk.LargestFreeExtent -lt {{Number(sizeBytes)}}) {
+                throw 'Insufficient contiguous unallocated space on the target disk. Prepare the target partition manually.'
+            }
+            New-Partition -DiskNumber {{diskNumber.ToString(CultureInfo.InvariantCulture)}} -DriveLetter '{{drive}}' -Size {{Number(sizeBytes)}} | Out-Null
+            """, cancellationToken).ConfigureAwait(false);
+    }
+
+    public async Task FormatAsync(string driveLetter, string? label, CancellationToken cancellationToken)
+    {
+        string drive = DevDriveHandler.NormalizeDriveLetter(driveLetter, "driveLetter");
+        DevDriveHandler.ValidateLabel(label);
+        await RunStorageAsync($$"""
+            $partition = Get-Partition -DriveLetter '{{drive}}'
+            $volume = Get-Volume -DriveLetter '{{drive}}'
+            if ($partition.Size -lt 53687091200 -or $volume.FileSystemType -notin @('RAW', 'Unknown', '')) {
+                throw 'Target is too small or already formatted. Refusing to format; choose an unformatted partition.'
+            }
+            $options = @{ DriveLetter = '{{drive}}'; FileSystem = 'ReFS'; DevDrive = $true; Confirm = $false }
+            {{LabelAssignment(label, "$options.NewFileSystemLabel")}}
+            Format-Volume @options | Out-Null
+            """, cancellationToken).ConfigureAwait(false);
+    }
+
+    public async Task SetLabelAsync(string driveLetter, string label, CancellationToken cancellationToken)
+    {
+        string drive = DevDriveHandler.NormalizeDriveLetter(driveLetter, "driveLetter");
+        DevDriveHandler.ValidateLabel(label);
+        DevDriveVolumeInfo? volume = await GetVolumeAsync(drive, cancellationToken).ConfigureAwait(false);
+        if (volume?.IsDevDrive != true)
+        {
+            throw new InvalidOperationException("Target is no longer a Dev Drive; refusing to change its label.");
+        }
+
+        await RunStorageAsync($$"""
+            {{LabelAssignment(label, "$label")}}
+            Set-Volume -DriveLetter '{{drive}}' -NewFileSystemLabel $label | Out-Null
+            """, cancellationToken).ConfigureAwait(false);
+    }
+
+    private static string LabelAssignment(string? label, string target) =>
+        label is null ? string.Empty
+            : $"{target} = [System.Text.Encoding]::UTF8.GetString([System.Convert]::FromBase64String('{Convert.ToBase64String(Encoding.UTF8.GetBytes(label))}'))";
+
+    private static string Number(long value) => value.ToString(CultureInfo.InvariantCulture);
+
+    private static void ValidateSize(long sizeBytes)
+    {
+        if (sizeBytes <= 0)
+        {
+            throw new DscResourceInputException("Partition size must be positive.");
+        }
+    }
+
+    private string ResolveExecutable(string name) =>
+        processRunner.ResolveExecutable(name) ?? throw new InvalidOperationException($"{name} is required. Run elevated on Windows with the Storage PowerShell module and Dev Drive support.");
+
+    private async Task<string> RunStorageAsync(string script, CancellationToken cancellationToken)
+    {
+        string command = "$ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue'; [Console]::OutputEncoding = [System.Text.Encoding]::UTF8; " + script;
+        string encoded = Convert.ToBase64String(Encoding.Unicode.GetBytes(command));
+        DscToolProcessResult result = await processRunner.RunAsync(ResolveExecutable("powershell.exe"),
+            ["-NoLogo", "-NoProfile", "-NonInteractive", "-EncodedCommand", encoded],
+            TimeSpan.FromMinutes(10), cancellationToken).ConfigureAwait(false);
+        if (!result.Found || result.ExitCode != 0)
+        {
+            throw new InvalidOperationException($"Windows Storage operation failed (exit {result.ExitCode}). Run elevated on a Dev Drive-capable Windows version: {WindowsHostFactory.CombineOutput(result).Trim()}");
+        }
+
+        return result.StandardOutput.Trim();
+    }
+}
 
 internal sealed partial class NativeWindowsRegistryStore : IWindowsRegistryStore
 {
