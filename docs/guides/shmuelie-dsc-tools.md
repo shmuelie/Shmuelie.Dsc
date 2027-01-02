@@ -161,6 +161,7 @@ Expand-Archive .\shmuelie-dsc-fs-win-x64.zip -DestinationPath C:\Tools\DscResour
 | Resource Type | Subcommand | Description |
 | --- | --- | --- |
 | `Shmuelie.Dsc.Chocolatey/ChocoInstaller` | `choco-installer` | Ensure Chocolatey CLI (`choco.exe`) is installed with zero-PowerShell `get`/`test` detection, `Machine`-scope `ChocolateyInstall` persistence for custom `installDirectory`, optional `version`, `installScriptUrl`, and `packageSource`. |
+| `Shmuelie.Dsc.Chocolatey/ChocoShim` | `choco-shim` | Create, inspect, update, or remove `<ChocolateyInstall>\bin\<name>.exe` via `shimgen.exe` (`name` without `.exe`, full `targetPath` for presence, optional `gui`, `command`, `installDirectory`, `_exist`; read-only `shimPath` and `resolvedTargetPath`; supports `delete` and `set --what-if`). Unavailable shim metadata falls back to existence-only compliance. |
 
 ## GitHub (`Shmuelie.Dsc.GitHub/*`)
 

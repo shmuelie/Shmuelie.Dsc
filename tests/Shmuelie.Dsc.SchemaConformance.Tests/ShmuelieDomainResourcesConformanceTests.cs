@@ -38,7 +38,7 @@ public sealed class ShmuelieDomainResourcesConformanceTests
     private const string DocumentSchemaUri = "https://aka.ms/dsc/schemas/v3/bundled/config/document.json";
 
     [Fact]
-    public async Task AllTwentyTwoResources_ManifestsAndSchemas_AreCompleteAndDsc33Conformant()
+    public async Task AllFortyOneResources_ManifestsAndSchemas_AreCompleteAndDsc33Conformant()
     {
         JsonSchema dsc33ManifestSchema = SchemaValidator.LoadSchema("bundled/resource/manifest.json");
         DscResourceHost[] hosts =
@@ -188,11 +188,11 @@ public sealed class ShmuelieDomainResourcesConformanceTests
             }
         }
 
-        Assert.Equal(40, resourceTypes.Count);
+        Assert.Equal(41, resourceTypes.Count);
     }
 
     [Fact]
-    public async Task AllThirtyThreeProviderModels_ConformToEmittedResourceSchemas_AndRejectUnknownProperties()
+    public async Task AllFortyOneProviderModels_ConformToEmittedResourceSchemas_AndRejectUnknownProperties()
     {
         DscResourceHost fsHost = FileSystemProgram.CreateHost();
         DscResourceHost devHost = DevToolsHostFactory.Create();
@@ -354,13 +354,16 @@ public sealed class ShmuelieDomainResourcesConformanceTests
                 JsonSerializer.Serialize(new DotNetToolProperties { PackageId = "dotnet-ef", Version = "9.0.1", Exist = true, InstalledVersion = "9.0.1", InSync = true, MissingTools = [] }, ShmuelieDotNetResourcesJsonSerializerContext.Default.DotNetToolProperties),
                 """{"packageId":"","tools":[]}"""),
 
-            // Chocolatey (1)
+            // Chocolatey (2)
             (chocoHost, "choco-installer",
                 JsonSerializer.Serialize(new ChocoInstallerProperties { InstallDirectory = ChocoInstallerProperties.DefaultInstallDirectory, Version = "2.4.1", Installed = true, ExecutablePath = @"C:\ProgramData\chocolatey\bin\choco.exe", InstalledVersion = "2.4.1" }, ShmuelieChocolateyResourcesJsonSerializerContext.Default.ChocoInstallerProperties),
                 """{"installDirectory":"","unknownProp":true}"""),
+            (chocoHost, "choco-shim",
+                JsonSerializer.Serialize(new ChocoShimProperties { Name = "demo", TargetPath = @"C:\Tools\demo.exe", Gui = true, Command = "--version", Exist = true, ShimPath = @"C:\ProgramData\chocolatey\bin\demo.exe", ResolvedTargetPath = @"C:\Tools\demo.exe" }, ShmuelieChocolateyResourcesJsonSerializerContext.Default.ChocoShimProperties),
+                """{"name":"demo","unknownProp":true}"""),
         ];
 
-        Assert.Equal(40, cases.Length);
+        Assert.Equal(41, cases.Length);
 
         foreach ((DscResourceHost host, string command, string validJson, string invalidJson) in cases)
         {
@@ -380,7 +383,7 @@ public sealed class ShmuelieDomainResourcesConformanceTests
     }
 
     [Fact]
-    public void ConfigurationDocumentWithAllTwentyTwoResources_ConformsToDscDocumentSchema()
+    public void ConfigurationDocumentWithAllFortyOneResources_ConformsToDscDocumentSchema()
     {
         DscConfigurationDocument doc = new()
         {
@@ -427,16 +430,30 @@ public sealed class ShmuelieDomainResourcesConformanceTests
                 DscConfigurationResource.FromResource(new NpmPackageListResource { Name = "r37", Properties = new NpmPackageListProperties { Packages = [new NpmPackageListEntry { Name = "@scope/tool" }] } }, ShmuelieNpmResourcesJsonSerializerContext.Default.NpmPackageListResource),
                 DscConfigurationResource.FromResource(new DotNetToolResource { Name = "r38", Properties = new DotNetToolProperties { PackageId = "dotnet-ef", Version = "9.0.1" } }, ShmuelieDotNetResourcesJsonSerializerContext.Default.DotNetToolResource),
                 DscConfigurationResource.FromResource(new ChocoInstallerResource { Name = "r40", Properties = new ChocoInstallerProperties { InstallDirectory = ChocoInstallerProperties.DefaultInstallDirectory } }, ShmuelieChocolateyResourcesJsonSerializerContext.Default.ChocoInstallerResource),
+                DscConfigurationResource.FromResource(new ChocoShimResource { Name = "r41", Properties = new ChocoShimProperties { Name = "demo", TargetPath = @"C:\Tools\demo.exe" } }, ShmuelieChocolateyResourcesJsonSerializerContext.Default.ChocoShimResource),
             ],
         };
 
         string json = JsonSerializer.Serialize(doc, DscJsonSerializerContext.Default.DscConfigurationDocument);
         JsonSchema docSchema = SchemaValidator.LoadSchema("bundled/config/document.json");
-        SchemaValidator.AssertValid(docSchema, json, "ConfigurationDocument with all 33 Shmuelie.Dsc domain resources");
+        SchemaValidator.AssertValid(docSchema, json, "ConfigurationDocument with all 41 Shmuelie.Dsc domain resources");
     }
 
     [Fact]
-    public async Task AllThirtyThreeResources_AbsentStateGetAndTest_ConformToEmittedSchemas()
+    public void ChocoShimTypedConfigurationDocument_ConformsAndRoundTrips()
+    {
+        DscTypedConfigurationDocument<ChocoShimResource> document = new()
+        {
+            Schema = DocumentSchemaUri,
+            Resources = [new ChocoShimResource { Name = "shim", Properties = new ChocoShimProperties { Name = "demo", TargetPath = @"C:\Tools\demo.exe", Gui = true, Command = "--version" } }],
+        };
+        string json = JsonSerializer.Serialize(document, ShmuelieChocolateyResourcesJsonSerializerContext.Default.DscTypedConfigurationDocumentChocoShimResource);
+        SchemaValidator.AssertValid(SchemaValidator.LoadSchema("bundled/config/document.json"), json, "Typed Chocolatey shim configuration");
+        Assert.Equal(document, JsonSerializer.Deserialize(json, ShmuelieChocolateyResourcesJsonSerializerContext.Default.DscTypedConfigurationDocumentChocoShimResource));
+    }
+
+    [Fact]
+    public async Task AllFortyOneResources_AbsentStateGetAndTest_ConformToEmittedSchemas()
     {
         string tempRoot = Path.Combine(Path.GetTempPath(), "shmuelie-dsc-absent-check-" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(tempRoot);
@@ -593,12 +610,14 @@ public sealed class ShmuelieDomainResourcesConformanceTests
                 (dotnetHost, "dotnet-tool",
                     JsonSerializer.Serialize(new DotNetToolProperties { PackageId = "dotnet-ef" }, ShmuelieDotNetResourcesJsonSerializerContext.Default.DotNetToolProperties)),
 
-                // Chocolatey (1)
+                // Chocolatey (2)
                 (chocoHost, "choco-installer",
                     JsonSerializer.Serialize(new ChocoInstallerProperties(), ShmuelieChocolateyResourcesJsonSerializerContext.Default.ChocoInstallerProperties)),
+                (chocoHost, "choco-shim",
+                    JsonSerializer.Serialize(new ChocoShimProperties { Name = "absent", TargetPath = @"C:\Tools\absent.exe" }, ShmuelieChocolateyResourcesJsonSerializerContext.Default.ChocoShimProperties)),
             ];
 
-            Assert.Equal(40, cases.Length);
+            Assert.Equal(41, cases.Length);
 
             foreach ((DscResourceHost host, string command, string inputJson) in cases)
             {
@@ -676,6 +695,8 @@ public sealed class ShmuelieDomainResourcesConformanceTests
         }
 
         public bool FileExists(string path) => false;
+
+        public void DeleteFile(string path) => throw new InvalidOperationException("Unexpected file deletion.");
     }
 
     private sealed class EmptyRegistryStore : IWindowsRegistryStore

@@ -11,6 +11,8 @@ internal interface IChocolateyPlatform
     void SetEnvironmentVariable(string name, string? value, EnvironmentVariableTarget target);
 
     bool FileExists(string path);
+
+    void DeleteFile(string path);
 }
 
 internal sealed class DefaultChocolateyPlatform : IChocolateyPlatform
@@ -40,6 +42,8 @@ internal sealed class DefaultChocolateyPlatform : IChocolateyPlatform
     }
 
     public bool FileExists(string path) => File.Exists(path);
+
+    public void DeleteFile(string path) => File.Delete(path);
 }
 
 internal static class ChocolateyHostFactory
@@ -57,6 +61,7 @@ internal static class ChocolateyHostFactory
 
         return new DscResourceHostBuilder(ExecutableName, version)
             .AddResource(new ChocoInstallerHandler(effectivePlatform, effectiveRunner, httpClient))
+            .AddResource(new ChocoShimHandler(effectivePlatform, effectiveRunner))
             .Build();
     }
 

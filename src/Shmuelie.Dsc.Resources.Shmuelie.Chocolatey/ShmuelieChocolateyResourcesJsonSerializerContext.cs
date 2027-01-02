@@ -15,4 +15,7 @@ namespace Shmuelie.Dsc.Resources.Shmuelie.Chocolatey;
 [JsonSerializable(typeof(ChocoInstallerResource))]
 [JsonSerializable(typeof(ChocoInstallerProperties))]
 [JsonSerializable(typeof(DscTypedConfigurationDocument<ChocoInstallerResource>))]
+[JsonSerializable(typeof(ChocoShimResource))]
+[JsonSerializable(typeof(ChocoShimProperties))]
+[JsonSerializable(typeof(DscTypedConfigurationDocument<ChocoShimResource>))]
 public sealed partial class ShmuelieChocolateyResourcesJsonSerializerContext : JsonSerializerContext;
