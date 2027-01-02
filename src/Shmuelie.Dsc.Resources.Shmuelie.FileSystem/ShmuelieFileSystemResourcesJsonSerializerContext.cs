@@ -21,4 +21,7 @@ namespace Shmuelie.Dsc.Resources.Shmuelie.FileSystem;
 [JsonSerializable(typeof(SymbolicLinkResource))]
 [JsonSerializable(typeof(SymbolicLinkProperties))]
 [JsonSerializable(typeof(DscTypedConfigurationDocument<SymbolicLinkResource>))]
+[JsonSerializable(typeof(TextFileResource))]
+[JsonSerializable(typeof(TextFileProperties))]
+[JsonSerializable(typeof(DscTypedConfigurationDocument<TextFileResource>))]
 public sealed partial class ShmuelieFileSystemResourcesJsonSerializerContext : JsonSerializerContext;

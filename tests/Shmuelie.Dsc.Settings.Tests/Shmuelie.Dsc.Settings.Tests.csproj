@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Shmuelie.Dsc.Settings.Tests</RootNamespace>
+    <StartupObject>Shmuelie.Dsc.Settings.Tests.Program</StartupObject>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Shmuelie.Dsc.Settings\Shmuelie.Dsc.Settings.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,8 +1,7 @@
-using System.Text.Json;
-using System.Text.RegularExpressions;
 using Shmuelie.Dsc.Hosting;
 using Shmuelie.Dsc.Json;
 using Shmuelie.Dsc.Resources.Shmuelie.VisualStudio;
+using VsInstanceInfo = Shmuelie.Dsc.Tools.VisualStudio.VsWhereHelper.VsInstanceInfo;
 
 namespace Shmuelie.Dsc.Tools.VisualStudio;
 
@@ -26,97 +25,8 @@ internal sealed partial class VsSettingsHandler(
     public override DscResourceCapabilities Capabilities =>
         DscResourceCapabilities.Get | DscResourceCapabilities.Test | DscResourceCapabilities.Set | DscResourceCapabilities.WhatIf;
 
-    internal sealed record VsInstanceInfo(
-        string InstanceId,
-        string InstallationPath,
-        Version InstallationVersion,
-        string ChannelId,
-        string ProductPath,
-        bool IsComplete,
-        bool IsLaunchable,
-        bool IsRebootRequired);
-
-    internal static VsInstanceInfo? SelectBestInstance(string vsWhereJson, string channelId)
-    {
-        if (string.IsNullOrWhiteSpace(vsWhereJson))
-        {
-            return null;
-        }
-
-        string clean = DscToolProcessRunner.StripAnsiSequences(vsWhereJson).Trim();
-        if (clean.Length == 0)
-        {
-            return null;
-        }
-
-        bool isVersionPrefix = VersionPrefixRegex().IsMatch(channelId);
-        Regex? prefixRegex = isVersionPrefix
-            ? new Regex($"^{Regex.Escape(channelId)}(?:\\.|$)", RegexOptions.IgnoreCase, TimeSpan.FromSeconds(1))
-            : null;
-
-        List<VsInstanceInfo> matches = [];
-        using JsonDocument doc = JsonDocument.Parse(clean);
-        if (doc.RootElement.ValueKind != JsonValueKind.Array)
-        {
-            return null;
-        }
-
-        foreach (JsonElement inst in doc.RootElement.EnumerateArray())
-        {
-            if (inst.ValueKind != JsonValueKind.Object)
-            {
-                continue;
-            }
-
-            string? instanceId = TryGetString(inst, "instanceId");
-            string? installPath = TryGetString(inst, "installationPath");
-            string? installVerText = TryGetString(inst, "installationVersion");
-            if (string.IsNullOrWhiteSpace(instanceId)
-                || string.IsNullOrWhiteSpace(installPath)
-                || !Version.TryParse(installVerText, out Version? parsedVer))
-            {
-                continue;
-            }
-
-            string instChannel = TryGetString(inst, "channelId") ?? string.Empty;
-            bool matched = string.Equals(instChannel, channelId, StringComparison.OrdinalIgnoreCase)
-                || (prefixRegex is not null && prefixRegex.IsMatch(installVerText));
-            if (!matched)
-            {
-                continue;
-            }
-
-            string? productPath = TryGetString(inst, "productPath");
-            if (string.IsNullOrWhiteSpace(productPath))
-            {
-                productPath = Path.Combine(installPath, "Common7", "IDE", "devenv.exe");
-            }
-
-            bool isComplete = TryGetBool(inst, "isComplete", defaultValue: true);
-            bool isLaunchable = TryGetBool(inst, "isLaunchable", defaultValue: true);
-            bool isRebootRequired = TryGetBool(inst, "isRebootRequired", defaultValue: false);
-
-            matches.Add(new VsInstanceInfo(
-                instanceId,
-                installPath,
-                parsedVer,
-                instChannel,
-                productPath,
-                isComplete,
-                isLaunchable,
-                isRebootRequired));
-        }
-
-        return matches.Count == 0
-            ? null
-            : matches
-                .OrderByDescending(m => m.IsComplete && !m.IsRebootRequired && m.IsLaunchable)
-                .ThenByDescending(m => m.IsLaunchable)
-                .ThenByDescending(m => m.IsComplete)
-                .ThenByDescending(m => !m.IsRebootRequired)
-                .ThenByDescending(m => m.InstallationVersion)
-                .First();
-    }
+    internal static VsInstanceInfo? SelectBestInstance(string vsWhereJson, string channelId) =>
+        VsWhereHelper.SelectBestInstance(vsWhereJson, channelId, allowVersionPrefix: true);
 
     protected override async Task<VsSettingsProperties> GetCoreAsync(
         VsSettingsProperties desired,
@@ -265,29 +175,9 @@ internal sealed partial class VsSettingsHandler(
         return string.Equals(recordedHash, expectedHash, StringComparison.OrdinalIgnoreCase);
     }
 
-    private async Task<VsInstanceInfo?> FindInstanceAsync(string productId, string channelId, CancellationToken cancellationToken)
-    {
-        DscToolProcessRunner.ValidateShellSafeArgument(productId, "productId");
-        string? vsWhere = vsEnvironment.ResolveVsWherePath();
-        if (string.IsNullOrWhiteSpace(vsWhere))
-        {
-            return null;
-        }
-
-        DscToolProcessResult result = await processRunner.RunAsync(
-            vsWhere,
-            ["-products", productId, "-all", "-prerelease", "-format", "json", "-utf8"],
-            timeout: TimeSpan.FromSeconds(30),
-            cancellationToken).ConfigureAwait(false);
-
-        if (!result.Found || result.ExitCode != 0)
-        {
-            throw new InvalidOperationException(
-                $"Visual Studio instance discovery failed (exit {result.ExitCode}): {VisualStudioHostFactory.CombineOutput(result).Trim()}");
-        }
-
-        return SelectBestInstance(result.StandardOutput, channelId);
-    }
+    private Task<VsInstanceInfo?> FindInstanceAsync(string productId, string channelId, CancellationToken cancellationToken) =>
+        new VsWhereHelper(processRunner, vsEnvironment).FindInstanceAsync(
+            productId, channelId, null, cancellationToken, allowVersionPrefix: true, utf8: true);
 
     private static string FormatUnlaunchableMessage(VsInstanceInfo instance)
     {
@@ -317,31 +207,6 @@ internal sealed partial class VsSettingsHandler(
             Path.Combine(settingsDir, "Shmuelie.Dsc.vssettings.sha256"));
     }
 
-    private static bool TryGetBool(JsonElement obj, string propertyName, bool defaultValue)
-    {
-        if (obj.TryGetProperty(propertyName, out JsonElement prop))
-        {
-            if (prop.ValueKind == JsonValueKind.True)
-            {
-                return true;
-            }
-
-            if (prop.ValueKind == JsonValueKind.False)
-            {
-                return false;
-            }
-        }
-
-        return defaultValue;
-    }
-
-    private static string? TryGetString(JsonElement obj, string propertyName)
-    {
-        return obj.TryGetProperty(propertyName, out JsonElement prop) && prop.ValueKind == JsonValueKind.String
-            ? prop.GetString()
-            : null;
-    }
-
     private static int ValidateInput(VsSettingsProperties desired)
     {
         if (string.IsNullOrWhiteSpace(desired.ProductId))
@@ -367,7 +232,4 @@ internal sealed partial class VsSettingsHandler(
 
         return timeout;
     }
-
-    [GeneratedRegex(@"^(\d+)(?:\.(\d+))?$")]
-    private static partial Regex VersionPrefixRegex();
 }

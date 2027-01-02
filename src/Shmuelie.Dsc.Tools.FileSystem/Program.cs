@@ -20,11 +20,12 @@ internal static class Program
 
         return new DscResourceHostBuilder("shmuelie-dsc-fs", version)
         {
-            Description = "Cross-platform DSC v3 FileSystem resources (Directory, FileCopy, SymbolicLink) supporting CLI and JSON-RPC 2.0."
+            Description = "Cross-platform DSC v3 FileSystem resources (Directory, FileCopy, SymbolicLink, TextFile) supporting CLI and JSON-RPC 2.0."
         }
             .AddResource(new DirectoryResourceHandler())
             .AddResource(new FileCopyResourceHandler())
             .AddResource(new SymbolicLinkResourceHandler())
+            .AddResource(new TextFileResourceHandler())
             .Build();
     }
 }

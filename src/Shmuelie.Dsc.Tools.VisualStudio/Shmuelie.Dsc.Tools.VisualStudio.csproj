@@ -7,8 +7,8 @@
     <OutputType>Exe</OutputType>
     <ToolCommandName>shmuelie-dsc-vs</ToolCommandName>
     <RootNamespace>Shmuelie.Dsc.Tools.VisualStudio</RootNamespace>
-    <Description>Windows DSC v3 CLI and JSON-RPC 2.0 resource tool hosting Shmuelie.Dsc.VisualStudio resources (VsSettings, VsExtension, VsComponents).</Description>
-    <PackageTags>$(PackageTags);Tool;Windows;VisualStudio;VsSettings;VsExtension;VsComponents;VsConfig;JsonRpc</PackageTags>
+    <Description>Windows DSC v3 CLI and JSON-RPC 2.0 resource tool hosting Shmuelie.Dsc.VisualStudio resources (VsSettings, VsExtension, VsExtensionList, VsComponents, VsInstance), including multi-instance VSIX and .vsext batch management.</Description>
+    <PackageTags>$(PackageTags);Tool;Windows;VisualStudio;VsSettings;VsExtension;VsExtensionList;VsComponents;VsInstance;VsConfig;JsonRpc</PackageTags>
     <PublishAot Condition="'$(StandaloneAot)' == 'true'">true</PublishAot>
     <PublishAot Condition="'$(StandaloneAot)' != 'true'">false</PublishAot>
     <PackAsTool Condition="'$(StandaloneAot)' != 'true'">true</PackAsTool>
