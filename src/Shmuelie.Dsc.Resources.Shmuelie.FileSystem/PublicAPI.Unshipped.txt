@@ -1,1 +1,54 @@
 #nullable enable
+~Shmuelie.Dsc.Resources.Shmuelie.FileSystem.ShmuelieFileSystemResourcesJsonSerializerContext.DscTypedConfigurationDocumentTextFileResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscTypedConfigurationDocument<Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileResource>>
+~Shmuelie.Dsc.Resources.Shmuelie.FileSystem.ShmuelieFileSystemResourcesJsonSerializerContext.IReadOnlyListTextFileResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileResource>>
+~Shmuelie.Dsc.Resources.Shmuelie.FileSystem.ShmuelieFileSystemResourcesJsonSerializerContext.TextFileProperties.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileProperties>
+~Shmuelie.Dsc.Resources.Shmuelie.FileSystem.ShmuelieFileSystemResourcesJsonSerializerContext.TextFileResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileResource>
+const Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileResource.ResourceType = "Shmuelie.Dsc.FileSystem/TextFile" -> string!
+override sealed Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileResource.Equals(Shmuelie.Dsc.Json.DscConfigurationResourceBase? other) -> bool
+override Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileProperties.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileProperties.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileProperties.ToString() -> string!
+override Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileResource.<Clone>$() -> Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileResource!
+override Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileResource.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileResource.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileResource.ToString() -> string!
+Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileProperties
+Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileProperties.<Clone>$() -> Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileProperties!
+Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileProperties.BackupExisting.get -> bool?
+Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileProperties.BackupExisting.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileProperties.Content.get -> string?
+Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileProperties.Content.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileProperties.ContentSha256.get -> string?
+Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileProperties.ContentSha256.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileProperties.Equals(Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileProperties? other) -> bool
+Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileProperties.Exist.get -> bool?
+Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileProperties.Exist.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileProperties.IgnoreLineEndings.get -> bool?
+Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileProperties.IgnoreLineEndings.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileProperties.InSync.get -> bool?
+Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileProperties.InSync.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileProperties.IsSymbolicLink.get -> bool?
+Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileProperties.IsSymbolicLink.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileProperties.KnownFolder.get -> string?
+Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileProperties.KnownFolder.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileProperties.LineEnding.get -> string?
+Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileProperties.LineEnding.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileProperties.Path.get -> string!
+Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileProperties.Path.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileProperties.ReplaceSymlink.get -> bool?
+Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileProperties.ReplaceSymlink.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileProperties.ResolvedPath.get -> string?
+Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileProperties.ResolvedPath.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileProperties.TextFileProperties() -> void
+Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileResource
+Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileResource.Equals(Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileResource? other) -> bool
+Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileResource.Metadata.get -> Shmuelie.Dsc.Json.DscMetadata?
+Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileResource.Metadata.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileResource.Properties.get -> Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileProperties?
+Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileResource.Properties.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileResource.TextFileResource() -> void
+static Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileProperties.JsonSchema.get -> string!
+static Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileProperties.operator !=(Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileProperties? left, Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileProperties? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileProperties.operator ==(Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileProperties? left, Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileProperties? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileResource.operator !=(Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileResource? left, Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileResource? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileResource.operator ==(Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileResource? left, Shmuelie.Dsc.Resources.Shmuelie.FileSystem.TextFileResource? right) -> bool

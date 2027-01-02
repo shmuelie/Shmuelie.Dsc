@@ -13,11 +13,42 @@ internal sealed class FakeVsEnvironment(
     bool devenvRunning,
     string localAppDataDir,
     string? vsInstallerPath = null,
-    string? vsInstancesRootPath = null) : IVsEnvironment
+    string? vsInstancesRootPath = null,
+    string? setupExePath = null) : IVsEnvironment
 {
+    public FakeProcessRunner SetupRunner { get; } = new();
+
+    public List<TimeSpan> SetupWaits { get; } = [];
+
+    public List<string> SetupEvents { get; } = [];
+
+    public Func<CancellationToken, Task>? SetupWaitHandler { get; init; }
+
     public string? ResolveVsWherePath() => vsWherePath;
 
     public string? ResolveVsInstallerPath() => vsInstallerPath;
+
+    public string? ResolveSetupExePath() => setupExePath;
+
+    public async Task WaitForActiveSetupProcessesAsync(TimeSpan timeout, CancellationToken cancellationToken)
+    {
+        SetupWaits.Add(timeout);
+        SetupEvents.Add("wait");
+        if (SetupWaitHandler is not null)
+        {
+            await SetupWaitHandler(cancellationToken);
+        }
+    }
+
+    public Task<DscToolProcessResult> RunSetupProcessAsync(
+        string setupExePath,
+        IReadOnlyList<string> arguments,
+        TimeSpan timeout,
+        CancellationToken cancellationToken)
+    {
+        SetupEvents.Add("run");
+        return SetupRunner.RunAsync(setupExePath, arguments, timeout, cancellationToken);
+    }
 
     public string GetVsInstancesRootPath() => vsInstancesRootPath ?? Path.Combine(localAppDataDir, "_Instances");
 

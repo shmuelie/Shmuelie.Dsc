@@ -197,7 +197,11 @@ public abstract class DscResourceHandlerBase<TProperties> : IDscResourceHandler
         return ExportCoreAsync(filter, context, cancellationToken);
     }
 
-    private TProperties DeserializeRequired(JsonElement? properties)
+    /// <summary>
+    /// Deserializes a required resource input object using the source-generated metadata.
+    /// Override to capture explicitly supplied properties before deserialization.
+    /// </summary>
+    protected virtual TProperties DeserializeRequired(JsonElement? properties)
     {
         if (properties is not { ValueKind: JsonValueKind.Object } element)
         {

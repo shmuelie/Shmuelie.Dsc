@@ -388,12 +388,14 @@ public sealed class WindowsResourceHandlerTests : IDisposable
     }
 
     [Fact]
-    public async Task ManifestAndJsonRpc_WorkCrossPlatformForAllFourWindowsResources()
+    public async Task ManifestAndJsonRpc_WorkCrossPlatformForAllSixWindowsResources()
     {
         FakeRegistryStore regStore = new();
+        FakeDevDriveStore devDriveStore = new() { Volume = new(60 * DevDriveHandler.GiB, "ReFS", true, "Development") };
         DscResourceHost host = WindowsHostFactory.Create(
             platform: new FakeWindowsPlatform(true),
-            registryStore: regStore);
+            registryStore: regStore,
+            devDriveStore: devDriveStore);
 
         StringWriter manifestOut = new();
         int exit = await host.RunAsync(["manifest", "print"], TextReader.Null, manifestOut, new StringWriter(), TestContext.Current.CancellationToken);
@@ -403,7 +405,7 @@ public sealed class WindowsResourceHandlerTests : IDisposable
             manifestOut.ToString(),
             DscJsonSerializerContext.Default.DscResourceManifestList);
         Assert.NotNull(list);
-        Assert.Equal(5, list.Resources.Count);
+        Assert.Equal(6, list.Resources.Count);
         Assert.All(list.Resources, m =>
         {
             Assert.Null(m.JsonRpc);
@@ -418,7 +420,7 @@ public sealed class WindowsResourceHandlerTests : IDisposable
             bothManifestOut.ToString(),
             DscJsonSerializerContext.Default.DscResourceManifestList);
         Assert.NotNull(bothList);
-        Assert.Equal(5, bothList.Resources.Count);
+        Assert.Equal(6, bothList.Resources.Count);
         Assert.All(bothList.Resources, m =>
         {
             Assert.NotNull(m.JsonRpc);
@@ -447,6 +449,16 @@ public sealed class WindowsResourceHandlerTests : IDisposable
                 TestContext.Current.CancellationToken);
             Assert.True(rpcSet.AfterState.GetProperty("inSync").GetBoolean());
             Assert.Equal("""{"enabled":true}""", regStore.Values[(@"HKCU\Software\Rpc", "Cfg")]);
+
+            DscSetResponse devDriveSet = await client.ResourceSetAsync(
+                DevDriveResource.ResourceType,
+                new DevDriveProperties { DriveLetter = "d:", Label = "Development" },
+                ShmuelieWindowsResourcesJsonSerializerContext.Default.DevDriveProperties,
+                whatIf: false,
+                TestContext.Current.CancellationToken);
+            Assert.True(devDriveSet.AfterState.GetProperty("isDevDrive").GetBoolean());
+            Assert.Equal("D", devDriveSet.AfterState.GetProperty("driveLetter").GetString());
+            Assert.Empty(devDriveStore.Actions);
 
             await client.ShutdownAsync(TestContext.Current.CancellationToken);
             await client.ExitAsync(TestContext.Current.CancellationToken);
