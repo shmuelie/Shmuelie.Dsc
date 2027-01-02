@@ -17,6 +17,7 @@ description: Overview of all Shmuelie.Dsc core libraries, resource provider pack
 | `Shmuelie.Dsc.JsonRpc.Server` | NativeAOT DSC v3 JSON-RPC 2.0 server (`DscJsonRpcServer`, `IDscResourceRpcHandler`) supporting `initialize`, `dsc_invoke`, `shutdown`, `exit`, and trace/progress notifications. |
 | `Shmuelie.Dsc.JsonRpc.Client` | NativeAOT DSC v3 JSON-RPC 2.0 client (`DscJsonRpcClient`) with correlated requests and notification callbacks. |
 | `Shmuelie.Dsc.Hosting` | Dual-transport (CLI and JSON-RPC 2.0) hosting framework (`DscResourceHandlerBase<T>`, `DscResourceHost`), manifest exporter, and process/file utilities. |
+| `Shmuelie.Dsc.Settings` | Cross-process locked atomic JSON settings storage, non-destructive source-generated projections, and partial get/test/set/whatIf settings handlers. |
 | `Shmuelie.Dsc.ExportMatcher` | Ranks candidate exported DSC configurations against a target configuration (`DscExportMatcher.SelectBestMatch`) with per-resource property diffs. |
 | `Shmuelie.Dsc.Resources` | Strongly-typed models and `DscBuiltinResourcesJsonSerializerContext` for the 14 concrete-schema DSC 3.0 built-in resources (Windows Registry, Service, FirewallRuleList, FeatureOnDemandList, OptionalFeatureList, RebootPending, OSInfo, Echo, Apt, Brew, Assertion, RunCommandOnSet, PowerShellScript, WindowsPowerShellScript). |
 

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none" role="img" aria-labelledby="title">
+  <title id="title">Shmuelie DSC Settings package</title>
+  <defs>
+    <linearGradient id="plate" x1="12" y1="8" x2="116" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E65A7" />
+      <stop offset="100%" stop-color="#0E3460" />
+    </linearGradient>
+    <linearGradient id="badge" x1="66" y1="64" x2="116" y2="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#0284C7" />
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="112" height="112" rx="26" fill="url(#plate)" />
+  <rect x="9" y="9" width="110" height="110" rx="25" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="2" />
+  <path d="M28 35 H80 M28 53 H80 M28 71 H56" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" />
+  <circle cx="42" cy="35" r="7" fill="#BAE6FD" stroke="#0E3460" stroke-width="3" />
+  <circle cx="65" cy="53" r="7" fill="#BAE6FD" stroke="#0E3460" stroke-width="3" />
+  <circle cx="38" cy="71" r="7" fill="#BAE6FD" stroke="#0E3460" stroke-width="3" />
+  <circle cx="90" cy="90" r="28" fill="url(#badge)" stroke="#0E3460" stroke-width="5" />
+  <path d="M82 88 V82 A8 8 0 0 1 98 82 V88" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" />
+  <rect x="78" y="86" width="24" height="20" rx="4" fill="#FFFFFF" />
+  <circle cx="90" cy="95" r="3" fill="#0284C7" />
+</svg>

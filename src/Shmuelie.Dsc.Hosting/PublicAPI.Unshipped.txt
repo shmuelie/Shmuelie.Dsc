@@ -1,4 +1,5 @@
 #nullable enable
+virtual Shmuelie.Dsc.Hosting.DscResourceHandlerBase<TProperties>.DeserializeRequired(System.Text.Json.JsonElement? properties) -> TProperties!
 Shmuelie.Dsc.Hosting.DscManifestSchemaMode
 Shmuelie.Dsc.Hosting.DscManifestSchemaMode.Command = 1 -> Shmuelie.Dsc.Hosting.DscManifestSchemaMode
 Shmuelie.Dsc.Hosting.DscManifestSchemaMode.Embedded = 0 -> Shmuelie.Dsc.Hosting.DscManifestSchemaMode
