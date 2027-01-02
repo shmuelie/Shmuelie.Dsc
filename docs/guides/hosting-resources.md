@@ -96,5 +96,15 @@ return await host.RunAsync(args);
 
 ## Shared Utilities
 
+For application settings backed by a JSON file, reference `Shmuelie.Dsc.Settings` and derive from
+`JsonSettingsResourceHandlerBase<TProperties>` with a source-generated `JsonTypeInfo<TProperties>`.
+Implement `GetFileStore` and resource identity properties; get/test/set/whatIf and generated schema
+support are supplied. Only explicitly present top-level input properties are patched, including
+null/default resets, while unmanaged keys are preserved. Override `GetManagedPropertyNames` to
+exclude routing keys, `GetSettingsObject` for nested sections, and `ValidateSettings` for validation.
+`JsonSettingsFileStore` holds a cross-process lock across read-modify-write and replaces settings
+atomically without a UTF-8 BOM. Configure recovery, migration, timeout, and owner-only permissions
+through `JsonSettingsFileStoreOptions`.
+
 - `IDscToolProcessRunner` / `DscToolProcessRunner` — injectable process execution using `ProcessStartInfo.ArgumentList`, Windows Machine+User `PATH` refresh, ANSI escape stripping (`StripAnsiSequences`), whole-token matching (`ContainsWholeToken`), and `.cmd`/`.bat` metacharacter validation (`ValidateShellSafeArgument`).
 - `DscFileUtilities` — atomic UTF-8 no-BOM writes (`WriteAllTextUtf8NoBomAtomic`), SHA-256 hashing (`ComputeSha256Hex`), and property-order-insensitive canonical JSON comparison (`JsonNodeDeepEquals`).

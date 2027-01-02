@@ -1,5 +1,7 @@
 using System.IO.Pipes;
 using System.Text.Json;
+using System.Text.Json.Nodes;
+using System.Text.Json.Serialization;
 using Shmuelie.Dsc.Cli;
 using Shmuelie.Dsc.ExportMatcher;
 using Shmuelie.Dsc.Hosting;
@@ -30,6 +32,7 @@ using Shmuelie.Dsc.Resources.Windows;
 using Shmuelie.Dsc.Resources.WindowsDeveloper;
 using Shmuelie.Dsc.Resources.WindowsUpdate;
 using Shmuelie.Dsc.Resources.WinGet;
+using Shmuelie.Dsc.Settings;
 using Shmuelie.Dsc.Yaml;
 
 const string schema = "https://aka.ms/dsc/schemas/v3/bundled/config/document.json";
@@ -319,6 +322,68 @@ if (!SmokeSchemaModel.JsonSchema.Contains("\"smokeName\"", StringComparison.Ordi
     || !DirectoryProperties.JsonSchema.Contains("\"path\"", StringComparison.Ordinal))
 {
     throw new InvalidOperationException("Shmuelie.Dsc.SchemaGen smoke check failed.");
+}
+
+string settingsDirectory = Path.Combine(Directory.GetCurrentDirectory(), $".settings-smoke-{Guid.NewGuid():N}");
+try
+{
+    JsonSettingsFileStore settingsStore = new(Path.Combine(settingsDirectory, "settings.json"),
+        new() { OwnerOnlyPermissions = true, WriteIndented = true });
+    await settingsStore.WriteAsync(new JsonObject { ["theme"] = "dark", ["count"] = 7, ["unmanaged"] = true });
+    IDscResourceHandler settingsHandler = new SmokeSettingsHandler(settingsStore);
+    DscResourceContext actualContext = new("Contoso/SettingsSmoke", DscExecutionKind.Actual,
+        (_, _, _) => Task.CompletedTask, (_, _, _) => Task.CompletedTask);
+    DscResourceContext whatIfContext = new("Contoso/SettingsSmoke", DscExecutionKind.WhatIf,
+        (_, _, _) => Task.CompletedTask, (_, _, _) => Task.CompletedTask);
+    using JsonDocument desiredSettings = JsonDocument.Parse("""{"theme":"light"}""");
+    DscSetResponse predicted = await settingsHandler.SetAsync(desiredSettings.RootElement, whatIfContext, CancellationToken.None);
+    if (predicted.AfterState.GetProperty("theme").GetString() != "light" ||
+        (await settingsStore.ReadAsync())["theme"]!.GetValue<string>() != "dark")
+    {
+        throw new InvalidOperationException("Shmuelie.Dsc.Settings whatIf smoke check failed.");
+    }
+
+    await settingsHandler.SetAsync(desiredSettings.RootElement, actualContext, CancellationToken.None);
+    using JsonDocument resetSettings = JsonDocument.Parse("""{"theme":null,"count":0}""");
+    await settingsHandler.SetAsync(resetSettings.RootElement, actualContext, CancellationToken.None);
+    JsonObject persistedSettings = await settingsStore.ReadAsync();
+    if (!persistedSettings.ContainsKey("theme") || persistedSettings["theme"] is not null ||
+        persistedSettings["count"]!.GetValue<int>() != 0 || !persistedSettings["unmanaged"]!.GetValue<bool>() ||
+        !settingsHandler.JsonSchemaText.Contains("\"theme\"", StringComparison.Ordinal))
+    {
+        throw new InvalidOperationException("Shmuelie.Dsc.Settings projection smoke check failed.");
+    }
+}
+finally
+{
+    if (Directory.Exists(settingsDirectory))
+    {
+        Directory.Delete(settingsDirectory, recursive: true);
+    }
+}
+
+[DscResourceSchema(Title = "SettingsSmoke")]
+sealed partial record SmokeSettingsProperties
+{
+    [JsonPropertyName("theme")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Theme { get; init; }
+
+    [JsonPropertyName("count")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public int Count { get; init; }
+}
+
+[JsonSerializable(typeof(SmokeSettingsProperties))]
+sealed partial class SmokeSettingsJsonContext : JsonSerializerContext;
+
+sealed class SmokeSettingsHandler(JsonSettingsFileStore store) :
+    JsonSettingsResourceHandlerBase<SmokeSettingsProperties>(SmokeSettingsJsonContext.Default.SmokeSettingsProperties)
+{
+    public override string ResourceType => "Contoso/SettingsSmoke";
+    public override string CommandName => "settings-smoke";
+    public override string Description => "Smoke test JSON settings.";
+    protected override JsonSettingsFileStore GetFileStore(SmokeSettingsProperties desired) => store;
 }
 
 [DscResourceSchema(Title = "SmokeSchemaModel")]

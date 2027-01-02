@@ -20,6 +20,7 @@
     <Version_Shmuelie_Dsc_JsonRpc_Server Condition="'$(Version_Shmuelie_Dsc_JsonRpc_Server)' == ''">$(DscPackageVersion)</Version_Shmuelie_Dsc_JsonRpc_Server>
     <Version_Shmuelie_Dsc_JsonRpc_Client Condition="'$(Version_Shmuelie_Dsc_JsonRpc_Client)' == ''">$(DscPackageVersion)</Version_Shmuelie_Dsc_JsonRpc_Client>
     <Version_Shmuelie_Dsc_Hosting Condition="'$(Version_Shmuelie_Dsc_Hosting)' == ''">$(DscPackageVersion)</Version_Shmuelie_Dsc_Hosting>
+    <Version_Shmuelie_Dsc_Settings Condition="'$(Version_Shmuelie_Dsc_Settings)' == ''">1.0.0</Version_Shmuelie_Dsc_Settings>
     <Version_Shmuelie_Dsc_ExportMatcher Condition="'$(Version_Shmuelie_Dsc_ExportMatcher)' == ''">$(DscPackageVersion)</Version_Shmuelie_Dsc_ExportMatcher>
     <Version_Shmuelie_Dsc_Resources Condition="'$(Version_Shmuelie_Dsc_Resources)' == ''">$(DscPackageVersion)</Version_Shmuelie_Dsc_Resources>
     <Version_Shmuelie_Dsc_Resources_WinGet Condition="'$(Version_Shmuelie_Dsc_Resources_WinGet)' == ''">$(DscPackageVersion)</Version_Shmuelie_Dsc_Resources_WinGet>
@@ -54,6 +55,7 @@
     <PackageReference Include="Shmuelie.Dsc.JsonRpc.Server" Version="$(Version_Shmuelie_Dsc_JsonRpc_Server)" />
     <PackageReference Include="Shmuelie.Dsc.JsonRpc.Client" Version="$(Version_Shmuelie_Dsc_JsonRpc_Client)" />
     <PackageReference Include="Shmuelie.Dsc.Hosting" Version="$(Version_Shmuelie_Dsc_Hosting)" />
+    <PackageReference Include="Shmuelie.Dsc.Settings" Version="$(Version_Shmuelie_Dsc_Settings)" />
     <PackageReference Include="Shmuelie.Dsc.ExportMatcher" Version="$(Version_Shmuelie_Dsc_ExportMatcher)" />
     <PackageReference Include="Shmuelie.Dsc.Resources" Version="$(Version_Shmuelie_Dsc_Resources)" />
     <PackageReference Include="Shmuelie.Dsc.Resources.WinGet" Version="$(Version_Shmuelie_Dsc_Resources_WinGet)" />
