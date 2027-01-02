@@ -197,7 +197,7 @@ public sealed class ChocoInstallerHandlerTests : IDisposable
         Assert.Equal(DscHostExitCodes.Success, manifestExit);
         DscResourceManifestList? list = JsonSerializer.Deserialize(manifestOut.ToString(), DscJsonSerializerContext.Default.DscResourceManifestList);
         Assert.NotNull(list);
-        Assert.Single(list.Resources);
+        Assert.Equal(2, list.Resources.Count);
         Assert.Equal(ChocoInstallerResource.ResourceType, list.Resources[0].Type);
 
         // JSON-RPC get round-trip
@@ -248,6 +248,8 @@ public sealed class ChocoInstallerHandlerTests : IDisposable
         }
 
         public bool FileExists(string path) => ExistingFiles.Contains(path);
+
+        public void DeleteFile(string path) => ExistingFiles.Remove(path);
     }
 
     private sealed class FakeProcessRunner : IDscToolProcessRunner

@@ -1,4 +1,49 @@
 #nullable enable
+Shmuelie.Dsc.Resources.Shmuelie.Chocolatey.ChocoShimProperties
+Shmuelie.Dsc.Resources.Shmuelie.Chocolatey.ChocoShimProperties.<Clone>$() -> Shmuelie.Dsc.Resources.Shmuelie.Chocolatey.ChocoShimProperties!
+Shmuelie.Dsc.Resources.Shmuelie.Chocolatey.ChocoShimProperties.ChocoShimProperties() -> void
+Shmuelie.Dsc.Resources.Shmuelie.Chocolatey.ChocoShimProperties.Command.get -> string?
+Shmuelie.Dsc.Resources.Shmuelie.Chocolatey.ChocoShimProperties.Command.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.Chocolatey.ChocoShimProperties.Equals(Shmuelie.Dsc.Resources.Shmuelie.Chocolatey.ChocoShimProperties? other) -> bool
+Shmuelie.Dsc.Resources.Shmuelie.Chocolatey.ChocoShimProperties.Exist.get -> bool?
+Shmuelie.Dsc.Resources.Shmuelie.Chocolatey.ChocoShimProperties.Exist.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.Chocolatey.ChocoShimProperties.Gui.get -> bool?
+Shmuelie.Dsc.Resources.Shmuelie.Chocolatey.ChocoShimProperties.Gui.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.Chocolatey.ChocoShimProperties.InstallDirectory.get -> string?
+Shmuelie.Dsc.Resources.Shmuelie.Chocolatey.ChocoShimProperties.InstallDirectory.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.Chocolatey.ChocoShimProperties.Name.get -> string!
+Shmuelie.Dsc.Resources.Shmuelie.Chocolatey.ChocoShimProperties.Name.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.Chocolatey.ChocoShimProperties.ResolvedTargetPath.get -> string?
+Shmuelie.Dsc.Resources.Shmuelie.Chocolatey.ChocoShimProperties.ResolvedTargetPath.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.Chocolatey.ChocoShimProperties.ShimPath.get -> string?
+Shmuelie.Dsc.Resources.Shmuelie.Chocolatey.ChocoShimProperties.ShimPath.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.Chocolatey.ChocoShimProperties.TargetPath.get -> string?
+Shmuelie.Dsc.Resources.Shmuelie.Chocolatey.ChocoShimProperties.TargetPath.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.Chocolatey.ChocoShimResource
+Shmuelie.Dsc.Resources.Shmuelie.Chocolatey.ChocoShimResource.ChocoShimResource() -> void
+Shmuelie.Dsc.Resources.Shmuelie.Chocolatey.ChocoShimResource.Equals(Shmuelie.Dsc.Resources.Shmuelie.Chocolatey.ChocoShimResource? other) -> bool
+Shmuelie.Dsc.Resources.Shmuelie.Chocolatey.ChocoShimResource.Metadata.get -> Shmuelie.Dsc.Json.DscMetadata?
+Shmuelie.Dsc.Resources.Shmuelie.Chocolatey.ChocoShimResource.Metadata.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.Chocolatey.ChocoShimResource.Properties.get -> Shmuelie.Dsc.Resources.Shmuelie.Chocolatey.ChocoShimProperties?
+Shmuelie.Dsc.Resources.Shmuelie.Chocolatey.ChocoShimResource.Properties.init -> void
+const Shmuelie.Dsc.Resources.Shmuelie.Chocolatey.ChocoShimResource.ResourceType = "Shmuelie.Dsc.Chocolatey/ChocoShim" -> string!
+override sealed Shmuelie.Dsc.Resources.Shmuelie.Chocolatey.ChocoShimResource.Equals(Shmuelie.Dsc.Json.DscConfigurationResourceBase? other) -> bool
+override Shmuelie.Dsc.Resources.Shmuelie.Chocolatey.ChocoShimProperties.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.Shmuelie.Chocolatey.ChocoShimProperties.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.Shmuelie.Chocolatey.ChocoShimProperties.ToString() -> string!
+override Shmuelie.Dsc.Resources.Shmuelie.Chocolatey.ChocoShimResource.<Clone>$() -> Shmuelie.Dsc.Resources.Shmuelie.Chocolatey.ChocoShimResource!
+override Shmuelie.Dsc.Resources.Shmuelie.Chocolatey.ChocoShimResource.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.Shmuelie.Chocolatey.ChocoShimResource.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.Shmuelie.Chocolatey.ChocoShimResource.ToString() -> string!
+static Shmuelie.Dsc.Resources.Shmuelie.Chocolatey.ChocoShimProperties.JsonSchema.get -> string!
+static Shmuelie.Dsc.Resources.Shmuelie.Chocolatey.ChocoShimProperties.operator !=(Shmuelie.Dsc.Resources.Shmuelie.Chocolatey.ChocoShimProperties? left, Shmuelie.Dsc.Resources.Shmuelie.Chocolatey.ChocoShimProperties? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.Chocolatey.ChocoShimProperties.operator ==(Shmuelie.Dsc.Resources.Shmuelie.Chocolatey.ChocoShimProperties? left, Shmuelie.Dsc.Resources.Shmuelie.Chocolatey.ChocoShimProperties? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.Chocolatey.ChocoShimResource.operator !=(Shmuelie.Dsc.Resources.Shmuelie.Chocolatey.ChocoShimResource? left, Shmuelie.Dsc.Resources.Shmuelie.Chocolatey.ChocoShimResource? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.Chocolatey.ChocoShimResource.operator ==(Shmuelie.Dsc.Resources.Shmuelie.Chocolatey.ChocoShimResource? left, Shmuelie.Dsc.Resources.Shmuelie.Chocolatey.ChocoShimResource? right) -> bool
+~Shmuelie.Dsc.Resources.Shmuelie.Chocolatey.ShmuelieChocolateyResourcesJsonSerializerContext.ChocoShimProperties.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Shmuelie.Chocolatey.ChocoShimProperties>
+~Shmuelie.Dsc.Resources.Shmuelie.Chocolatey.ShmuelieChocolateyResourcesJsonSerializerContext.ChocoShimResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Shmuelie.Chocolatey.ChocoShimResource>
+~Shmuelie.Dsc.Resources.Shmuelie.Chocolatey.ShmuelieChocolateyResourcesJsonSerializerContext.DscTypedConfigurationDocumentChocoShimResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscTypedConfigurationDocument<Shmuelie.Dsc.Resources.Shmuelie.Chocolatey.ChocoShimResource>>
+~Shmuelie.Dsc.Resources.Shmuelie.Chocolatey.ShmuelieChocolateyResourcesJsonSerializerContext.IReadOnlyListChocoShimResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.Shmuelie.Chocolatey.ChocoShimResource>>
 Shmuelie.Dsc.Resources.Shmuelie.Chocolatey.ChocoInstallerProperties
 Shmuelie.Dsc.Resources.Shmuelie.Chocolatey.ChocoInstallerProperties.<Clone>$() -> Shmuelie.Dsc.Resources.Shmuelie.Chocolatey.ChocoInstallerProperties!
 Shmuelie.Dsc.Resources.Shmuelie.Chocolatey.ChocoInstallerProperties.ChocoInstallerProperties() -> void

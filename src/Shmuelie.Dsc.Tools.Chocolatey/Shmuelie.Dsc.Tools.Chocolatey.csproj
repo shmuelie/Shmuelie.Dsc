@@ -7,7 +7,7 @@
     <OutputType>Exe</OutputType>
     <ToolCommandName>shmuelie-dsc-chocolatey</ToolCommandName>
     <RootNamespace>Shmuelie.Dsc.Tools.Chocolatey</RootNamespace>
-    <Description>Windows DSC v3 CLI and JSON-RPC 2.0 resource tool hosting Shmuelie.Dsc.Chocolatey resources (ChocoInstaller).</Description>
+    <Description>Windows DSC v3 CLI and JSON-RPC 2.0 resource tool hosting Shmuelie.Dsc.Chocolatey resources (ChocoInstaller, ChocoShim).</Description>
     <PackageTags>$(PackageTags);Tool;Windows;Chocolatey;Choco;PackageManager;JsonRpc</PackageTags>
     <PublishAot Condition="'$(StandaloneAot)' == 'true'">true</PublishAot>
     <PublishAot Condition="'$(StandaloneAot)' != 'true'">false</PublishAot>
