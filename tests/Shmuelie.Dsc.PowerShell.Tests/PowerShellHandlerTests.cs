@@ -430,6 +430,117 @@ public sealed class PowerShellHandlerTests : IDisposable
         await serverTask;
     }
 
+    [Theory]
+    [InlineData("https://pkgs.dev.azure.com/contoso/_packaging/feed/nuget/v3/index.json", "AzArtifacts")]
+    [InlineData("HTTPS://PKGS.DEV.AZURE.COM./contoso/_packaging/feed/nuget/v3/index.json", "AzArtifacts")]
+    [InlineData("https://contoso.pkgs.visualstudio.com/_packaging/feed/nuget/v3/index.json", "AzArtifacts")]
+    [InlineData("https://Contoso.PKGS.VisualStudio.com/DefaultCollection/_packaging/feed/nuget/v3/index.json", "AzArtifacts")]
+    [InlineData("https://www.powershellgallery.com/api/v2", "")]
+    [InlineData("https://nuget.pkg.github.com/shmuelie/index.json", "")]
+    [InlineData("https://packagefeedproxy.example.test/powershell/v3/index.json", "")]
+    [InlineData("https://pkgs.dev.azure.com.evil.test/feed/v3/index.json", "")]
+    [InlineData("https://evil.test/pkgs.dev.azure.com/feed/v3/index.json", "")]
+    [InlineData("https://pkgs.visualstudio.com/_packaging/feed/nuget/v3/index.json", "")]
+    [InlineData("https://evilpkgs.visualstudio.com/_packaging/feed/nuget/v3/index.json", "")]
+    [InlineData(@"C:\Modules", "")]
+    [InlineData(@"\\fileserver\shares\psmodules", "")]
+    [InlineData("file:///C:/Modules", "")]
+    public void PSResourceRepository_InferCredentialProvider_MatchesAzureArtifactsHostsOnly(string uri, string expected)
+    {
+        Assert.Equal(expected, PSResourceRepositoryHandler.InferCredentialProvider(uri));
+    }
+
+    [Fact]
+    public async Task PSResourceRepository_AzureArtifactsInference_ExplicitOverride_ExistingPreservation_AndBatchList()
+    {
+        string storePath = Path.Combine(_root, "az-artifacts-repos.xml");
+        DscResourceHost host = PowerShellHostFactory.Create(new FakeProcessRunner(), storePath);
+        PSResourceRepositoryStore store = new(storePath);
+
+        string devAzureFeed = "https://pkgs.dev.azure.com/contoso/_packaging/internal/nuget/v3/index.json";
+        string vsFeed = "https://contoso.pkgs.visualstudio.com/_packaging/internal/nuget/v3/index.json";
+
+        // 1. New pkgs.dev.azure.com registration with omitted credentialProvider infers AzArtifacts (including WhatIf & idempotent test)
+        string devAzurePayload = JsonSerializer.Serialize(
+            new PSResourceRepositoryProperties { Name = "AzDevFeed", Uri = devAzureFeed, Trusted = true },
+            ShmueliePowerShellResourcesJsonSerializerContext.Default.PSResourceRepositoryProperties);
+
+        StringWriter whatIfOut = new();
+        Assert.Equal(DscHostExitCodes.Success, await host.RunAsync(["ps-resource-repository", "set", "--what-if"], new StringReader(devAzurePayload), whatIfOut, new StringWriter(), TestContext.Current.CancellationToken));
+        Assert.Contains("\"credentialProvider\":\"AzArtifacts\"", whatIfOut.ToString(), StringComparison.Ordinal);
+        Assert.False(File.Exists(storePath));
+
+        Assert.Equal(DscHostExitCodes.Success, await host.RunAsync(["ps-resource-repository", "set"], new StringReader(devAzurePayload), new StringWriter(), new StringWriter(), TestContext.Current.CancellationToken));
+        Assert.Equal("AzArtifacts", store.Find("AzDevFeed")?.CredentialProvider);
+        string xml = await File.ReadAllTextAsync(storePath, TestContext.Current.CancellationToken);
+        Assert.Contains("Name=\"AzDevFeed\"", xml, StringComparison.Ordinal);
+        Assert.Contains("CredentialProvider=\"AzArtifacts\"", xml, StringComparison.Ordinal);
+
+        StringWriter idempotentTest = new();
+        Assert.Equal(DscHostExitCodes.Success, await host.RunAsync(["ps-resource-repository", "test"], new StringReader(devAzurePayload), idempotentTest, new StringWriter(), TestContext.Current.CancellationToken));
+        Assert.Equal("[]", idempotentTest.ToString().Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)[1]);
+
+        // 2. New *.pkgs.visualstudio.com registration with omitted credentialProvider infers AzArtifacts
+        string vsPayload = JsonSerializer.Serialize(
+            new PSResourceRepositoryProperties { Name = "AzVsFeed", Uri = vsFeed, Trusted = true },
+            ShmueliePowerShellResourcesJsonSerializerContext.Default.PSResourceRepositoryProperties);
+        Assert.Equal(DscHostExitCodes.Success, await host.RunAsync(["ps-resource-repository", "set"], new StringReader(vsPayload), new StringWriter(), new StringWriter(), TestContext.Current.CancellationToken));
+        Assert.Equal("AzArtifacts", store.Find("AzVsFeed")?.CredentialProvider);
+
+        // 3. Explicit "" or "None" overrides inference and writes CredentialProvider="None"
+        string explicitEmptyPayload = JsonSerializer.Serialize(
+            new PSResourceRepositoryProperties { Name = "AzOptOutEmpty", Uri = devAzureFeed, CredentialProvider = string.Empty },
+            ShmueliePowerShellResourcesJsonSerializerContext.Default.PSResourceRepositoryProperties);
+        Assert.Equal(DscHostExitCodes.Success, await host.RunAsync(["ps-resource-repository", "set"], new StringReader(explicitEmptyPayload), new StringWriter(), new StringWriter(), TestContext.Current.CancellationToken));
+        Assert.Equal(string.Empty, store.Find("AzOptOutEmpty")?.CredentialProvider);
+
+        string explicitNonePayload = JsonSerializer.Serialize(
+            new PSResourceRepositoryProperties { Name = "AzOptOutNone", Uri = vsFeed, CredentialProvider = "None" },
+            ShmueliePowerShellResourcesJsonSerializerContext.Default.PSResourceRepositoryProperties);
+        Assert.Equal(DscHostExitCodes.Success, await host.RunAsync(["ps-resource-repository", "set"], new StringReader(explicitNonePayload), new StringWriter(), new StringWriter(), TestContext.Current.CancellationToken));
+        Assert.Equal(string.Empty, store.Find("AzOptOutNone")?.CredentialProvider);
+
+        // 4. Non-Azure Artifacts URI with omitted credentialProvider writes CredentialProvider="None"
+        string galleryPayload = JsonSerializer.Serialize(
+            new PSResourceRepositoryProperties { Name = "PSGalleryMirror", Uri = "https://www.powershellgallery.com/api/v2" },
+            ShmueliePowerShellResourcesJsonSerializerContext.Default.PSResourceRepositoryProperties);
+        Assert.Equal(DscHostExitCodes.Success, await host.RunAsync(["ps-resource-repository", "set"], new StringReader(galleryPayload), new StringWriter(), new StringWriter(), TestContext.Current.CancellationToken));
+        Assert.Equal(string.Empty, store.Find("PSGalleryMirror")?.CredentialProvider);
+
+        // 5. Updating an existing Azure Artifacts repo with omitted credentialProvider preserves its existing CredentialProvider="None"
+        store.Upsert(new PSResourceRepositoryEntry("ExistingAzNone", devAzureFeed, "V3", 50, false, string.Empty));
+        string updateExistingPayload = JsonSerializer.Serialize(
+            new PSResourceRepositoryProperties { Name = "ExistingAzNone", Uri = devAzureFeed, Trusted = true },
+            ShmueliePowerShellResourcesJsonSerializerContext.Default.PSResourceRepositoryProperties);
+        Assert.Equal(DscHostExitCodes.Success, await host.RunAsync(["ps-resource-repository", "set"], new StringReader(updateExistingPayload), new StringWriter(), new StringWriter(), TestContext.Current.CancellationToken));
+        PSResourceRepositoryEntry? updated = store.Find("ExistingAzNone");
+        Assert.NotNull(updated);
+        Assert.True(updated.Trusted);
+        Assert.Equal(string.Empty, updated.CredentialProvider);
+
+        // 6. Batch ps-resource-repository-list shares the same inference and override behavior
+        string batchPayload = JsonSerializer.Serialize(
+            new PSResourceRepositoryListProperties
+            {
+                Repositories =
+                [
+                    new PSResourceRepositoryProperties { Name = "BatchAzInferred", Uri = devAzureFeed },
+                    new PSResourceRepositoryProperties { Name = "BatchAzOptOut", Uri = devAzureFeed, CredentialProvider = "None" },
+                    new PSResourceRepositoryProperties { Name = "BatchProxy", Uri = "https://packagefeedproxy.example.test/powershell/v3/index.json" },
+                ],
+            },
+            ShmueliePowerShellResourcesJsonSerializerContext.Default.PSResourceRepositoryListProperties);
+        Assert.Equal(DscHostExitCodes.Success, await host.RunAsync(["ps-resource-repository-list", "set"], new StringReader(batchPayload), new StringWriter(), new StringWriter(), TestContext.Current.CancellationToken));
+        Assert.Equal("AzArtifacts", store.Find("BatchAzInferred")?.CredentialProvider);
+        Assert.Equal(string.Empty, store.Find("BatchAzOptOut")?.CredentialProvider);
+        Assert.Equal(string.Empty, store.Find("BatchProxy")?.CredentialProvider);
+
+        string finalXml = await File.ReadAllTextAsync(storePath, TestContext.Current.CancellationToken);
+        Assert.Contains("Name=\"AzOptOutEmpty\"", finalXml, StringComparison.Ordinal);
+        Assert.Contains("Name=\"AzOptOutNone\"", finalXml, StringComparison.Ordinal);
+        Assert.Contains("CredentialProvider=\"None\"", finalXml, StringComparison.Ordinal);
+    }
+
     [Fact]
     public async Task SavePSResource_ExactVersion_IncludeXml_ManifestValidation_FlatLayout_AndMissingModules()
     {

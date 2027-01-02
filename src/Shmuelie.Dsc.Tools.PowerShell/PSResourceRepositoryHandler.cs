@@ -187,7 +187,7 @@ internal sealed class PSResourceRepositoryHandler(PSResourceRepositoryStore stor
             ? existing.CredentialProvider
             : desired.CredentialProvider is not null
                 ? PSResourceRepositoryStore.NormalizeCredentialProvider(desired.CredentialProvider)
-                : existing?.CredentialProvider ?? string.Empty;
+                : existing?.CredentialProvider ?? InferCredentialProvider(targetUrl);
 
         PSResourceRepositoryEntry entry = new(
             desired.Name,
@@ -265,6 +265,36 @@ internal sealed class PSResourceRepositoryHandler(PSResourceRepositoryStore stor
             CredentialProvider = entry.CredentialProvider,
             Exist = true,
         };
+
+    internal static string InferCredentialProvider(string uri)
+    {
+        if (string.IsNullOrWhiteSpace(uri))
+        {
+            return string.Empty;
+        }
+
+        if (PSResourceRepositoryStore.TryNormalizeUriForComparison(uri, out _, out bool isFile) && isFile)
+        {
+            return string.Empty;
+        }
+
+        if (!Uri.TryCreate(uri.Trim(), UriKind.Absolute, out Uri? parsed)
+            || (!string.Equals(parsed.Scheme, Uri.UriSchemeHttps, StringComparison.OrdinalIgnoreCase)
+                && !string.Equals(parsed.Scheme, Uri.UriSchemeHttp, StringComparison.OrdinalIgnoreCase)))
+        {
+            return string.Empty;
+        }
+
+        string host = parsed.Host.TrimEnd('.');
+        if (string.Equals(host, "pkgs.dev.azure.com", StringComparison.OrdinalIgnoreCase)
+            || (host.EndsWith(".pkgs.visualstudio.com", StringComparison.OrdinalIgnoreCase)
+                && host.Length > ".pkgs.visualstudio.com".Length))
+        {
+            return "AzArtifacts";
+        }
+
+        return string.Empty;
+    }
 
     private static string InferApiVersion(string uri)
     {
