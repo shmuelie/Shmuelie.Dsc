@@ -128,7 +128,7 @@ internal sealed class VsExtensionHandler(
     }
 
     internal static string? FindInstalledExtensionVersion(
-        VsSettingsHandler.VsInstanceInfo instance,
+        VsWhereHelper.VsInstanceInfo instance,
         string localAppDataDir,
         string extensionId)
     {
@@ -185,7 +185,7 @@ internal sealed class VsExtensionHandler(
         VisualStudioHostFactory.EnsureWindows(platform, ResourceType);
         ValidateInput(desired);
 
-        VsSettingsHandler.VsInstanceInfo? instance = await ResolveInstanceAsync(desired, cancellationToken).ConfigureAwait(false);
+        VsWhereHelper.VsInstanceInfo? instance = await ResolveInstanceAsync(desired, cancellationToken).ConfigureAwait(false);
         if (instance is null)
         {
             await context.TraceAsync(DscMessageLevel.Information, "Target Visual Studio instance was not found via vswhere; reporting _exist=false.", cancellationToken).ConfigureAwait(false);
@@ -248,7 +248,7 @@ internal sealed class VsExtensionHandler(
             return new DscResourceSetResult<VsExtensionProperties>(test.ActualState, simulated, ["_exist"]);
         }
 
-        VsSettingsHandler.VsInstanceInfo instance = await ResolveInstanceAsync(desired, cancellationToken).ConfigureAwait(false)
+        VsWhereHelper.VsInstanceInfo instance = await ResolveInstanceAsync(desired, cancellationToken).ConfigureAwait(false)
             ?? throw new InvalidOperationException("No matching Visual Studio installation was found via vswhere.exe.");
 
         string vsixInstaller = ResolveVsixInstallerPath(instance);
@@ -278,7 +278,7 @@ internal sealed class VsExtensionHandler(
             return;
         }
 
-        VsSettingsHandler.VsInstanceInfo instance = await ResolveInstanceAsync(desired, cancellationToken).ConfigureAwait(false)
+        VsWhereHelper.VsInstanceInfo instance = await ResolveInstanceAsync(desired, cancellationToken).ConfigureAwait(false)
             ?? throw new InvalidOperationException("No matching Visual Studio installation was found via vswhere.exe.");
 
         string vsixInstaller = ResolveVsixInstallerPath(instance);
@@ -451,7 +451,7 @@ internal sealed class VsExtensionHandler(
         await src.CopyToAsync(dst, cancellationToken).ConfigureAwait(false);
     }
 
-    private async Task<VsSettingsHandler.VsInstanceInfo?> ResolveInstanceAsync(
+    private async Task<VsWhereHelper.VsInstanceInfo?> ResolveInstanceAsync(
         VsExtensionProperties desired,
         CancellationToken cancellationToken)
     {
@@ -488,7 +488,7 @@ internal sealed class VsExtensionHandler(
         return SelectNewestInstance(result.StandardOutput);
     }
 
-    private static VsSettingsHandler.VsInstanceInfo? SelectNewestInstance(string vsWhereJson)
+    private static VsWhereHelper.VsInstanceInfo? SelectNewestInstance(string vsWhereJson)
     {
         string clean = DscToolProcessRunner.StripAnsiSequences(vsWhereJson).Trim();
         if (clean.Length == 0)
@@ -502,7 +502,7 @@ internal sealed class VsExtensionHandler(
             return null;
         }
 
-        List<VsSettingsHandler.VsInstanceInfo> all = [];
+        List<VsWhereHelper.VsInstanceInfo> all = [];
         foreach (JsonElement inst in doc.RootElement.EnumerateArray())
         {
             if (inst.ValueKind != JsonValueKind.Object)
@@ -526,7 +526,7 @@ internal sealed class VsExtensionHandler(
             bool isLaunchable = !inst.TryGetProperty("isLaunchable", out JsonElement launchEl) || launchEl.ValueKind != JsonValueKind.False;
             bool isReboot = inst.TryGetProperty("isRebootRequired", out JsonElement rebEl) && rebEl.ValueKind == JsonValueKind.True;
 
-            all.Add(new VsSettingsHandler.VsInstanceInfo(instanceId, installPath, ver, channel, productPath, isComplete, isLaunchable, isReboot));
+            all.Add(new VsWhereHelper.VsInstanceInfo(instanceId, installPath, ver, channel, productPath, isComplete, isLaunchable, isReboot));
         }
 
         return all.Count == 0
@@ -536,7 +536,7 @@ internal sealed class VsExtensionHandler(
                 .First();
     }
 
-    private static string ResolveVsixInstallerPath(VsSettingsHandler.VsInstanceInfo instance) =>
+    private static string ResolveVsixInstallerPath(VsWhereHelper.VsInstanceInfo instance) =>
         Path.Combine(instance.InstallationPath, "Common7", "IDE", "VSIXInstaller.exe");
 
     private static VsExtensionProperties CreateAbsentState(VsExtensionProperties desired) =>

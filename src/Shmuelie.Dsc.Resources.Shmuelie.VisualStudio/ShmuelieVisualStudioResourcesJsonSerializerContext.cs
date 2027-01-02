@@ -21,4 +21,7 @@ namespace Shmuelie.Dsc.Resources.Shmuelie.VisualStudio;
 [JsonSerializable(typeof(VsComponentsResource))]
 [JsonSerializable(typeof(VsComponentsProperties))]
 [JsonSerializable(typeof(DscTypedConfigurationDocument<VsComponentsResource>))]
+[JsonSerializable(typeof(VsInstanceResource))]
+[JsonSerializable(typeof(VsInstanceProperties))]
+[JsonSerializable(typeof(DscTypedConfigurationDocument<VsInstanceResource>))]
 public sealed partial class ShmuelieVisualStudioResourcesJsonSerializerContext : JsonSerializerContext;

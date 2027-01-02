@@ -184,6 +184,17 @@ VsComponentsResource shmuelieVsComp = new()
     Properties = new VsComponentsProperties { ChannelId = "18", Components = ["Microsoft.VisualStudio.Workload.ManagedDesktop"] }
 };
 
+VsInstanceResource shmuelieVsInstance = new()
+{
+    Name = "VsInstance",
+    Properties = new VsInstanceProperties
+    {
+        ProductId = "Microsoft.VisualStudio.Product.Enterprise",
+        ChannelId = "VisualStudio.18.Canary",
+        ChannelUri = "https://example.org/vs/channel"
+    }
+};
+
 DscConfigurationDocument doc = new()
 {
     Schema = schema,
@@ -211,7 +222,8 @@ DscConfigurationDocument doc = new()
         DscConfigurationResource.FromResource(shmuelieGitHubConfig, ShmuelieGitHubResourcesJsonSerializerContext.Default.GitHubCliConfigResource),
         DscConfigurationResource.FromResource(shmuelieCopilotConfig, ShmuelieCopilotResourcesJsonSerializerContext.Default.CopilotConfigResource),
         DscConfigurationResource.FromResource(shmuelieNpmPkg, ShmuelieNpmResourcesJsonSerializerContext.Default.NpmPackageResource),
-        DscConfigurationResource.FromResource(shmuelieVsComp, ShmuelieVisualStudioResourcesJsonSerializerContext.Default.VsComponentsResource)
+        DscConfigurationResource.FromResource(shmuelieVsComp, ShmuelieVisualStudioResourcesJsonSerializerContext.Default.VsComponentsResource),
+        DscConfigurationResource.FromResource(shmuelieVsInstance, ShmuelieVisualStudioResourcesJsonSerializerContext.Default.VsInstanceResource)
     ]
 };
 
@@ -222,12 +234,12 @@ DscExportSelectionResult match = DscExportMatcher.SelectBestMatch(
     doc,
     [new DscExportCandidate("self", reparsed)]);
 
-if (match.BestMatch.Score < 0.999 || match.BestMatch.MatchedResourceCount != 23)
+if (match.BestMatch.Score < 0.999 || match.BestMatch.MatchedResourceCount != 24)
 {
-    throw new InvalidOperationException($"Expected perfect 23-resource match, got score={match.BestMatch.Score}, matched={match.BestMatch.MatchedResourceCount}.");
+    throw new InvalidOperationException($"Expected perfect 24-resource match, got score={match.BestMatch.Score}, matched={match.BestMatch.MatchedResourceCount}.");
 }
 
-Console.WriteLine($"Package smoke passed: {match.BestMatch.MatchedResourceCount}/23 resources matched (score {match.BestMatch.Score:F4}).");
+Console.WriteLine($"Package smoke passed: {match.BestMatch.MatchedResourceCount}/24 resources matched (score {match.BestMatch.Score:F4}).");
 
 DscCliClient cli = new(
     new DscCliOptions { ExecutablePath = "dsc", TraceLevel = DscTraceLevel.Warn },
