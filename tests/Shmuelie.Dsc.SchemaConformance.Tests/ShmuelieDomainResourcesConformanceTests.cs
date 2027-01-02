@@ -38,7 +38,59 @@ public sealed class ShmuelieDomainResourcesConformanceTests
     private const string DocumentSchemaUri = "https://aka.ms/dsc/schemas/v3/bundled/config/document.json";
 
     [Fact]
-    public async Task AllTwentyTwoResources_ManifestsAndSchemas_AreCompleteAndDsc33Conformant()
+    public void TextFile_TypedDocumentAndProperties_ConformAndRoundTripWithoutReflection()
+    {
+        TextFileProperties properties = new()
+        {
+            Path = "app.conf",
+            KnownFolder = "MyDocuments",
+            Content = "enabled=true\n",
+            IgnoreLineEndings = true,
+            LineEnding = "CrLf",
+            BackupExisting = true,
+            ReplaceSymlink = false,
+            Exist = true,
+            ResolvedPath = @"C:\Documents\app.conf",
+            IsSymbolicLink = false,
+            ContentSha256 = "012345",
+            InSync = true
+        };
+        TextFileResource resource = new() { Name = "ManagedConfig", Properties = properties };
+        DscTypedConfigurationDocument<TextFileResource> document = new()
+        {
+            Schema = DocumentSchemaUri,
+            Resources = [resource]
+        };
+        var context = ShmuelieFileSystemResourcesJsonSerializerContext.Default;
+        string json = JsonSerializer.Serialize(document, context.DscTypedConfigurationDocumentTextFileResource);
+        SchemaValidator.AssertValid(SchemaValidator.LoadSchema("bundled/config/document.json"), json, "TextFile typed document");
+        Assert.Equal(document, JsonSerializer.Deserialize(json, context.DscTypedConfigurationDocumentTextFileResource));
+
+        string resourceJson = JsonSerializer.Serialize(resource, context.TextFileResource);
+        Assert.Equal(resource, JsonSerializer.Deserialize(resourceJson, context.TextFileResource));
+        string propertiesJson = JsonSerializer.Serialize(properties, context.TextFileProperties);
+        TextFileProperties? roundTrip = JsonSerializer.Deserialize(propertiesJson, context.TextFileProperties);
+        Assert.Equal(properties, roundTrip);
+        Assert.Equal(properties.GetHashCode(), roundTrip!.GetHashCode());
+
+        JsonSchema schema = SchemaValidator.LoadSchemaFromText(TextFileProperties.JsonSchema);
+        SchemaValidator.AssertValid(schema, propertiesJson, "TextFile properties");
+        SchemaValidator.AssertInvalid(schema, """{"path":"app.conf","content":"text","unknown":true}""", "TextFile unknown property");
+        SchemaValidator.AssertInvalid(schema, """{"path":"app.conf","knownFolder":"Unknown"}""", "TextFile invalid known folder");
+        SchemaValidator.AssertInvalid(schema, """{"path":"app.conf","lineEnding":"Unknown"}""", "TextFile invalid line ending");
+        SchemaValidator.AssertInvalid(schema, """{"content":"text"}""", "TextFile missing path");
+
+        using JsonDocument schemaDocument = JsonDocument.Parse(TextFileProperties.JsonSchema);
+        JsonElement schemaProperties = schemaDocument.RootElement.GetProperty("properties"u8);
+        Assert.False(schemaDocument.RootElement.GetProperty("additionalProperties"u8).GetBoolean());
+        foreach (string readOnly in new[] { "resolvedPath", "isSymbolicLink", "contentSha256", "inSync" })
+        {
+            Assert.True(schemaProperties.GetProperty(readOnly).GetProperty("readOnly"u8).GetBoolean());
+        }
+    }
+
+    [Fact]
+    public async Task AllFortyOneResources_ManifestsAndSchemas_AreCompleteAndDsc33Conformant()
     {
         JsonSchema dsc33ManifestSchema = SchemaValidator.LoadSchema("bundled/resource/manifest.json");
         DscResourceHost[] hosts =
@@ -188,11 +240,11 @@ public sealed class ShmuelieDomainResourcesConformanceTests
             }
         }
 
-        Assert.Equal(40, resourceTypes.Count);
+        Assert.Equal(41, resourceTypes.Count);
     }
 
     [Fact]
-    public async Task AllThirtyThreeProviderModels_ConformToEmittedResourceSchemas_AndRejectUnknownProperties()
+    public async Task AllFortyOneProviderModels_ConformToEmittedResourceSchemas_AndRejectUnknownProperties()
     {
         DscResourceHost fsHost = FileSystemProgram.CreateHost();
         DscResourceHost devHost = DevToolsHostFactory.Create();
@@ -211,7 +263,7 @@ public sealed class ShmuelieDomainResourcesConformanceTests
 
         (DscResourceHost Host, string Command, string ValidJson, string InvalidJson)[] cases =
         [
-            // FileSystem (3)
+            // FileSystem (4)
             (fsHost, "directory",
                 JsonSerializer.Serialize(new DirectoryProperties { Path = "/tmp/dir", Ensure = true, Exists = true }, ShmuelieFileSystemResourcesJsonSerializerContext.Default.DirectoryProperties),
                 """{"path":"/tmp/dir","unknownProp":true}"""),
@@ -221,6 +273,9 @@ public sealed class ShmuelieDomainResourcesConformanceTests
             (fsHost, "symbolic-link",
                 JsonSerializer.Serialize(new SymbolicLinkProperties { Path = "/tmp/link", Target = "/tmp/target", BackupExisting = true }, ShmuelieFileSystemResourcesJsonSerializerContext.Default.SymbolicLinkProperties),
                 """{"path":"/tmp/link","extra":1}"""),
+            (fsHost, "text-file",
+                JsonSerializer.Serialize(new TextFileProperties { Path = "app.txt", KnownFolder = "MyDocuments", Content = "inline", IgnoreLineEndings = true, LineEnding = "Lf", BackupExisting = true, ReplaceSymlink = true, Exist = true, ResolvedPath = @"C:\Documents\app.txt", IsSymbolicLink = false, ContentSha256 = "hash", InSync = true }, ShmuelieFileSystemResourcesJsonSerializerContext.Default.TextFileProperties),
+                """{"path":"app.txt","unknownProp":true}"""),
 
             // Copilot (3)
             (copilotHost, "copilot-plugin",
@@ -360,7 +415,7 @@ public sealed class ShmuelieDomainResourcesConformanceTests
                 """{"installDirectory":"","unknownProp":true}"""),
         ];
 
-        Assert.Equal(40, cases.Length);
+        Assert.Equal(41, cases.Length);
 
         foreach ((DscResourceHost host, string command, string validJson, string invalidJson) in cases)
         {
@@ -380,7 +435,7 @@ public sealed class ShmuelieDomainResourcesConformanceTests
     }
 
     [Fact]
-    public void ConfigurationDocumentWithAllTwentyTwoResources_ConformsToDscDocumentSchema()
+    public void ConfigurationDocumentWithAllFortyOneResources_ConformsToDscDocumentSchema()
     {
         DscConfigurationDocument doc = new()
         {
@@ -390,6 +445,7 @@ public sealed class ShmuelieDomainResourcesConformanceTests
                 DscConfigurationResource.FromResource(new DirectoryResource { Name = "r01", Properties = new DirectoryProperties { Path = "/tmp/d", Ensure = true } }, ShmuelieFileSystemResourcesJsonSerializerContext.Default.DirectoryResource),
                 DscConfigurationResource.FromResource(new FileCopyResource { Name = "r02", Properties = new FileCopyProperties { Destination = "/tmp/b", Source = "/tmp/a" } }, ShmuelieFileSystemResourcesJsonSerializerContext.Default.FileCopyResource),
                 DscConfigurationResource.FromResource(new SymbolicLinkResource { Name = "r03", Properties = new SymbolicLinkProperties { Path = "/tmp/l", Target = "/tmp/b" } }, ShmuelieFileSystemResourcesJsonSerializerContext.Default.SymbolicLinkResource),
+                DscConfigurationResource.FromResource(new TextFileResource { Name = "r41", Properties = new TextFileProperties { Path = "app.txt", KnownFolder = "MyDocuments", Content = "inline" } }, ShmuelieFileSystemResourcesJsonSerializerContext.Default.TextFileResource),
                 DscConfigurationResource.FromResource(new CopilotPluginResource { Name = "r04", Properties = new CopilotPluginProperties { Source = "shmuelie/demo" } }, ShmuelieCopilotResourcesJsonSerializerContext.Default.CopilotPluginResource),
                 DscConfigurationResource.FromResource(new CopilotMarketplaceResource { Name = "r05", Properties = new CopilotMarketplaceProperties { Name = "skills", Repository = "shmuelie/skills" } }, ShmuelieCopilotResourcesJsonSerializerContext.Default.CopilotMarketplaceResource),
                 DscConfigurationResource.FromResource(new UvToolResource { Name = "r06", Properties = new UvToolProperties { Name = "ruff" } }, ShmueliePythonResourcesJsonSerializerContext.Default.UvToolResource),
@@ -432,11 +488,11 @@ public sealed class ShmuelieDomainResourcesConformanceTests
 
         string json = JsonSerializer.Serialize(doc, DscJsonSerializerContext.Default.DscConfigurationDocument);
         JsonSchema docSchema = SchemaValidator.LoadSchema("bundled/config/document.json");
-        SchemaValidator.AssertValid(docSchema, json, "ConfigurationDocument with all 33 Shmuelie.Dsc domain resources");
+        SchemaValidator.AssertValid(docSchema, json, "ConfigurationDocument with all 41 Shmuelie.Dsc domain resources");
     }
 
     [Fact]
-    public async Task AllThirtyThreeResources_AbsentStateGetAndTest_ConformToEmittedSchemas()
+    public async Task AllFortyOneResources_AbsentStateGetAndTest_ConformToEmittedSchemas()
     {
         string tempRoot = Path.Combine(Path.GetTempPath(), "shmuelie-dsc-absent-check-" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(tempRoot);
@@ -489,13 +545,15 @@ public sealed class ShmuelieDomainResourcesConformanceTests
 
             (DscResourceHost Host, string Command, string InputJson)[] cases =
             [
-                // FileSystem (3)
+                // FileSystem (4)
                 (fsHost, "directory",
                     JsonSerializer.Serialize(new DirectoryProperties { Path = Path.Combine(tempRoot, "missing-dir"), Ensure = true }, ShmuelieFileSystemResourcesJsonSerializerContext.Default.DirectoryProperties)),
                 (fsHost, "file-copy",
                     JsonSerializer.Serialize(new FileCopyProperties { Destination = Path.Combine(tempRoot, "missing-dest.txt"), Source = sampleText }, ShmuelieFileSystemResourcesJsonSerializerContext.Default.FileCopyProperties)),
                 (fsHost, "symbolic-link",
                     JsonSerializer.Serialize(new SymbolicLinkProperties { Path = Path.Combine(tempRoot, "missing-link"), Target = sampleText }, ShmuelieFileSystemResourcesJsonSerializerContext.Default.SymbolicLinkProperties)),
+                (fsHost, "text-file",
+                    JsonSerializer.Serialize(new TextFileProperties { Path = Path.Combine(tempRoot, "missing-text.txt"), Content = "inline" }, ShmuelieFileSystemResourcesJsonSerializerContext.Default.TextFileProperties)),
 
                 // Copilot (3)
                 (copilotHost, "copilot-plugin",
@@ -598,7 +656,7 @@ public sealed class ShmuelieDomainResourcesConformanceTests
                     JsonSerializer.Serialize(new ChocoInstallerProperties(), ShmuelieChocolateyResourcesJsonSerializerContext.Default.ChocoInstallerProperties)),
             ];
 
-            Assert.Equal(40, cases.Length);
+            Assert.Equal(41, cases.Length);
 
             foreach ((DscResourceHost host, string command, string inputJson) in cases)
             {

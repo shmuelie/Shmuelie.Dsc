@@ -17,8 +17,8 @@
     <IncludeSymbols>false</IncludeSymbols>
     <EnablePackageValidation>false</EnablePackageValidation>
     <EnablePublicApiTracking>false</EnablePublicApiTracking>
-    <Description>Cross-platform, NativeAOT-compatible .NET tool hosting Shmuelie.Dsc.FileSystem DSC v3 resources (Directory, FileCopy, SymbolicLink) over both CLI and JSON-RPC 2.0.</Description>
-    <PackageTags>$(PackageTags);dotnet-tool;FileSystem;Directory;FileCopy;SymbolicLink;JsonRpc</PackageTags>
+    <Description>Cross-platform, NativeAOT-compatible .NET tool hosting Shmuelie.Dsc.FileSystem DSC v3 resources (Directory, FileCopy, SymbolicLink, TextFile) over both CLI and JSON-RPC 2.0.</Description>
+    <PackageTags>$(PackageTags);dotnet-tool;FileSystem;Directory;FileCopy;SymbolicLink;TextFile;JsonRpc</PackageTags>
   </PropertyGroup>
 
   <ItemGroup>

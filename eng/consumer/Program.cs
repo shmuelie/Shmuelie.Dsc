@@ -106,6 +106,12 @@ DirectoryResource shmuelieDir = new()
     Properties = new DirectoryProperties { Path = "/tmp/workspace", Ensure = true }
 };
 
+TextFileResource shmuelieText = new()
+{
+    Name = "ManagedConfig",
+    Properties = new TextFileProperties { Path = "app.conf", KnownFolder = "MyDocuments", Content = "ok=true\n", LineEnding = "CrLf", BackupExisting = true }
+};
+
 NuGetSourceResource nugetSource = new()
 {
     Name = "NuGetOrg",
@@ -199,6 +205,7 @@ DscConfigurationDocument doc = new()
         DscConfigurationResource.FromResource(updates, WindowsUpdateResourcesJsonSerializerContext.Default.UpdateListResource),
         DscConfigurationResource.FromResource(explorer, WindowsDeveloperResourcesJsonSerializerContext.Default.WindowsExplorerResource),
         DscConfigurationResource.FromResource(shmuelieDir, ShmuelieFileSystemResourcesJsonSerializerContext.Default.DirectoryResource),
+        DscConfigurationResource.FromResource(shmuelieText, ShmuelieFileSystemResourcesJsonSerializerContext.Default.TextFileResource),
         DscConfigurationResource.FromResource(nugetSource, ShmuelieDevToolsResourcesJsonSerializerContext.Default.NuGetSourceResource),
         DscConfigurationResource.FromResource(uvTool, ShmueliePythonResourcesJsonSerializerContext.Default.UvToolResource),
         DscConfigurationResource.FromResource(regJson, ShmuelieWindowsResourcesJsonSerializerContext.Default.RegistryJsonStringResource),
@@ -222,12 +229,12 @@ DscExportSelectionResult match = DscExportMatcher.SelectBestMatch(
     doc,
     [new DscExportCandidate("self", reparsed)]);
 
-if (match.BestMatch.Score < 0.999 || match.BestMatch.MatchedResourceCount != 23)
+if (match.BestMatch.Score < 0.999 || match.BestMatch.MatchedResourceCount != 24)
 {
-    throw new InvalidOperationException($"Expected perfect 23-resource match, got score={match.BestMatch.Score}, matched={match.BestMatch.MatchedResourceCount}.");
+    throw new InvalidOperationException($"Expected perfect 24-resource match, got score={match.BestMatch.Score}, matched={match.BestMatch.MatchedResourceCount}.");
 }
 
-Console.WriteLine($"Package smoke passed: {match.BestMatch.MatchedResourceCount}/23 resources matched (score {match.BestMatch.Score:F4}).");
+Console.WriteLine($"Package smoke passed: {match.BestMatch.MatchedResourceCount}/24 resources matched (score {match.BestMatch.Score:F4}).");
 
 DscCliClient cli = new(
     new DscCliOptions { ExecutablePath = "dsc", TraceLevel = DscTraceLevel.Warn },
@@ -285,7 +292,8 @@ if (hostExit != 0
 }
 
 if (!SmokeSchemaModel.JsonSchema.Contains("\"smokeName\"", StringComparison.Ordinal)
-    || !DirectoryProperties.JsonSchema.Contains("\"path\"", StringComparison.Ordinal))
+    || !DirectoryProperties.JsonSchema.Contains("\"path\"", StringComparison.Ordinal)
+    || !TextFileProperties.JsonSchema.Contains("\"knownFolder\"", StringComparison.Ordinal))
 {
     throw new InvalidOperationException("Shmuelie.Dsc.SchemaGen smoke check failed.");
 }
