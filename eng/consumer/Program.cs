@@ -187,6 +187,35 @@ VsComponentsResource shmuelieVsComp = new()
     Properties = new VsComponentsProperties { ChannelId = "18", Components = ["Microsoft.VisualStudio.Workload.ManagedDesktop"] }
 };
 
+VsInstanceResource shmuelieVsInstance = new()
+{
+    Name = "VsInstance",
+    Properties = new VsInstanceProperties
+    {
+        ProductId = "Microsoft.VisualStudio.Product.Enterprise",
+        ChannelId = "VisualStudio.18.Canary",
+        ChannelUri = "https://example.org/vs/channel"
+    }
+};
+
+VsExtensionListResource shmuelieVsExtensions = new()
+{
+    Name = "VsExtensions",
+    Properties = new VsExtensionListProperties
+    {
+        ChannelId = "18",
+        AllInstances = true,
+        Extensions = [new() { VsixId = "Contoso.Extension", MarketplaceName = "Contoso.Sample" }]
+    }
+};
+string vsExtensionListJson = JsonSerializer.Serialize(shmuelieVsExtensions, ShmuelieVisualStudioResourcesJsonSerializerContext.Default.VsExtensionListResource);
+using JsonDocument vsExtensionListSchema = JsonDocument.Parse(VsExtensionListProperties.JsonSchema);
+if (JsonSerializer.Deserialize(vsExtensionListJson, ShmuelieVisualStudioResourcesJsonSerializerContext.Default.VsExtensionListResource) != shmuelieVsExtensions
+    || vsExtensionListSchema.RootElement.GetProperty("additionalProperties").GetBoolean())
+{
+    throw new InvalidOperationException("Visual Studio extension-list model smoke check failed.");
+}
+
 DscConfigurationDocument doc = new()
 {
     Schema = schema,
@@ -214,7 +243,9 @@ DscConfigurationDocument doc = new()
         DscConfigurationResource.FromResource(shmuelieGitHubConfig, ShmuelieGitHubResourcesJsonSerializerContext.Default.GitHubCliConfigResource),
         DscConfigurationResource.FromResource(shmuelieCopilotConfig, ShmuelieCopilotResourcesJsonSerializerContext.Default.CopilotConfigResource),
         DscConfigurationResource.FromResource(shmuelieNpmPkg, ShmuelieNpmResourcesJsonSerializerContext.Default.NpmPackageResource),
-        DscConfigurationResource.FromResource(shmuelieVsComp, ShmuelieVisualStudioResourcesJsonSerializerContext.Default.VsComponentsResource)
+        DscConfigurationResource.FromResource(shmuelieVsComp, ShmuelieVisualStudioResourcesJsonSerializerContext.Default.VsComponentsResource),
+        DscConfigurationResource.FromResource(shmuelieVsInstance, ShmuelieVisualStudioResourcesJsonSerializerContext.Default.VsInstanceResource),
+        DscConfigurationResource.FromResource(shmuelieVsExtensions, ShmuelieVisualStudioResourcesJsonSerializerContext.Default.VsExtensionListResource)
     ]
 };
 
@@ -225,12 +256,12 @@ DscExportSelectionResult match = DscExportMatcher.SelectBestMatch(
     doc,
     [new DscExportCandidate("self", reparsed)]);
 
-if (match.BestMatch.Score < 0.999 || match.BestMatch.MatchedResourceCount != 23)
+if (match.BestMatch.Score < 0.999 || match.BestMatch.MatchedResourceCount != 25)
 {
-    throw new InvalidOperationException($"Expected perfect 23-resource match, got score={match.BestMatch.Score}, matched={match.BestMatch.MatchedResourceCount}.");
+    throw new InvalidOperationException($"Expected perfect 25-resource match, got score={match.BestMatch.Score}, matched={match.BestMatch.MatchedResourceCount}.");
 }
 
-Console.WriteLine($"Package smoke passed: {match.BestMatch.MatchedResourceCount}/23 resources matched (score {match.BestMatch.Score:F4}).");
+Console.WriteLine($"Package smoke passed: {match.BestMatch.MatchedResourceCount}/25 resources matched (score {match.BestMatch.Score:F4}).");
 
 DscCliClient cli = new(
     new DscCliOptions { ExecutablePath = "dsc", TraceLevel = DscTraceLevel.Warn },

@@ -38,7 +38,7 @@ public sealed class ShmuelieDomainResourcesConformanceTests
     private const string DocumentSchemaUri = "https://aka.ms/dsc/schemas/v3/bundled/config/document.json";
 
     [Fact]
-    public async Task AllTwentyTwoResources_ManifestsAndSchemas_AreCompleteAndDsc33Conformant()
+    public async Task AllFortyTwoResources_ManifestsAndSchemas_AreCompleteAndDsc33Conformant()
     {
         JsonSchema dsc33ManifestSchema = SchemaValidator.LoadSchema("bundled/resource/manifest.json");
         DscResourceHost[] hosts =
@@ -188,11 +188,11 @@ public sealed class ShmuelieDomainResourcesConformanceTests
             }
         }
 
-        Assert.Equal(40, resourceTypes.Count);
+        Assert.Equal(42, resourceTypes.Count);
     }
 
     [Fact]
-    public async Task AllThirtyThreeProviderModels_ConformToEmittedResourceSchemas_AndRejectUnknownProperties()
+    public async Task AllFortyTwoProviderModels_ConformToEmittedResourceSchemas_AndRejectUnknownProperties()
     {
         DscResourceHost fsHost = FileSystemProgram.CreateHost();
         DscResourceHost devHost = DevToolsHostFactory.Create();
@@ -309,16 +309,22 @@ public sealed class ShmuelieDomainResourcesConformanceTests
                 JsonSerializer.Serialize(new DevDriveFiltersProperties { DriveLetter = "D", Filters = ["PrjFlt"], Mode = "Merge", AllowedFilters = ["PrjFlt"] }, ShmuelieWindowsResourcesJsonSerializerContext.Default.DevDriveFiltersProperties),
                 """{"filters":[],"mode":"Merge"}"""),
 
-            // VisualStudio (3)
+            // VisualStudio (5)
             (vsHost, "vs-settings",
                 JsonSerializer.Serialize(new VsSettingsProperties { ProductId = "Microsoft.VisualStudio.Product.Enterprise", ChannelId = "18", SettingsFile = "vs.vssettings", TimeoutSeconds = 180, LocalAppDataDir = @"C:\Temp", InSync = true }, ShmuelieVisualStudioResourcesJsonSerializerContext.Default.VsSettingsProperties),
                 """{"productId":"P","channelId":"18","settingsFile":"vs.vssettings","timeoutSeconds":0}"""),
             (vsHost, "vs-extension",
                 JsonSerializer.Serialize(new VsExtensionProperties { ExtensionId = "Contoso.Ext", ChannelId = "18", Exist = true, InstalledVersion = "1.0.0" }, ShmuelieVisualStudioResourcesJsonSerializerContext.Default.VsExtensionProperties),
                 """{"extensionId":""}"""),
+            (vsHost, "vs-extension-list",
+                JsonSerializer.Serialize(new VsExtensionListProperties { Extensions = [new() { VsixId = "Contoso.Ext" }], ChannelId = "18", AllInstances = true, TargetInstanceIds = ["release", "canary"], MissingExtensions = [], InstalledCount = 2 }, ShmuelieVisualStudioResourcesJsonSerializerContext.Default.VsExtensionListProperties),
+                """{"extensions":[{"vsixId":""}]}"""),
             (vsHost, "vs-components",
                 JsonSerializer.Serialize(new VsComponentsProperties { ProductId = "Microsoft.VisualStudio.Product.Enterprise", ChannelId = "18", Components = ["Microsoft.VisualStudio.Workload.ManagedDesktop"], IncludeRecommended = true, IncludeOptional = false, Configured = true, MissingComponents = [] }, ShmuelieVisualStudioResourcesJsonSerializerContext.Default.VsComponentsProperties),
                 """{"components":[],"timeoutSeconds":0}"""),
+            (vsHost, "vs-instance",
+                JsonSerializer.Serialize(new VsInstanceProperties { ProductId = "Microsoft.VisualStudio.Product.Enterprise", ChannelId = "VisualStudio.18.Canary", ChannelUri = "https://example.org/channel", Exist = true, InstanceId = "abc123", InstallationPath = @"C:\VS", InstallationVersion = "18.0.1.0" }, ShmuelieVisualStudioResourcesJsonSerializerContext.Default.VsInstanceProperties),
+                """{"productId":"P","channelId":"VisualStudio.18.Canary","unknownProp":true}"""),
 
             // Store (2)
             (storeHost, "app",
@@ -360,7 +366,7 @@ public sealed class ShmuelieDomainResourcesConformanceTests
                 """{"installDirectory":"","unknownProp":true}"""),
         ];
 
-        Assert.Equal(40, cases.Length);
+        Assert.Equal(42, cases.Length);
 
         foreach ((DscResourceHost host, string command, string validJson, string invalidJson) in cases)
         {
@@ -380,7 +386,7 @@ public sealed class ShmuelieDomainResourcesConformanceTests
     }
 
     [Fact]
-    public void ConfigurationDocumentWithAllTwentyTwoResources_ConformsToDscDocumentSchema()
+    public void ConfigurationDocumentWithAllFortyTwoResources_ConformsToDscDocumentSchema()
     {
         DscConfigurationDocument doc = new()
         {
@@ -415,6 +421,8 @@ public sealed class ShmuelieDomainResourcesConformanceTests
                 DscConfigurationResource.FromResource(new DevDriveFiltersResource { Name = "r26", Properties = new DevDriveFiltersProperties { DriveLetter = "D", Filters = ["PrjFlt"] } }, ShmuelieWindowsResourcesJsonSerializerContext.Default.DevDriveFiltersResource),
                 DscConfigurationResource.FromResource(new VsExtensionResource { Name = "r27", Properties = new VsExtensionProperties { ExtensionId = "Contoso.Ext", ChannelId = "18" } }, ShmuelieVisualStudioResourcesJsonSerializerContext.Default.VsExtensionResource),
                 DscConfigurationResource.FromResource(new VsComponentsResource { Name = "r39", Properties = new VsComponentsProperties { ChannelId = "18", Components = ["Microsoft.VisualStudio.Workload.ManagedDesktop"] } }, ShmuelieVisualStudioResourcesJsonSerializerContext.Default.VsComponentsResource),
+                DscConfigurationResource.FromResource(new VsInstanceResource { Name = "r41", Properties = new VsInstanceProperties { ProductId = "Microsoft.VisualStudio.Product.Enterprise", ChannelId = "VisualStudio.18.Canary" } }, ShmuelieVisualStudioResourcesJsonSerializerContext.Default.VsInstanceResource),
+                DscConfigurationResource.FromResource(new VsExtensionListResource { Name = "r42", Properties = new VsExtensionListProperties { Extensions = [new() { VsixId = "Contoso.Ext" }], ChannelId = "18" } }, ShmuelieVisualStudioResourcesJsonSerializerContext.Default.VsExtensionListResource),
                 DscConfigurationResource.FromResource(new StoreAppResource { Name = "r28", Properties = new StoreAppProperties { Product = "9N0DX20HK701" } }, ShmuelieStoreResourcesJsonSerializerContext.Default.StoreAppResource),
                 DscConfigurationResource.FromResource(new StoreAppUpdatesResource { Name = "r29", Properties = new StoreAppUpdatesProperties { Filter = "Microsoft" } }, ShmuelieStoreResourcesJsonSerializerContext.Default.StoreAppUpdatesResource),
                 DscConfigurationResource.FromResource(new GitRepositoryResource { Name = "r30", Properties = new GitRepositoryProperties { Path = "/tmp/repo", Url = "https://github.com/shmuelie/demo.git" } }, ShmuelieGitResourcesJsonSerializerContext.Default.GitRepositoryResource),
@@ -432,11 +440,98 @@ public sealed class ShmuelieDomainResourcesConformanceTests
 
         string json = JsonSerializer.Serialize(doc, DscJsonSerializerContext.Default.DscConfigurationDocument);
         JsonSchema docSchema = SchemaValidator.LoadSchema("bundled/config/document.json");
-        SchemaValidator.AssertValid(docSchema, json, "ConfigurationDocument with all 33 Shmuelie.Dsc domain resources");
+        SchemaValidator.AssertValid(docSchema, json, "ConfigurationDocument with all 42 Shmuelie.Dsc domain resources");
     }
 
     [Fact]
-    public async Task AllThirtyThreeResources_AbsentStateGetAndTest_ConformToEmittedSchemas()
+    public void VsInstanceTypedConfiguration_ConformsToDocumentAndResourceSchemas()
+    {
+        VsInstanceProperties properties = new()
+        {
+            ProductId = "Microsoft.VisualStudio.Product.Enterprise",
+            ChannelId = "VisualStudio.18.Canary",
+            ChannelUri = "https://example.org/channel",
+            InstallChannelUri = "https://example.org/initial",
+            InstallPath = @"C:\VS\Canary",
+            VsConfigFile = "initial.vsconfig",
+            IncludeRecommended = true,
+            TimeoutSeconds = 3600,
+            Exist = true,
+            InstanceId = "abc123",
+            InstallationPath = @"C:\VS\Canary",
+            InstallationVersion = "18.0.100.0",
+            RestartRequired = [new DscRestartRequired { System = "PC" }],
+        };
+        DscTypedConfigurationDocument<VsInstanceResource> document = new()
+        {
+            Schema = DocumentSchemaUri,
+            Resources = [new VsInstanceResource { Name = "VisualStudio", Properties = properties }],
+        };
+        string json = JsonSerializer.Serialize(document,
+            ShmuelieVisualStudioResourcesJsonSerializerContext.Default.DscTypedConfigurationDocumentVsInstanceResource);
+        SchemaValidator.AssertValid(SchemaValidator.LoadSchema("bundled/config/document.json"), json, "VsInstance typed document");
+        JsonSchema resourceSchema = SchemaValidator.LoadSchemaFromText(VsInstanceProperties.JsonSchema);
+        SchemaValidator.AssertValid(resourceSchema,
+            JsonSerializer.Serialize(properties, ShmuelieVisualStudioResourcesJsonSerializerContext.Default.VsInstanceProperties), "VsInstance properties");
+        SchemaValidator.AssertInvalid(resourceSchema, """{"productId":"P","channelId":"C","timeoutSeconds":0}""", "VsInstance timeout minimum");
+        SchemaValidator.AssertInvalid(resourceSchema, """{"productId":"P","channelId":"C","unknown":true}""", "VsInstance unknown property");
+        SchemaValidator.AssertInvalid(resourceSchema, """{"productId":"P"}""", "VsInstance required channel");
+        SchemaValidator.AssertInvalid(resourceSchema, """{"channelId":"C"}""", "VsInstance required product");
+
+        using JsonDocument schema = JsonDocument.Parse(VsInstanceProperties.JsonSchema);
+        Assert.False(schema.RootElement.GetProperty("additionalProperties"u8).GetBoolean());
+        foreach (string name in new[] { "instanceId", "installationPath", "installationVersion", "_restartRequired" })
+        {
+            Assert.True(schema.RootElement.GetProperty("properties"u8).GetProperty(name).GetProperty("readOnly"u8).GetBoolean());
+        }
+    }
+
+    [Fact]
+    public void VsExtensionListTypedConfiguration_ConformsToDocumentAndResourceSchemas()
+    {
+        VsExtensionListProperties properties = new()
+        {
+            VsextPath = "team.vsext",
+            Extensions = [new() { VsixId = "Contoso.Ext", MarketplaceName = "Contoso.Sample", VsixPath = "sample.vsix" }],
+            ProductId = "Microsoft.VisualStudio.Product.Enterprise",
+            ChannelId = "18",
+            AllInstances = true,
+            Exist = true,
+            TargetInstanceIds = ["release", "canary"],
+            MissingExtensions = [],
+            InstalledCount = 2,
+        };
+        DscTypedConfigurationDocument<VsExtensionListResource> document = new()
+        {
+            Schema = DocumentSchemaUri,
+            Resources = [new VsExtensionListResource { Name = "Extensions", Properties = properties }],
+        };
+        string json = JsonSerializer.Serialize(document,
+            ShmuelieVisualStudioResourcesJsonSerializerContext.Default.DscTypedConfigurationDocumentVsExtensionListResource);
+        SchemaValidator.AssertValid(SchemaValidator.LoadSchema("bundled/config/document.json"), json, "VsExtensionList typed document");
+        Assert.Equal(document, JsonSerializer.Deserialize(json,
+            ShmuelieVisualStudioResourcesJsonSerializerContext.Default.DscTypedConfigurationDocumentVsExtensionListResource));
+        JsonSchema resourceSchema = SchemaValidator.LoadSchemaFromText(VsExtensionListProperties.JsonSchema);
+        SchemaValidator.AssertValid(resourceSchema,
+            JsonSerializer.Serialize(properties, ShmuelieVisualStudioResourcesJsonSerializerContext.Default.VsExtensionListProperties), "VsExtensionList properties");
+        SchemaValidator.AssertInvalid(resourceSchema, """{"extensions":[{"vsixId":""}]}""", "VsExtensionList empty identity");
+        SchemaValidator.AssertInvalid(resourceSchema, """{"extensions":[{}]}""", "VsExtensionList required identity");
+        SchemaValidator.AssertInvalid(resourceSchema, """{"extensions":[{"vsixId":"A","unknown":true}]}""", "VsExtensionList unknown entry property");
+        SchemaValidator.AssertInvalid(resourceSchema, """{"unknown":true}""", "VsExtensionList unknown property");
+        using JsonDocument schema = JsonDocument.Parse(VsExtensionListProperties.JsonSchema);
+        Assert.False(schema.RootElement.GetProperty("additionalProperties"u8).GetBoolean());
+        foreach (string name in new[] { "targetInstanceIds", "missingExtensions", "installedCount" })
+        {
+            Assert.True(schema.RootElement.GetProperty("properties"u8).GetProperty(name).GetProperty("readOnly"u8).GetBoolean());
+        }
+
+        using JsonDocument extensionSchema = JsonDocument.Parse(VsExtensionProperties.JsonSchema);
+        Assert.Contains(extensionSchema.RootElement.GetProperty("required"u8).EnumerateArray(), element => element.GetString() == "extensionId");
+        Assert.True(extensionSchema.RootElement.GetProperty("properties"u8).GetProperty("installedInstances"u8).GetProperty("readOnly"u8).GetBoolean());
+    }
+
+    [Fact]
+    public async Task AllFortyTwoResources_AbsentStateGetAndTest_ConformToEmittedSchemas()
     {
         string tempRoot = Path.Combine(Path.GetTempPath(), "shmuelie-dsc-absent-check-" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(tempRoot);
@@ -559,13 +654,17 @@ public sealed class ShmuelieDomainResourcesConformanceTests
                 (winHost, "dev-drive-filters",
                     JsonSerializer.Serialize(new DevDriveFiltersProperties { DriveLetter = "D", Filters = ["PrjFlt"] }, ShmuelieWindowsResourcesJsonSerializerContext.Default.DevDriveFiltersProperties)),
 
-                // VisualStudio (3)
+                // VisualStudio (5)
                 (vsHost, "vs-settings",
                     JsonSerializer.Serialize(new VsSettingsProperties { ProductId = "Microsoft.VisualStudio.Product.Enterprise", ChannelId = "18", SettingsFile = sampleVsSettings, LocalAppDataDir = Path.Combine(tempRoot, "vs-localappdata") }, ShmuelieVisualStudioResourcesJsonSerializerContext.Default.VsSettingsProperties)),
                 (vsHost, "vs-extension",
                     JsonSerializer.Serialize(new VsExtensionProperties { ExtensionId = "Contoso.MissingExt", ChannelId = "18" }, ShmuelieVisualStudioResourcesJsonSerializerContext.Default.VsExtensionProperties)),
+                (vsHost, "vs-extension-list",
+                    JsonSerializer.Serialize(new VsExtensionListProperties { Extensions = [new() { VsixId = "Contoso.MissingExt" }], ProductId = "Shmuelie.Nonexistent.Product", ChannelId = "18" }, ShmuelieVisualStudioResourcesJsonSerializerContext.Default.VsExtensionListProperties)),
                 (vsHost, "vs-components",
                     JsonSerializer.Serialize(new VsComponentsProperties { ChannelId = "18", Components = ["Microsoft.VisualStudio.Workload.ManagedDesktop"] }, ShmuelieVisualStudioResourcesJsonSerializerContext.Default.VsComponentsProperties)),
+                (vsHost, "vs-instance",
+                    JsonSerializer.Serialize(new VsInstanceProperties { ProductId = "Shmuelie.Nonexistent.Product", ChannelId = "VisualStudio.18.Canary" }, ShmuelieVisualStudioResourcesJsonSerializerContext.Default.VsInstanceProperties)),
 
                 // Store (2)
                 (storeHost, "app",
@@ -598,7 +697,7 @@ public sealed class ShmuelieDomainResourcesConformanceTests
                     JsonSerializer.Serialize(new ChocoInstallerProperties(), ShmuelieChocolateyResourcesJsonSerializerContext.Default.ChocoInstallerProperties)),
             ];
 
-            Assert.Equal(40, cases.Length);
+            Assert.Equal(42, cases.Length);
 
             foreach ((DscResourceHost host, string command, string inputJson) in cases)
             {
@@ -721,6 +820,18 @@ public sealed class ShmuelieDomainResourcesConformanceTests
         public string? ResolveVsWherePath() => null;
 
         public string? ResolveVsInstallerPath() => null;
+
+        public string? ResolveSetupExePath() => null;
+
+        public Task WaitForActiveSetupProcessesAsync(TimeSpan timeout, CancellationToken cancellationToken) =>
+            throw new InvalidOperationException("Absent-state conformance must not wait for setup.");
+
+        public Task<DscToolProcessResult> RunSetupProcessAsync(
+            string setupExePath,
+            IReadOnlyList<string> arguments,
+            TimeSpan timeout,
+            CancellationToken cancellationToken) =>
+            throw new InvalidOperationException("Absent-state conformance must not launch setup.");
 
         public string GetVsInstancesRootPath() => Path.Combine(localAppData, "_Instances");
 
