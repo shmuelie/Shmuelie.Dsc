@@ -34,7 +34,7 @@ public sealed class VsSettingsAndTransportTests : IDisposable
         JsonSerializer.SerializeToElement(value, typeInfo);
 
     [Fact]
-    public async Task ManifestPrint_EmitsAllThreeVisualStudioResources()
+    public async Task ManifestPrint_EmitsAllFiveVisualStudioResources()
     {
         DscResourceHost host = VisualStudioHostFactory.Create(new FakeVisualStudioPlatform(false), new FakeProcessRunner());
         StringWriter stdout = new();
@@ -44,7 +44,8 @@ public sealed class VsSettingsAndTransportTests : IDisposable
 
         DscResourceManifestList? list = JsonSerializer.Deserialize(stdout.ToString(), DscJsonSerializerContext.Default.DscResourceManifestList);
         Assert.NotNull(list);
-        Assert.Equal(4, list.Resources.Count);
+        Assert.Equal(5, list.Resources.Count);
+        Assert.Contains(list.Resources, manifest => manifest.Type == VsExtensionListResource.ResourceType);
         Assert.All(list.Resources, manifest => Assert.StartsWith("Shmuelie.Dsc.VisualStudio/", manifest.Type, StringComparison.Ordinal));
     }
 

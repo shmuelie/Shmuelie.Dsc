@@ -294,6 +294,7 @@ internal static class VisualStudioHostFactory
         return new DscResourceHostBuilder(ExecutableName, version)
             .AddResource(new VsSettingsHandler(effectivePlatform, effectiveRunner, effectiveVsEnv))
             .AddResource(new VsExtensionHandler(effectivePlatform, effectiveRunner, effectiveVsEnv, httpClient))
+            .AddResource(new VsExtensionListHandler(effectivePlatform, effectiveRunner, effectiveVsEnv, httpClient))
             .AddResource(new VsComponentsHandler(effectivePlatform, effectiveRunner, effectiveVsEnv))
             .AddResource(new VsInstanceHandler(effectivePlatform, effectiveRunner, effectiveVsEnv))
             .Build();
