@@ -1,6 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <Version>1.0.0</Version>
+    <PackageValidationBaselineVersion>1.0.0</PackageValidationBaselineVersion>
     <HasShippedBaseline>false</HasShippedBaseline>
     <RootNamespace>Shmuelie.Dsc.Settings</RootNamespace>
     <Description>Trim-safe, NativeAOT-compatible atomic JSON settings storage and partial DSC resource updates.</Description>

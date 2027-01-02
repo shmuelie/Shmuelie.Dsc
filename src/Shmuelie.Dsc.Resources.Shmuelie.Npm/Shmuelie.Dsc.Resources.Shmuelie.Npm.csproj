@@ -2,6 +2,7 @@
 
   <PropertyGroup>
     <Version>1.0.0</Version>
+    <PackageValidationBaselineVersion>1.0.0</PackageValidationBaselineVersion>
     <HasShippedBaseline>false</HasShippedBaseline>
     <RootNamespace>Shmuelie.Dsc.Resources.Shmuelie.Npm</RootNamespace>
     <Description>Strongly-typed, NativeAOT-compatible .NET 10 &amp; .NET 11 DSC v3 resource models and System.Text.Json serializer context for Shmuelie.Dsc.Npm resources.</Description>
