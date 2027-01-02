@@ -1,4 +1,59 @@
 #nullable enable
+~Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.ShmuelieVisualStudioResourcesJsonSerializerContext.DscTypedConfigurationDocumentVsInstanceResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscTypedConfigurationDocument<Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsInstanceResource>>
+~Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.ShmuelieVisualStudioResourcesJsonSerializerContext.IReadOnlyListVsInstanceResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsInstanceResource>>
+~Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.ShmuelieVisualStudioResourcesJsonSerializerContext.VsInstanceProperties.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsInstanceProperties>
+~Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.ShmuelieVisualStudioResourcesJsonSerializerContext.VsInstanceResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsInstanceResource>
+const Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsInstanceResource.ResourceType = "Shmuelie.Dsc.VisualStudio/VsInstance" -> string!
+override sealed Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsInstanceResource.Equals(Shmuelie.Dsc.Json.DscConfigurationResourceBase? other) -> bool
+override Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsInstanceProperties.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsInstanceProperties.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsInstanceProperties.ToString() -> string!
+override Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsInstanceResource.<Clone>$() -> Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsInstanceResource!
+override Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsInstanceResource.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsInstanceResource.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsInstanceResource.ToString() -> string!
+Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsInstanceProperties
+Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsInstanceProperties.<Clone>$() -> Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsInstanceProperties!
+Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsInstanceProperties.ChannelId.get -> string!
+Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsInstanceProperties.ChannelId.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsInstanceProperties.ChannelUri.get -> string?
+Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsInstanceProperties.ChannelUri.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsInstanceProperties.Equals(Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsInstanceProperties? other) -> bool
+Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsInstanceProperties.Exist.get -> bool?
+Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsInstanceProperties.Exist.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsInstanceProperties.IncludeRecommended.get -> bool?
+Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsInstanceProperties.IncludeRecommended.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsInstanceProperties.InstallationPath.get -> string?
+Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsInstanceProperties.InstallationPath.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsInstanceProperties.InstallationVersion.get -> string?
+Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsInstanceProperties.InstallationVersion.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsInstanceProperties.InstallChannelUri.get -> string?
+Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsInstanceProperties.InstallChannelUri.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsInstanceProperties.InstallPath.get -> string?
+Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsInstanceProperties.InstallPath.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsInstanceProperties.InstanceId.get -> string?
+Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsInstanceProperties.InstanceId.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsInstanceProperties.ProductId.get -> string!
+Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsInstanceProperties.ProductId.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsInstanceProperties.RestartRequired.get -> System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Json.DscRestartRequired!>?
+Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsInstanceProperties.RestartRequired.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsInstanceProperties.TimeoutSeconds.get -> int?
+Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsInstanceProperties.TimeoutSeconds.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsInstanceProperties.VsConfigFile.get -> string?
+Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsInstanceProperties.VsConfigFile.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsInstanceProperties.VsInstanceProperties() -> void
+Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsInstanceResource
+Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsInstanceResource.Equals(Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsInstanceResource? other) -> bool
+Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsInstanceResource.Metadata.get -> Shmuelie.Dsc.Json.DscMetadata?
+Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsInstanceResource.Metadata.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsInstanceResource.Properties.get -> Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsInstanceProperties?
+Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsInstanceResource.Properties.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsInstanceResource.VsInstanceResource() -> void
+static Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsInstanceProperties.JsonSchema.get -> string!
+static Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsInstanceProperties.operator !=(Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsInstanceProperties? left, Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsInstanceProperties? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsInstanceProperties.operator ==(Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsInstanceProperties? left, Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsInstanceProperties? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsInstanceResource.operator !=(Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsInstanceResource? left, Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsInstanceResource? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsInstanceResource.operator ==(Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsInstanceResource? left, Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsInstanceResource? right) -> bool
 Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.ShmuelieVisualStudioResourcesJsonSerializerContext
 Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.ShmuelieVisualStudioResourcesJsonSerializerContext.ShmuelieVisualStudioResourcesJsonSerializerContext() -> void
 Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.ShmuelieVisualStudioResourcesJsonSerializerContext.ShmuelieVisualStudioResourcesJsonSerializerContext(System.Text.Json.JsonSerializerOptions! options) -> void

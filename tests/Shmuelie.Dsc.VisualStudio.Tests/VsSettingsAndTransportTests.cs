@@ -44,7 +44,7 @@ public sealed class VsSettingsAndTransportTests : IDisposable
 
         DscResourceManifestList? list = JsonSerializer.Deserialize(stdout.ToString(), DscJsonSerializerContext.Default.DscResourceManifestList);
         Assert.NotNull(list);
-        Assert.Equal(3, list.Resources.Count);
+        Assert.Equal(4, list.Resources.Count);
         Assert.All(list.Resources, manifest => Assert.StartsWith("Shmuelie.Dsc.VisualStudio/", manifest.Type, StringComparison.Ordinal));
     }
 
@@ -158,7 +158,7 @@ public sealed class VsSettingsAndTransportTests : IDisposable
             ]
             """;
 
-        VsSettingsHandler.VsInstanceInfo? preferred = VsSettingsHandler.SelectBestInstance(mixedJson, "18");
+        VsWhereHelper.VsInstanceInfo? preferred = VsSettingsHandler.SelectBestInstance(mixedJson, "18");
         Assert.NotNull(preferred);
         Assert.Equal("healthy1", preferred.InstanceId);
 

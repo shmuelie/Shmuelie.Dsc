@@ -151,7 +151,7 @@ internal sealed partial class VsComponentsHandler(
         VisualStudioHostFactory.EnsureWindows(platform, ResourceType);
         ValidatedRequest request = ValidateAndResolveRequest(desired);
 
-        (VsSettingsHandler.VsInstanceInfo? instance, HashSet<string> vsWherePackages) =
+        (VsWhereHelper.VsInstanceInfo? instance, HashSet<string> vsWherePackages) =
             await ResolveInstanceAsync(desired, cancellationToken).ConfigureAwait(false);
 
         if (instance is null)
@@ -194,7 +194,7 @@ internal sealed partial class VsComponentsHandler(
         VisualStudioHostFactory.EnsureWindows(platform, ResourceType);
         ValidatedRequest request = ValidateAndResolveRequest(desired);
 
-        (VsSettingsHandler.VsInstanceInfo? instance, HashSet<string> vsWherePackages) =
+        (VsWhereHelper.VsInstanceInfo? instance, HashSet<string> vsWherePackages) =
             await ResolveInstanceAsync(desired, cancellationToken).ConfigureAwait(false);
 
         HashSet<string> installedBefore = instance is not null
@@ -278,10 +278,10 @@ internal sealed partial class VsComponentsHandler(
         }
 
         // Re-verify post-install convergence from instance state.json (and vswhere if state.json is absent).
-        (VsSettingsHandler.VsInstanceInfo? refreshedInstance, HashSet<string> refreshedPackages) =
+        (VsWhereHelper.VsInstanceInfo? refreshedInstance, HashSet<string> refreshedPackages) =
             await ResolveInstanceAsync(desired, cancellationToken).ConfigureAwait(false);
 
-        VsSettingsHandler.VsInstanceInfo targetInstance = refreshedInstance ?? instance;
+        VsWhereHelper.VsInstanceInfo targetInstance = refreshedInstance ?? instance;
         HashSet<string> installedAfter = ReadInstalledComponents(targetInstance, refreshedPackages);
         List<string> missingAfter = ComputeMissingComponents(request.RequestedComponents, installedAfter);
 
@@ -357,7 +357,7 @@ internal sealed partial class VsComponentsHandler(
     }
 
     private HashSet<string> ReadInstalledComponents(
-        VsSettingsHandler.VsInstanceInfo instance,
+        VsWhereHelper.VsInstanceInfo instance,
         HashSet<string> vsWherePackages)
     {
         HashSet<string> installed = new(vsWherePackages, StringComparer.OrdinalIgnoreCase);
@@ -376,7 +376,7 @@ internal sealed partial class VsComponentsHandler(
         return installed;
     }
 
-    private async Task<(VsSettingsHandler.VsInstanceInfo? Instance, HashSet<string> Packages)> ResolveInstanceAsync(
+    private async Task<(VsWhereHelper.VsInstanceInfo? Instance, HashSet<string> Packages)> ResolveInstanceAsync(
         VsComponentsProperties desired,
         CancellationToken cancellationToken)
     {
@@ -407,7 +407,7 @@ internal sealed partial class VsComponentsHandler(
         return SelectInstance(result.StandardOutput, desired.ChannelId, desired.InstallationPath);
     }
 
-    internal static (VsSettingsHandler.VsInstanceInfo? Instance, HashSet<string> Packages) SelectInstance(
+    internal static (VsWhereHelper.VsInstanceInfo? Instance, HashSet<string> Packages) SelectInstance(
         string vsWhereJson,
         string? channelId,
         string? installationPath)
@@ -433,7 +433,7 @@ internal sealed partial class VsComponentsHandler(
             ? new Regex($"^{Regex.Escape(channelId)}(?:\\.|$)", RegexOptions.IgnoreCase, TimeSpan.FromSeconds(1))
             : null;
 
-        List<(VsSettingsHandler.VsInstanceInfo Info, HashSet<string> Packages)> matches = [];
+        List<(VsWhereHelper.VsInstanceInfo Info, HashSet<string> Packages)> matches = [];
         foreach (JsonElement inst in doc.RootElement.EnumerateArray())
         {
             if (inst.ValueKind != JsonValueKind.Object)
@@ -503,7 +503,7 @@ internal sealed partial class VsComponentsHandler(
             }
 
             matches.Add((
-                new VsSettingsHandler.VsInstanceInfo(instanceId, installPath, ver, instChannel, productPath, isComplete, isLaunchable, isReboot),
+                new VsWhereHelper.VsInstanceInfo(instanceId, installPath, ver, instChannel, productPath, isComplete, isLaunchable, isReboot),
                 packages));
         }
 
@@ -512,7 +512,7 @@ internal sealed partial class VsComponentsHandler(
             return (null, emptyPackages);
         }
 
-        (VsSettingsHandler.VsInstanceInfo best, HashSet<string> bestPackages) = matches
+        (VsWhereHelper.VsInstanceInfo best, HashSet<string> bestPackages) = matches
             .OrderByDescending(static m => m.Info.IsComplete && !m.Info.IsRebootRequired && m.Info.IsLaunchable)
             .ThenByDescending(static m => m.Info.IsLaunchable)
             .ThenByDescending(static m => m.Info.IsComplete)
