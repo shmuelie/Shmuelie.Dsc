@@ -146,6 +146,18 @@ public sealed partial record VsExtensionProperties
     [DscSchemaProperty(ReadOnly = true)]
     public string? InstalledVersion { get; init; }
 
+    /// <summary>Gets whether to target all matching instances instead of the single best instance.</summary>
+    [JsonPropertyName("allInstances")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [DefaultValue(false)]
+    public bool? AllInstances { get; init; }
+
+    /// <summary>Gets the instance IDs where this extension is installed.</summary>
+    [JsonPropertyName("installedInstances")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [DscSchemaProperty(ReadOnly = true)]
+    public IReadOnlyList<string>? InstalledInstances { get; init; }
+
     /// <inheritdoc/>
     public bool Equals(VsExtensionProperties? other)
     {
@@ -161,20 +173,25 @@ public sealed partial record VsExtensionProperties
             && StringComparer.Ordinal.Equals(ProductId, other.ProductId)
             && StringComparer.Ordinal.Equals(ChannelId, other.ChannelId)
             && Exist == other.Exist
-            && StringComparer.Ordinal.Equals(InstalledVersion, other.InstalledVersion);
+            && StringComparer.Ordinal.Equals(InstalledVersion, other.InstalledVersion)
+            && AllInstances == other.AllInstances
+            && VisualStudioListEquality.Equals(InstalledInstances, other.InstalledInstances);
     }
 
     /// <inheritdoc/>
     public override int GetHashCode()
     {
-        return HashCode.Combine(
-            ExtensionId is null ? 0 : StringComparer.Ordinal.GetHashCode(ExtensionId),
-            MarketplaceName is null ? 0 : StringComparer.Ordinal.GetHashCode(MarketplaceName),
-            VsixPath is null ? 0 : StringComparer.Ordinal.GetHashCode(VsixPath),
-            ProductId is null ? 0 : StringComparer.Ordinal.GetHashCode(ProductId),
-            ChannelId is null ? 0 : StringComparer.Ordinal.GetHashCode(ChannelId),
-            Exist,
-            InstalledVersion is null ? 0 : StringComparer.Ordinal.GetHashCode(InstalledVersion));
+        HashCode hash = new();
+        hash.Add(ExtensionId, StringComparer.Ordinal);
+        hash.Add(MarketplaceName, StringComparer.Ordinal);
+        hash.Add(VsixPath, StringComparer.Ordinal);
+        hash.Add(ProductId, StringComparer.Ordinal);
+        hash.Add(ChannelId, StringComparer.Ordinal);
+        hash.Add(Exist);
+        hash.Add(InstalledVersion, StringComparer.Ordinal);
+        hash.Add(AllInstances);
+        VisualStudioListEquality.Add(ref hash, InstalledInstances);
+        return hash.ToHashCode();
     }
 }
 

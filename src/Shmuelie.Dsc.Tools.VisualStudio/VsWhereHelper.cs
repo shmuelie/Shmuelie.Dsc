@@ -73,6 +73,45 @@ internal sealed partial class VsWhereHelper(IDscToolProcessRunner processRunner,
             .FirstOrDefault();
     }
 
+    internal async Task<IReadOnlyList<VsInstanceInfo>> FindInstancesAsync(
+        string? productId,
+        string? channelId,
+        bool allInstances,
+        CancellationToken cancellationToken)
+    {
+        string product = productId ?? "*";
+        DscToolProcessRunner.ValidateShellSafeArgument(product, "productId");
+        string? vsWhere = vsEnvironment.ResolveVsWherePath();
+        if (string.IsNullOrWhiteSpace(vsWhere))
+        {
+            return [];
+        }
+
+        DscToolProcessResult result = await processRunner.RunAsync(
+            vsWhere, ["-products", product, "-all", "-prerelease", "-format", "json", "-utf8"],
+            TimeSpan.FromSeconds(30), cancellationToken).ConfigureAwait(false);
+        if (!result.Found || result.ExitCode != 0)
+        {
+            throw new InvalidOperationException(
+                $"Visual Studio instance discovery failed (exit {result.ExitCode}): {VisualStudioHostFactory.CombineOutput(result).Trim()}");
+        }
+
+        Regex? prefix = channelId is not null && VersionPrefixRegex().IsMatch(channelId)
+            ? new Regex($"^{Regex.Escape(channelId)}(?:\\.|$)", RegexOptions.IgnoreCase, TimeSpan.FromSeconds(1))
+            : null;
+        IEnumerable<VsInstanceInfo> matches = ParseInstances(result.StandardOutput)
+            .Where(instance => channelId is null
+                || string.Equals(instance.ChannelId, channelId, StringComparison.OrdinalIgnoreCase)
+                || (prefix is not null && prefix.IsMatch(instance.InstallationVersion.ToString())))
+            .OrderByDescending(instance => instance.IsComplete && !instance.IsRebootRequired && instance.IsLaunchable)
+            .ThenByDescending(instance => instance.IsLaunchable)
+            .ThenByDescending(instance => instance.IsComplete)
+            .ThenByDescending(instance => !instance.IsRebootRequired)
+            .ThenByDescending(instance => instance.InstallationVersion)
+            .DistinctBy(instance => instance.InstanceId, StringComparer.OrdinalIgnoreCase);
+        return (allInstances ? matches : matches.Take(1)).ToArray();
+    }
+
     internal static IReadOnlyList<VsInstanceInfo> ParseInstances(string vsWhereJson)
     {
         string clean = DscToolProcessRunner.StripAnsiSequences(vsWhereJson).Trim();

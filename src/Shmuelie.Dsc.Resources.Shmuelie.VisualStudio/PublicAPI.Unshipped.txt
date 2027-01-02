@@ -1,4 +1,72 @@
 #nullable enable
+~Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.ShmuelieVisualStudioResourcesJsonSerializerContext.DscTypedConfigurationDocumentVsExtensionListResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscTypedConfigurationDocument<Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsExtensionListResource>>
+~Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.ShmuelieVisualStudioResourcesJsonSerializerContext.IReadOnlyListVsExtensionListEntry.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsExtensionListEntry>>
+~Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.ShmuelieVisualStudioResourcesJsonSerializerContext.IReadOnlyListVsExtensionListResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsExtensionListResource>>
+~Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.ShmuelieVisualStudioResourcesJsonSerializerContext.VsExtensionListEntry.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsExtensionListEntry>
+~Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.ShmuelieVisualStudioResourcesJsonSerializerContext.VsExtensionListProperties.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsExtensionListProperties>
+~Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.ShmuelieVisualStudioResourcesJsonSerializerContext.VsExtensionListResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsExtensionListResource>
+const Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsExtensionListResource.ResourceType = "Shmuelie.Dsc.VisualStudio/VsExtensionList" -> string!
+override sealed Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsExtensionListResource.Equals(Shmuelie.Dsc.Json.DscConfigurationResourceBase? other) -> bool
+override Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsExtensionListEntry.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsExtensionListEntry.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsExtensionListEntry.ToString() -> string!
+override Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsExtensionListProperties.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsExtensionListProperties.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsExtensionListProperties.ToString() -> string!
+override Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsExtensionListResource.<Clone>$() -> Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsExtensionListResource!
+override Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsExtensionListResource.Equals(object? obj) -> bool
+override Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsExtensionListResource.GetHashCode() -> int
+override Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsExtensionListResource.ToString() -> string!
+Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsExtensionListEntry
+Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsExtensionListEntry.<Clone>$() -> Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsExtensionListEntry!
+Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsExtensionListEntry.Equals(Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsExtensionListEntry? other) -> bool
+Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsExtensionListEntry.MarketplaceName.get -> string?
+Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsExtensionListEntry.MarketplaceName.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsExtensionListEntry.VsExtensionListEntry() -> void
+Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsExtensionListEntry.VsixId.get -> string!
+Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsExtensionListEntry.VsixId.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsExtensionListEntry.VsixPath.get -> string?
+Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsExtensionListEntry.VsixPath.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsExtensionListProperties
+Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsExtensionListProperties.<Clone>$() -> Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsExtensionListProperties!
+Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsExtensionListProperties.AllInstances.get -> bool?
+Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsExtensionListProperties.AllInstances.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsExtensionListProperties.ChannelId.get -> string?
+Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsExtensionListProperties.ChannelId.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsExtensionListProperties.Equals(Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsExtensionListProperties? other) -> bool
+Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsExtensionListProperties.Exist.get -> bool?
+Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsExtensionListProperties.Exist.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsExtensionListProperties.Extensions.get -> System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsExtensionListEntry!>?
+Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsExtensionListProperties.Extensions.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsExtensionListProperties.InstalledCount.get -> int?
+Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsExtensionListProperties.InstalledCount.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsExtensionListProperties.MissingExtensions.get -> System.Collections.Generic.IReadOnlyList<string!>?
+Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsExtensionListProperties.MissingExtensions.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsExtensionListProperties.ProductId.get -> string?
+Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsExtensionListProperties.ProductId.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsExtensionListProperties.TargetInstanceIds.get -> System.Collections.Generic.IReadOnlyList<string!>?
+Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsExtensionListProperties.TargetInstanceIds.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsExtensionListProperties.VsExtensionListProperties() -> void
+Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsExtensionListProperties.VsextPath.get -> string?
+Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsExtensionListProperties.VsextPath.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsExtensionListResource
+Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsExtensionListResource.Equals(Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsExtensionListResource? other) -> bool
+Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsExtensionListResource.Metadata.get -> Shmuelie.Dsc.Json.DscMetadata?
+Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsExtensionListResource.Metadata.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsExtensionListResource.Properties.get -> Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsExtensionListProperties?
+Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsExtensionListResource.Properties.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsExtensionListResource.VsExtensionListResource() -> void
+Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsExtensionProperties.AllInstances.get -> bool?
+Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsExtensionProperties.AllInstances.init -> void
+Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsExtensionProperties.InstalledInstances.get -> System.Collections.Generic.IReadOnlyList<string!>?
+Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsExtensionProperties.InstalledInstances.init -> void
+static Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsExtensionListEntry.operator !=(Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsExtensionListEntry? left, Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsExtensionListEntry? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsExtensionListEntry.operator ==(Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsExtensionListEntry? left, Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsExtensionListEntry? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsExtensionListProperties.JsonSchema.get -> string!
+static Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsExtensionListProperties.operator !=(Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsExtensionListProperties? left, Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsExtensionListProperties? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsExtensionListProperties.operator ==(Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsExtensionListProperties? left, Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsExtensionListProperties? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsExtensionListResource.operator !=(Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsExtensionListResource? left, Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsExtensionListResource? right) -> bool
+static Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsExtensionListResource.operator ==(Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsExtensionListResource? left, Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsExtensionListResource? right) -> bool
 ~Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.ShmuelieVisualStudioResourcesJsonSerializerContext.DscTypedConfigurationDocumentVsInstanceResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Json.DscTypedConfigurationDocument<Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsInstanceResource>>
 ~Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.ShmuelieVisualStudioResourcesJsonSerializerContext.IReadOnlyListVsInstanceResource.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<System.Collections.Generic.IReadOnlyList<Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsInstanceResource>>
 ~Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.ShmuelieVisualStudioResourcesJsonSerializerContext.VsInstanceProperties.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<Shmuelie.Dsc.Resources.Shmuelie.VisualStudio.VsInstanceProperties>
